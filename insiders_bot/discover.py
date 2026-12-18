@@ -50,4 +50,10 @@ def find_winners(dex, path="winners_auto.txt"):
         for m in new:
             f.write(m + "\n")
     print(f"{len(cands)} nieuwe kandidaten bekeken, {len(new)} winnaars erbij ({len(known) + len(new)} totaal)")
-    return sorted(known | set(new))
+    # Handmatige tips van Rus: elke mint in winners_handmatig.txt telt altijd als winnaar.
+    manual_path = os.path.join(os.path.dirname(path) or ".", "winners_handmatig.txt")
+    manual = []
+    if os.path.exists(manual_path):
+        manual = [l.split("#")[0].strip() for l in open(manual_path) if l.split("#")[0].strip()]
+        print(f"{len(manual)} handmatige winnaars")
+    return sorted(known | set(new)) + [m for m in manual if m not in known and m not in new]
