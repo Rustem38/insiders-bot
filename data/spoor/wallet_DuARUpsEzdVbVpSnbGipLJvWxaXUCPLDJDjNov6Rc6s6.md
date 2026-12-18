@@ -1,6 +1,6 @@
 # Spoor vanaf wallet [DuARUp…c6s6](https://solscan.io/account/DuARUpsEzdVbVpSnbGipLJvWxaXUCPLDJDjNov6Rc6s6)
 
-Bijgewerkt: 2026-12-18 09:20 UTC
+Bijgewerkt: 2026-12-18 09:21 UTC
 
 **Financier:** onbekend (meer dan 5000 transacties)
 
@@ -21,6 +21,11 @@ Bij een caller kopen de verborgen wallets eerst; daarna koopt hij zichtbaar en v
 | --- | --- | --- |
 | [6p7vb4…cHJu](https://solscan.io/account/6p7vb4gzyafptBJeS7wRNoCZQkGApZrDYYfAaVXpcHJu) | 4 van 15 coins | wallet |
 | [Ksgov1…zurU](https://solscan.io/account/Ksgov1mAYgnb5MDTw12EvwKDWax2pSYPrf4Dh9rzurU) | 3 van 15 coins | wallet |
+| [HSeCG7…1ENB](https://solscan.io/account/HSeCG7T2KCTuVAARGXZuxBNZg6pas1EdJdjn7Xyy1ENB) | 2 van 15 coins | wallet |
+| [BAr5cs…XJPh](https://solscan.io/account/BAr5csYtpWoNpwhUjixX7ZPHXkUciFZzjBp9uNxZXJPh) | 2 van 15 coins | wallet |
+| [6QGRJV…HcYx](https://solscan.io/account/6QGRJVuAGg9AGLLSf5HvFd7KCYV1Hfb43xkGjo8eHcYx) | 2 van 15 coins | wallet |
+| [G9PvVC…sk4F](https://solscan.io/account/G9PvVCC9SDb2rKmN7scaH9B5UDFKggJeAL9NZRRzsk4F) | 2 van 15 coins | wallet |
+| [3NsBYE…fakS](https://solscan.io/account/3NsBYEVbkh33TGx3LwvGa5XLfhLhLyk8GVhaM9cQfakS) | 2 van 15 coins | wallet |
 
 ## Wallets die hij SOL stuurde (mogelijk zelf gefinancierd)
 
@@ -28,7 +33,19 @@ Bij een caller kopen de verborgen wallets eerst; daarna koopt hij zichtbaar en v
 | --- | --- | --- |
 | geen | | |
 
-## 3x-controle van de meekopers
+## Voorlopers: verkochten ze in de gedeelde coins met minimaal 2x?
+
+| Wallet | Uitslag | Coins 2x+ | Onder 2x | Nog in bezit | Details |
+| --- | --- | --- | --- | --- | --- |
+| [6p7vb4…cHJu](https://solscan.io/account/6p7vb4gzyafptBJeS7wRNoCZQkGApZrDYYfAaVXpcHJu) | afgewezen | 0 | 4 | 0 | CkfC 0.7x, 4ApU 0.9x, 6H4M 1.0x, GqEj 1.1x |
+| [Ksgov1…zurU](https://solscan.io/account/Ksgov1mAYgnb5MDTw12EvwKDWax2pSYPrf4Dh9rzurU) | afgewezen | 0 | 3 | 0 | 7JQt 1.2x, 8tZB 1.0x, 9wE2 1.1x |
+| [HSeCG7…1ENB](https://solscan.io/account/HSeCG7T2KCTuVAARGXZuxBNZg6pas1EdJdjn7Xyy1ENB) | te weinig data | 0 | 0 | 2 | CkfC 0.0x, 6H4M 0.0x |
+| [BAr5cs…XJPh](https://solscan.io/account/BAr5csYtpWoNpwhUjixX7ZPHXkUciFZzjBp9uNxZXJPh) | te weinig data | 0 | 0 | 2 | CkfC 0.0x, 6H4M 0.0x |
+| [6QGRJV…HcYx](https://solscan.io/account/6QGRJVuAGg9AGLLSf5HvFd7KCYV1Hfb43xkGjo8eHcYx) | te weinig data | 0 | 0 | 2 | CkfC 0.0x, 6H4M 0.0x |
+| [G9PvVC…sk4F](https://solscan.io/account/G9PvVCC9SDb2rKmN7scaH9B5UDFKggJeAL9NZRRzsk4F) | te weinig data | 0 | 0 | 0 |  |
+| [3NsBYE…fakS](https://solscan.io/account/3NsBYEVbkh33TGx3LwvGa5XLfhLhLyk8GVhaM9cQfakS) | afgewezen | 0 | 2 | 0 | 6H4M 0.7x, GqEj 0.3x |
+
+## 3x-controle (hele geschiedenis)
 
 | Wallet | Uitslag | Trades 3x+ | Verlies | Open | Onbekend |
 | --- | --- | --- | --- | --- | --- |
@@ -64,3 +81,54 @@ Bij een caller kopen de verborgen wallets eerst; daarna koopt hij zichtbaar en v
 | ↳ [4ApU5w…](https://dexscreener.com/solana/4ApU5wqhQ2t3jrEBehstp8CjFZ4RyYg9Sm9R7jZMAnCk) | eigen 0.89x, piek -x | | | | |
 | ↳ [6H4MSk…](https://dexscreener.com/solana/6H4MSkweK6mBRuuesqJ72WM2pFsPJp4EQpZdb19Bz18R) | eigen 0.99x, piek -x | | | | |
 | ↳ [GmgSfo…](https://dexscreener.com/solana/GmgSfoyQbmriQW3PadGEwJ28FypP8LtGujhKtopAxvAs) | eigen 1.53x, piek -x | | | | |
+| [HSeCG7…1ENB](https://solscan.io/account/HSeCG7T2KCTuVAARGXZuxBNZg6pas1EdJdjn7Xyy1ENB) | afgewezen | 1 | 10 | 3 | 0 |
+| ↳ [UPx1dF…](https://dexscreener.com/solana/UPx1dFZLDwWywWEjtv8JdPjxGEEpRnr6fzroWmfg9YZ) | eigen 2.6x, piek 5.34x | | | | |
+| ↳ [EPW9f7…](https://dexscreener.com/solana/EPW9f7uS7JAaoSe1PVgoV7WvvFAVVyBR6JdCdUP5pump) | eigen 0.63x, piek 2.04x | | | | |
+| ↳ [CkfCfu…](https://dexscreener.com/solana/CkfCfuZqtH4CCv53raTaKEwvYS8e1o5kHSVoAcP9RK9x) | eigen 0.0x, piek -x | | | | |
+| ↳ [6H4MSk…](https://dexscreener.com/solana/6H4MSkweK6mBRuuesqJ72WM2pFsPJp4EQpZdb19Bz18R) | eigen 0.0x, piek -x | | | | |
+| ↳ [GmgSfo…](https://dexscreener.com/solana/GmgSfoyQbmriQW3PadGEwJ28FypP8LtGujhKtopAxvAs) | eigen 0.0x, piek -x | | | | |
+| ↳ [9oVbMY…](https://dexscreener.com/solana/9oVbMYQcP6Btb42887LFWJ5yugmXevVP2FffkuRKpump) | eigen 0.39x, piek -x | | | | |
+| ↳ [5aEaUb…](https://dexscreener.com/solana/5aEaUb1uet8LYWmvsGk9y5aTAatD2diozJd1LYNopump) | eigen 0.52x, piek -x | | | | |
+| ↳ [9cyrNq…](https://dexscreener.com/solana/9cyrNqAhNWj7NQGwms2qM1a1MZp6xyVw6GYj9RX8pump) | eigen 0.57x, piek -x | | | | |
+| ↳ [AMmLaf…](https://dexscreener.com/solana/AMmLafW7424n9qumqczNXmb7enRgRc8rEAxwg8ipump) | eigen 0.71x, piek -x | | | | |
+| ↳ [8fn3J5…](https://dexscreener.com/solana/8fn3J5KVnfoPbcA2Lb9nUFQH9UQaVWX3vWFDTv2Hpump) | eigen 0.5x, piek -x | | | | |
+| ↳ [5AUdAE…](https://dexscreener.com/solana/5AUdAE4PiHRPXxFD4nJZQQLBjGnLsjvPh8JgUNa3pump) | eigen 1.22x, piek -x | | | | |
+| ↳ [By3FL9…](https://dexscreener.com/solana/By3FL9F4eAVyUE3nLzVFc4fZSUZYQSYPtXQakHs9pump) | eigen 0.45x, piek -x | | | | |
+| [BAr5cs…XJPh](https://solscan.io/account/BAr5csYtpWoNpwhUjixX7ZPHXkUciFZzjBp9uNxZXJPh) | afgewezen | 1 | 6 | 3 | 0 |
+| ↳ [UPx1dF…](https://dexscreener.com/solana/UPx1dFZLDwWywWEjtv8JdPjxGEEpRnr6fzroWmfg9YZ) | eigen 0.38x, piek 5.34x | | | | |
+| ↳ [EPW9f7…](https://dexscreener.com/solana/EPW9f7uS7JAaoSe1PVgoV7WvvFAVVyBR6JdCdUP5pump) | eigen 0.6x, piek 2.04x | | | | |
+| ↳ [CkfCfu…](https://dexscreener.com/solana/CkfCfuZqtH4CCv53raTaKEwvYS8e1o5kHSVoAcP9RK9x) | eigen 0.0x, piek -x | | | | |
+| ↳ [6H4MSk…](https://dexscreener.com/solana/6H4MSkweK6mBRuuesqJ72WM2pFsPJp4EQpZdb19Bz18R) | eigen 0.0x, piek -x | | | | |
+| ↳ [GmgSfo…](https://dexscreener.com/solana/GmgSfoyQbmriQW3PadGEwJ28FypP8LtGujhKtopAxvAs) | eigen 0.0x, piek -x | | | | |
+| ↳ [9oVbMY…](https://dexscreener.com/solana/9oVbMYQcP6Btb42887LFWJ5yugmXevVP2FffkuRKpump) | eigen 0.48x, piek -x | | | | |
+| ↳ [5aEaUb…](https://dexscreener.com/solana/5aEaUb1uet8LYWmvsGk9y5aTAatD2diozJd1LYNopump) | eigen 0.62x, piek -x | | | | |
+| ↳ [9cyrNq…](https://dexscreener.com/solana/9cyrNqAhNWj7NQGwms2qM1a1MZp6xyVw6GYj9RX8pump) | eigen 0.55x, piek -x | | | | |
+| ↳ [AMmLaf…](https://dexscreener.com/solana/AMmLafW7424n9qumqczNXmb7enRgRc8rEAxwg8ipump) | eigen 0.51x, piek -x | | | | |
+| ↳ [5AUdAE…](https://dexscreener.com/solana/5AUdAE4PiHRPXxFD4nJZQQLBjGnLsjvPh8JgUNa3pump) | eigen 0.85x, piek -x | | | | |
+| [6QGRJV…HcYx](https://solscan.io/account/6QGRJVuAGg9AGLLSf5HvFd7KCYV1Hfb43xkGjo8eHcYx) | afgewezen | 2 | 11 | 3 | 0 |
+| ↳ [UPx1dF…](https://dexscreener.com/solana/UPx1dFZLDwWywWEjtv8JdPjxGEEpRnr6fzroWmfg9YZ) | eigen 0.6x, piek 5.34x | | | | |
+| ↳ [EPW9f7…](https://dexscreener.com/solana/EPW9f7uS7JAaoSe1PVgoV7WvvFAVVyBR6JdCdUP5pump) | eigen 0.92x, piek 2.04x | | | | |
+| ↳ [CkfCfu…](https://dexscreener.com/solana/CkfCfuZqtH4CCv53raTaKEwvYS8e1o5kHSVoAcP9RK9x) | eigen 0.0x, piek -x | | | | |
+| ↳ [6H4MSk…](https://dexscreener.com/solana/6H4MSkweK6mBRuuesqJ72WM2pFsPJp4EQpZdb19Bz18R) | eigen 0.0x, piek -x | | | | |
+| ↳ [GmgSfo…](https://dexscreener.com/solana/GmgSfoyQbmriQW3PadGEwJ28FypP8LtGujhKtopAxvAs) | eigen 0.0x, piek -x | | | | |
+| ↳ [9oVbMY…](https://dexscreener.com/solana/9oVbMYQcP6Btb42887LFWJ5yugmXevVP2FffkuRKpump) | eigen 0.54x, piek -x | | | | |
+| ↳ [5aEaUb…](https://dexscreener.com/solana/5aEaUb1uet8LYWmvsGk9y5aTAatD2diozJd1LYNopump) | eigen 0.53x, piek -x | | | | |
+| ↳ [9cyrNq…](https://dexscreener.com/solana/9cyrNqAhNWj7NQGwms2qM1a1MZp6xyVw6GYj9RX8pump) | eigen 0.52x, piek -x | | | | |
+| ↳ [AMmLaf…](https://dexscreener.com/solana/AMmLafW7424n9qumqczNXmb7enRgRc8rEAxwg8ipump) | eigen 0.37x, piek -x | | | | |
+| ↳ [8fn3J5…](https://dexscreener.com/solana/8fn3J5KVnfoPbcA2Lb9nUFQH9UQaVWX3vWFDTv2Hpump) | eigen 0.55x, piek -x | | | | |
+| ↳ [5AUdAE…](https://dexscreener.com/solana/5AUdAE4PiHRPXxFD4nJZQQLBjGnLsjvPh8JgUNa3pump) | eigen 0.96x, piek -x | | | | |
+| ↳ [By3FL9…](https://dexscreener.com/solana/By3FL9F4eAVyUE3nLzVFc4fZSUZYQSYPtXQakHs9pump) | eigen 0.45x, piek -x | | | | |
+| [G9PvVC…sk4F](https://solscan.io/account/G9PvVCC9SDb2rKmN7scaH9B5UDFKggJeAL9NZRRzsk4F) | afgewezen | 0 | 0 | 0 | 0 |
+| [3NsBYE…fakS](https://solscan.io/account/3NsBYEVbkh33TGx3LwvGa5XLfhLhLyk8GVhaM9cQfakS) | afgewezen | 1 | 15 | 0 | 0 |
+| ↳ [FGMBJM…](https://dexscreener.com/solana/FGMBJMMCUhtFUEAmVR8KLuWv6xN2ZhZDYoVHRaENpump) | eigen 0.83x, piek 1.37x | | | | |
+| ↳ [DraXHq…](https://dexscreener.com/solana/DraXHqB1oAr6WySp1WZQG625STobAPsQhRK1Bjxnpump) | eigen 0.96x, piek -x | | | | |
+| ↳ [2n88o8…](https://dexscreener.com/solana/2n88o8Wzzw3csDAxvm7vAu2e2dANoAAyUeZZoiLepump) | eigen 3.16x, piek -x | | | | |
+| ↳ [4ApU5w…](https://dexscreener.com/solana/4ApU5wqhQ2t3jrEBehstp8CjFZ4RyYg9Sm9R7jZMAnCk) | eigen 1.08x, piek -x | | | | |
+| ↳ [EfTC9D…](https://dexscreener.com/solana/EfTC9DKzzRPbx3xjzzdTugB6zPJfSJKACL7cJsG5pump) | eigen 0.92x, piek -x | | | | |
+| ↳ [6H4MSk…](https://dexscreener.com/solana/6H4MSkweK6mBRuuesqJ72WM2pFsPJp4EQpZdb19Bz18R) | eigen 0.68x, piek -x | | | | |
+| ↳ [GmgSfo…](https://dexscreener.com/solana/GmgSfoyQbmriQW3PadGEwJ28FypP8LtGujhKtopAxvAs) | eigen 1.99x, piek -x | | | | |
+| ↳ [GqEjuA…](https://dexscreener.com/solana/GqEjuA8R8iq8ZJskdfjonc2eiPdVeZiyz8mPoiFZhAnu) | eigen 0.28x, piek -x | | | | |
+| ↳ [JDXLZJ…](https://dexscreener.com/solana/JDXLZJLFkQCpyxo6ec2EsNvkDbxny6CLeqByE3iLpump) | eigen 0.08x, piek -x | | | | |
+| ↳ [6xCTGa…](https://dexscreener.com/solana/6xCTGazHsPgL1o1X2fWhy5rXJJQDhjpG9b7C1AsKpump) | eigen 0.11x, piek -x | | | | |
+| ↳ [Ap6AzK…](https://dexscreener.com/solana/Ap6AzKqaUjxF1wUAfTpj7b6ypGbZ3zAHoz7Ye3JApump) | eigen 0.55x, piek -x | | | | |
+| ↳ [8Xow5h…](https://dexscreener.com/solana/8Xow5hspHSHM6nugjbpN89zMyoVWzMaxYwzHKVvBpump) | eigen 0.92x, piek -x | | | | |
