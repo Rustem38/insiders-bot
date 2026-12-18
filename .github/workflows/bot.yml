@@ -50,6 +50,9 @@ jobs:
       - name: Insiders zoeken
         if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep')
         run: python insiders.py auto-scan
+      - name: Makers controleren
+        if: github.event_name == 'schedule'
+        run: python insiders.py makers
       - name: Testronde
         if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep')
         run: python insiders.py replay
