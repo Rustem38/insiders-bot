@@ -74,6 +74,7 @@ class StrictRule(unittest.TestCase):
         self.assertFalse(ok)
         ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: None)
         self.assertEqual(r["onbekend"], 1)
+        self.assertFalse(ok)   # onbekend = nog niet goedkeuren
 
     def test_peak_from_candles(self):
         from insiders_bot.sources import peak_from_candles

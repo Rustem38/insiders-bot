@@ -192,7 +192,8 @@ def strict_check(wallet_swaps, now, min_mult=MIN_MULT, hold_days=HOLD_DAYS, peak
     n_tok = len(res["detail"]) or 1
     flat = sum(1 for d in res["detail"] if 0.9 <= d[3] <= 1.1)
     res["volume_bot"] = len(wallet_swaps) / n_tok >= 10 and flat / n_tok >= 0.5
-    ok = res["verlies"] == 0 and res["winst"] >= MIN_HITS and not res["volume_bot"]
+    # Pas goedkeuren als ALLE trades bekend zijn: een onbekende piek kan ook een verlies zijn.
+    ok = res["verlies"] == 0 and res.get("onbekend", 0) == 0 and res["winst"] >= MIN_HITS and not res["volume_bot"]
     return ok, res
 
 

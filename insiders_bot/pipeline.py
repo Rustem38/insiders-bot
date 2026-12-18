@@ -164,7 +164,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
     lines = ["# Gevonden insider wallets", "",
              f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · {len(winners)} winnaars bekeken", "",
              "Regel: elke trade minimaal 3x (200% winst): zelf verkocht op 3x+ OF de coin haalde na zijn instap 3x+ (piek).",
-             "Eén trade eronder = afgewezen.",
+             "Eén trade eronder = afgewezen. 'bezig' = nog niet alle pieken bekend, volgende run verder.",
              "Vroeg = ingestapt onder $30.000 marktwaarde; onder $10.000 geeft extra punten (anders: eerste 50 kopers / 30 min).", "",
              "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Top-houder bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
@@ -172,7 +172,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
     for st, ok, res, b in rows[:100]:
         avg = sum(res["multiples"]) / len(res["multiples"]) if res["multiples"] else 0
         lines.append(f"| [{st.wallet[:6]}…{st.wallet[-4:]}](https://solscan.io/account/{st.wallet}) | "
-                     f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {held.get(st.wallet, 0)} | {(f"{sum(st.entry_mcaps) / len(st.entry_mcaps):,.0f}" if st.entry_mcaps else "?")} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
+                     f"{'JA' if ok else ('bezig' if res.get('onbekend') and not res['verlies'] else 'nee')} | {b} | {st.hits} | {held.get(st.wallet, 0)} | {(f"{sum(st.entry_mcaps) / len(st.entry_mcaps):,.0f}" if st.entry_mcaps else "?")} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
     lines += ["", "## Groepen: wallets die samen kopen", "",
               "Kochten bij minstens 2 stijgers binnen 2 seconden na elkaar. Waarschijnlijk één eigenaar",
               "(bijv. een bekende wallet met zijn verborgen insider-wallets).", "",
