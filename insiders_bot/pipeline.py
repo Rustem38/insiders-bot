@@ -53,6 +53,8 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
     except Exception as e:
         print(f"[geen SOL-prijs: {e}]")
     factors = {m: supply[m] * sol_usd for m in early if supply.get(m) and sol_usd}
+    from .sources import SOL_USD
+    SOL_USD["price"] = sol_usd
     print(f"SOL = ${sol_usd:.2f}; instap-marktwaarde bekend voor {len(factors)} van {len(early)} winnaars")
     ranked = scoring.rank_wallets(early, min_hits=1, mcap_factors=factors)
     bundles = scoring.bundle_wallets(early)

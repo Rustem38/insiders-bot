@@ -129,6 +129,17 @@ class Parse(unittest.TestCase):
         self.assertAlmostEqual(s.sol_amount, 3.0)
 
 
+    def test_usdc_buy(self):
+        from insiders_bot import sources
+        sources.SOL_USD["price"] = 100.0
+        tx = {"signature": "u", "feePayer": "W", "timestamp": 5, "fee": 0, "nativeTransfers": [],
+              "tokenTransfers": [{"mint": sources.USDC, "tokenAmount": 250, "fromUserAccount": "W", "toUserAccount": "P"},
+                                 {"mint": "M", "tokenAmount": 1000, "fromUserAccount": "P", "toUserAccount": "W"}]}
+        s = sources.parse_helius_swap(tx)
+        self.assertEqual((s.side, s.mint), ("buy", "M"))
+        self.assertAlmostEqual(s.sol_amount, 2.5)
+
+
 class Pipeline(unittest.TestCase):
     def test_auto_scan(self):
         from insiders_bot import pipeline

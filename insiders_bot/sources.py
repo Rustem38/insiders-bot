@@ -13,6 +13,10 @@ import urllib.request
 from .models import Swap
 
 WSOL = "So11111111111111111111111111111111111111112"
+USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+USDT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+# Stablecoin-trades rekenen we om naar SOL met de SOL-prijs van nu (AANNAME: benadering).
+SOL_USD = {"price": 0.0}
 # Adressen die nooit als 'insider' tellen (programma's, pools, aggregators).
 IGNORE = {
     WSOL,
@@ -63,6 +67,9 @@ def parse_helius_swap(tx):
         if n.get("fromUserAccount") == wallet:
             sol -= lamports
     sol += tokens_in.pop(WSOL, 0) - tokens_out.pop(WSOL, 0)
+    usd = tokens_in.pop(USDC, 0) + tokens_in.pop(USDT, 0) - tokens_out.pop(USDC, 0) - tokens_out.pop(USDT, 0)
+    if usd and SOL_USD["price"] > 0:
+        sol += usd / SOL_USD["price"]
     base = dict(signature=tx.get("signature", ""), wallet=wallet, timestamp=int(tx.get("timestamp") or 0))
     if tokens_in and not tokens_out:
         mint, amt = max(tokens_in.items(), key=lambda kv: kv[1])
@@ -147,7 +154,7 @@ class HeliusSource:
             return None
         if not oldest:
             return None
-        tx = self._rpc("getTransaction", [oldest, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+        tx = self._rpc("getTransaction", [oldest, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}])
         if not tx:
             return None
         ixs = list(tx["transaction"]["message"]["instructions"])

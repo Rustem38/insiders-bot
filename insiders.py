@@ -96,6 +96,8 @@ def main():
             auto_scan(helius(), dex, "data", extra_sources=(GeckoTerminalSource(), PumpFunSource()))
         else:
             from insiders_bot import replay
+            from insiders_bot.sources import SOL_USD
+            SOL_USD["price"] = (info("So11111111111111111111111111111111111111112") or {}).get("price_usd") or 0
             wl = read_list("data/watchlist.txt") if os.path.exists("data/watchlist.txt") else []
             state = replay.run_round(helius(), wl, replay.load("data/replay_state.json"))
             json.dump(state, open("data/replay_state.json", "w"), indent=1)
