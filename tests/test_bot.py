@@ -196,6 +196,55 @@ class SideMint(unittest.TestCase):
         self.assertAlmostEqual(s.sol_amount, 2.0)
 
 
+class Makers(unittest.TestCase):
+    def test_fresh_groups(self):
+        from insiders_bot.makers import find_fresh_groups
+        now = 10_000
+        tr = [[now - 60, "A", 8.0], [now - 50, "B", 8.0], [now - 40, "C", 8.02], [now - 30, "D", 1.0],
+              [now - 5000, "E", 8.0]]
+        self.assertEqual(find_fresh_groups(tr, now), {"A", "B", "C"})
+
+    def test_run_follow_buy_and_exit(self):
+        from insiders_bot import makers
+        d = tempfile.mkdtemp()
+        open(f"{d}/financiers.txt", "w").write("MAKER  # test\n")
+        now = 100_000
+        state = {"price": 1e-6}
+        fund = [{"signature": f"f{i}", "timestamp": now - 100, "type": "TRANSFER",
+                 "nativeTransfers": [{"fromUserAccount": "MAKER", "toUserAccount": f"W{i}", "amount": 8e9}]}
+                for i in range(3)]
+        buy = {"signature": "b0", "timestamp": now - 20, "feePayer": "W0", "fee": 5000,
+               "tokenTransfers": [{"mint": "COIN", "fromUserAccount": "CURVE", "toUserAccount": "W0", "tokenAmount": 1e6}],
+               "accountData": [{"account": "W0", "nativeBalanceChange": -1_000_005_000}]}
+
+        class H:
+            BASE, key = "x", "k"
+            def _rpc(self, m, p):
+                a = p[0]
+                if a == "MAKER":
+                    return [{"signature": f"f{i}"} for i in range(3)]
+                if a == "W0":
+                    return [{"signature": "b0"}]
+                return []
+        txmap = {t["signature"]: t for t in fund + [buy]}
+        orig_get, orig_price = makers._get, makers.price_now
+        makers._get = lambda url, body=None, **k: [txmap[s] for s in body["transactions"]]
+        makers.price_now = lambda h, m: (state["price"], now)
+        try:
+            st = makers.run(H(), d, now=now)
+            self.assertEqual(set(st["follow"]), {"W0", "W1", "W2"})
+            self.assertEqual(len(st["trades"]), 1)       # zelfde run: verse wallet kocht al
+            self.assertEqual(st["trades"][0]["lag_s"], 20)
+            st = makers.run(H(), d, now=now + 60)
+            self.assertEqual(len(st["trades"]), 1)       # niet dubbel kopen
+            state["price"] = 2.5e-6
+            st = makers.run(H(), d, now=now + 120)
+            self.assertEqual(st["trades"][0]["status"], "dicht")
+            self.assertEqual(st["trades"][0]["reason"], "2x gehaald")
+        finally:
+            makers._get, makers.price_now = orig_get, orig_price
+
+
 class Pipeline(unittest.TestCase):
     def test_auto_scan(self):
         from insiders_bot import pipeline

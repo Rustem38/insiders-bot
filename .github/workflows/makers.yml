@@ -1,0 +1,39 @@
+# Makers volgen: elke paar minuten kijken of een bekende maker een nieuwe launch voorbereidt.
+# Alleen testmodus (papertrades), geen echt geld. Kort: ~1 minuut per run.
+name: makers
+
+on:
+  # schedule:
+  #   - cron: "*/10 * * * *"   # aanzetten na keuze van Rus (GitHub-minuten)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: makers
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Makers controleren
+        run: python3 insiders.py makers
+      - name: Resultaten opslaan
+        if: always()
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Makers $(date -u +%F' '%H:%M)"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs || { git rebase --abort; exit 1; }
+          done
+          exit 1

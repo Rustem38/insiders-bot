@@ -71,6 +71,7 @@ def main():
     sub.add_parser("paper-report")
     sub.add_parser("auto-scan", help="zoek zelf winnaars + insiders (voor GitHub Actions)")
     sub.add_parser("financiers", help="kijk wat de financiers in data/financiers.txt nu doen")
+    sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
     gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
     gr.add_argument("mint", nargs="?", default="")
     tr = sub.add_parser("trace", help="spoorzoeker: wie zit achter de bundel van een coin")
@@ -102,6 +103,11 @@ def main():
         notes = dict(_read("data/financiers.txt"))
         for addr in addrs:
             groupcheck.check_group(h, addr, "data", note=notes.get(addr, ""))
+        return
+
+    if a.cmd == "makers":
+        from insiders_bot import makers
+        makers.run(helius(), "data")
         return
 
     if a.cmd == "financiers":
