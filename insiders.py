@@ -77,6 +77,8 @@ def main():
     gp.add_argument("mint")
     bp = sub.add_parser("bronnen", help="wie stuurde SOL naar een verzamel-wallet, en uit welke coins")
     bp.add_argument("mint")
+    cp = sub.add_parser("callers", help="insiders achter callers: winst in 2+ van hun coins")
+    cp.add_argument("mint")
     sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
     gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
@@ -132,6 +134,13 @@ def main():
         from insiders_bot import sources_in
         for x in a.mint.replace(",", " ").split():
             sources_in.run(helius(), x, "data")
+        return
+
+    if a.cmd == "callers":
+        from insiders_bot import callers
+        from insiders_bot.sources import SOL_USD
+        SOL_USD["price"] = (info("So11111111111111111111111111111111111111112") or {}).get("price_usd") or 0
+        callers.run(helius(), a.mint.replace(",", " ").split(), "data")
         return
 
     if a.cmd == "devs":
