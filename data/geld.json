@@ -1,0 +1,16 @@
+{
+ "FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr": {
+  "coins": [
+   "EuexfF2nGuACmkCZCC7NjCosU9mhd95bsEqfhEoWpump"
+  ],
+  "sol": 531.86,
+  "kind": "wallet"
+ },
+ "54Z9ZuiRxFBe8orbVeodAGcQA1Ga3WNi2PALS1excd2Q": {
+  "coins": [
+   "EuexfF2nGuACmkCZCC7NjCosU9mhd95bsEqfhEoWpump"
+  ],
+  "sol": 63.42,
+  "kind": "wallet"
+ }
+}
