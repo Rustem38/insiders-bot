@@ -1,15 +1,15 @@
 # Spoor: bundel van [GmgSfo…xvAs](https://dexscreener.com/solana/GmgSfoyQbmriQW3PadGEwJ28FypP8LtGujhKtopAxvAs)
 
-Bijgewerkt: 2026-12-18 08:38 UTC · 22 wallets kochten in de eerste 2 seconden.
+Bijgewerkt: 2026-12-18 08:39 UTC · 22 wallets kochten in de eerste 2 seconden.
 
 ## Gedeelde adressen (waarschijnlijke eigenaar)
 
 Een adres dat meerdere bundel-wallets financierde, of waar meerdere bundel-wallets hun SOL/tokens heen stuurden.
 
-| Adres | Rol | Aantal bundel-wallets |
-| --- | --- | --- |
-| [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | ontving tokens | 15 |
-| [8DfHuY…m8hU](https://solscan.io/account/8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU) | financier | 2 |
+| Adres | Rol | Aantal bundel-wallets | Soort |
+| --- | --- | --- | --- |
+| [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | ontving tokens | 13 | pool/programma |
+| [8DfHuY…m8hU](https://solscan.io/account/8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU) | financier | 2 | wallet |
 
 ## Per bundel-wallet
 
@@ -20,7 +20,7 @@ Een adres dat meerdere bundel-wallets financierde, of waar meerdere bundel-walle
 | [Gp6z9Q…Hrs5](https://solscan.io/account/Gp6z9QNVJGwS7VhrDCjcbEhLcKXhcuKU9HwoRQnTHrs5) | 1.00 | bot (5000+ tx) | - | - | 0 andere stijgers |
 | [2fqTBP…kdpW](https://solscan.io/account/2fqTBPyXstDZ37dQGivcDRZRSuCRjc2NzbbcnQGnkdpW) | 2.51 | bot (5000+ tx) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
 | [3UEk63…woks](https://solscan.io/account/3UEk63GRCgfurHPbhAWrqAgpLMh6Q6ZNTC8qZLD1woks) | 1.00 | ? | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
-| [5AE1P4…dSu8](https://solscan.io/account/5AE1P4kcVmTLUfEZpdXgQVvmJWVJ3BLg4nH9V7aWdSu8) | 0.05 | bot (5000+ tx) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 3 andere stijgers |
+| [5AE1P4…dSu8](https://solscan.io/account/5AE1P4kcVmTLUfEZpdXgQVvmJWVJ3BLg4nH9V7aWdSu8) | 0.05 | bot (5000+ tx) | - | - | 3 andere stijgers |
 | [4Yy3xB…5AeY](https://solscan.io/account/4Yy3xBZnJfhkmFAcV6hgdjWgkkc9oCoWEtcUiXNq5AeY) | 0.54 | bot (5000+ tx) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 4 andere stijgers |
 | [CBUdSV…xWvk](https://solscan.io/account/CBUdSVhGJchyZhfvyXD6om1gcDD16ESXjVVGZX18xWvk) | 0.20 | bot (5000+ tx) | - | - | 9 andere stijgers |
 | [EZbw9M…zxMk](https://solscan.io/account/EZbw9MrMwGKE3PCYDos7Y7cQsaqoRAby9i18MjGjzxMk) | 0.40 | bot (5000+ tx) | - | - | 6 andere stijgers |
@@ -29,7 +29,7 @@ Een adres dat meerdere bundel-wallets financierde, of waar meerdere bundel-walle
 | [EbVUcS…wova](https://solscan.io/account/EbVUcS5NbQp176NUZgVMuyVNFA9t2UDvhnMgSFs3wova) | 0.33 | [5tzFki…uAi9](https://solscan.io/account/5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
 | [FsVmYE…YGa7](https://solscan.io/account/FsVmYEAmFBzAMzhYDb4STjR1catGcsX4oK75koRLYGa7) | 0.28 | bot (5000+ tx) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
 | [HMUR4D…gbFV](https://solscan.io/account/HMUR4DCYkA2UvnwSC89oF4HoMcvprKQfGT25F8DPgbFV) | 0.90 | [6tckHF…LoDQ](https://solscan.io/account/6tckHFBpiJ8YgYN8FUskvtvTpXQZ55g5LHeo1kvELoDQ) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
-| [BBA2nq…F64W](https://solscan.io/account/BBA2nqxEXpq4hGUe13CC5MBYuKkKvJ911JKB4HxzF64W) | 0.50 | bot (5000+ tx) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 3 andere stijgers |
+| [BBA2nq…F64W](https://solscan.io/account/BBA2nqxEXpq4hGUe13CC5MBYuKkKvJ911JKB4HxzF64W) | 0.50 | bot (5000+ tx) | - | - | 3 andere stijgers |
 | [JAiH7a…yPzg](https://solscan.io/account/JAiH7aGgeBDoK4YasyugaqtXvNcF7HAYtaSdUrwJyPzg) | 0.02 | bot (5000+ tx) | - | - | 6 andere stijgers |
 | [haqq6q…qqqq](https://solscan.io/account/haqq6qnVBCZt97amh9VUFZRFCkD6NJxoYifacCuqqqq) | 0.30 | bot (5000+ tx) | - | - | 11 andere stijgers |
 | [DrGRZr…FAvC](https://solscan.io/account/DrGRZrT2ESSvuUFGYnBYQxDg1GXTHwXM1AY6PHmsFAvC) | 0.50 | bot (5000+ tx) | - | - | 2 andere stijgers |
