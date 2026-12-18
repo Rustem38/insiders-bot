@@ -97,6 +97,8 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
         try:
             helius.funder_why = ""
             funding[w] = helius.funder(w)
+            if funding[w] is None and getattr(helius, "funder_why", "").startswith("meer dan"):
+                funding[w] = "BOT"   # 5.000+ transacties: actieve bot, geen verborgen insider-wallet
             if funding[w] is None:
                 why = getattr(helius, "funder_why", "")
                 reasons[why.split(":")[0]] = reasons.get(why.split(":")[0], 0) + 1
@@ -110,7 +112,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
         cnt = {}
         for w in ws:
             f = funding.get(w)
-            if f:
+            if f and f != "BOT":
                 cnt[f] = cnt.get(f, 0) + 1
         top = max(cnt.items(), key=lambda kv: kv[1]) if cnt else (None, 0)
         group_funders.append(top if top[1] >= 2 else (None, 0))
@@ -119,7 +121,11 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
                 if funding.get(w) == top[0] and w in by_wallet:
                     by_wallet[w].flags.append("zelfde financier")
     print(f"geen financier gevonden: {reasons} {examples}")
-    print(f"financiers bekend voor {sum(1 for v in funding.values() if v)} wallets; "
+    bots = {w for w, f in funding.items() if f == "BOT"}
+    for w in bots:
+        if w in by_wallet and "bot (5000+ tx)" not in by_wallet[w].flags:
+            by_wallet[w].flags.append("bot (5000+ tx)")
+    print(f"financiers bekend voor {sum(1 for v in funding.values() if v and v != 'BOT')} wallets, {len(bots)} bots; "
           f"{sum(1 for f in group_funders if f[0])} groepen met gedeelde financier")
     print(f"{len(held)} top-houders van {len(holders)} stijgers erbij als kandidaat")
     # Volgorde: bij meerdere stijgers betrokken (vroeg of houder), dan bundel, dan score
@@ -128,7 +134,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
     now, approved, rows = int(time.time()), [], []
     n_new = 0
     for st in ranked:
-        if "waarschijnlijk bot" in st.flags:
+        if "waarschijnlijk bot" in st.flags or "bot (5000+ tx)" in st.flags:
             continue
         prev = checked.get(st.wallet)
         if prev and now - prev["t"] < RECHECK_DAYS * 86400:
@@ -165,14 +171,17 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
               "Kochten bij minstens 2 stijgers binnen 2 seconden na elkaar. Waarschijnlijk één eigenaar",
               "(bijv. een bekende wallet met zijn verborgen insider-wallets).", "",
               "Zelfde financier = minstens 2 wallets van de groep kregen hun eerste SOL van hetzelfde adres (sterk bewijs).", "",
-              "| Groep | Wallets | Samen gekocht bij | Zelfde financier |", "| --- | --- | --- | --- |"]
+              "Bots = wallets met meer dan 5.000 transacties (verborgen insider-wallets zijn meestal vers).", "",
+              "| Groep | Wallets | Samen gekocht bij | Zelfde financier | Bots |", "| --- | --- | --- | --- | --- |"]
     order = sorted(range(len(groups)), key=lambda i: (group_funders[i][1], groups[i][1]), reverse=True)
     for n_, i in enumerate(order[:20], 1):
         ws, n = groups[i]
         f, k = group_funders[i]
         links = ", ".join(f"[{w[:6]}…](https://solscan.io/account/{w})" for w in ws[:12])
         fin = f"JA: [{f[:6]}…](https://solscan.io/account/{f}) financierde {k}" if f else "nee / onbekend"
-        lines.append(f"| {n_} | {links}{' …' if len(ws) > 12 else ''} ({len(ws)}) | {n} stijgers | {fin} |")
+        nb = sum(1 for w in ws if funding.get(w) == "BOT")
+        nk = sum(1 for w in ws if w in funding)
+        lines.append(f"| {n_} | {links}{' …' if len(ws) > 12 else ''} ({len(ws)}) | {n} stijgers | {fin} | {nb} van {nk} gecheckt |")
     lines += ["", "## Trades per gecontroleerde wallet", "",
               "SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.", ""]
     for st, ok, res, b in rows[:30]:
