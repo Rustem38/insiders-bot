@@ -2,7 +2,7 @@
 
 AANNAME: pump.fun-tokens (mint eindigt op 'pump') starten rond $5.000 marktwaarde.
 Een token met nu >= $300.000 FDV is dan ~60x of meer gestegen. We kijken naar tokens
-van maximaal 7 dagen oud met voldoende liquiditeit. Winnaars worden bewaard in
+van maximaal 30 dagen oud met voldoende liquiditeit. Winnaars worden bewaard in
 winners_auto.txt, zodat de lijst elke dag groeit.
 """
 import os
@@ -10,7 +10,7 @@ import time
 
 MIN_FDV = 300_000
 MIN_LIQ = 20_000
-MAX_AGE_DAYS = 7
+MAX_AGE_DAYS = 30
 
 
 def find_winners(dex, path="winners_auto.txt"):
