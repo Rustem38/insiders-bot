@@ -1,6 +1,6 @@
 # Meeliften op launches van makers (testmodus)
 
-Bijgewerkt: 2026-12-18 21:52 UTC · 3 controles
+Bijgewerkt: 2026-12-18 22:17 UTC · 4 controles
 
 Regels: kopen bij launch-signaal (0.25 SOL, 3% slippage), verkopen op 2.0x, bij 0.6x, na 2 uur, of zodra de maker-wallets verkopen.
 
