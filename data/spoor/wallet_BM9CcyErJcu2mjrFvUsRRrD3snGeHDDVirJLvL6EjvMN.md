@@ -1,8 +1,8 @@
 # Spoor vanaf wallet [BM9Ccy…jvMN](https://solscan.io/account/BM9CcyErJcu2mjrFvUsRRrD3snGeHDDVirJLvL6EjvMN)
 
-Bijgewerkt: 2026-12-18 09:56 UTC
+Bijgewerkt: 2026-12-18 09:59 UTC
 
-**Financier:** onbekend (meer dan 5000 transacties)
+**Financier:** onbekend (eerste transactie is geen SOL-storting: ?,?,create,transfer,getAccountDataSize,createAccount)
 
 ## Wallets die steeds in dezelfde seconden meekochten (6 recente kopen bekeken)
 
