@@ -181,7 +181,7 @@ def co_buyers_around(helius, mint, sig, ts, seconds=2, n=40):
     return {s.wallet for s in helius.parse_signatures(near) if s.side == "buy" and s.mint == mint}
 
 
-def trace_wallet(helius, wallet, data_dir="data", max_tokens=8):
+def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=True):
     """Spoor vanaf één bekende wallet (bv. een caller of grote winnaar) naar zijn verborgen wallets."""
     from .sources import _get
     try:
@@ -190,7 +190,16 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=8):
         fwhy = getattr(helius, "funder_why", "")
     except Exception as e:
         funder, fwhy = None, str(e)
-    txs = _get(f"{helius.BASE}/addresses/{wallet}/transactions?api-key={helius.key}&limit=100") or []
+    txs, before = [], None
+    for _ in range(pages):
+        url = f"{helius.BASE}/addresses/{wallet}/transactions?api-key={helius.key}&limit=100"
+        if before:
+            url += f"&before={before}"
+        page = _get(url) or []
+        if not page:
+            break
+        txs += page
+        before = page[-1].get("signature")
     funded = Counter()
     for tx in txs:
         if tx.get("tokenTransfers") or tx.get("type") == "SWAP":
@@ -236,6 +245,29 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=8):
         or ["| geen wallet kocht vaker dan 1x mee | | |"]
     L += ["", "## Wallets die hij SOL stuurde (mogelijk zelf gefinancierd)", "", "| Wallet | SOL | Soort |", "| --- | --- | --- |"]
     L += [f"| {link(w)} | {v:.2f} | {kinds.get(w, '?')} |" for w, v in funded.most_common(20)] or ["| geen | | |"]
+    # Meteen de 3x-controle op de sterkste meekopers (de mogelijke verborgen wallets)
+    if check:
+        from . import scoring
+        from .sources import PeakFinder
+        peak_path = f"{data_dir}/peaks.json"
+        cache = json.load(open(peak_path)) if os.path.exists(peak_path) else {}
+        pf = PeakFinder(cache, budget=60)
+        L += ["", "## 3x-controle van de meekopers", "",
+              "| Wallet | Uitslag | Trades 3x+ | Verlies | Open | Onbekend |", "| --- | --- | --- | --- | --- | --- |"]
+        for w, n in co.most_common(5):
+            if n < 2 or kinds.get(w) != "wallet":
+                continue
+            try:
+                hist = [x for x in helius.swaps_for_address(w, limit=100, pages=1) if x.wallet == w]
+                ok, r = scoring.strict_check(hist, int(time.time()), peak_fn=pf)
+                verdict = "GOEDGEKEURD" if ok else ("bezig" if r["onbekend"] and not r["verlies"] else "afgewezen")
+                L.append(f"| {link(w)} | {verdict} | {r['winst']} | {r['verlies']} | {r['open']} | {r['onbekend']} |")
+                for d in r["detail"][:12]:
+                    pk = d[5] if len(d) > 5 and d[5] else None
+                    L.append(f"| ↳ [{d[0][:6]}…](https://dexscreener.com/solana/{d[0]}) | eigen {d[3]}x, piek {pk or '-'}x | | | | |")
+            except Exception as e:
+                L.append(f"| {link(w)} | mislukt: {e} | | | | |")
+        json.dump(cache, open(peak_path, "w"))
     add_candidates(data_dir, [wallet], "top-houder/bekende wallet")
     add_candidates(data_dir, [w for w, n in co.items() if n >= 2 and kinds.get(w) == "wallet"], f"koopt mee met {wallet[:6]}")
     add_candidates(data_dir, [w for w in funded if kinds.get(w) == "wallet"], f"gefinancierd door {wallet[:6]}")
