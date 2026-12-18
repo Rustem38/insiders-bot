@@ -3,8 +3,8 @@
 name: makers
 
 on:
-  # schedule:
-  #   - cron: "*/10 * * * *"   # aanzetten na keuze van Rus (GitHub-minuten)
+  schedule:
+    - cron: "*/5 * * * *"   # elke 5 minuten (GitHub kan wat later starten)
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   run:
+    # Alleen automatisch als de repo openbaar is (dan zijn de minuten gratis); handmatig altijd
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
