@@ -1,0 +1,19 @@
+{
+ "last": {
+  "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": "3bh3ZhZGk973218to29U2fYU6WFrs1eNDKoAjgiG4cSEpWATpbB5WXd7etW4YULiwH8erLtNbNxt8DhDYbYRV4dy",
+  "2UADLZxxVz8Efte2dR4zWkR4v2dDBwPUrwxEX8ddKiHb": "4Grc94KMbcHh3UiudsVd5S1Y5jGHnkdT5T6xEeMXuoKjipA1hAedpMYnqnmYsF16G3GbtZKc9kSwk44qeFjZeCQx"
+ },
+ "transfers": {
+  "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": [
+   [
+    1797623632,
+    "8XFLhxCwDRBu45u6SAaUtC44UFMupyFF6ytfFZs3LsLZ",
+    431.953190154
+   ]
+  ]
+ },
+ "follow": {},
+ "signals": [],
+ "trades": [],
+ "checks": 1
+}
