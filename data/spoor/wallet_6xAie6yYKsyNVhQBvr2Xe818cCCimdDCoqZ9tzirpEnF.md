@@ -1,6 +1,6 @@
 # Spoor vanaf wallet [6xAie6…pEnF](https://solscan.io/account/6xAie6yYKsyNVhQBvr2Xe818cCCimdDCoqZ9tzirpEnF)
 
-Bijgewerkt: 2026-12-18 09:54 UTC
+Bijgewerkt: 2026-12-18 09:56 UTC
 
 **Financier:** onbekend (eerste transactie is geen SOL-storting: advanceNonce,?,?,create,transferChecked,getAccountDataSize)
 
