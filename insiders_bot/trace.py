@@ -223,8 +223,25 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
         except Exception as e:
             print(f"[meekopers {b.mint[:8]}: {e}]")
     checked = min(len(buys), max_tokens)
+    # Voorlopers: wallets die VÓÓR hem in dezelfde coins kochten (bij een caller kopen de verborgen
+    # wallets eerst, daarna koopt hij zichtbaar en volgen zijn fans). Uit de vroegste swaps per coin.
+    ahead = Counter()
+    for b in buys[:max_tokens]:
+        try:
+            early_path = f"{data_dir}/early/{b.mint}.json"
+            if os.path.exists(early_path):
+                es = [Swap(**d) for d in json.load(open(early_path))]
+            else:
+                es = helius.earliest_swaps(b.mint)
+                os.makedirs(f"{data_dir}/early", exist_ok=True)
+                json.dump([x.__dict__ for x in es], open(early_path, "w"))
+            for w in {x.wallet for x in es if x.side == "buy" and x.timestamp < b.timestamp and x.sol_amount >= 0.05}:
+                if w != wallet:
+                    ahead[w] += 1
+        except Exception as e:
+            print(f"[voorlopers {b.mint[:8]}: {e}]")
     # soort adres (wallet of pool/programma)
-    cand = [w for w, k in co.most_common(30)] + list(funded)[:30] + ([funder] if funder else [])
+    cand = [w for w, k in co.most_common(30)] + [w for w, k in ahead.most_common(30)] + list(funded)[:30] + ([funder] if funder else [])
     kinds = {}
     try:
         info = helius._rpc("getMultipleAccounts", [cand[:100], {"encoding": "base64"}])["value"] if cand else []
@@ -243,6 +260,11 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
          "| Wallet | Samen gekocht | Soort |", "| --- | --- | --- |"]
     L += [f"| {link(w)} | {n} van {checked} | {kinds.get(w, '?')} |" for w, n in co.most_common(25) if n >= 2] \
         or ["| geen wallet kocht vaker dan 1x mee | | |"]
+    L += ["", f"## Voorlopers: kochten vóór hem in dezelfde coins ({checked} coins bekeken)", "",
+          "Bij een caller kopen de verborgen wallets eerst; daarna koopt hij zichtbaar en volgen zijn fans.", "",
+          "| Wallet | Vóór hem in | Soort |", "| --- | --- | --- |"]
+    L += [f"| {link(w)} | {n} van {checked} coins | {kinds.get(w, '?')} |" for w, n in ahead.most_common(15) if n >= 3] \
+        or ["| geen wallet kocht vaker dan 2x vóór hem | | |"]
     L += ["", "## Wallets die hij SOL stuurde (mogelijk zelf gefinancierd)", "", "| Wallet | SOL | Soort |", "| --- | --- | --- |"]
     L += [f"| {link(w)} | {v:.2f} | {kinds.get(w, '?')} |" for w, v in funded.most_common(20)] or ["| geen | | |"]
     # Meteen de 3x-controle op de sterkste meekopers (de mogelijke verborgen wallets)
@@ -254,8 +276,9 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
         pf = PeakFinder(cache, budget=60)
         L += ["", "## 3x-controle van de meekopers", "",
               "| Wallet | Uitslag | Trades 3x+ | Verlies | Open | Onbekend |", "| --- | --- | --- | --- | --- | --- |"]
-        for w, n in co.most_common(5):
-            if n < 2 or kinds.get(w) != "wallet":
+        todo = [w for w, n in co.most_common(5) if n >= 2] + [w for w, n in ahead.most_common(8) if n >= 3]
+        for w in dict.fromkeys(todo):
+            if kinds.get(w) != "wallet":
                 continue
             try:
                 hist = [x for x in helius.swaps_for_address(w, limit=100, pages=1) if x.wallet == w]
@@ -270,6 +293,7 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
         json.dump(cache, open(peak_path, "w"))
     add_candidates(data_dir, [wallet], "top-houder/bekende wallet")
     add_candidates(data_dir, [w for w, n in co.items() if n >= 2 and kinds.get(w) == "wallet"], f"koopt mee met {wallet[:6]}")
+    add_candidates(data_dir, [w for w, n in ahead.items() if n >= 3 and kinds.get(w) == "wallet"], f"koopt vóór {wallet[:6]}")
     add_candidates(data_dir, [w for w in funded if kinds.get(w) == "wallet"], f"gefinancierd door {wallet[:6]}")
     os.makedirs(f"{data_dir}/spoor", exist_ok=True)
     out = f"{data_dir}/spoor/wallet_{wallet}.md"
