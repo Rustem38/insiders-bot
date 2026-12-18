@@ -225,7 +225,7 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
     checked = min(len(buys), max_tokens)
     # Voorlopers: wallets die VÓÓR hem in dezelfde coins kochten (bij een caller kopen de verborgen
     # wallets eerst, daarna koopt hij zichtbaar en volgen zijn fans). Uit de vroegste swaps per coin.
-    ahead = Counter()
+    ahead, ahead_tok = Counter(), {}
     for b in buys[:max_tokens]:
         try:
             early_path = f"{data_dir}/early/{b.mint}.json"
@@ -238,6 +238,7 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
             for w in {x.wallet for x in es if x.side == "buy" and x.timestamp < b.timestamp and x.sol_amount >= 0.05}:
                 if w != wallet:
                     ahead[w] += 1
+                    ahead_tok.setdefault(w, set()).add(b.mint)
         except Exception as e:
             print(f"[voorlopers {b.mint[:8]}: {e}]")
     # soort adres (wallet of pool/programma)
@@ -263,8 +264,8 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
     L += ["", f"## Voorlopers: kochten vóór hem in dezelfde coins ({checked} coins bekeken)", "",
           "Bij een caller kopen de verborgen wallets eerst; daarna koopt hij zichtbaar en volgen zijn fans.", "",
           "| Wallet | Vóór hem in | Soort |", "| --- | --- | --- |"]
-    L += [f"| {link(w)} | {n} van {checked} coins | {kinds.get(w, '?')} |" for w, n in ahead.most_common(15) if n >= 3] \
-        or ["| geen wallet kocht vaker dan 2x vóór hem | | |"]
+    L += [f"| {link(w)} | {n} van {checked} coins | {kinds.get(w, '?')} |" for w, n in ahead.most_common(15) if n >= 2] \
+        or ["| geen wallet kocht vaker dan 1x vóór hem | | |"]
     L += ["", "## Wallets die hij SOL stuurde (mogelijk zelf gefinancierd)", "", "| Wallet | SOL | Soort |", "| --- | --- | --- |"]
     L += [f"| {link(w)} | {v:.2f} | {kinds.get(w, '?')} |" for w, v in funded.most_common(20)] or ["| geen | | |"]
     # Meteen de 3x-controle op de sterkste meekopers (de mogelijke verborgen wallets)
@@ -274,9 +275,38 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
         peak_path = f"{data_dir}/peaks.json"
         cache = json.load(open(peak_path)) if os.path.exists(peak_path) else {}
         pf = PeakFinder(cache, budget=60)
-        L += ["", "## 3x-controle van de meekopers", "",
+        # Voorlopers (Rus): kochten vóór hem en verkochten in DIE coins altijd met minimaal 2x.
+        L += ["", "## Voorlopers: verkochten ze in de gedeelde coins met minimaal 2x?", "",
+              "| Wallet | Uitslag | Coins 2x+ | Onder 2x | Nog in bezit | Details |", "| --- | --- | --- | --- | --- | --- |"]
+        for w, n in ahead.most_common(10):
+            if n < 2 or kinds.get(w) != "wallet":
+                continue
+            try:
+                hist = [x for x in helius.swaps_for_address(w, limit=100, pages=2) if x.wallet == w]
+                per = scoring.trades_per_token([x for x in hist if x.mint in ahead_tok[w]])
+                good = bad = held = 0
+                det = []
+                for m, t in per.items():
+                    if t["sol_in"] <= 0:
+                        continue
+                    x = t["sol_out"] / t["sol_in"]
+                    sold = t["tok_out"] >= 0.95 * t["tok_in"]
+                    if x >= 2:
+                        good += 1
+                    elif sold:
+                        bad += 1
+                    else:
+                        held += 1
+                    det.append(f"{m[:4]} {x:.1f}x")
+                verdict = "STERK SPOOR" if good >= 2 and bad == 0 else ("afgewezen" if bad else "te weinig data")
+                L.append(f"| {link(w)} | {verdict} | {good} | {bad} | {held} | {', '.join(det[:6])} |")
+                if verdict == "STERK SPOOR":
+                    add_candidates(data_dir, [w], f"verkoopt 2x+ vóór {wallet[:6]}")
+            except Exception as e:
+                L.append(f"| {link(w)} | mislukt: {e} | | | | |")
+        L += ["", "## 3x-controle (hele geschiedenis)", "",
               "| Wallet | Uitslag | Trades 3x+ | Verlies | Open | Onbekend |", "| --- | --- | --- | --- | --- | --- |"]
-        todo = [w for w, n in co.most_common(5) if n >= 2] + [w for w, n in ahead.most_common(8) if n >= 3]
+        todo = [w for w, n in co.most_common(5) if n >= 2] + [w for w, n in ahead.most_common(8) if n >= 2]
         for w in dict.fromkeys(todo):
             if kinds.get(w) != "wallet":
                 continue
@@ -293,7 +323,7 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=
         json.dump(cache, open(peak_path, "w"))
     add_candidates(data_dir, [wallet], "top-houder/bekende wallet")
     add_candidates(data_dir, [w for w, n in co.items() if n >= 2 and kinds.get(w) == "wallet"], f"koopt mee met {wallet[:6]}")
-    add_candidates(data_dir, [w for w, n in ahead.items() if n >= 3 and kinds.get(w) == "wallet"], f"koopt vóór {wallet[:6]}")
+    add_candidates(data_dir, [w for w, n in ahead.items() if n >= 2 and kinds.get(w) == "wallet"], f"koopt vóór {wallet[:6]}")
     add_candidates(data_dir, [w for w in funded if kinds.get(w) == "wallet"], f"gefinancierd door {wallet[:6]}")
     os.makedirs(f"{data_dir}/spoor", exist_ok=True)
     out = f"{data_dir}/spoor/wallet_{wallet}.md"
