@@ -2,3 +2,5 @@
 # Let op: 5tzFki en u6PJ8D bleken beurs-wallets (stuurden 155.000 en 126.000 SOL weg): geen team, niet volgen.
 AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz  # maker van WALTER, ontving 162 SOL van bundel, financierde 38 wallets
 2UADLZxxVz8Efte2dR4zWkR4v2dDBwPUrwxEX8ddKiHb  # kocht bij launch van WALTER en H3GCCB
+3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc  # auto: dev die eigen bundel financierde (1 coins)
+9HP74hJMgSjtbyKb2phRDTr2kZPZgewCqMNeZ89sLf9i  # auto: dev die eigen bundel financierde (1 coins)
