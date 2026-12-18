@@ -73,6 +73,8 @@ def main():
     sub.add_parser("financiers", help="kijk wat de financiers in data/financiers.txt nu doen")
     dp = sub.add_parser("dump", help="wie verkocht het meest bij de top/rug van een coin")
     dp.add_argument("mint")
+    gp = sub.add_parser("geld", help="waar ging de winst van de dumpers heen (na `dump`)")
+    gp.add_argument("mint")
     sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
     gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
@@ -114,6 +116,14 @@ def main():
         SOL_USD["price"] = (info("So11111111111111111111111111111111111111112") or {}).get("price_usd") or 0
         for m in a.mint.replace(",", " ").split():
             dumpers.run(helius(), m, "data")
+            from insiders_bot import moneytrail
+            moneytrail.run(helius(), m, "data")
+        return
+
+    if a.cmd == "geld":
+        from insiders_bot import moneytrail
+        for m in a.mint.replace(",", " ").split():
+            moneytrail.run(helius(), m, "data")
         return
 
     if a.cmd == "devs":

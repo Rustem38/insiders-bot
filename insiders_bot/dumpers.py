@@ -76,6 +76,8 @@ def run(helius, mint, data_dir="data", pages=50, top=25):
     def tm(t):
         return time.strftime("%H:%M:%S", time.gmtime(t)) if t else "-"
     tot_out = sum(v["out"] for _, v in sellers)
+    # financiers van bundel-wallets of van de dev: wallets die zij betaalden zijn ook verdacht
+    suspect_funders = set(bundle) | {funding.get(w) for w in bundle if funding.get(w) not in (None, "BOT")}
     L = [f"# Wie dumpte {link(mint, 'token')}?", "",
          f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · {len(swaps)} swaps gelezen "
          f"(launch {tm(t0)} UTC, top rond {tm(peak_t)} UTC)", "",
@@ -90,13 +92,15 @@ def run(helius, mint, data_dir="data", pages=50, top=25):
         fl = "bot/beurs" if f == "BOT" else (link(f) + (f" (ook {fc[f] - 1} andere)" if fc.get(f, 0) > 1 else "") if f else "?")
         L.append(f"| {link(w)} | {v['in']:.2f} | {v['out']:.2f} | {('∞' if x == float('inf') else f'{x:.1f}')}x | "
                  f"{tm(v['first'])} | {tm(st[len(st) // 2]) if st else '-'} | {'ja' if w in bundle else ''} | {fl} |")
-        if x >= 2 or w in bundle:
+        if x >= 2 or w in bundle or (f and f in suspect_funders):
             suspects.append(w)
     shared = [(f, n) for f, n in fc.items() if n >= 2]
     L += ["", "## Financiers van meerdere grote verkopers", ""]
     L += [f"- {link(f)} financierde {n} van de grote verkopers" for f, n in shared] or ["- geen"]
     os.makedirs(f"{data_dir}/dump", exist_ok=True)
     open(f"{data_dir}/dump/{mint}.md", "w").write("\n".join(L) + "\n")
+    json.dump({"mint": mint, "suspects": {w: round(per[w]["out"], 3) for w in suspects},
+               "t": int(time.time())}, open(f"{data_dir}/dump/{mint}.json", "w"), indent=1)
     from .trace import add_candidates
     add_candidates(data_dir, suspects, f"dumpte {mint[:6]} met winst")
     print(f"dump {mint[:8]}: {len(swaps)} swaps, {len(suspects)} verdachten, {len(shared)} gedeelde financiers")
