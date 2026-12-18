@@ -5,7 +5,7 @@ name: insiders-bot
 
 on:
   schedule:
-    - cron: "37 */3 * * *"   # elke 3 uur: nieuwe insiders zoeken + testronde
+    - cron: "37 7,19 * * *"   # 2x per dag (scan kost ~12.000 Helius-credits; gratis plan = 1M per maand)
   workflow_dispatch:
     inputs:
       taak:

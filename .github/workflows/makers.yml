@@ -4,7 +4,7 @@ name: makers
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # elke 10 minuten (GitHub kan wat later starten)
+    - cron: "*/30 * * * *"   # elke 30 minuten (~300 credits per keer; past in gratis Helius-tegoed)
   workflow_dispatch:
 
 permissions:
