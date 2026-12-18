@@ -17,9 +17,18 @@ def run(helius, addr, data_dir="data", pages=5, top=15):
         if before:
             url += f"&before={before}"
         txs = _get(url) or []
+        print(f"  pagina: {len(txs)} transacties; types {Counter(t.get('type') for t in txs).most_common(4)}")
         if not txs:
             break
         for tx in txs:
+            # ook SOL die via een andere route binnenkwam: saldo van addr omhoog, afzender = feePayer
+            mine = next((a for a in tx.get("accountData") or [] if a.get("account") == addr), None)
+            got = float((mine or {}).get("nativeBalanceChange") or 0) / 1e9
+            if got >= MIN_SOL and not any(n.get("toUserAccount") == addr for n in tx.get("nativeTransfers") or []):
+                fp = tx.get("feePayer")
+                if fp and fp != addr:
+                    senders[fp] += got
+                    first[fp] = int(tx.get("timestamp") or 0)
             for n in tx.get("nativeTransfers") or []:
                 amt = float(n.get("amount") or 0) / 1e9
                 if n.get("toUserAccount") == addr and n.get("fromUserAccount") not in (None, addr) and amt >= MIN_SOL:
