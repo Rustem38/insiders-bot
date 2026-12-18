@@ -94,6 +94,17 @@ class Replay(unittest.TestCase):
         self.assertEqual(len(state["positions"]), 1)
 
 
+class Parse(unittest.TestCase):
+    def test_pumpfun_sell_without_native_transfer(self):
+        from insiders_bot.sources import parse_helius_swap
+        tx = {"signature": "x", "feePayer": "W", "timestamp": 5, "fee": 5000,
+              "tokenTransfers": [{"mint": "M", "tokenAmount": 100, "fromUserAccount": "W", "toUserAccount": "Curve"}],
+              "nativeTransfers": [], "accountData": [{"account": "W", "nativeBalanceChange": 2_999_995_000}]}
+        s = parse_helius_swap(tx)
+        self.assertEqual(s.side, "sell")
+        self.assertAlmostEqual(s.sol_amount, 3.0)
+
+
 class Pipeline(unittest.TestCase):
     def test_auto_scan(self):
         from insiders_bot import pipeline

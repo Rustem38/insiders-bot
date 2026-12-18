@@ -51,7 +51,12 @@ def parse_helius_swap(tx):
         elif t.get("fromUserAccount") == wallet:
             tokens_out[mint] = tokens_out.get(mint, 0) + amt
     sol = 0.0  # netto SOL voor de wallet (negatief = betaald)
-    for n in tx.get("nativeTransfers", []):
+    # Voorkeur: de echte saldoverandering van de wallet (accountData). Pump.fun en andere programma's
+    # betalen SOL bij een verkoop vaak uit zonder 'nativeTransfer', die zouden we anders missen.
+    acct = next((a for a in tx.get("accountData", []) if a.get("account") == wallet), None)
+    if acct is not None and acct.get("nativeBalanceChange") is not None:
+        sol = (float(acct["nativeBalanceChange"]) + float(tx.get("fee") or 0)) / 1e9
+    for n in ([] if acct is not None else tx.get("nativeTransfers", [])):
         lamports = float(n.get("amount") or 0) / 1e9
         if n.get("toUserAccount") == wallet:
             sol += lamports
