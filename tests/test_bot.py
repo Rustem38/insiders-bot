@@ -1,0 +1,127 @@
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from insiders_bot import replay, scoring
+from insiders_bot.models import Swap
+from insiders_bot.paper import Settings
+
+DAY = 86400
+
+
+def sw(w, m, side, sol, t, tok=1000.0, sig=None):
+    return Swap(sig or f"{w}{m}{side}{t}", w, m, side, tok, sol, t)
+
+
+class StrictRule(unittest.TestCase):
+    def test_all_3x_ok(self):
+        h = [sw("W", "A", "buy", 1, 0), sw("W", "A", "sell", 4, 100),
+             sw("W", "B", "buy", 1, 0), sw("W", "B", "sell", 3, 100)]
+        ok, r = scoring.strict_check(h, now=10 * DAY)
+        self.assertTrue(ok)
+        self.assertEqual(r["winst"], 2)
+
+    def test_one_trade_under_3x_rejects(self):
+        h = [sw("W", "A", "buy", 1, 0), sw("W", "A", "sell", 10, 100),
+             sw("W", "B", "buy", 1, 0), sw("W", "B", "sell", 10, 100),
+             sw("W", "C", "buy", 1, 0), sw("W", "C", "sell", 2.5, 100)]  # 2,5x = te weinig
+        ok, r = scoring.strict_check(h, now=10 * DAY)
+        self.assertFalse(ok)
+        self.assertEqual(r["fout_token"], "C")
+
+    def test_held_over_7_days_counts_as_loss(self):
+        h = [sw("W", "A", "buy", 1, 0), sw("W", "A", "sell", 5, 100),
+             sw("W", "B", "buy", 1, 0), sw("W", "B", "sell", 5, 100),
+             sw("W", "C", "buy", 1, 0)]
+        self.assertFalse(scoring.strict_check(h, now=8 * DAY)[0])
+        ok, r = scoring.strict_check(h, now=2 * DAY)   # jonger dan 7 dagen: nog open
+        self.assertTrue(ok)
+        self.assertEqual(r["open"], 1)
+
+    def test_bundle_detection(self):
+        data = {"A": [sw("X", "A", "buy", 1, 100), sw("B1", "A", "buy", 1, 101), sw("Late", "A", "buy", 1, 200)]}
+        self.assertEqual(scoring.bundle_wallets(data), {"X": 1, "B1": 1})
+
+
+class Replay(unittest.TestCase):
+    def series(self, prices_):
+        # prijs = sol/tok met tok=1000 -> sol = p*1000
+        return [sw(f"r{i}", "M", "buy", p * 1000, 1000 + i * 60) for i, p in enumerate(prices_)]
+
+    def pos(self):
+        return dict(mint="M", wallet="INS", insider_ts=1000, status="open", entry_price=None)
+
+    def test_take_profit(self):
+        p = replay.simulate(self.pos(), self.series([1, 1, 1.5, 2.5]), Settings(slippage=0, fee_sol=0), now=99999)
+        self.assertEqual(p["status"], "dicht")
+        self.assertIn("take profit", p["reason"])
+        self.assertAlmostEqual(p["our_x"], 2.5)
+
+    def test_stop_loss(self):
+        p = replay.simulate(self.pos(), self.series([1, 1, 0.5]), Settings(slippage=0, fee_sol=0), now=99999)
+        self.assertIn("stop-loss", p["reason"])
+        self.assertLess(p["pnl_sol"], 0)
+
+    def test_we_buy_after_insider(self):
+        s = self.series([1, 1.8, 1.9])   # insider kocht op 1, wij pas 30s later
+        p = replay.simulate(self.pos(), s, Settings(slippage=0, fee_sol=0), now=1100)
+        self.assertEqual(p["entry_price"], 1.8)
+
+    def test_follow_insider_sell(self):
+        s = self.series([1, 1, 1.2]) + [sw("INS", "M", "sell", 1200, 1200), sw("z", "M", "buy", 1300, 1300)]
+        s.sort(key=lambda x: x.timestamp)
+        p = replay.simulate(self.pos(), s, Settings(slippage=0, fee_sol=0), now=99999)
+        self.assertEqual(p["reason"], "insider verkocht")
+
+    def test_round_with_fake_source(self):
+        class Fake:
+            def swaps_for_address(self, w, limit=50):
+                return [sw("INS", "M", "buy", 1000, 1000, sig="s1")]
+
+            def swaps_after(self, mint, ts):
+                return [sw("INS", "M", "buy", 1000, 1000)] + self_series
+
+        self_series = self.series([1, 1, 3])
+        state = replay.run_round(Fake(), ["INS"], {"seen": {}, "positions": [], "started": 0},
+                                 Settings(slippage=0, fee_sol=0), now=2000)
+        self.assertEqual(len(state["positions"]), 1)
+        self.assertEqual(state["positions"][0]["status"], "dicht")
+        self.assertIn("Afgesloten trades | 1", replay.report(state))
+        # tweede ronde: zelfde swap niet opnieuw kopen
+        state = replay.run_round(Fake(), ["INS"], state, Settings(), now=3000)
+        self.assertEqual(len(state["positions"]), 1)
+
+
+class Pipeline(unittest.TestCase):
+    def test_auto_scan(self):
+        from insiders_bot import pipeline
+        W = ["W1", "W2"]
+
+        class Dex:
+            def recent_solana_tokens(self):
+                return ["T1pump", "T2pump", "T3moon"]
+
+            def pairs_bulk(self, mints):
+                import time
+                return {m: {"fdv": 1e6, "liquidity": {"usd": 5e4}, "pairCreatedAt": time.time() * 1000} for m in mints}
+
+        class Hel:
+            def earliest_swaps(self, m):
+                return [sw("W1", m, "buy", 1, 100), sw("W2", m, "buy", 1, 150), sw("Rx", m, "buy", 1, 500)]
+
+            def swaps_for_address(self, w, limit=100, pages=3):
+                mult = 5 if w == "W1" else 2  # W2 haalt geen 3x
+                return [s for m in ("T1pump", "T2pump") for s in
+                        (sw(w, m, "buy", 1, 100), sw(w, m, "sell", mult, 200))]
+
+        with tempfile.TemporaryDirectory() as d:
+            approved = pipeline.auto_scan(Hel(), Dex(), d)
+            self.assertEqual(approved, ["W1"])
+            self.assertIn("JA", open(f"{d}/WALLETS.md").read())
+            self.assertNotIn("T3moon", open(f"{d}/winners_auto.txt").read())
+
+
+if __name__ == "__main__":
+    unittest.main()

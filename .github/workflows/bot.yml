@@ -1,0 +1,51 @@
+# Insiders bot op GitHub Actions. Geen echt geld: alleen zoeken en testmodus.
+# Gratis tegoed privé repo: 2.000 minuten per maand. Schatting: scan ~15 min/dag (450/mnd)
+# + testronde ~3 min elke 3 uur (720/mnd) = ~1.200 minuten per maand.
+name: insiders-bot
+
+on:
+  schedule:
+    - cron: "7 4 * * *"      # dagelijks 04:07 UTC: nieuwe insiders zoeken
+    - cron: "37 */3 * * *"   # elke 3 uur: testronde
+  workflow_dispatch:
+    inputs:
+      taak:
+        description: "scan, replay of beide"
+        default: "beide"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insiders-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python tests/test_bot.py
+      - name: Controleer Helius key
+        run: |
+          if [ -z "$HELIUS_API_KEY" ]; then echo "::error::Zet HELIUS_API_KEY onder Settings > Secrets and variables > Actions"; exit 1; fi
+      - name: Insiders zoeken
+        if: github.event.schedule == '7 4 * * *' || (github.event_name == 'workflow_dispatch' && inputs.taak != 'replay')
+        run: python insiders.py auto-scan
+      - name: Testronde
+        if: github.event.schedule == '37 */3 * * *' || (github.event_name == 'workflow_dispatch' && inputs.taak != 'scan')
+        run: python insiders.py replay
+      - name: Resultaten opslaan
+        if: always()
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || (git commit -m "Bot-update $(date -u +%F' '%H:%M)" && git push)

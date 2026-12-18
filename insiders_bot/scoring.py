@@ -1,0 +1,172 @@
+"""Herkenning van kandidaat-insiders.
+
+Idee: een echte insider koopt bij MEERDERE tokens die later hard stegen,
+steeds heel vroeg, en verkoopt met winst. Eén keer geluk telt weinig.
+
+Per 'winnaar-token' (een token waarvan we al weten dat het fors steeg):
+  1. sorteer alle swaps op tijd;
+  2. 'vroege koper' = koop binnen EARLY_WINDOW seconden na de eerste trade
+     of bij de eerste EARLY_RANK unieke kopers;
+  3. per wallet: inleg (SOL), opbrengst (SOL), positie in de rij.
+Over alle winnaars samen krijgt een wallet een score.
+
+AANNAMES (bewust simpel, aan te passen in config):
+  - winst = gerealiseerde SOL uit verkopen; nog niet verkochte tokens tellen niet;
+  - wallets met heel veel swaps per dag zijn waarschijnlijk bots/MEV;
+  - kopen in dezelfde seconde als de eerste trade = 'sniper/bundel' (vaak
+    de maker zelf), dit wordt gemarkeerd maar niet weggegooid.
+"""
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+EARLY_WINDOW = 30 * 60   # 30 minuten
+EARLY_RANK = 50          # of: bij de eerste 50 kopers
+MIN_HITS = 2             # minimaal 2 winnaars vroeg gekocht
+BOT_TRADES = 300         # meer swaps dan dit in de dataset = waarschijnlijk bot
+
+
+@dataclass
+class WalletStats:
+    wallet: str
+    hits: int = 0
+    tokens: list = field(default_factory=list)
+    sol_in: float = 0.0
+    sol_out: float = 0.0
+    ranks: list = field(default_factory=list)
+    delays: list = field(default_factory=list)
+    trades: int = 0
+    sniper_hits: int = 0
+    score: float = 0.0
+    flags: list = field(default_factory=list)
+
+    @property
+    def profit(self):
+        return self.sol_out - self.sol_in
+
+    @property
+    def roi(self):
+        return self.sol_out / self.sol_in if self.sol_in else 0.0
+
+
+def analyse_token(swaps):
+    """Geeft {wallet: dict(rank, delay, sol_in, sol_out, sniper)} voor vroege kopers."""
+    swaps = sorted(swaps, key=lambda s: s.timestamp)
+    if not swaps:
+        return {}
+    t0 = swaps[0].timestamp
+    order, early = [], {}
+    for s in swaps:
+        if s.side == "buy" and s.wallet not in order:
+            order.append(s.wallet)
+            rank, delay = len(order), s.timestamp - t0
+            if rank <= EARLY_RANK or delay <= EARLY_WINDOW:
+                early[s.wallet] = dict(rank=rank, delay=delay, sol_in=0.0, sol_out=0.0, sniper=delay <= 1)
+    for s in swaps:
+        e = early.get(s.wallet)
+        if e is None:
+            continue
+        if s.side == "buy":
+            e["sol_in"] += s.sol_amount
+        else:
+            e["sol_out"] += s.sol_amount
+    return early
+
+
+def rank_wallets(swaps_by_token, min_hits=MIN_HITS):
+    stats, trade_count = {}, defaultdict(int)
+    for mint, swaps in swaps_by_token.items():
+        for s in swaps:
+            trade_count[s.wallet] += 1
+        for w, e in analyse_token(swaps).items():
+            st = stats.setdefault(w, WalletStats(w))
+            st.hits += 1
+            st.tokens.append(mint)
+            st.sol_in += e["sol_in"]
+            st.sol_out += e["sol_out"]
+            st.ranks.append(e["rank"])
+            st.delays.append(e["delay"])
+            st.sniper_hits += e["sniper"]
+    result = []
+    n_tokens = max(len(swaps_by_token), 1)
+    for st in stats.values():
+        if st.hits < min_hits:
+            continue
+        st.trades = trade_count[st.wallet]
+        avg_rank = sum(st.ranks) / len(st.ranks)
+        coverage = st.hits / n_tokens                       # hoe vaak er vroeg bij
+        earliness = 1 / (1 + avg_rank / 10)                 # vroeger = hoger
+        profit_factor = min(max(st.roi - 1, 0), 20) / 20    # 0..1, ROI begrensd op 21x
+        st.score = round(100 * (0.45 * coverage + 0.30 * earliness + 0.25 * profit_factor), 1)
+        if st.trades > BOT_TRADES:
+            st.flags.append("waarschijnlijk bot")
+            st.score *= 0.3
+        if st.sniper_hits >= 2:
+            st.flags.append("sniper/bundel")
+        if st.sol_out == 0:
+            st.flags.append("nog niets verkocht")
+        result.append(st)
+    return sorted(result, key=lambda s: s.score, reverse=True)
+
+
+# ---------------- Regels van Rus (2026-12-18) ----------------
+# 1. ELKE trade van een wallet moet minimaal 200% winst zijn (3x of meer). Eén trade eronder = geen insider.
+# 2. Een token dat langer dan 7 dagen wordt vastgehouden zonder 3x te halen, telt als verliestrade.
+# 3. Focus op bundel-wallets: kopen in (bijna) hetzelfde blok als de eerste trade van een token.
+MIN_MULT = 3.0
+HOLD_DAYS = 7
+BUNDLE_SECONDS = 2      # AANNAME: binnen 2 seconden na de eerste trade ~ zelfde of volgend blok
+
+
+def trades_per_token(swaps):
+    """Groepeert de swaps van één wallet per token: inleg, opbrengst, laatste activiteit."""
+    per = {}
+    for s in swaps:
+        t = per.setdefault(s.mint, dict(sol_in=0.0, sol_out=0.0, tok_in=0.0, tok_out=0.0, first=s.timestamp, last=s.timestamp))
+        t["first"], t["last"] = min(t["first"], s.timestamp), max(t["last"], s.timestamp)
+        if s.side == "buy":
+            t["sol_in"] += s.sol_amount
+            t["tok_in"] += s.token_amount
+        else:
+            t["sol_out"] += s.sol_amount
+            t["tok_out"] += s.token_amount
+    return per
+
+
+def strict_check(wallet_swaps, now, min_mult=MIN_MULT, hold_days=HOLD_DAYS):
+    """Past de regel 'elke trade >= 3x' toe op de volledige geschiedenis van één wallet.
+
+    Geeft (ok, samenvatting). Per token:
+      - verkocht en opbrengst/inleg >= 3        -> 'winst'
+      - verkocht of >7 dagen oud, en < 3x        -> 'verlies'  (wallet valt af)
+      - jonger dan 7 dagen en nog geen 3x        -> 'open'     (telt nog niet)
+    Tokens die de wallet kreeg zonder te kopen (airdrop, transfer) worden overgeslagen.
+    """
+    res = {"winst": 0, "verlies": 0, "open": 0, "multiples": [], "fout_token": None}
+    for mint, t in trades_per_token(wallet_swaps).items():
+        if t["sol_in"] <= 0:
+            continue
+        mult = t["sol_out"] / t["sol_in"]
+        fully_sold = t["tok_in"] > 0 and t["tok_out"] >= 0.95 * t["tok_in"]
+        old = now - t["first"] > hold_days * 86400
+        if mult >= min_mult:
+            res["winst"] += 1
+            res["multiples"].append(mult)
+        elif fully_sold or old:
+            res["verlies"] += 1
+            res["fout_token"] = res["fout_token"] or mint
+        else:
+            res["open"] += 1
+    ok = res["verlies"] == 0 and res["winst"] >= MIN_HITS
+    return ok, res
+
+
+def bundle_wallets(swaps_by_token, seconds=BUNDLE_SECONDS):
+    """{wallet: aantal tokens waar hij binnen `seconds` na de eerste trade kocht}."""
+    hits = defaultdict(int)
+    for swaps in swaps_by_token.values():
+        if not swaps:
+            continue
+        t0 = min(s.timestamp for s in swaps)
+        for w in {s.wallet for s in swaps if s.side == "buy" and s.timestamp - t0 <= seconds}:
+            hits[w] += 1
+    return dict(hits)

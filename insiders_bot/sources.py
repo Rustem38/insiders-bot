@@ -1,0 +1,192 @@
+"""Databronnen. Alleen publieke, read-only API's.
+
+- Helius (gratis API key op helius.dev): geparste swap-transacties per adres.
+- DexScreener (geen key): tokeninfo, prijs, aanmaaktijd van de pool.
+
+AANNAME: Helius' 'enhanced transactions' endpoint geeft voor swaps
+tokenTransfers + nativeTransfers terug; daaruit leiden we koop/verkoop af.
+"""
+import json
+import time
+import urllib.request
+
+from .models import Swap
+
+WSOL = "So11111111111111111111111111111111111111112"
+# Adressen die nooit als 'insider' tellen (programma's, pools, aggregators).
+IGNORE = {
+    WSOL,
+    "11111111111111111111111111111111",
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+    "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",  # Raydium AMM
+    "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",   # pump.fun
+}
+
+
+def _get(url, retries=3, body=None):
+    for i in range(retries):
+        try:
+            data = json.dumps(body).encode() if body is not None else None
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": "insiders-bot/0.1",
+                                                                  "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read())
+        except Exception:
+            if i == retries - 1:
+                raise
+            time.sleep(1.5 * (i + 1))
+
+
+def parse_helius_swap(tx):
+    """Zet één Helius enhanced transaction om naar een Swap (of None)."""
+    wallet = tx.get("feePayer")
+    if not wallet or wallet in IGNORE:
+        return None
+    tokens_in, tokens_out = {}, {}
+    for t in tx.get("tokenTransfers", []):
+        mint, amt = t.get("mint"), float(t.get("tokenAmount") or 0)
+        if t.get("toUserAccount") == wallet:
+            tokens_in[mint] = tokens_in.get(mint, 0) + amt
+        elif t.get("fromUserAccount") == wallet:
+            tokens_out[mint] = tokens_out.get(mint, 0) + amt
+    sol = 0.0  # netto SOL voor de wallet (negatief = betaald)
+    for n in tx.get("nativeTransfers", []):
+        lamports = float(n.get("amount") or 0) / 1e9
+        if n.get("toUserAccount") == wallet:
+            sol += lamports
+        if n.get("fromUserAccount") == wallet:
+            sol -= lamports
+    sol += tokens_in.pop(WSOL, 0) - tokens_out.pop(WSOL, 0)
+    base = dict(signature=tx.get("signature", ""), wallet=wallet, timestamp=int(tx.get("timestamp") or 0))
+    if tokens_in and not tokens_out:
+        mint, amt = max(tokens_in.items(), key=lambda kv: kv[1])
+        return Swap(mint=mint, side="buy", token_amount=amt, sol_amount=abs(min(sol, 0)), **base)
+    if tokens_out and not tokens_in:
+        mint, amt = max(tokens_out.items(), key=lambda kv: kv[1])
+        return Swap(mint=mint, side="sell", token_amount=amt, sol_amount=max(sol, 0), **base)
+    return None
+
+
+class HeliusSource:
+    BASE = "https://api.helius.xyz/v0"
+
+    def __init__(self, api_key):
+        self.key = api_key
+
+    def swaps_for_address(self, address, limit=100, pages=1, before=None):
+        """Swaps waarbij `address` betrokken is (wallet of token mint), nieuwste eerst."""
+        out = []
+        for _ in range(pages):
+            url = f"{self.BASE}/addresses/{address}/transactions?api-key={self.key}&type=SWAP&limit={limit}"
+            if before:
+                url += f"&before={before}"
+            txs = _get(url)
+            if not txs:
+                break
+            for tx in txs:
+                s = parse_helius_swap(tx)
+                if s:
+                    out.append(s)
+            before = txs[-1].get("signature")
+        return out
+
+
+    # ---- vroegste swaps van een token ----
+    def _rpc(self, method, params):
+        r = _get(f"https://mainnet.helius-rpc.com/?api-key={self.key}",
+                 body={"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+        if "error" in r:
+            raise RuntimeError(r["error"])
+        return r["result"]
+
+    def parse_signatures(self, sigs):
+        out = []
+        for i in range(0, len(sigs), 100):
+            txs = _get(f"{self.BASE}/transactions?api-key={self.key}", body={"transactions": sigs[i:i + 100]}) or []
+            for tx in txs:
+                if tx.get("type") == "SWAP" or tx.get("tokenTransfers"):
+                    sw = parse_helius_swap(tx)
+                    if sw:
+                        out.append(sw)
+        return out
+
+    def earliest_swaps(self, mint, n=300, max_pages=30):
+        """Bladert terug naar de allereerste transacties van een token en parseert de oudste `n`.
+        AANNAME: met 30 pagina's van 1000 handtekeningen bereiken we bij de meeste memecoins het begin."""
+        sigs, before = [], None
+        for _ in range(max_pages):
+            params = {"limit": 1000}
+            if before:
+                params["before"] = before
+            page = self._rpc("getSignaturesForAddress", [mint, params])
+            if not page:
+                break
+            sigs.extend(x["signature"] for x in page if not x.get("err"))
+            before = page[-1]["signature"]
+            if len(page) < 1000:
+                break
+        oldest = list(reversed(sigs))[:n]
+        return sorted(self.parse_signatures(oldest), key=lambda s: s.timestamp)
+
+    def swaps_after(self, mint, since_ts, max_pages=20):
+        """Alle swaps van een token vanaf `since_ts` (oud naar nieuw), voor het naspelen van een trade."""
+        out, before = [], None
+        for _ in range(max_pages):
+            url = f"{self.BASE}/addresses/{mint}/transactions?api-key={self.key}&type=SWAP&limit=100"
+            if before:
+                url += f"&before={before}"
+            txs = _get(url) or []
+            if not txs:
+                break
+            for tx in txs:
+                sw = parse_helius_swap(tx)
+                if sw:
+                    out.append(sw)
+            before = txs[-1].get("signature")
+            if (txs[-1].get("timestamp") or 0) < since_ts:
+                break
+        return sorted([s for s in out if s.timestamp >= since_ts], key=lambda s: s.timestamp)
+
+
+class DexScreenerSource:
+    BASE = "https://api.dexscreener.com"
+
+    def token_info(self, mint):
+        """Grootste Solana-pool van een token: prijs, aanmaaktijd, symbool."""
+        pairs = _get(f"{self.BASE}/tokens/v1/solana/{mint}") or []
+        if not pairs:
+            return None
+        p = max(pairs, key=lambda x: (x.get("liquidity") or {}).get("usd") or 0)
+        return {
+            "symbol": p.get("baseToken", {}).get("symbol"),
+            "price_usd": float(p.get("priceUsd") or 0),
+            "price_sol": float(p.get("priceNative") or 0),  # prijs in SOL (quote is meestal SOL)
+            "quote": p.get("quoteToken", {}).get("symbol"),
+            "liquidity_usd": (p.get("liquidity") or {}).get("usd") or 0,
+            "created_ms": p.get("pairCreatedAt"),
+            "fdv": p.get("fdv"),
+        }
+
+    def recent_solana_tokens(self):
+        """Mints van recente/gepromote Solana-tokens (profielen + boosts)."""
+        mints = []
+        for path in ("/token-profiles/latest/v1", "/token-boosts/latest/v1", "/token-boosts/top/v1"):
+            try:
+                for t in _get(self.BASE + path) or []:
+                    if t.get("chainId") == "solana" and t.get("tokenAddress"):
+                        mints.append(t["tokenAddress"])
+            except Exception:
+                pass
+        return list(dict.fromkeys(mints))
+
+    def pairs_bulk(self, mints):
+        """Pool-info voor maximaal 30 mints per verzoek."""
+        out = {}
+        for i in range(0, len(mints), 30):
+            for p in _get(f"{self.BASE}/tokens/v1/solana/{','.join(mints[i:i + 30])}") or []:
+                m = p.get("baseToken", {}).get("address")
+                liq = (p.get("liquidity") or {}).get("usd") or 0
+                if m and liq >= ((out.get(m) or {}).get("liquidity") or {}).get("usd", 0):
+                    out[m] = p
+        return out

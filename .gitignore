@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+watch_state.json
+paper_state.json
+paper_trades.csv
+kandidaten.csv

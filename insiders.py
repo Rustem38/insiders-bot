@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Insiders bot (Solana), alleen lezen.
+
+Gebruik:
+  python3 insiders.py demo                       # test zonder API key
+  python3 insiders.py scan winners.txt           # rangschik wallets
+  python3 insiders.py watch watchlist.txt        # meld nieuwe trades
+  python3 insiders.py paper watchlist.txt        # meld + gesimuleerd meekopen (geen echt geld)
+  python3 insiders.py paper-report               # stand van de papertrading
+  python3 insiders.py demo-paper                 # papertrading testen met nepdata
+
+Zet je gratis Helius key in de omgeving: export HELIUS_API_KEY=...
+"""
+import argparse
+import csv
+import os
+import sys
+import time
+
+from insiders_bot import scoring, watcher
+from insiders_bot.paper import PaperTrader, Settings
+from insiders_bot.demo import DemoSource, make_demo
+from insiders_bot.sources import DexScreenerSource, HeliusSource
+
+
+def read_list(path):
+    return [l.split("#")[0].strip() for l in open(path) if l.split("#")[0].strip()]
+
+
+def print_ranking(ranked, top, out_csv=None):
+    print(f"{'#':>3} {'wallet':46} {'score':>6} {'hits':>4} {'gem.pos':>7} {'winst SOL':>10} {'ROI':>6}  opmerkingen")
+    for i, s in enumerate(ranked[:top], 1):
+        avg = sum(s.ranks) / len(s.ranks)
+        print(f"{i:>3} {s.wallet:46} {s.score:>6} {s.hits:>4} {avg:>7.1f} {s.profit:>10.2f} {s.roi:>5.1f}x  {', '.join(s.flags)}")
+    if out_csv:
+        with open(out_csv, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["wallet", "score", "hits", "avg_rank", "sol_in", "sol_out", "profit", "roi", "flags", "tokens"])
+            for s in ranked:
+                w.writerow([s.wallet, s.score, s.hits, round(sum(s.ranks) / len(s.ranks), 1), round(s.sol_in, 3),
+                            round(s.sol_out, 3), round(s.profit, 3), round(s.roi, 2), ";".join(s.flags), ";".join(s.tokens)])
+        print(f"\nOpgeslagen in {out_csv}")
+
+
+def helius():
+    key = os.getenv("HELIUS_API_KEY")
+    if not key:
+        sys.exit("Zet eerst HELIUS_API_KEY (gratis via https://dashboard.helius.dev).")
+    return HeliusSource(key)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("demo")
+    sc = sub.add_parser("scan")
+    sc.add_argument("winners", help="bestand met token mints die fors gestegen zijn, één per regel")
+    sc.add_argument("--pages", type=int, default=10, help="pagina's van 100 swaps per token")
+    sc.add_argument("--top", type=int, default=25)
+    sc.add_argument("--min-hits", type=int, default=scoring.MIN_HITS)
+    sc.add_argument("--csv", default="kandidaten.csv")
+    sc.add_argument("--watchlist", default="watchlist.txt", help="schrijf top-wallets hierheen")
+    wa = sub.add_parser("watch")
+    wa.add_argument("watchlist")
+    wa.add_argument("--interval", type=int, default=30)
+    pa = sub.add_parser("paper", help="watch + gesimuleerd meekopen")
+    pa.add_argument("watchlist")
+    pa.add_argument("--interval", type=int, default=30)
+    for name, d in Settings().__dict__.items():
+        pa.add_argument("--" + name.replace("_", "-"), type=type(d) if not isinstance(d, bool) else lambda v: v.lower() in ("1", "true", "ja"), default=d)
+    sub.add_parser("paper-report")
+    sub.add_parser("auto-scan", help="zoek zelf winnaars + insiders (voor GitHub Actions)")
+    sub.add_parser("replay", help="testronde: insidertrades naspelen met echte prijzen (voor GitHub Actions)")
+    sub.add_parser("demo-paper")
+    a = p.parse_args()
+
+    dex, cache = DexScreenerSource(), {}
+
+    def info(mint, ttl=10):
+        hit = cache.get(mint)
+        if hit and time.time() - hit[0] < ttl:
+            return hit[1]
+        try:
+            val = dex.token_info(mint)
+        except Exception:
+            val = hit[1] if hit else None
+        cache[mint] = (time.time(), val)
+        return val
+
+    if a.cmd in ("auto-scan", "replay"):
+        import json
+        os.makedirs("data", exist_ok=True)
+        if a.cmd == "auto-scan":
+            from insiders_bot.pipeline import auto_scan
+            auto_scan(helius(), dex, "data")
+        else:
+            from insiders_bot import replay
+            wl = read_list("data/watchlist.txt") if os.path.exists("data/watchlist.txt") else []
+            state = replay.run_round(helius(), wl, replay.load("data/replay_state.json"))
+            json.dump(state, open("data/replay_state.json", "w"), indent=1)
+            open("data/RAPPORT.md", "w").write(replay.report(state))
+            print(replay.report(state))
+        return
+
+    if a.cmd == "demo-paper":
+        from insiders_bot.demo import run_paper_demo
+        run_paper_demo()
+        return
+
+    if a.cmd == "paper-report":
+        print(PaperTrader(price_fn=info).report())
+        return
+
+    if a.cmd == "paper":
+        st = Settings(**{k: getattr(a, k) for k in Settings().__dict__})
+        trader = PaperTrader(st, price_fn=info)
+        print("PAPERTRADING: er wordt niets echt gekocht. Instellingen:", st)
+        try:
+            watcher.watch(helius(), read_list(a.watchlist), a.interval, info, trader)
+        except KeyboardInterrupt:
+            print("\n" + trader.report())
+        return
+
+    if a.cmd == "demo":
+        ranked = scoring.rank_wallets(make_demo())
+        print("DEMO met nepdata (Insider1-3 zijn bewust verstopt):\n")
+        print_ranking(ranked, 10)
+        print("\nDemo watcher, 3 rondes:")
+        src, state = DemoSource(), {}
+        for _ in range(3):
+            watcher.poll_once(src, [ranked[0].wallet], state)
+        return
+
+    if a.cmd == "scan":
+        src, data = helius(), {}
+        for mint in read_list(a.winners):
+            print(f"Ophalen swaps voor {mint} ...", flush=True)
+            data[mint] = src.swaps_for_address(mint, limit=100, pages=a.pages)
+            print(f"  {len(data[mint])} swaps")
+        ranked = scoring.rank_wallets(data, min_hits=a.min_hits)
+        print()
+        print_ranking(ranked, a.top, a.csv)
+        good = [s.wallet for s in ranked[:a.top] if "waarschijnlijk bot" not in s.flags]
+        with open(a.watchlist, "w") as f:
+            f.write("\n".join(good) + "\n")
+        print(f"{len(good)} wallets in {a.watchlist}. Volgen: python3 insiders.py watch {a.watchlist}")
+        return
+
+    if a.cmd == "watch":
+        watcher.watch(helius(), read_list(a.watchlist), a.interval, info)
+
+
+if __name__ == "__main__":
+    main()
