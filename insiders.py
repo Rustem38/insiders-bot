@@ -92,7 +92,8 @@ def main():
         os.makedirs("data", exist_ok=True)
         if a.cmd == "auto-scan":
             from insiders_bot.pipeline import auto_scan
-            auto_scan(helius(), dex, "data")
+            from insiders_bot.sources import GeckoTerminalSource, PumpFunSource
+            auto_scan(helius(), dex, "data", extra_sources=(GeckoTerminalSource(), PumpFunSource()))
         else:
             from insiders_bot import replay
             wl = read_list("data/watchlist.txt") if os.path.exists("data/watchlist.txt") else []

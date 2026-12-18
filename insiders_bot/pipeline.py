@@ -24,8 +24,8 @@ def _cached_early(helius, mint, cache_dir):
     return swaps
 
 
-def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15):
-    winners = find_winners(dex, f"{data_dir}/winners_auto.txt")[-max_winners:]
+def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extra_sources=()):
+    winners = find_winners(dex, f"{data_dir}/winners_auto.txt", extra_sources)[-max_winners:]
     cache_dir = f"{data_dir}/early"
     os.makedirs(cache_dir, exist_ok=True)
     checked_path = f"{data_dir}/checked.json"

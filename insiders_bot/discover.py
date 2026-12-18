@@ -21,11 +21,25 @@ MIN_LIQ = 20_000
 MAX_AGE_DAYS = 30
 
 
-def find_winners(dex, path="winners_auto.txt"):
+def gather_mints(dex, extra_sources=()):
+    """Kandidaten uit alle bronnen; een bron die faalt slaan we over."""
+    allm = list(dex.recent_solana_tokens())
+    print(f"DexScreener: {len(allm)} tokens")
+    for src in extra_sources:
+        try:
+            ms = src.mints()
+            print(f"{type(src).__name__}: {len(ms)} tokens")
+            allm += ms
+        except Exception as e:
+            print(f"[{type(src).__name__} mislukt: {e}]")
+    return list(dict.fromkeys(allm))
+
+
+def find_winners(dex, path="winners_auto.txt", extra_sources=()):
     known = set()
     if os.path.exists(path):
         known = {l.strip() for l in open(path) if l.strip() and not l.startswith("#")}
-    allm = dex.recent_solana_tokens()
+    allm = gather_mints(dex, extra_sources)
     cands = [m for m in allm if m not in known and m not in SKIP]
     print(f"{len(allm)} Solana-tokens gevonden, waarvan {len(cands)} nieuw")
     new, why = [], {"fdv": 0, "liq": 0, "age": 0}
@@ -39,7 +53,8 @@ def find_winners(dex, path="winners_auto.txt"):
             or (ch.get("h6") or 0) >= MIN_RISE_6H or (age_d <= 7 and fdv >= MIN_FDV_OTHER)
         if not rose:
             why["fdv"] += 1
-        elif liq < MIN_LIQ:
+        elif liq < MIN_LIQ and p.get("dexId") not in ("pumpfun", "pumpswap"):
+            # pump.fun-coins op de bonding curve hebben vaak geen 'liquidity'-getal; die laten we door
             why["liq"] += 1
         elif age_d > MAX_AGE_DAYS:
             why["age"] += 1

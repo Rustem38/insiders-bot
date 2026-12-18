@@ -206,3 +206,44 @@ class DexScreenerSource:
                 if m and liq >= ((out.get(m) or {}).get("liquidity") or {}).get("usd", 0):
                     out[m] = p
         return out
+
+
+class GeckoTerminalSource:
+    """GeckoTerminal (CoinGecko): gratis, geen key, ca. 30 verzoeken per minuut."""
+    BASE = "https://api.geckoterminal.com/api/v2/networks/solana"
+
+    def mints(self, pages=3):
+        out = []
+        paths = [f"/trending_pools?page={p}" for p in range(1, pages + 1)]
+        paths += [f"/new_pools?page={p}" for p in range(1, pages + 1)]
+        paths += [f"/pools?sort=h24_volume_usd_desc&page={p}" for p in range(1, pages + 1)]
+        for path in paths:
+            try:
+                for pool in (_get(self.BASE + path) or {}).get("data", []):
+                    tid = (((pool.get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id", "")
+                    if tid.startswith("solana_"):
+                        out.append(tid[len("solana_"):])
+            except Exception as e:
+                print(f"[GeckoTerminal {path}: {e}]")
+            time.sleep(2.1)  # binnen 30 verzoeken per minuut blijven
+        return list(dict.fromkeys(out))
+
+
+class PumpFunSource:
+    """Pump.fun's eigen (onofficiële) API. Kan zonder waarschuwing veranderen of blokkeren."""
+    BASE = "https://frontend-api-v3.pump.fun"
+
+    def mints(self):
+        out = []
+        for q in ("sort=market_cap&order=DESC", "sort=last_trade_timestamp&order=DESC",
+                  "sort=created_timestamp&order=DESC"):
+            for off in (0, 50):
+                try:
+                    data = _get(f"{self.BASE}/coins?offset={off}&limit=50&{q}&includeNsfw=false")
+                    for c in data if isinstance(data, list) else (data or {}).get("coins", []):
+                        if c.get("mint"):
+                            out.append(c["mint"])
+                except Exception as e:
+                    print(f"[pump.fun {q}: {e}]")
+                    break
+        return list(dict.fromkeys(out))
