@@ -147,7 +147,12 @@ class HeliusSource:
     def funder(self, wallet, max_pages=5):
         """Wie stuurde deze wallet zijn eerste SOL? Standaard RPC (ca. 1 credit per verzoek).
         Geeft None als de wallet meer dan max_pages x 1000 transacties heeft (dan is het begin te ver weg)."""
-        before, oldest = None, None
+        quick = self.oldest_signatures(wallet, 1)
+        if quick:
+            oldest = quick[0]
+            max_pages = 0
+        else:
+            before, oldest = None, None
         for _ in range(max_pages):
             params = {"limit": 1000}
             if before:
@@ -159,8 +164,9 @@ class HeliusSource:
             if len(page) < 1000:
                 break
         else:
-            self.funder_why = "meer dan %d transacties" % (max_pages * 1000)
-            return None
+            if max_pages:
+                self.funder_why = "meer dan %d transacties" % (max_pages * 1000)
+                return None
         if not oldest:
             self.funder_why = "geen transacties"
             return None
@@ -191,7 +197,27 @@ class HeliusSource:
                         out.append(sw)
         return out
 
+    def oldest_signatures(self, address, n=300):
+        """Oudste transacties direct (Helius getTransactionsForAddress, sortOrder asc, 10 credits).
+        Geeft None als dit plan de methode niet heeft; dan bladeren we terug zoals voorheen."""
+        try:
+            r = self._rpc("getTransactionsForAddress", [address, {
+                "transactionDetails": "signatures", "sortOrder": "asc", "limit": min(n, 1000),
+                "filters": {"status": "succeeded"}}])
+            return [x["signature"] for x in (r or {}).get("data", [])][:n]
+        except Exception as e:
+            if not getattr(self, "_gtfa_warned", False):
+                print(f"[getTransactionsForAddress niet beschikbaar: {e}]")
+                self._gtfa_warned = True
+            return None
+
     def earliest_swaps(self, mint, n=300, max_pages=30):
+        oldest = self.oldest_signatures(mint, n)
+        if oldest:
+            return sorted(self.parse_signatures(oldest), key=lambda s: s.timestamp)
+        return self._earliest_swaps_paged(mint, n, max_pages)
+
+    def _earliest_swaps_paged(self, mint, n=300, max_pages=30):
         """Bladert terug naar de allereerste transacties van een token en parseert de oudste `n`.
         AANNAME: met 30 pagina's van 1000 handtekeningen bereiken we bij de meeste memecoins het begin."""
         sigs, before = [], None
