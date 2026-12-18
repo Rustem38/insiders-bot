@@ -71,6 +71,8 @@ def main():
     sub.add_parser("paper-report")
     sub.add_parser("auto-scan", help="zoek zelf winnaars + insiders (voor GitHub Actions)")
     sub.add_parser("financiers", help="kijk wat de financiers in data/financiers.txt nu doen")
+    gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
+    gr.add_argument("mint", nargs="?", default="")
     tr = sub.add_parser("trace", help="spoorzoeker: wie zit achter de bundel van een coin")
     tr.add_argument("mint")
     sub.add_parser("replay", help="testronde: insidertrades naspelen met echte prijzen (voor GitHub Actions)")
@@ -89,6 +91,18 @@ def main():
             val = hit[1] if hit else None
         cache[mint] = (time.time(), val)
         return val
+
+    if a.cmd == "groep":
+        from insiders_bot import groupcheck
+        from insiders_bot.financiers import _read
+        from insiders_bot.sources import SOL_USD
+        SOL_USD["price"] = (info("So11111111111111111111111111111111111111112") or {}).get("price_usd") or 0
+        h = helius()
+        addrs = a.mint.replace(",", " ").split() or [x for x, _ in _read("data/financiers.txt")]
+        notes = dict(_read("data/financiers.txt"))
+        for addr in addrs:
+            groupcheck.check_group(h, addr, "data", note=notes.get(addr, ""))
+        return
 
     if a.cmd == "financiers":
         from insiders_bot import financiers
