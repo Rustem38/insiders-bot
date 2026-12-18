@@ -1,4 +1,4 @@
-"""Spoorzoeker: wie zit er achter de bundel van één coin?
+"""Spoorzoeker: wie zit er achter de bundel van één coin? (extra bron van kandidaten naast de hoofdaanpak)
 
 Per bundel-wallet (kocht in de eerste seconden):
   1. financier: wie stuurde hem zijn eerste SOL;
@@ -13,6 +13,18 @@ import time
 from collections import Counter
 
 from .models import Swap
+
+CAND_FILE = "spoor_kandidaten.json"
+
+
+def add_candidates(data_dir, wallets, why):
+    """Wallets uit het spoor worden kandidaat in de gewone controle (elke trade 3x)."""
+    path = f"{data_dir}/{CAND_FILE}"
+    cur = json.load(open(path)) if os.path.exists(path) else {}
+    for w in wallets:
+        if w and w != "BOT":
+            cur.setdefault(w, why)
+    json.dump(cur, open(path, "w"), indent=0)
 
 BUNDLE_SECONDS = 2
 MIN_OUT_SOL = 0.1
@@ -123,6 +135,10 @@ def trace(helius, mint, data_dir="data", max_wallets=25, top_n=5):
         ss = ", ".join(f"{link(a)} ({v:.1f})" for a, v in so) or "-"
         ts = ", ".join(link(a) for a, _ in to) or "-"
         L.append(f"| {link(w)} | {b:.2f} | {fs} | {ss} | {ts} | {len(also)} andere stijgers |")
+    shared_f = {a for a, n in fund_c.items() if n >= 2}
+    add_candidates(data_dir, [w for w, b, f, so, to, also in rows if f in shared_f], f"bundel {mint[:6]}, gedeelde financier")
+    add_candidates(data_dir, [a for a, n, r in shared if kinds.get(a) == "wallet"], f"gedeeld adres bundel {mint[:6]}")
+    add_candidates(data_dir, [w for w, b, f, so, to, also in rows if f != "BOT"], f"bundel {mint[:6]}")
     # Top-houders (grote winnaars) en hun verborgen wallets
     try:
         holders = helius.top_holders(mint)[:top_n]
@@ -220,6 +236,9 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=8):
         or ["| geen wallet kocht vaker dan 1x mee | | |"]
     L += ["", "## Wallets die hij SOL stuurde (mogelijk zelf gefinancierd)", "", "| Wallet | SOL | Soort |", "| --- | --- | --- |"]
     L += [f"| {link(w)} | {v:.2f} | {kinds.get(w, '?')} |" for w, v in funded.most_common(20)] or ["| geen | | |"]
+    add_candidates(data_dir, [wallet], "top-houder/bekende wallet")
+    add_candidates(data_dir, [w for w, n in co.items() if n >= 2 and kinds.get(w) == "wallet"], f"koopt mee met {wallet[:6]}")
+    add_candidates(data_dir, [w for w in funded if kinds.get(w) == "wallet"], f"gefinancierd door {wallet[:6]}")
     os.makedirs(f"{data_dir}/spoor", exist_ok=True)
     out = f"{data_dir}/spoor/wallet_{wallet}.md"
     open(out, "w").write("\n".join(L) + "\n")

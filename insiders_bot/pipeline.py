@@ -81,6 +81,23 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
             by_wallet[w] = st
         else:
             by_wallet[w].flags.append("top-houder")
+    # Extra bron: wallets uit de spoorzoeker (rond bundels en grote winnaars)
+    spoor_path = f"{data_dir}/spoor_kandidaten.json"
+    spoor = json.load(open(spoor_path)) if os.path.exists(spoor_path) else {}
+    for w, why in spoor.items():
+        if w not in by_wallet:
+            by_wallet[w] = scoring.WalletStats(w)
+        by_wallet[w].flags.append("spoor: " + why)
+    # Handmatige stijgers die nog geen spoor hebben: één keer automatisch nasporen
+    man = f"{data_dir}/winners_handmatig.txt"
+    if os.path.exists(man):
+        from .trace import trace
+        for m in [l.split("#")[0].strip() for l in open(man) if l.split("#")[0].strip()][:3]:
+            if not os.path.exists(f"{data_dir}/spoor/{m}.md"):
+                try:
+                    trace(helius, m, data_dir, top_n=3)
+                except Exception as e:
+                    print(f"[spoor {m[:8]}: {e}]")
     groups = scoring.co_buy_groups(early)
     in_group = {w: len(ws) for ws, _ in groups for w in ws}
     for w in in_group:
@@ -129,7 +146,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
           f"{sum(1 for f in group_funders if f[0])} groepen met gedeelde financier")
     print(f"{len(held)} top-houders van {len(holders)} stijgers erbij als kandidaat")
     # Volgorde: bij meerdere stijgers betrokken (vroeg of houder), dan bundel, dan score
-    ranked.sort(key=lambda s: (s.wallet in in_group, s.hits + held.get(s.wallet, 0), bundles.get(s.wallet, 0), s.score),
+    ranked.sort(key=lambda s: (s.wallet in spoor, s.wallet in in_group, s.hits + held.get(s.wallet, 0), bundles.get(s.wallet, 0), s.score),
                 reverse=True)
     now, approved, rows = int(time.time()), [], []
     peak_path = f"{data_dir}/peaks.json"
