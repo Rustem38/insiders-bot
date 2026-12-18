@@ -129,6 +129,37 @@ class HeliusSource:
         return [o for (o, _), i in zip(owners, oinfo)
                 if o not in IGNORE and (i is None or i.get("owner") == system)]
 
+    def funder(self, wallet, max_pages=5):
+        """Wie stuurde deze wallet zijn eerste SOL? Standaard RPC (ca. 1 credit per verzoek).
+        Geeft None als de wallet meer dan max_pages x 1000 transacties heeft (dan is het begin te ver weg)."""
+        before, oldest = None, None
+        for _ in range(max_pages):
+            params = {"limit": 1000}
+            if before:
+                params["before"] = before
+            page = self._rpc("getSignaturesForAddress", [wallet, params])
+            if not page:
+                break
+            oldest, before = page[-1]["signature"], page[-1]["signature"]
+            if len(page) < 1000:
+                break
+        else:
+            return None
+        if not oldest:
+            return None
+        tx = self._rpc("getTransaction", [oldest, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+        if not tx:
+            return None
+        ixs = list(tx["transaction"]["message"]["instructions"])
+        for inner in (tx.get("meta") or {}).get("innerInstructions") or []:
+            ixs += inner.get("instructions", [])
+        for ix in ixs:
+            p = ix.get("parsed") if isinstance(ix, dict) else None
+            if isinstance(p, dict) and p.get("type") in ("transfer", "transferWithSeed", "createAccount") \
+                    and (p.get("info") or {}).get("destination", (p.get("info") or {}).get("newAccount")) == wallet:
+                return p["info"].get("source")
+        return None
+
     def parse_signatures(self, sigs):
         out = []
         for i in range(0, len(sigs), 100):
