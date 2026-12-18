@@ -203,9 +203,13 @@ class HeliusSource:
             if not page:
                 break
             sigs.extend(x["signature"] for x in page if not x.get("err"))
+            if len(sigs) > 400:
+                sigs = sigs[-400:]   # alleen de oudste bewaren, scheelt geheugen
             before = page[-1]["signature"]
             if len(page) < 1000:
                 break
+        else:
+            print(f"[{mint[:8]}: begin niet bereikt na {max_pages} pagina's]")
         oldest = list(reversed(sigs))[:n]
         return sorted(self.parse_signatures(oldest), key=lambda s: s.timestamp)
 

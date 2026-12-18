@@ -51,14 +51,18 @@ def outflows(helius, wallet, mint):
     return sol, tok
 
 
-def trace(helius, mint, data_dir="data", max_wallets=25, top_n=3):
+def trace(helius, mint, data_dir="data", max_wallets=25, top_n=3, deep_pages=200):
+    """deep_pages: voor coins die Rus doorstuurt bladeren we tot 200.000 transacties terug (kost ~200
+    goedkope RPC-verzoeken). Een cache van een ondiepe scan (het begin niet bereikt) wordt overgedaan."""
     early_path = f"{data_dir}/early/{mint}.json"
-    if os.path.exists(early_path):
+    deep_mark = f"{data_dir}/early/{mint}.deep"
+    if os.path.exists(early_path) and os.path.exists(deep_mark):
         swaps = [Swap(**d) for d in json.load(open(early_path))]
     else:
-        swaps = helius.earliest_swaps(mint)
+        swaps = helius.earliest_swaps(mint, max_pages=deep_pages)
         os.makedirs(f"{data_dir}/early", exist_ok=True)
         json.dump([x.__dict__ for x in swaps], open(early_path, "w"))
+        open(deep_mark, "w").write("1")
     swaps.sort(key=lambda s: s.timestamp)
     t0 = swaps[0].timestamp
     bundle = []
@@ -72,6 +76,8 @@ def trace(helius, mint, data_dir="data", max_wallets=25, top_n=3):
     funding = json.load(open(fund_path)) if os.path.exists(fund_path) else {}
     others = {}
     for f in os.listdir(f"{data_dir}/early") if os.path.isdir(f"{data_dir}/early") else []:
+        if not f.endswith(".json"):
+            continue
         m = f[:-5]
         if m != mint:
             others[m] = {d["wallet"] for d in json.load(open(f"{data_dir}/early/{f}")) if d["side"] == "buy"}
