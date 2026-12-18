@@ -59,6 +59,10 @@ def _get(url, retries=3, body=None):
             time.sleep(1.5 * (i + 1))
 
 
+# Tokens die in pump.fun-transacties naast de echte koop/verkoop meelopen
+SIDE_MINTS = {"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"}
+
+
 def parse_helius_swap(tx, wallet=None, focus=None):
     """Zet één Helius enhanced transaction om naar een Swap (of None).
 
@@ -72,6 +76,8 @@ def parse_helius_swap(tx, wallet=None, focus=None):
     tokens_in, tokens_out = {}, {}
     for t in tx.get("tokenTransfers", []):
         mint, amt = t.get("mint"), float(t.get("tokenAmount") or 0)
+        if mint in SIDE_MINTS and mint != focus:
+            continue   # PUMP-token: bijwerk (beloning) in nieuwe pump.fun-transacties, geen eigen trade
         if t.get("toUserAccount") == wallet:
             tokens_in[mint] = tokens_in.get(mint, 0) + amt
         elif t.get("fromUserAccount") == wallet:

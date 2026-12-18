@@ -182,6 +182,20 @@ class FocusParse(unittest.TestCase):
         self.assertTrue(all(s.side == "buy" and s.mint == M and abs(s.sol_amount - 1) < 1e-9 for s in out))
 
 
+class SideMint(unittest.TestCase):
+    def test_pump_token_ignored(self):
+        from insiders_bot.sources import parse_helius_swap
+        w = "W"
+        tx = {"signature": "s", "timestamp": 1, "feePayer": w, "fee": 5000,
+              "tokenTransfers": [{"mint": "COIN", "fromUserAccount": "CURVE", "toUserAccount": w, "tokenAmount": 10},
+                                 {"mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn", "fromUserAccount": w,
+                                  "toUserAccount": "CURVE", "tokenAmount": 1}],
+              "accountData": [{"account": w, "nativeBalanceChange": -2_000_005_000}]}
+        s = parse_helius_swap(tx)
+        self.assertEqual((s.mint, s.side), ("COIN", "buy"))
+        self.assertAlmostEqual(s.sol_amount, 2.0)
+
+
 class Pipeline(unittest.TestCase):
     def test_auto_scan(self):
         from insiders_bot import pipeline
