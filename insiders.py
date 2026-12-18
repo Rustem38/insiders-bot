@@ -97,8 +97,18 @@ def main():
             # coin (mint) of wallet? Een mint heeft een token-supply, een wallet niet.
             try:
                 h.token_supply(addr)
-                trace(h, addr, "data")
+                is_mint = True
             except Exception:
+                is_mint = False
+            if not is_mint:
+                # Misschien een pool-adres (zoals in de DexScreener-link): zoek de coin erbij
+                base = dex.pair_base(addr)
+                if base:
+                    print(f"{addr[:8]} is een pool; coin = {base}")
+                    addr, is_mint = base, True
+            if is_mint:
+                trace(h, addr, "data")
+            else:
                 trace_wallet(h, addr, "data")
         return
 

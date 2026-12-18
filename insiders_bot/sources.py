@@ -279,6 +279,14 @@ class HeliusSource:
 class DexScreenerSource:
     BASE = "https://api.dexscreener.com"
 
+    def pair_base(self, pair):
+        """Coin (mint) van een pool-adres, of None als het geen pool is."""
+        try:
+            pairs = (_get(f"{self.BASE}/latest/dex/pairs/solana/{pair}") or {}).get("pairs") or []
+        except Exception:
+            return None
+        return ((pairs[0].get("baseToken") or {}).get("address")) if pairs else None
+
     def token_info(self, mint):
         """Grootste Solana-pool van een token: prijs, aanmaaktijd, symbool."""
         pairs = _get(f"{self.BASE}/tokens/v1/solana/{mint}") or []
