@@ -92,9 +92,16 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
     fund_path = f"{data_dir}/funding.json"
     funding = json.load(open(fund_path)) if os.path.exists(fund_path) else {}
     todo = [w for ws, _ in groups for w in ws if w not in funding][:60]
+    reasons, examples = {}, []
     for w in todo:
         try:
+            helius.funder_why = ""
             funding[w] = helius.funder(w)
+            if funding[w] is None:
+                why = getattr(helius, "funder_why", "")
+                reasons[why.split(":")[0]] = reasons.get(why.split(":")[0], 0) + 1
+                if len(examples) < 3:
+                    examples.append(why)
         except Exception as e:
             print(f"[financier {w[:6]}: {e}]")
     json.dump(funding, open(fund_path, "w"))
@@ -111,6 +118,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
             for w in ws:
                 if funding.get(w) == top[0] and w in by_wallet:
                     by_wallet[w].flags.append("zelfde financier")
+    print(f"geen financier gevonden: {reasons} {examples}")
     print(f"financiers bekend voor {sum(1 for v in funding.values() if v)} wallets; "
           f"{sum(1 for f in group_funders if f[0])} groepen met gedeelde financier")
     print(f"{len(held)} top-houders van {len(holders)} stijgers erbij als kandidaat")

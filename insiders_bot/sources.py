@@ -151,8 +151,10 @@ class HeliusSource:
             if len(page) < 1000:
                 break
         else:
+            self.funder_why = "meer dan %d transacties" % (max_pages * 1000)
             return None
         if not oldest:
+            self.funder_why = "geen transacties"
             return None
         tx = self._rpc("getTransaction", [oldest, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}])
         if not tx:
@@ -165,6 +167,9 @@ class HeliusSource:
             if isinstance(p, dict) and p.get("type") in ("transfer", "transferWithSeed", "createAccount") \
                     and (p.get("info") or {}).get("destination", (p.get("info") or {}).get("newAccount")) == wallet:
                 return p["info"].get("source")
+        self.funder_why = "eerste transactie is geen SOL-storting: " + ",".join(
+            str((ix.get("parsed") or {}).get("type") if isinstance(ix.get("parsed"), dict) else ix.get("program", "?"))
+            for ix in ixs[:6])
         return None
 
     def parse_signatures(self, sigs):
