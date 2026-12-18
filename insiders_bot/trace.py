@@ -39,7 +39,7 @@ def outflows(helius, wallet, mint):
     return sol, tok
 
 
-def trace(helius, mint, data_dir="data", max_wallets=25):
+def trace(helius, mint, data_dir="data", max_wallets=25, top_n=5):
     early_path = f"{data_dir}/early/{mint}.json"
     if os.path.exists(early_path):
         swaps = [Swap(**d) for d in json.load(open(early_path))]
@@ -123,8 +123,105 @@ def trace(helius, mint, data_dir="data", max_wallets=25):
         ss = ", ".join(f"{link(a)} ({v:.1f})" for a, v in so) or "-"
         ts = ", ".join(link(a) for a, _ in to) or "-"
         L.append(f"| {link(w)} | {b:.2f} | {fs} | {ss} | {ts} | {len(also)} andere stijgers |")
+    # Top-houders (grote winnaars) en hun verborgen wallets
+    try:
+        holders = helius.top_holders(mint)[:top_n]
+    except Exception as e:
+        print(f"[houders: {e}]")
+        holders = []
+    if holders:
+        L += ["", "## Top-houders en hun spoor", "",
+              "Per top-houder: wie kocht steeds in dezelfde seconden mee (mogelijke verborgen wallets).", ""]
+        for h in holders:
+            try:
+                path = trace_wallet(helius, h, data_dir)
+                L.append(f"- {link(h)}: [spoor]({os.path.basename(path)})")
+            except Exception as e:
+                L.append(f"- {link(h)}: mislukt ({e})")
     os.makedirs(f"{data_dir}/spoor", exist_ok=True)
     out = f"{data_dir}/spoor/{mint}.md"
     open(out, "w").write("\n".join(L) + "\n")
     print("\n".join(L[:20]))
+    return out
+
+
+def co_buyers_around(helius, mint, sig, ts, seconds=2, n=40):
+    """Wallets die binnen `seconds` van een koop (signature `sig`) hetzelfde token kochten."""
+    before = helius._rpc("getSignaturesForAddress", [mint, {"before": sig, "limit": n}]) or []
+    after, until_page = [], None
+    for _ in range(3):  # nieuwste eerst, terug tot aan de koop
+        params = {"until": sig, "limit": 1000}
+        if until_page:
+            params["before"] = until_page
+        page = helius._rpc("getSignaturesForAddress", [mint, params]) or []
+        if not page:
+            break
+        after += page
+        until_page = page[-1]["signature"]
+        if len(page) < 1000:
+            break
+    near = [x["signature"] for x in before + after[-n:]
+            if not x.get("err") and abs((x.get("blockTime") or 0) - ts) <= seconds]
+    return {s.wallet for s in helius.parse_signatures(near) if s.side == "buy" and s.mint == mint}
+
+
+def trace_wallet(helius, wallet, data_dir="data", max_tokens=8):
+    """Spoor vanaf één bekende wallet (bv. een caller of grote winnaar) naar zijn verborgen wallets."""
+    from .sources import _get
+    try:
+        helius.funder_why = ""
+        funder = helius.funder(wallet)
+        fwhy = getattr(helius, "funder_why", "")
+    except Exception as e:
+        funder, fwhy = None, str(e)
+    txs = _get(f"{helius.BASE}/addresses/{wallet}/transactions?api-key={helius.key}&limit=100") or []
+    funded = Counter()
+    for tx in txs:
+        if tx.get("tokenTransfers") or tx.get("type") == "SWAP":
+            continue
+        for nt in tx.get("nativeTransfers", []):
+            if nt.get("fromUserAccount") == wallet and nt.get("toUserAccount") not in (None, wallet):
+                amt = float(nt.get("amount") or 0) / 1e9
+                if amt >= MIN_OUT_SOL:
+                    funded[nt["toUserAccount"]] += amt
+    from .sources import parse_helius_swap
+    buys = []
+    for tx in txs:
+        s = parse_helius_swap(tx)
+        if s and s.wallet == wallet and s.side == "buy" and s.mint not in {b.mint for b in buys}:
+            buys.append(s)
+    co = Counter()
+    for b in buys[:max_tokens]:
+        try:
+            for w in co_buyers_around(helius, b.mint, b.signature, b.timestamp) - {wallet}:
+                co[w] += 1
+        except Exception as e:
+            print(f"[meekopers {b.mint[:8]}: {e}]")
+    checked = min(len(buys), max_tokens)
+    # soort adres (wallet of pool/programma)
+    cand = [w for w, k in co.most_common(30)] + list(funded)[:30] + ([funder] if funder else [])
+    kinds = {}
+    try:
+        info = helius._rpc("getMultipleAccounts", [cand[:100], {"encoding": "base64"}])["value"] if cand else []
+        for a, i in zip(cand, info):
+            kinds[a] = "wallet" if (i or {}).get("owner") in (None, "11111111111111111111111111111111") else "pool/programma"
+    except Exception as e:
+        print(f"[soort: {e}]")
+
+    def link(a):
+        return f"[{a[:6]}…{a[-4:]}](https://solscan.io/account/{a})"
+    L = [f"# Spoor vanaf wallet {link(wallet)}", "",
+         f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}", "",
+         f"**Financier:** {link(funder) if funder else 'onbekend (' + (fwhy or '?') + ')'}", "",
+         f"## Wallets die steeds in dezelfde seconden meekochten ({checked} recente kopen bekeken)", "",
+         "Hoe vaker, hoe waarschijnlijker het een verborgen wallet van dezelfde eigenaar is.", "",
+         "| Wallet | Samen gekocht | Soort |", "| --- | --- | --- |"]
+    L += [f"| {link(w)} | {n} van {checked} | {kinds.get(w, '?')} |" for w, n in co.most_common(25) if n >= 2] \
+        or ["| geen wallet kocht vaker dan 1x mee | | |"]
+    L += ["", "## Wallets die hij SOL stuurde (mogelijk zelf gefinancierd)", "", "| Wallet | SOL | Soort |", "| --- | --- | --- |"]
+    L += [f"| {link(w)} | {v:.2f} | {kinds.get(w, '?')} |" for w, v in funded.most_common(20)] or ["| geen | | |"]
+    os.makedirs(f"{data_dir}/spoor", exist_ok=True)
+    out = f"{data_dir}/spoor/wallet_{wallet}.md"
+    open(out, "w").write("\n".join(L) + "\n")
+    print("\n".join(L[:30]))
     return out

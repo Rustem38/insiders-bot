@@ -90,9 +90,16 @@ def main():
         return val
 
     if a.cmd == "trace":
-        from insiders_bot.trace import trace
+        from insiders_bot.trace import trace, trace_wallet
         os.makedirs("data", exist_ok=True)
-        trace(helius(), a.mint, "data")
+        h = helius()
+        for addr in a.mint.replace(",", " ").split():
+            # coin (mint) of wallet? Een mint heeft een token-supply, een wallet niet.
+            try:
+                h.token_supply(addr)
+                trace(h, addr, "data")
+            except Exception:
+                trace_wallet(h, addr, "data")
         return
 
     if a.cmd in ("auto-scan", "replay"):

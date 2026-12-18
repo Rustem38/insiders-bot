@@ -12,7 +12,7 @@ on:
         description: "scan, replay, beide of trace"
         default: "beide"
       mint:
-        description: "alleen bij trace: contractadres van de coin"
+        description: "alleen bij trace: contractadres van een coin of walletadres (meerdere met spatie)"
         default: ""
 
 permissions:
