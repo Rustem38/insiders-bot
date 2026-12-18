@@ -17,15 +17,24 @@ def find_winners(dex, path="winners_auto.txt"):
     known = set()
     if os.path.exists(path):
         known = {l.strip() for l in open(path) if l.strip() and not l.startswith("#")}
-    cands = [m for m in dex.recent_solana_tokens() if m.endswith("pump") and m not in known]
-    new = []
+    allm = dex.recent_solana_tokens()
+    cands = [m for m in allm if m.endswith("pump") and m not in known]
+    print(f"{len(allm)} Solana-tokens gevonden, waarvan {len(cands)} nieuwe pump.fun-tokens")
+    new, why = [], {"fdv": 0, "liq": 0, "age": 0}
     now_ms = time.time() * 1000
     for m, p in dex.pairs_bulk(cands).items():
         fdv = p.get("fdv") or 0
         liq = (p.get("liquidity") or {}).get("usd") or 0
         age_d = (now_ms - (p.get("pairCreatedAt") or now_ms)) / 86400000
-        if fdv >= MIN_FDV and liq >= MIN_LIQ and age_d <= MAX_AGE_DAYS:
+        if fdv < MIN_FDV:
+            why["fdv"] += 1
+        elif liq < MIN_LIQ:
+            why["liq"] += 1
+        elif age_d > MAX_AGE_DAYS:
+            why["age"] += 1
+        else:
             new.append(m)
+    print(f"afgewezen: te lage FDV {why['fdv']}, te weinig liquiditeit {why['liq']}, te oud {why['age']}")
     with open(path, "a") as f:
         for m in new:
             f.write(m + "\n")
