@@ -57,6 +57,8 @@ def trace(helius, mint, data_dir="data", max_wallets=25, top_n=5):
         swaps = [Swap(**d) for d in json.load(open(early_path))]
     else:
         swaps = helius.earliest_swaps(mint)
+        os.makedirs(f"{data_dir}/early", exist_ok=True)
+        json.dump([x.__dict__ for x in swaps], open(early_path, "w"))
     swaps.sort(key=lambda s: s.timestamp)
     t0 = swaps[0].timestamp
     bundle = []
