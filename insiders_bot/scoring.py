@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 EARLY_WINDOW = 30 * 60   # 30 minuten
 EARLY_RANK = 50          # of: bij de eerste 50 kopers
 MIN_HITS = 2             # minimaal 2 winnaars vroeg gekocht
+MIN_BUY_SOL = 0.05       # kleinere kopen (stof, volume-bots) tellen niet als vroege koper
 BOT_TRADES = 300         # meer swaps dan dit in de dataset = waarschijnlijk bot
 
 
@@ -56,7 +57,7 @@ def analyse_token(swaps):
     t0 = swaps[0].timestamp
     order, early = [], {}
     for s in swaps:
-        if s.side == "buy" and s.wallet not in order:
+        if s.side == "buy" and s.wallet not in order and s.sol_amount >= MIN_BUY_SOL:
             order.append(s.wallet)
             rank, delay = len(order), s.timestamp - t0
             if rank <= EARLY_RANK or delay <= EARLY_WINDOW:
