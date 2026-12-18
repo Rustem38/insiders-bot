@@ -80,10 +80,11 @@ class HeliusSource:
         self.key = api_key
 
     def swaps_for_address(self, address, limit=100, pages=1, before=None):
-        """Swaps waarbij `address` betrokken is (wallet of token mint), nieuwste eerst."""
+        """Swaps waarbij `address` betrokken is (wallet of token mint), nieuwste eerst.
+        Geen type=SWAP-filter: pump.fun-kopen worden door Helius niet altijd als SWAP gelabeld."""
         out = []
         for _ in range(pages):
-            url = f"{self.BASE}/addresses/{address}/transactions?api-key={self.key}&type=SWAP&limit={limit}"
+            url = f"{self.BASE}/addresses/{address}/transactions?api-key={self.key}&limit={limit}"
             if before:
                 url += f"&before={before}"
             txs = _get(url)
@@ -161,7 +162,7 @@ class HeliusSource:
         """Alle swaps van een token vanaf `since_ts` (oud naar nieuw), voor het naspelen van een trade."""
         out, before = [], None
         for _ in range(max_pages):
-            url = f"{self.BASE}/addresses/{mint}/transactions?api-key={self.key}&type=SWAP&limit=100"
+            url = f"{self.BASE}/addresses/{mint}/transactions?api-key={self.key}&limit=100"
             if before:
                 url += f"&before={before}"
             txs = _get(url) or []
