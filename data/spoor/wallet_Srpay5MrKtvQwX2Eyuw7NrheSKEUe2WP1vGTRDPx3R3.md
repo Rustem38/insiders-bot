@@ -1,6 +1,6 @@
 # Spoor vanaf wallet [Srpay5…x3R3](https://solscan.io/account/Srpay5MrKtvQwX2Eyuw7NrheSKEUe2WP1vGTRDPx3R3)
 
-Bijgewerkt: 2026-12-18 21:05 UTC
+Bijgewerkt: 2026-12-18 21:10 UTC
 
 **Financier:** [HSZC5g…ZP5T](https://solscan.io/account/HSZC5gNoUuApd57Mta8TSej49ej28X4WFjbg8LABZP5T)
 

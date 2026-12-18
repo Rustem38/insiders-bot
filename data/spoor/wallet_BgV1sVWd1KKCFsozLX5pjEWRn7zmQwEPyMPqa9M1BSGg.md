@@ -1,6 +1,6 @@
 # Spoor vanaf wallet [BgV1sV…BSGg](https://solscan.io/account/BgV1sVWd1KKCFsozLX5pjEWRn7zmQwEPyMPqa9M1BSGg)
 
-Bijgewerkt: 2026-12-18 21:06 UTC
+Bijgewerkt: 2026-12-18 21:10 UTC
 
 **Financier:** [fmwuRb…9hFd](https://solscan.io/account/fmwuRbYahfN2w6CiZyk72eAB3WZnrGNT3ZdigPC9hFd)
 
@@ -22,17 +22,17 @@ Bij een caller kopen de verborgen wallets eerst; daarna koopt hij zichtbaar en v
 | [6kGno7…okdb](https://solscan.io/account/6kGno7pDbYbnMvotfsmWJQs8jNvcK5oSRmsPAm7uokdb) | 3 van 6 coins | wallet |
 | [5tztZw…68vz](https://solscan.io/account/5tztZwcg3z3Cdri7AA63tFR2XNBt9UwBtY6CCmMW68vz) | 3 van 6 coins | wallet |
 | [5W49N8…7vsU](https://solscan.io/account/5W49N8bp4CyjTBVAFdHNo4FmXqGtafxpvFhsfYgR7vsU) | 2 van 6 coins | wallet |
-| [C7kmGc…AMtF](https://solscan.io/account/C7kmGcmpdzsgixcFHvj3e8jNN4riBdXeFnnYa7jsAMtF) | 2 van 6 coins | wallet |
-| [7Ca33a…96dB](https://solscan.io/account/7Ca33ayNqUMoJ2gX2yCbBcqV6stixF3uKzQfWq2A96dB) | 2 van 6 coins | wallet |
-| [DtTw6J…Gzyo](https://solscan.io/account/DtTw6JLVUbbHzygHkF9niPgE5t5HvyxLw8sMdRPPGzyo) | 2 van 6 coins | wallet |
-| [7peuDy…EcCb](https://solscan.io/account/7peuDyvzF8p3drnYFWUiWvfvjRL998NPn7AiCn61EcCb) | 2 van 6 coins | wallet |
+| [J1dEoC…K7vP](https://solscan.io/account/J1dEoCFzyDxbAGG76g4BHgnUi92VBW4qBNYrtbbHK7vP) | 2 van 6 coins | wallet |
+| [D15Zwf…1Spc](https://solscan.io/account/D15ZwfDXoy3KJCSWFUqKUT6NrcsohFFbYcmFDAfE1Spc) | 2 van 6 coins | wallet |
+| [zAnr3G…qmbb](https://solscan.io/account/zAnr3GphY5t6xPahAaCQKPNBSxhYEtvV41JTqPFqmbb) | 2 van 6 coins | wallet |
 | [4xa2ZU…ff4d](https://solscan.io/account/4xa2ZU2k6mpxxRdTK39oRayJEiDwpQiXJfcqiotQff4d) | 2 van 6 coins | wallet |
-| [BZHAti…otLT](https://solscan.io/account/BZHAtima8LKQbjK2irNz8hJiQkU7AgeD43V2M6pBotLT) | 2 van 6 coins | wallet |
-| [8UJkJG…dveN](https://solscan.io/account/8UJkJGdCnsx7gZKnVmr49vxt6hJyK8Z7xTpgRUBUdveN) | 2 van 6 coins | wallet |
-| [B7Zqwy…WQeY](https://solscan.io/account/B7ZqwyxJxH8MuMZzo6nEXgZskZQZv7T6NeXF1adGWQeY) | 2 van 6 coins | wallet |
-| [CSJFaT…juRM](https://solscan.io/account/CSJFaTNEYK41Q9eUeNjPpLwNtjmhwb7u2tQ99o6ZjuRM) | 2 van 6 coins | wallet |
+| [3s3aqJ…B7XN](https://solscan.io/account/3s3aqJR7iKmreEXE3VPXBSXygcPw9auKFGwmHmeYB7XN) | 2 van 6 coins | wallet |
+| [5gF7pm…9JUo](https://solscan.io/account/5gF7pmiHGgxuQmxXFdy8RsN5K2YWvV2cArXCW9WS9JUo) | 2 van 6 coins | wallet |
+| [2LVBye…VE3v](https://solscan.io/account/2LVByeL4CrCRiUNAierYxcBDVRdhmJ957D5hxQWoVE3v) | 2 van 6 coins | wallet |
+| [C7kmGc…AMtF](https://solscan.io/account/C7kmGcmpdzsgixcFHvj3e8jNN4riBdXeFnnYa7jsAMtF) | 2 van 6 coins | wallet |
+| [2GbYrr…dDUp](https://solscan.io/account/2GbYrrVoNk9mG8rh7jxfvWr1nDJGoWCjneZPx3g7dDUp) | 2 van 6 coins | wallet |
 | [GpJLsQ…4efJ](https://solscan.io/account/GpJLsQARZTKnnyApgFhm2WhJhEHf9otv9VqJV3Kj4efJ) | 2 van 6 coins | wallet |
-| [6SzY3j…AJPB](https://solscan.io/account/6SzY3jgXxtY3oRvY29umUtNKYJ2S8VBsxFe2ZjRZAJPB) | 2 van 6 coins | wallet |
+| [3xsV9H…en3X](https://solscan.io/account/3xsV9HF59p6xc2wSun6JkVhMqD7AdsSJfrcgEDdien3X) | 2 van 6 coins | wallet |
 
 ## Wallets die hij SOL stuurde (mogelijk zelf gefinancierd)
 
