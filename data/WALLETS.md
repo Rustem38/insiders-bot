@@ -1,14 +1,43 @@
 # Gevonden insider wallets
 
-Bijgewerkt: 2026-12-18 07:02 UTC · 5 winnaars bekeken
+Bijgewerkt: 2026-12-18 07:03 UTC · 5 winnaars bekeken
 
 Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.
-Vroeg = ingestapt onder $10.000 marktwaarde (anders: eerste 50 kopers / 30 min).
+Vroeg = ingestapt onder $30.000 marktwaarde; onder $10.000 geeft extra punten (anders: eerste 50 kopers / 30 min).
 
 | Wallet | Goedgekeurd | Bundel | Vroeg bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [5ZtzVY…jowV](https://solscan.io/account/5ZtzVYRuF7sEhot31S68xHRCKDMkDdFtTp1iujTRjowV) | nee | 0 | 2 | 12,451 | 0 | 22 | 1 | 0.0x |
 
 ## Trades per gecontroleerde wallet
 
 SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.
+
+### 5ZtzVY…jowV (afgewezen)
+
+| Token | SOL in | SOL uit | x | Verkocht |
+| --- | --- | --- | --- | --- |
+| [HW3RNX…](https://dexscreener.com/solana/HW3RNXXDxyW6o2CGaPBiEuyxYPtRD6c9Cotu6cxvpump) | 2.012 | 2.448 | 1.22x | ja |
+| [2tcPS2…](https://dexscreener.com/solana/2tcPS2G4zzFqDWDYJAoaAavv1awUZwXj1qCt6KQepump) | 0.956 | 1.128 | 1.18x | ja |
+| [8a9Uc9…](https://dexscreener.com/solana/8a9Uc9QbpeBGjLmaSz6nFtwXLVk9HDruSYyvnrhppump) | 1.463 | 1.704 | 1.16x | ja |
+| [PbTYjo…](https://dexscreener.com/solana/PbTYjoK4jfqEvFGNQAARqRT758gyP4xDJ1FZZvkpump) | 0.501 | 0.523 | 1.05x | ja |
+| [GcbsQC…](https://dexscreener.com/solana/GcbsQCY5yFZ8mzbnU4m2N6qZjxpSqJyPxjdEDZtzpump) | 2.475 | 2.531 | 1.02x | ja |
+| [CQohsq…](https://dexscreener.com/solana/CQohsqZSZRDfp6zq5g3b3PkT6tQBufFC5WnrDJDFpump) | 0.464 | 0.461 | 0.99x | ja |
+| [6TX9qC…](https://dexscreener.com/solana/6TX9qC4rrmzeGNM6e2iTFYToJw8L8ME4Ffp16nkNKUwU) | 0.471 | 0.463 | 0.98x | ja |
+| [8tCP1M…](https://dexscreener.com/solana/8tCP1M8qscEQsbcmJ1hQ1KjDRU9Hy6UtUkz9EMT5pump) | 0.495 | 0.484 | 0.98x | ja |
+| [AcBnmX…](https://dexscreener.com/solana/AcBnmXT6xLs44JVwzYP7JzRGPGFV2WSKkyY4Q5fTpump) | 1.507 | 1.477 | 0.98x | ja |
+| [DcuqUG…](https://dexscreener.com/solana/DcuqUGmSeoaisUxH5Z4U6rnYxbhyyBPYMbr97hoypump) | 1.004 | 0.985 | 0.98x | ja |
+| [6b6cPf…](https://dexscreener.com/solana/6b6cPfACTBi4vdsEJiQnyHMomvk38swPfRmNW8KXpump) | 0.491 | 0.477 | 0.97x | ja |
+| [7wGzo6…](https://dexscreener.com/solana/7wGzo6N5ehvkYiy3naqY19APU9nUCLAiGeNBgvo4pump) | 2.014 | 1.958 | 0.97x | ja |
+| [6bSKwD…](https://dexscreener.com/solana/6bSKwDkAiYuV6MyAxiBU619fR1ZnDBbbb2ykicr2pump) | 1.928 | 1.853 | 0.96x | ja |
+| [FVgYoH…](https://dexscreener.com/solana/FVgYoHUP2sCxFqggY6JMADQ3d8VDT1W2GbpL5hGepump) | 0.501 | 0.472 | 0.94x | ja |
+| [DD2nFi…](https://dexscreener.com/solana/DD2nFiN5wtBtE1hpHqvv3s5GPt5fga5HL1TcaP9Rpump) | 0.501 | 0.464 | 0.93x | ja |
+| [EcV2rW…](https://dexscreener.com/solana/EcV2rWhwimksW6bysJ2f6HQGM8VYP5A6PisjY6TDpump) | 0.542 | 0.478 | 0.88x | ja |
+| [FtREHj…](https://dexscreener.com/solana/FtREHjuMjNZCjThTNsAg7t9VYTVzoX3wZzMrrsXkpump) | 1.501 | 1.239 | 0.83x | ja |
+| [2VAL63…](https://dexscreener.com/solana/2VAL63wTHiXnZt5Neky8uz8aU5r6uyzpvpxsBQajpump) | 1.502 | 1.189 | 0.79x | ja |
+| [7ytTTt…](https://dexscreener.com/solana/7ytTTttP1iuLeyvTdvrGdg4f8JiQWyFVUMZyufz2pump) | 1.411 | 1.02 | 0.72x | nee |
+| [59we9V…](https://dexscreener.com/solana/59we9VvF1WDVWfzNAwzU4iGvEh1yduC5ud93vs4tpump) | 0.493 | 0.347 | 0.7x | ja |
+| [5UPnay…](https://dexscreener.com/solana/5UPnayu3anLJHmiDTFW3Ass5uWfeTA7xHumyUXBQpump) | 0.99 | 0.647 | 0.65x | ja |
+| [7SsHyJ…](https://dexscreener.com/solana/7SsHyJSZESeTeZ9f3Ud782KxxS4JvKSEgxY1TESXpump) | 0.472 | 0.305 | 0.65x | ja |
+| [8q4rGM…](https://dexscreener.com/solana/8q4rGM8njQHQ2EJeV4Xo5qPSQnKwgm7stLt7z9VPpump) | 0.486 | 0.268 | 0.55x | ja |
 
