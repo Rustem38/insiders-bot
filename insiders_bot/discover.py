@@ -1,14 +1,14 @@
 """Automatisch winnaars zoeken: memecoins die sinds hun launch enorm gestegen zijn.
 
 AANNAME: pump.fun-tokens (mint eindigt op 'pump') starten rond $5.000 marktwaarde.
-Een token met nu >= $100.000 FDV is dan ~20x of meer gestegen. We kijken naar tokens
+Een token met nu >= $50.000 FDV is dan ~10x of meer gestegen. We kijken naar tokens
 van maximaal 30 dagen oud met voldoende liquiditeit. Winnaars worden bewaard in
 winners_auto.txt, zodat de lijst elke dag groeit.
 """
 import os
 import time
 
-MIN_FDV = 100_000           # pump.fun-tokens (start ~$5k)
+MIN_FDV = 50_000            # pump.fun-tokens (start ~$5k), dus ~10x
 # Andere Solana-tokens (Raydium, Meteora, Orca, ...): we kennen de startprijs niet, dus
 # AANNAME: winnaar als hij +300% in 24 uur of +200% in 6 uur deed, of binnen 7 dagen $1M FDV haalde.
 MIN_RISE_24H = 300
