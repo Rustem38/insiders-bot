@@ -22,7 +22,10 @@ from dataclasses import dataclass, field
 EARLY_WINDOW = 30 * 60   # 30 minuten
 EARLY_RANK = 50          # of: bij de eerste 50 kopers
 MIN_HITS = 2             # minimaal 2 winnaars vroeg gekocht
-MAX_ENTRY_MCAP = 10_000  # Rus: insiders kopen meestal in onder $10k marktwaarde
+# Rus: insiders kopen meestal in onder $10k marktwaarde. Onder $10k = sterkste signaal (extra punten),
+# $10k-$30k telt nog mee, boven $30k telt niet als insider-instap.
+STRONG_ENTRY_MCAP = 10_000
+MAX_ENTRY_MCAP = 30_000
 MIN_BUY_SOL = 0.05       # kleinere kopen (stof, volume-bots) tellen niet als vroege koper
 BOT_TRADES = 300         # meer swaps dan dit in de dataset = waarschijnlijk bot
 
@@ -110,7 +113,11 @@ def rank_wallets(swaps_by_token, min_hits=MIN_HITS, mcap_factors=None):
         coverage = st.hits / n_tokens                       # hoe vaak er vroeg bij
         earliness = 1 / (1 + avg_rank / 10)                 # vroeger = hoger
         profit_factor = min(max(st.roi - 1, 0), 20) / 20    # 0..1, ROI begrensd op 21x
-        st.score = round(100 * (0.45 * coverage + 0.30 * earliness + 0.25 * profit_factor), 1)
+        strong = sum(1 for m in st.entry_mcaps if m < STRONG_ENTRY_MCAP)
+        bonus = 15 * strong / len(st.entry_mcaps) if st.entry_mcaps else 0   # tot 15 extra punten
+        st.score = round(100 * (0.45 * coverage + 0.30 * earliness + 0.25 * profit_factor) + bonus, 1)
+        if strong:
+            st.flags.append(f"{strong}x instap onder $10k")
         if st.trades > BOT_TRADES:
             st.flags.append("waarschijnlijk bot")
             st.score *= 0.3

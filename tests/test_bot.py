@@ -51,10 +51,11 @@ class StrictRule(unittest.TestCase):
 
     def test_entry_under_10k_mcap(self):
         # tok=1000; prijs = sol/1000; factor 1e7 -> mcap = sol*1e4
-        data = [sw("Cheap", "A", "buy", 0.5, 1), sw("Pricey", "A", "buy", 2, 2)]
+        data = [sw("Cheap", "A", "buy", 0.5, 1), sw("Mid", "A", "buy", 2, 2), sw("Pricey", "A", "buy", 4, 3)]
         early = scoring.analyse_token(data, mcap_factor=1e7)
         self.assertIn("Cheap", early)        # $5.000
-        self.assertNotIn("Pricey", early)    # $20.000
+        self.assertIn("Mid", early)          # $20.000 telt nog mee
+        self.assertNotIn("Pricey", early)    # $40.000 niet
         self.assertEqual(early["Cheap"]["entry_mcap"], 5000)
 
     def test_bundle_detection(self):

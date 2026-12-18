@@ -86,7 +86,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15):
     lines = ["# Gevonden insider wallets", "",
              f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · {len(winners)} winnaars bekeken", "",
              "Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.",
-             "Vroeg = ingestapt onder $10.000 marktwaarde (anders: eerste 50 kopers / 30 min).", "",
+             "Vroeg = ingestapt onder $30.000 marktwaarde; onder $10.000 geeft extra punten (anders: eerste 50 kopers / 30 min).", "",
              "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     rows.sort(key=lambda r: (r[1], r[3], r[2]["winst"]), reverse=True)
