@@ -37,6 +37,11 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
         except Exception as e:
             print(f"[fout bij {m[:8]}: {e}]")
     print(f"{len(early)} winnaars met vroege swaps")
+    try:   # devs die hun eigen bundel financieren -> volglijst makers (nieuwste coins eerst)
+        from . import devfinder
+        devfinder.run(helius, dict(reversed(list(early.items()))), data_dir, budget=25)
+    except Exception as e:
+        print(f"[devfinder: {e}]")
     # Marktwaarde bij instap: supply (cache) x SOL-prijs in USD.
     supply_path = f"{data_dir}/supply.json"
     supply = json.load(open(supply_path)) if os.path.exists(supply_path) else {}

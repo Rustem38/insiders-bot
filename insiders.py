@@ -71,6 +71,7 @@ def main():
     sub.add_parser("paper-report")
     sub.add_parser("auto-scan", help="zoek zelf winnaars + insiders (voor GitHub Actions)")
     sub.add_parser("financiers", help="kijk wat de financiers in data/financiers.txt nu doen")
+    sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
     gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
     gr.add_argument("mint", nargs="?", default="")
@@ -103,6 +104,16 @@ def main():
         notes = dict(_read("data/financiers.txt"))
         for addr in addrs:
             groupcheck.check_group(h, addr, "data", note=notes.get(addr, ""))
+        return
+
+    if a.cmd == "devs":
+        import glob
+        import json
+        from insiders_bot import devfinder
+        from insiders_bot.models import Swap
+        files = sorted(glob.glob("data/early/*.json"), key=os.path.getmtime, reverse=True)
+        early = {os.path.basename(f)[:-5]: [Swap(**d) for d in json.load(open(f))] for f in files}
+        devfinder.run(helius(), early, "data", budget=60)
         return
 
     if a.cmd == "makers":

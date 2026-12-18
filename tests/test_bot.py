@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 import tempfile
@@ -243,6 +244,25 @@ class Makers(unittest.TestCase):
             self.assertEqual(st["trades"][0]["reason"], "2x gehaald")
         finally:
             makers._get, makers.price_now = orig_get, orig_price
+
+
+class DevFinder(unittest.TestCase):
+    def test_dev_with_own_bundle_goes_on_watchlist(self):
+        from insiders_bot import devfinder
+        from insiders_bot.models import Swap
+        d = tempfile.mkdtemp()
+        sw = [Swap("s%d" % i, f"W{i}", "COIN", "buy", 1e6, 1.0, 1000 + i) for i in range(5)]
+        sw.append(Swap("late", "LATE", "COIN", "buy", 1e6, 1.0, 1100))
+        o1, o2 = devfinder.creator_of, devfinder.funded_by
+        devfinder.creator_of = lambda h, m: "DEV"
+        devfinder.funded_by = lambda h, a, pages=2: {"W0": 8.0, "W1": 8.0, "W2": 8.0, "LATE": 8.0, "X": 1.0}
+        try:
+            found = devfinder.run(object(), {"COIN": sw}, d)
+        finally:
+            devfinder.creator_of, devfinder.funded_by = o1, o2
+        self.assertEqual(list(found), ["DEV"])
+        self.assertIn("DEV", open(f"{d}/financiers.txt").read())
+        self.assertEqual(json.load(open(f"{d}/devs.json"))["COIN"]["own"], ["W0", "W1", "W2"])
 
 
 class Pipeline(unittest.TestCase):
