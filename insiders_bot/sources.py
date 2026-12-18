@@ -42,9 +42,14 @@ def _get(url, retries=3, body=None):
             time.sleep(1.5 * (i + 1))
 
 
-def parse_helius_swap(tx):
-    """Zet één Helius enhanced transaction om naar een Swap (of None)."""
-    wallet = tx.get("feePayer")
+def parse_helius_swap(tx, wallet=None):
+    """Zet één Helius enhanced transaction om naar een Swap (of None).
+
+    wallet: bekijk de transactie vanuit deze wallet. Nodig voor wallets van de pump.fun-app en andere
+    apps waar iemand anders de fee betaalt: dan is de feePayer niet de koper.
+    """
+    sponsored = wallet is not None and wallet != tx.get("feePayer")
+    wallet = wallet or tx.get("feePayer")
     if not wallet or wallet in IGNORE:
         return None
     tokens_in, tokens_out = {}, {}
@@ -59,7 +64,7 @@ def parse_helius_swap(tx):
     # betalen SOL bij een verkoop vaak uit zonder 'nativeTransfer', die zouden we anders missen.
     acct = next((a for a in tx.get("accountData", []) if a.get("account") == wallet), None)
     if acct is not None and acct.get("nativeBalanceChange") is not None:
-        sol = (float(acct["nativeBalanceChange"]) + float(tx.get("fee") or 0)) / 1e9
+        sol = (float(acct["nativeBalanceChange"]) + (0 if sponsored else float(tx.get("fee") or 0))) / 1e9
     for n in ([] if acct is not None else tx.get("nativeTransfers", [])):
         lamports = float(n.get("amount") or 0) / 1e9
         if n.get("toUserAccount") == wallet:
@@ -99,6 +104,9 @@ class HeliusSource:
                 break
             for tx in txs:
                 s = parse_helius_swap(tx)
+                if (s is None or s.wallet != address) and tx.get("feePayer") != address:
+                    s2 = parse_helius_swap(tx, wallet=address)   # fee door een ander betaald (app-wallet)
+                    s = s2 or s
                 if s:
                     out.append(s)
             before = txs[-1].get("signature")

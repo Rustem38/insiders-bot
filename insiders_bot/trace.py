@@ -203,7 +203,7 @@ def trace_wallet(helius, wallet, data_dir="data", max_tokens=8):
     from .sources import parse_helius_swap
     buys = []
     for tx in txs:
-        s = parse_helius_swap(tx)
+        s = parse_helius_swap(tx, wallet=wallet)
         if s and s.wallet == wallet and s.side == "buy" and s.mint not in {b.mint for b in buys}:
             buys.append(s)
     co = Counter()

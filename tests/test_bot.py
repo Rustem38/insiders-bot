@@ -146,6 +146,16 @@ class Parse(unittest.TestCase):
         self.assertAlmostEqual(s.sol_amount, 3.0)
 
 
+    def test_sponsored_fee_app_wallet(self):
+        from insiders_bot.sources import parse_helius_swap
+        tx = {"signature": "a", "feePayer": "Relayer", "timestamp": 5, "fee": 5000,
+              "tokenTransfers": [{"mint": "M", "tokenAmount": 100, "fromUserAccount": "Curve", "toUserAccount": "App"}],
+              "nativeTransfers": [], "accountData": [{"account": "App", "nativeBalanceChange": -1_000_000_000}]}
+        self.assertIsNone(parse_helius_swap(tx))           # vanuit de feePayer gezien: niets
+        s = parse_helius_swap(tx, wallet="App")
+        self.assertEqual((s.wallet, s.side), ("App", "buy"))
+        self.assertAlmostEqual(s.sol_amount, 1.0)
+
     def test_usdc_buy(self):
         from insiders_bot import sources
         sources.SOL_USD["price"] = 100.0
