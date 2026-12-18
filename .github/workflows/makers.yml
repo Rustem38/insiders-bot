@@ -4,7 +4,7 @@ name: makers
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # elke 5 minuten (GitHub kan wat later starten)
+    - cron: "*/10 * * * *"   # elke 10 minuten (GitHub kan wat later starten)
   workflow_dispatch:
 
 permissions:

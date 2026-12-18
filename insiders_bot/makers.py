@@ -108,6 +108,8 @@ def run(helius, data_dir="data", now=None):
             continue
         if not new:
             continue
+        if len(new) > 30:   # druk handelende wallet: te duur om alles te lezen, alleen de nieuwste 30
+            new = new[:30]
         tr = st["transfers"].setdefault(maker, [])
         for tx in _txs(helius, new):
             ts = int(tx.get("timestamp") or 0)
