@@ -344,19 +344,29 @@ class PeakFinder:
         if self.budget <= 0:
             raise RuntimeError("budget op")
         self.budget -= 1
-        time.sleep(2.2)
-        return _get(self.BASE + path)
+        for attempt in range(3):
+            time.sleep(4)   # ruim onder ~30 per minuut blijven
+            try:
+                return _get(self.BASE + path, retries=1)
+            except Exception as e:
+                if "429" not in str(e) or attempt == 2:
+                    raise
+                print("[GeckoTerminal 429: 65 s wachten]")
+                time.sleep(65)   # limiet is per minuut: daarna weer vrij
 
     def __call__(self, mint, ts):
         key = f"{mint}:{ts // 300}"
         if key in self.cache:
             return self.cache[key]
         try:
-            pools = (self._call(f"/tokens/{mint}/pools?page=1") or {}).get("data", [])
-            if not pools:
-                self.cache[key] = None
-                return None
-            pool = pools[0]["attributes"]["address"]
+            pool = self.cache.get(f"pool:{mint}")
+            if not pool:
+                pools = (self._call(f"/tokens/{mint}/pools?page=1") or {}).get("data", [])
+                if not pools:
+                    self.cache[key] = None
+                    return None
+                pool = pools[0]["attributes"]["address"]
+                self.cache[f"pool:{mint}"] = pool   # pool-adres verandert niet: 1 verzoek minder per keer
             end = min(ts + self.window, int(time.time()))
             data = self._call(f"/pools/{pool}/ohlcv/minute?aggregate=5&limit=1000&currency=usd&token=base"
                               f"&before_timestamp={end}")

@@ -208,7 +208,7 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
     lines += ["", "## Trades per gecontroleerde wallet", "",
               "SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.", ""]
     for st, ok, res, b in rows[:30]:
-        lines += [f"### {st.wallet[:6]}…{st.wallet[-4:]} ({'goedgekeurd' if ok else 'afgewezen'})", "",
+        lines += [f"### {st.wallet[:6]}…{st.wallet[-4:]} ({'goedgekeurd' if ok else ('bezig' if res.get('onbekend') and not res['verlies'] else 'afgewezen')})", "",
                   "| Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |", "| --- | --- | --- | --- | --- | --- |"]
         for d in sorted(res.get("detail", []), key=lambda d: -max(d[3], d[5] if len(d) > 5 and d[5] else 0))[:25]:
             m, si, so, x, sold = d[:5]
