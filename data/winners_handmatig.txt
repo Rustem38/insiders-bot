@@ -1,2 +1,3 @@
 # Plak hier het contractadres (mint) van coins die jij hard ziet stijgen, één per regel.
 # De bot neemt ze bij de volgende run (elke 3 uur) mee als stijger.
+7yV9JzdVQoE5NA6A9fpU82kHoZhYJ5YV7ejuND6Kpump  # pixel, tip van Rus
