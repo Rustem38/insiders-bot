@@ -1,14 +1,14 @@
 """Automatisch winnaars zoeken: memecoins die sinds hun launch enorm gestegen zijn.
 
 AANNAME: pump.fun-tokens (mint eindigt op 'pump') starten rond $5.000 marktwaarde.
-Een token met nu >= $300.000 FDV is dan ~60x of meer gestegen. We kijken naar tokens
+Een token met nu >= $100.000 FDV is dan ~20x of meer gestegen. We kijken naar tokens
 van maximaal 30 dagen oud met voldoende liquiditeit. Winnaars worden bewaard in
 winners_auto.txt, zodat de lijst elke dag groeit.
 """
 import os
 import time
 
-MIN_FDV = 300_000
+MIN_FDV = 100_000
 MIN_LIQ = 20_000
 MAX_AGE_DAYS = 30
 
