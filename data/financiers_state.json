@@ -1,0 +1,26 @@
+{
+ "last": {
+  "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9": "aqE7ZTzsVRMQ4tBrrFuXoVXVUs49z7NXyUHbWu9Quqj4dyoe6wUQMY3iNvmZSc4NXTQuSJDZjvLmKQTjKJZTcDt",
+  "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w": "43LULRobqBzxSLDV3LXSgPguUK5eQzv9oHE8Cmaq2dsopq7R54r5EfbVRSkZY5wfnyWc8YGw6o4Jy3kLD5bqKJMK",
+  "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": "3bh3ZhZGk973218to29U2fYU6WFrs1eNDKoAjgiG4cSEpWATpbB5WXd7etW4YULiwH8erLtNbNxt8DhDYbYRV4dy",
+  "2UADLZxxVz8Efte2dR4zWkR4v2dDBwPUrwxEX8ddKiHb": "3P8CCdmxMc4VgfzqDEoMn9zCPSQv8vzrqVB4kXJBbAi1KXPxuHeYaY11xoW16SWZZaJvqt9c8w45eJDQMGKx1fdV"
+ },
+ "events": [
+  {
+   "t": 1797623632,
+   "van": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+   "note": "maker van WALTER, ontving 162 SOL van bundel",
+   "naar": "8XFLhxCwDRBu45u6SAaUtC44UFMupyFF6ytfFZs3LsLZ",
+   "sol": 431.953,
+   "sig": "5fJ2hyu8rYRtY9pw6p8fiwVbHMv68H4JeXJA8gKyr79dE5rUh7JirBeEaxwej8g7FpYQNP2pZuL7p7qEPUEkUaf2"
+  },
+  {
+   "t": 1797011507,
+   "van": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+   "note": "financierde bundel van WALTER (3) en H3GCCB (1)",
+   "naar": "23oC9UWx5wNsdthuNJK3TsKydJe6nLPVpC3fJWqbSduL",
+   "sol": 0.083,
+   "sig": "4SSwjk7szWDTmMfxECNzKitpPixF92Scj21x88AXy3g6y26RfWVsVXv8h2cqUnkRNi7PbaunTytbuCe5tCFcWoyn"
+  }
+ ]
+}
