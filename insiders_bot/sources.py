@@ -228,6 +228,19 @@ class HeliusSource:
                 self._gtfa_warned = True
             return None
 
+    def debug_oldest(self, mint, n=20):
+        """Laat zien wat voor transacties de eerste zijn (als er geen swaps uit komen)."""
+        try:
+            sigs = self.oldest_signatures(mint, n) or []
+            print(f"  {len(sigs)} oudste handtekeningen")
+            txs = _get(f"{self.BASE}/transactions?api-key={self.key}", body={"transactions": sigs[:n]}) or []
+            for tx in txs[:n]:
+                tt = tx.get("tokenTransfers") or []
+                print(f"  {tx.get('timestamp')} {tx.get('type')} {tx.get('source')} fee={tx.get('feePayer','')[:6]}"
+                      f" mints={sorted({t.get('mint','')[:6] for t in tt})}")
+        except Exception as e:
+            print(f"  debug fout: {e}")
+
     def earliest_swaps(self, mint, n=300, max_pages=30):
         oldest = self.oldest_signatures(mint, n)
         if oldest:

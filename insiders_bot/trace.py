@@ -64,6 +64,13 @@ def trace(helius, mint, data_dir="data", max_wallets=25, top_n=3, deep_pages=200
         json.dump([x.__dict__ for x in swaps], open(early_path, "w"))
         open(deep_mark, "w").write("1")
     swaps.sort(key=lambda s: s.timestamp)
+    if not swaps:
+        print(f"[{mint[:8]}: geen swaps gevonden in de eerste transacties]")
+        helius.debug_oldest(mint)
+        for f in (early_path, deep_mark):
+            if os.path.exists(f):
+                os.remove(f)   # niet bewaren: volgende keer opnieuw proberen
+        return None
     t0 = swaps[0].timestamp
     bundle = []
     for s in swaps:
