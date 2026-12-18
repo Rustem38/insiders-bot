@@ -70,6 +70,7 @@ def main():
         pa.add_argument("--" + name.replace("_", "-"), type=type(d) if not isinstance(d, bool) else lambda v: v.lower() in ("1", "true", "ja"), default=d)
     sub.add_parser("paper-report")
     sub.add_parser("auto-scan", help="zoek zelf winnaars + insiders (voor GitHub Actions)")
+    sub.add_parser("financiers", help="kijk wat de financiers in data/financiers.txt nu doen")
     tr = sub.add_parser("trace", help="spoorzoeker: wie zit achter de bundel van een coin")
     tr.add_argument("mint")
     sub.add_parser("replay", help="testronde: insidertrades naspelen met echte prijzen (voor GitHub Actions)")
@@ -88,6 +89,11 @@ def main():
             val = hit[1] if hit else None
         cache[mint] = (time.time(), val)
         return val
+
+    if a.cmd == "financiers":
+        from insiders_bot import financiers
+        financiers.watch(helius(), "data")
+        return
 
     if a.cmd == "trace":
         from insiders_bot.trace import trace, trace_wallet
@@ -120,6 +126,8 @@ def main():
             from insiders_bot.sources import GeckoTerminalSource, PeakFinder, PumpFunSource
             auto_scan(helius(), dex, "data", extra_sources=(GeckoTerminalSource(), PumpFunSource()),
                       peak_finder=lambda cache: PeakFinder(cache, budget=80))
+            from insiders_bot import financiers
+            financiers.watch(helius(), "data")
         else:
             from insiders_bot import replay
             from insiders_bot.sources import SOL_USD
