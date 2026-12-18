@@ -1,12 +1,12 @@
 # Groep van financier [AV7PjX…8gUz](https://solscan.io/account/AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz)
 
-maker van WALTER, ontving 162 SOL van bundel
+maker van WALTER, ontving 162 SOL van bundel, financierde 38 wallets
 
-Bijgewerkt: 2026-12-18 20:33 UTC
+Bijgewerkt: 2026-12-18 20:35 UTC
 
 **38 wallets** kregen SOL van hem; 38 bekeken.
 
-**Groep samen:** 62.6 SOL ingelegd, 38.1 SOL terug = **-24.5 SOL**. Trades: 3 winst, 0 verlies, 17 nog open.
+**Groep samen:** 63.0 SOL ingelegd, 38.1 SOL terug = **-24.9 SOL**. Trades: 3 winst, 0 verlies, 17 nog open.
 
 Let op: tokens die een wallet doorstuurde in plaats van verkocht, tellen hier als niet verkocht.
 
@@ -51,7 +51,7 @@ Let op: tokens die een wallet doorstuurde in plaats van verkocht, tellen hier al
 | [GdMeRA…Wo9C](https://solscan.io/account/GdMeRAobpah3fs9bMjeaMyR2vbHrFHqpWWxw6gdMWo9C) | 8.00 | 1 | 0 | 0 | 1 | 2.53 | 0.00 | open |
 | [9aaqWd…XwNN](https://solscan.io/account/9aaqWdK8z5LAegjrF8Qw38mrwCH6tuveAYxyRd94XwNN) | 8.00 | 1 | 0 | 0 | 1 | 5.99 | 3.43 | open |
 | [24bCnG…m1H9](https://solscan.io/account/24bCnGswdEwYXZbiYAzZRrUy2x72AR7N1FEDrnqqm1H9) | 8.00 | 1 | 0 | 0 | 1 | 2.89 | 0.00 | open |
-| [DkoDap…ZRrT](https://solscan.io/account/DkoDapKabCcxwnAfWtgtuLxD8WK7wRhYyZuZ7puWZRrT) | 8.00 | 1 | 0 | 0 | 1 | 7.22 | 0.91 | open |
+| [DkoDap…ZRrT](https://solscan.io/account/DkoDapKabCcxwnAfWtgtuLxD8WK7wRhYyZuZ7puWZRrT) | 8.00 | 1 | 0 | 0 | 1 | 7.62 | 0.91 | open |
 
 ## Per coin (hele groep)
 
@@ -59,7 +59,7 @@ Let op: tokens die een wallet doorstuurde in plaats van verkocht, tellen hier al
 | --- | --- | --- | --- | --- |
 | [DLt3vg…W4sS](https://solscan.io/account/DLt3vgKss5NkUSEp5zohiixSKbWkAqS34RrPHV3CW4sS) | 1 | 8.82 | 8.95 | 1.02x |
 | [2oc8ey…McyU](https://solscan.io/account/2oc8eyb53j6rffoWHmfRp6zQwbTjM87kancg39ZdMcyU) | 1 | 8.40 | 9.08 | 1.08x |
-| [6Hnknp…vw31](https://solscan.io/account/6HnknpxR5g1ecisjyLz3rdW1Y46QYVzaGskhd4fbvw31) | 1 | 7.22 | 0.91 | 0.13x |
+| [6Hnknp…vw31](https://solscan.io/account/6HnknpxR5g1ecisjyLz3rdW1Y46QYVzaGskhd4fbvw31) | 1 | 7.62 | 0.91 | 0.12x |
 | [36hYEz…qNob](https://solscan.io/account/36hYEzWezeEPgeAszBL1NGkJnhERUSdCUzLAL35KqNob) | 1 | 5.99 | 3.43 | 0.57x |
 | [6aQJCs…B411](https://solscan.io/account/6aQJCspVYivspj9p2tXpMbfwFeLRhfxkSFQ1wAYUB411) | 1 | 4.70 | 4.13 | 0.88x |
 | [HDkioq…GQxe](https://solscan.io/account/HDkioqctEd2buTqeBX3GnX4GjbTmpwESafBEHDaTGQxe) | 1 | 4.17 | 3.75 | 0.90x |
