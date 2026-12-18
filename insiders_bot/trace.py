@@ -95,14 +95,25 @@ def trace(helius, mint, data_dir="data", max_wallets=25):
              [(a, n, "ontving SOL") for a, n in sol_c.items() if n >= 2] + \
              [(a, n, "ontving tokens") for a, n in tok_c.items() if n >= 2]
     shared.sort(key=lambda x: -x[1])
+    # Is het adres een gewone wallet, of een pool/programma (dan is het geen eigenaar)?
+    kinds = {}
+    addrs = list({a for a, _, _ in shared} | {a for r in rows for a, _ in r[3]})[:100]
+    if addrs:
+        try:
+            info = helius._rpc("getMultipleAccounts", [addrs, {"encoding": "base64"}])["value"]
+            for a, i in zip(addrs, info):
+                own = (i or {}).get("owner")
+                kinds[a] = "wallet" if own in (None, "11111111111111111111111111111111") else "pool/programma"
+        except Exception as e:
+            print(f"[soort adres: {e}]")
     L = [f"# Spoor: bundel van [{mint[:6]}…{mint[-4:]}](https://dexscreener.com/solana/{mint})", "",
          f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · {len(bundle)} wallets kochten in de eerste "
          f"{BUNDLE_SECONDS} seconden.", "",
          "## Gedeelde adressen (waarschijnlijke eigenaar)", "",
          "Een adres dat meerdere bundel-wallets financierde, of waar meerdere bundel-wallets hun SOL/tokens heen stuurden.", ""]
     if shared:
-        L += ["| Adres | Rol | Aantal bundel-wallets |", "| --- | --- | --- |"]
-        L += [f"| {link(a)} | {r} | {n} |" for a, n, r in shared[:20]]
+        L += ["| Adres | Rol | Aantal bundel-wallets | Soort |", "| --- | --- | --- | --- |"]
+        L += [f"| {link(a)} | {r} | {n} | {kinds.get(a, '?')} |" for a, n, r in shared[:20]]
     else:
         L.append("Geen gedeeld adres gevonden.")
     L += ["", "## Per bundel-wallet", "",
