@@ -76,6 +76,16 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15):
         avg = sum(res["multiples"]) / len(res["multiples"]) if res["multiples"] else 0
         lines.append(f"| [{st.wallet[:6]}…{st.wallet[-4:]}](https://solscan.io/account/{st.wallet}) | "
                      f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
+    lines += ["", "## Trades per gecontroleerde wallet", "",
+              "SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.", ""]
+    for st, ok, res, b in rows[:30]:
+        lines += [f"### {st.wallet[:6]}…{st.wallet[-4:]} ({'goedgekeurd' if ok else 'afgewezen'})", "",
+                  "| Token | SOL in | SOL uit | x | Verkocht |", "| --- | --- | --- | --- | --- |"]
+        for m, si, so, x, sold in sorted(res.get("detail", []), key=lambda d: -d[3])[:25]:
+            lines.append(f"| [{m[:6]}…](https://dexscreener.com/solana/{m}) | {si} | {so} | {x}x | {'ja' if sold else 'nee'} |")
+        if not res.get("detail"):
+            lines.append("| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |")
+        lines.append("")
     open(f"{data_dir}/WALLETS.md", "w").write("\n".join(lines) + "\n")
     print(f"{len(approved)} wallets goedgekeurd van {len(rows)} gecontroleerd")
     return approved

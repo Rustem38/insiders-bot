@@ -141,13 +141,14 @@ def strict_check(wallet_swaps, now, min_mult=MIN_MULT, hold_days=HOLD_DAYS):
       - jonger dan 7 dagen en nog geen 3x        -> 'open'     (telt nog niet)
     Tokens die de wallet kreeg zonder te kopen (airdrop, transfer) worden overgeslagen.
     """
-    res = {"winst": 0, "verlies": 0, "open": 0, "multiples": [], "fout_token": None}
+    res = {"winst": 0, "verlies": 0, "open": 0, "multiples": [], "fout_token": None, "detail": []}
     for mint, t in trades_per_token(wallet_swaps).items():
         if t["sol_in"] <= 0:
             continue
         mult = t["sol_out"] / t["sol_in"]
         fully_sold = t["tok_in"] > 0 and t["tok_out"] >= 0.95 * t["tok_in"]
         old = now - t["first"] > hold_days * 86400
+        res["detail"].append([mint, round(t["sol_in"], 3), round(t["sol_out"], 3), round(mult, 2), fully_sold])
         if mult >= min_mult:
             res["winst"] += 1
             res["multiples"].append(mult)
