@@ -28,7 +28,24 @@ IGNORE = {
 }
 
 
+# Teller voor Helius-credits (gratis plan: 1M per maand). Enhanced API = 100, getTransactionsForAddress = 10,
+# overige standaard RPC = 1 credit per verzoek.
+CREDITS = {"enhanced": 0, "rpc": 0, "gtfa": 0}
+
+
+def credits_used():
+    return CREDITS["enhanced"] * 100 + CREDITS["gtfa"] * 10 + CREDITS["rpc"]
+
+
+def _count(url, body):
+    if "api.helius.xyz" in url:
+        CREDITS["enhanced"] += 1
+    elif "helius-rpc.com" in url:
+        CREDITS["gtfa" if (body or {}).get("method") == "getTransactionsForAddress" else "rpc"] += 1
+
+
 def _get(url, retries=3, body=None):
+    _count(url, body)
     for i in range(retries):
         try:
             data = json.dumps(body).encode() if body is not None else None

@@ -169,5 +169,24 @@ def main():
         watcher.watch(helius(), read_list(a.watchlist), a.interval, info)
 
 
+def _log_credits():
+    from insiders_bot import sources
+    c = sources.credits_used()
+    if not c:
+        return
+    print(f"Helius-credits deze run: {c:,} (enhanced {sources.CREDITS['enhanced']}, "
+          f"oudste-tx {sources.CREDITS['gtfa']}, rpc {sources.CREDITS['rpc']})")
+    d = os.environ.get("DATA_DIR", "data")
+    if os.path.isdir(d):
+        new = not os.path.exists(f"{d}/credits.csv")
+        with open(f"{d}/credits.csv", "a") as f:
+            if new:
+                f.write("tijd_utc,commando,credits\n")
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M', time.gmtime())},{' '.join(sys.argv[1:2])},{c}\n")
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        _log_credits()
