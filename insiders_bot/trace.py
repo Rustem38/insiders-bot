@@ -51,7 +51,7 @@ def outflows(helius, wallet, mint):
     return sol, tok
 
 
-def trace(helius, mint, data_dir="data", max_wallets=25, top_n=5):
+def trace(helius, mint, data_dir="data", max_wallets=25, top_n=3):
     early_path = f"{data_dir}/early/{mint}.json"
     if os.path.exists(early_path):
         swaps = [Swap(**d) for d in json.load(open(early_path))]
@@ -152,7 +152,7 @@ def trace(helius, mint, data_dir="data", max_wallets=25, top_n=5):
               "Per top-houder: wie kocht steeds in dezelfde seconden mee (mogelijke verborgen wallets).", ""]
         for h in holders:
             try:
-                path = trace_wallet(helius, h, data_dir)
+                path = trace_wallet(helius, h, data_dir, max_tokens=6, pages=1, check=False)  # licht: scheelt tijd en credits
                 L.append(f"- {link(h)}: [spoor]({os.path.basename(path)})")
             except Exception as e:
                 L.append(f"- {link(h)}: mislukt ({e})")
