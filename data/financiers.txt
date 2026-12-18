@@ -9,3 +9,4 @@ AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz  # maker van WALTER, ontving 162 SO
 Srpay5MrKtvQwX2Eyuw7NrheSKEUe2WP1vGTRDPx3R3  # bundelkoper EuexfF, 34 -> 347 SOL (10x)
 BgV1sVWd1KKCFsozLX5pjEWRn7zmQwEPyMPqa9M1BSGg  # bundelkoper EuexfF, 41 -> 134 SOL
 FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr  # auto: verzamel-wallet na dump EuexfF (532 SOL)
+5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru  # auto: dev die eigen bundel financierde (1 coins)
