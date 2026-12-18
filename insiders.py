@@ -70,6 +70,8 @@ def main():
         pa.add_argument("--" + name.replace("_", "-"), type=type(d) if not isinstance(d, bool) else lambda v: v.lower() in ("1", "true", "ja"), default=d)
     sub.add_parser("paper-report")
     sub.add_parser("auto-scan", help="zoek zelf winnaars + insiders (voor GitHub Actions)")
+    tr = sub.add_parser("trace", help="spoorzoeker: wie zit achter de bundel van een coin")
+    tr.add_argument("mint")
     sub.add_parser("replay", help="testronde: insidertrades naspelen met echte prijzen (voor GitHub Actions)")
     sub.add_parser("demo-paper")
     a = p.parse_args()
@@ -86,6 +88,12 @@ def main():
             val = hit[1] if hit else None
         cache[mint] = (time.time(), val)
         return val
+
+    if a.cmd == "trace":
+        from insiders_bot.trace import trace
+        os.makedirs("data", exist_ok=True)
+        trace(helius(), a.mint, "data")
+        return
 
     if a.cmd in ("auto-scan", "replay"):
         import json

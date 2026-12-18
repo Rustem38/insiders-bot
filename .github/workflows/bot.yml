@@ -9,8 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       taak:
-        description: "scan, replay of beide"
+        description: "scan, replay, beide of trace"
         default: "beide"
+      mint:
+        description: "alleen bij trace: contractadres van de coin"
+        default: ""
 
 permissions:
   contents: write
@@ -35,11 +38,14 @@ jobs:
       - name: Controleer Helius key
         run: |
           if [ -z "$HELIUS_API_KEY" ]; then echo "::error::Zet HELIUS_API_KEY onder Settings > Secrets and variables > Actions"; exit 1; fi
+      - name: Spoorzoeker
+        if: inputs.taak == 'trace'
+        run: python insiders.py trace "${{ inputs.mint }}"
       - name: Insiders zoeken
-        if: github.event_name == 'schedule' || inputs.taak != 'replay'
+        if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace')
         run: python insiders.py auto-scan
       - name: Testronde
-        if: github.event_name == 'schedule' || inputs.taak != 'scan'
+        if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace')
         run: python insiders.py replay
       - name: Resultaten opslaan
         if: always()
