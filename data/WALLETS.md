@@ -1,13 +1,13 @@
 # Gevonden insider wallets
 
-Bijgewerkt: 2026-12-18 07:03 UTC · 5 winnaars bekeken
+Bijgewerkt: 2026-12-18 07:08 UTC · 5 winnaars bekeken
 
 Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.
 Vroeg = ingestapt onder $30.000 marktwaarde; onder $10.000 geeft extra punten (anders: eerste 50 kopers / 30 min).
 
 | Wallet | Goedgekeurd | Bundel | Vroeg bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [5ZtzVY…jowV](https://solscan.io/account/5ZtzVYRuF7sEhot31S68xHRCKDMkDdFtTp1iujTRjowV) | nee | 0 | 2 | 12,451 | 0 | 22 | 1 | 0.0x |
+| [5ZtzVY…jowV](https://solscan.io/account/5ZtzVYRuF7sEhot31S68xHRCKDMkDdFtTp1iujTRjowV) | nee | 0 | 2 | 12,434 | 0 | 22 | 1 | 0.0x |
 
 ## Trades per gecontroleerde wallet
 
