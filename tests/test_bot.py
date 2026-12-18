@@ -167,6 +167,21 @@ class Parse(unittest.TestCase):
         self.assertAlmostEqual(s.sol_amount, 2.5)
 
 
+class FocusParse(unittest.TestCase):
+    def test_extra_token_and_relayer(self):
+        from insiders_bot.sources import parse_batch
+        M, X = "COINmint", "pumpCmHelper"
+        def buy(i, w):
+            return {"signature": f"s{i}", "timestamp": 100 + i, "feePayer": "RELAYER", "fee": 5000,
+                    "tokenTransfers": [{"mint": M, "fromUserAccount": "CURVE", "toUserAccount": w, "tokenAmount": 1000},
+                                       {"mint": X, "fromUserAccount": w, "toUserAccount": "CURVE", "tokenAmount": 1}],
+                    "accountData": [{"account": w, "nativeBalanceChange": -1_000_000_000}]}
+        txs = [buy(i, f"W{i}") for i in range(5)]
+        out = parse_batch(txs, focus=M)
+        self.assertEqual(sorted(s.wallet for s in out), [f"W{i}" for i in range(5)])
+        self.assertTrue(all(s.side == "buy" and s.mint == M and abs(s.sol_amount - 1) < 1e-9 for s in out))
+
+
 class Pipeline(unittest.TestCase):
     def test_auto_scan(self):
         from insiders_bot import pipeline

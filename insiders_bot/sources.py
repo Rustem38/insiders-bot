@@ -59,7 +59,7 @@ def _get(url, retries=3, body=None):
             time.sleep(1.5 * (i + 1))
 
 
-def parse_helius_swap(tx, wallet=None):
+def parse_helius_swap(tx, wallet=None, focus=None):
     """Zet één Helius enhanced transaction om naar een Swap (of None).
 
     wallet: bekijk de transactie vanuit deze wallet. Nodig voor wallets van de pump.fun-app en andere
@@ -93,6 +93,14 @@ def parse_helius_swap(tx, wallet=None):
     if usd and SOL_USD["price"] > 0:
         sol += usd / SOL_USD["price"]
     base = dict(signature=tx.get("signature", ""), wallet=wallet, timestamp=int(tx.get("timestamp") or 0))
+    if focus:
+        # We kijken naar één coin: andere tokens in dezelfde transactie (bijv. pump.fun-hulptokens) negeren
+        fin, fout = tokens_in.get(focus, 0), tokens_out.get(focus, 0)
+        if fin > fout and sol < 0:
+            return Swap(mint=focus, side="buy", token_amount=fin - fout, sol_amount=-sol, **base)
+        if fout > fin and sol > 0:
+            return Swap(mint=focus, side="sell", token_amount=fout - fin, sol_amount=sol, **base)
+        return None
     if tokens_in and not tokens_out:
         mint, amt = max(tokens_in.items(), key=lambda kv: kv[1])
         return Swap(mint=mint, side="buy", token_amount=amt, sol_amount=abs(min(sol, 0)), **base)
@@ -100,6 +108,39 @@ def parse_helius_swap(tx, wallet=None):
         mint, amt = max(tokens_out.items(), key=lambda kv: kv[1])
         return Swap(mint=mint, side="sell", token_amount=amt, sol_amount=max(sol, 0), **base)
     return None
+
+
+def parse_batch(txs, focus=None):
+    """Swaps uit een reeks transacties. Met focus (de coin die we bekijken) zoeken we ook de koper
+    als iemand anders de fee betaalde; adressen die in heel veel transacties de coin geven of krijgen
+    (de pool / bonding curve) tellen niet als koper."""
+    from collections import Counter
+    freq = Counter()
+    if focus:
+        for tx in txs:
+            seen = set()
+            for t in tx.get("tokenTransfers") or []:
+                if t.get("mint") == focus:
+                    seen |= {t.get("toUserAccount"), t.get("fromUserAccount")}
+            freq.update(a for a in seen if a)
+    pools = {a for a, c in freq.items() if c >= max(3, len(txs) * 0.25)}
+    out = []
+    for tx in txs:
+        if not (tx.get("type") == "SWAP" or tx.get("tokenTransfers")):
+            continue
+        sw = parse_helius_swap(tx, focus=focus)
+        if not sw and focus:
+            cands = []
+            for t in tx.get("tokenTransfers") or []:
+                if t.get("mint") == focus:
+                    cands += [t.get("toUserAccount"), t.get("fromUserAccount")]
+            for w in dict.fromkeys(c for c in cands if c and c not in pools and c != tx.get("feePayer")):
+                sw = parse_helius_swap(tx, wallet=w, focus=focus)
+                if sw:
+                    break
+        if sw and sw.wallet not in pools:
+            out.append(sw)
+    return out
 
 
 class HeliusSource:
@@ -203,15 +244,11 @@ class HeliusSource:
             for ix in ixs[:6])
         return None
 
-    def parse_signatures(self, sigs):
+    def parse_signatures(self, sigs, focus=None):
         out = []
         for i in range(0, len(sigs), 100):
             txs = _get(f"{self.BASE}/transactions?api-key={self.key}", body={"transactions": sigs[i:i + 100]}) or []
-            for tx in txs:
-                if tx.get("type") == "SWAP" or tx.get("tokenTransfers"):
-                    sw = parse_helius_swap(tx)
-                    if sw:
-                        out.append(sw)
+            out += parse_batch(txs, focus)
         return out
 
     def oldest_signatures(self, address, n=300):
@@ -244,7 +281,7 @@ class HeliusSource:
     def earliest_swaps(self, mint, n=300, max_pages=30):
         oldest = self.oldest_signatures(mint, n)
         if oldest:
-            return sorted(self.parse_signatures(oldest), key=lambda s: s.timestamp)
+            return sorted(self.parse_signatures(oldest, focus=mint), key=lambda s: s.timestamp)
         return self._earliest_swaps_paged(mint, n, max_pages)
 
     def _earliest_swaps_paged(self, mint, n=300, max_pages=30):
@@ -267,7 +304,7 @@ class HeliusSource:
         else:
             print(f"[{mint[:8]}: begin niet bereikt na {max_pages} pagina's]")
         oldest = list(reversed(sigs))[:n]
-        return sorted(self.parse_signatures(oldest), key=lambda s: s.timestamp)
+        return sorted(self.parse_signatures(oldest, focus=mint), key=lambda s: s.timestamp)
 
     def swaps_after(self, mint, since_ts, max_pages=5):
         """Alle swaps van een token vanaf `since_ts` (oud naar nieuw), voor het naspelen van een trade."""

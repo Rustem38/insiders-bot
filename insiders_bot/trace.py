@@ -193,7 +193,7 @@ def co_buyers_around(helius, mint, sig, ts, seconds=2, n=40):
             break
     near = [x["signature"] for x in before + after[-n:]
             if not x.get("err") and abs((x.get("blockTime") or 0) - ts) <= seconds]
-    return {s.wallet for s in helius.parse_signatures(near) if s.side == "buy" and s.mint == mint}
+    return {s.wallet for s in helius.parse_signatures(near, focus=mint) if s.side == "buy" and s.mint == mint}
 
 
 def trace_wallet(helius, wallet, data_dir="data", max_tokens=15, pages=3, check=True):
