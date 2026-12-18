@@ -105,6 +105,10 @@ class HeliusSource:
             raise RuntimeError(r["error"])
         return r["result"]
 
+    def token_supply(self, mint):
+        """Totale supply (in hele tokens) via standaard RPC: 1 credit."""
+        return float(self._rpc("getTokenSupply", [mint])["value"]["uiAmount"] or 0)
+
     def parse_signatures(self, sigs):
         out = []
         for i in range(0, len(sigs), 100):

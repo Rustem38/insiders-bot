@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 EARLY_WINDOW = 30 * 60   # 30 minuten
 EARLY_RANK = 50          # of: bij de eerste 50 kopers
 MIN_HITS = 2             # minimaal 2 winnaars vroeg gekocht
+MAX_ENTRY_MCAP = 10_000  # Rus: insiders kopen meestal in onder $10k marktwaarde
 MIN_BUY_SOL = 0.05       # kleinere kopen (stof, volume-bots) tellen niet als vroege koper
 BOT_TRADES = 300         # meer swaps dan dit in de dataset = waarschijnlijk bot
 
@@ -39,6 +40,7 @@ class WalletStats:
     sniper_hits: int = 0
     score: float = 0.0
     flags: list = field(default_factory=list)
+    entry_mcaps: list = field(default_factory=list)
 
     @property
     def profit(self):
@@ -49,8 +51,14 @@ class WalletStats:
         return self.sol_out / self.sol_in if self.sol_in else 0.0
 
 
-def analyse_token(swaps):
-    """Geeft {wallet: dict(rank, delay, sol_in, sol_out, sniper)} voor vroege kopers."""
+def analyse_token(swaps, mcap_factor=None, max_mcap=MAX_ENTRY_MCAP):
+    """Geeft {wallet: dict(rank, delay, sol_in, sol_out, sniper, entry_mcap)} voor vroege kopers.
+
+    mcap_factor = totale supply x SOL-prijs in USD. Dan is de marktwaarde bij een koop
+    (SOL per token) x mcap_factor, en telt alleen een instap onder `max_mcap` als vroeg.
+    Zonder mcap_factor vallen we terug op: eerste 50 kopers of eerste 30 minuten.
+    AANNAME: we rekenen met de SOL-prijs van nu, niet die van het koopmoment.
+    """
     swaps = sorted(swaps, key=lambda s: s.timestamp)
     if not swaps:
         return {}
@@ -60,8 +68,11 @@ def analyse_token(swaps):
         if s.side == "buy" and s.wallet not in order and s.sol_amount >= MIN_BUY_SOL:
             order.append(s.wallet)
             rank, delay = len(order), s.timestamp - t0
-            if rank <= EARLY_RANK or delay <= EARLY_WINDOW:
-                early[s.wallet] = dict(rank=rank, delay=delay, sol_in=0.0, sol_out=0.0, sniper=delay <= 1)
+            mcap = (s.sol_amount / s.token_amount) * mcap_factor if mcap_factor and s.token_amount else None
+            is_early = mcap <= max_mcap if mcap is not None else (rank <= EARLY_RANK or delay <= EARLY_WINDOW)
+            if is_early:
+                early[s.wallet] = dict(rank=rank, delay=delay, sol_in=0.0, sol_out=0.0, sniper=delay <= 1,
+                                       entry_mcap=mcap)
     for s in swaps:
         e = early.get(s.wallet)
         if e is None:
@@ -73,12 +84,12 @@ def analyse_token(swaps):
     return early
 
 
-def rank_wallets(swaps_by_token, min_hits=MIN_HITS):
+def rank_wallets(swaps_by_token, min_hits=MIN_HITS, mcap_factors=None):
     stats, trade_count = {}, defaultdict(int)
     for mint, swaps in swaps_by_token.items():
         for s in swaps:
             trade_count[s.wallet] += 1
-        for w, e in analyse_token(swaps).items():
+        for w, e in analyse_token(swaps, (mcap_factors or {}).get(mint)).items():
             st = stats.setdefault(w, WalletStats(w))
             st.hits += 1
             st.tokens.append(mint)
@@ -87,6 +98,8 @@ def rank_wallets(swaps_by_token, min_hits=MIN_HITS):
             st.ranks.append(e["rank"])
             st.delays.append(e["delay"])
             st.sniper_hits += e["sniper"]
+            if e.get("entry_mcap") is not None:
+                st.entry_mcaps.append(e["entry_mcap"])
     result = []
     n_tokens = max(len(swaps_by_token), 1)
     for st in stats.values():

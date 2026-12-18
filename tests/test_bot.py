@@ -49,6 +49,14 @@ class StrictRule(unittest.TestCase):
         self.assertTrue(r["volume_bot"])
         self.assertFalse(ok)
 
+    def test_entry_under_10k_mcap(self):
+        # tok=1000; prijs = sol/1000; factor 1e7 -> mcap = sol*1e4
+        data = [sw("Cheap", "A", "buy", 0.5, 1), sw("Pricey", "A", "buy", 2, 2)]
+        early = scoring.analyse_token(data, mcap_factor=1e7)
+        self.assertIn("Cheap", early)        # $5.000
+        self.assertNotIn("Pricey", early)    # $20.000
+        self.assertEqual(early["Cheap"]["entry_mcap"], 5000)
+
     def test_bundle_detection(self):
         data = {"A": [sw("X", "A", "buy", 1, 100), sw("B1", "A", "buy", 1, 101), sw("Late", "A", "buy", 1, 200)]}
         self.assertEqual(scoring.bundle_wallets(data), {"X": 1, "B1": 1})
@@ -123,12 +131,18 @@ class Pipeline(unittest.TestCase):
             def recent_solana_tokens(self):
                 return ["T1pump", "T2pump", "T3moon", "T4flat"]
 
+            def token_info(self, m):
+                return None
+
             def pairs_bulk(self, mints):
                 import time
                 return {m: {"fdv": 2e5, "liquidity": {"usd": 5e4}, "pairCreatedAt": time.time() * 1000,
                             "priceChange": {"h24": 500 if m == "T3moon" else 10}} for m in mints}
 
         class Hel:
+            def token_supply(self, m):
+                raise RuntimeError("geen supply in test")
+
             def earliest_swaps(self, m):
                 return [sw("W1", m, "buy", 1, 100), sw("W2", m, "buy", 1, 150), sw("Rx", m, "buy", 1, 500)]
 

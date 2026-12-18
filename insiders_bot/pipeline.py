@@ -37,7 +37,24 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15):
         except Exception as e:
             print(f"[fout bij {m[:8]}: {e}]")
     print(f"{len(early)} winnaars met vroege swaps")
-    ranked = scoring.rank_wallets(early, min_hits=scoring.MIN_HITS)
+    # Marktwaarde bij instap: supply (cache) x SOL-prijs in USD.
+    supply_path = f"{data_dir}/supply.json"
+    supply = json.load(open(supply_path)) if os.path.exists(supply_path) else {}
+    for m in early:
+        if m not in supply:
+            try:
+                supply[m] = helius.token_supply(m)
+            except Exception as e:
+                print(f"[geen supply voor {m[:8]}: {e}]")
+    json.dump(supply, open(supply_path, "w"))
+    sol_usd = 0
+    try:
+        sol_usd = (dex.token_info("So11111111111111111111111111111111111111112") or {}).get("price_usd") or 0
+    except Exception as e:
+        print(f"[geen SOL-prijs: {e}]")
+    factors = {m: supply[m] * sol_usd for m in early if supply.get(m) and sol_usd}
+    print(f"SOL = ${sol_usd:.2f}; instap-marktwaarde bekend voor {len(factors)} van {len(early)} winnaars")
+    ranked = scoring.rank_wallets(early, min_hits=scoring.MIN_HITS, mcap_factors=factors)
     bundles = scoring.bundle_wallets(early)
     # bundel-wallets eerst, dan de rest op score
     ranked.sort(key=lambda s: (bundles.get(s.wallet, 0), s.score), reverse=True)
@@ -68,14 +85,15 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15):
         f.write("\n".join(approved) + ("\n" if approved else ""))
     lines = ["# Gevonden insider wallets", "",
              f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · {len(winners)} winnaars bekeken", "",
-             "Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.", "",
-             "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Trades 3x+ | Verlies | Open | Gem. x |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.",
+             "Vroeg = ingestapt onder $10.000 marktwaarde (anders: eerste 50 kopers / 30 min).", "",
+             "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     rows.sort(key=lambda r: (r[1], r[3], r[2]["winst"]), reverse=True)
     for st, ok, res, b in rows[:100]:
         avg = sum(res["multiples"]) / len(res["multiples"]) if res["multiples"] else 0
         lines.append(f"| [{st.wallet[:6]}…{st.wallet[-4:]}](https://solscan.io/account/{st.wallet}) | "
-                     f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
+                     f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {(f"{sum(st.entry_mcaps) / len(st.entry_mcaps):,.0f}" if st.entry_mcaps else "?")} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
     lines += ["", "## Trades per gecontroleerde wallet", "",
               "SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.", ""]
     for st, ok, res, b in rows[:30]:
