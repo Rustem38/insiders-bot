@@ -1,23 +1,16 @@
 # Gevonden insider wallets
 
-Bijgewerkt: 2026-12-18 06:55 UTC · 4 winnaars bekeken
+Bijgewerkt: 2026-12-18 06:58 UTC · 5 winnaars bekeken
 
 Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.
 
 | Wallet | Goedgekeurd | Bundel | Vroeg bij | Trades 3x+ | Verlies | Open | Gem. x |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [3GEy1s…entW](https://solscan.io/account/3GEy1sdwYhtnUgBajWcJWYGZbhid2s9crqu1u7EPentW) | nee | 0 | 2 | 0 | 0 | 0 | 0.0x |
 | [5ZtzVY…jowV](https://solscan.io/account/5ZtzVYRuF7sEhot31S68xHRCKDMkDdFtTp1iujTRjowV) | nee | 0 | 2 | 0 | 22 | 1 | 0.0x |
 
 ## Trades per gecontroleerde wallet
 
 SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.
-
-### 3GEy1s…entW (afgewezen)
-
-| Token | SOL in | SOL uit | x | Verkocht |
-| --- | --- | --- | --- | --- |
-| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
 ### 5ZtzVY…jowV (afgewezen)
 
