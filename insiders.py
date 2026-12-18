@@ -75,6 +75,8 @@ def main():
     dp.add_argument("mint")
     gp = sub.add_parser("geld", help="waar ging de winst van de dumpers heen (na `dump`)")
     gp.add_argument("mint")
+    bp = sub.add_parser("bronnen", help="wie stuurde SOL naar een verzamel-wallet, en uit welke coins")
+    bp.add_argument("mint")
     sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
     gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
@@ -124,6 +126,12 @@ def main():
         from insiders_bot import moneytrail
         for m in a.mint.replace(",", " ").split():
             moneytrail.run(helius(), m, "data")
+        return
+
+    if a.cmd == "bronnen":
+        from insiders_bot import sources_in
+        for x in a.mint.replace(",", " ").split():
+            sources_in.run(helius(), x, "data")
         return
 
     if a.cmd == "devs":

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       taak:
-        description: "scan, replay, beide, trace, financiers, groep, devs of dump"
+        description: "scan, replay, beide, trace, financiers, groep, devs, dump of bronnen"
         default: "beide"
       mint:
         description: "alleen bij trace: contractadres van een coin of walletadres (meerdere met spatie)"
@@ -47,6 +47,9 @@ jobs:
       - name: Dumpers zoeken
         if: inputs.taak == 'dump'
         run: python insiders.py dump "${{ inputs.mint }}"
+      - name: Bronnen zoeken
+        if: inputs.taak == 'bronnen'
+        run: python insiders.py bronnen "${{ inputs.mint }}"
       - name: Devs zoeken
         if: inputs.taak == 'devs'
         run: python insiders.py devs
@@ -54,13 +57,13 @@ jobs:
         if: inputs.taak == 'groep'
         run: python insiders.py groep "${{ inputs.mint }}"
       - name: Insiders zoeken
-        if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump')
+        if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen')
         run: python insiders.py auto-scan
       - name: Makers controleren
         if: github.event_name == 'schedule'
         run: python insiders.py makers
       - name: Testronde
-        if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump')
+        if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen')
         run: python insiders.py replay
       - name: Resultaten opslaan
         if: always()
