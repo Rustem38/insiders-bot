@@ -58,6 +58,12 @@ class StrictRule(unittest.TestCase):
         self.assertNotIn("Pricey", early)    # $40.000 niet
         self.assertEqual(early["Cheap"]["entry_mcap"], 5000)
 
+    def test_co_buy_groups(self):
+        data = {m: [sw("Known", m, "buy", 1, 100), sw("Hidden", m, "buy", 1, 101), sw("Other", m, "buy", 1, 300)]
+                for m in ("A", "B")}
+        groups = scoring.co_buy_groups(data)
+        self.assertEqual(groups, [(["Hidden", "Known"], 2)])
+
     def test_bundle_detection(self):
         data = {"A": [sw("X", "A", "buy", 1, 100), sw("B1", "A", "buy", 1, 101), sw("Late", "A", "buy", 1, 200)]}
         self.assertEqual(scoring.bundle_wallets(data), {"X": 1, "B1": 1})

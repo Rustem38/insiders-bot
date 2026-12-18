@@ -79,10 +79,17 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
             by_wallet[w] = st
         else:
             by_wallet[w].flags.append("top-houder")
+    groups = scoring.co_buy_groups(early)
+    in_group = {w: len(ws) for ws, _ in groups for w in ws}
+    for w in in_group:
+        if w in by_wallet:
+            by_wallet[w].flags.append("in groep")
     ranked = list(by_wallet.values())
+    print(f"{len(groups)} groepen wallets gevonden die samen kopen")
     print(f"{len(held)} top-houders van {len(holders)} stijgers erbij als kandidaat")
     # Volgorde: bij meerdere stijgers betrokken (vroeg of houder), dan bundel, dan score
-    ranked.sort(key=lambda s: (s.hits + held.get(s.wallet, 0), bundles.get(s.wallet, 0), s.score), reverse=True)
+    ranked.sort(key=lambda s: (s.wallet in in_group, s.hits + held.get(s.wallet, 0), bundles.get(s.wallet, 0), s.score),
+                reverse=True)
     now, approved, rows = int(time.time()), [], []
     n_new = 0
     for st in ranked:
@@ -119,6 +126,13 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
         avg = sum(res["multiples"]) / len(res["multiples"]) if res["multiples"] else 0
         lines.append(f"| [{st.wallet[:6]}…{st.wallet[-4:]}](https://solscan.io/account/{st.wallet}) | "
                      f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {held.get(st.wallet, 0)} | {(f"{sum(st.entry_mcaps) / len(st.entry_mcaps):,.0f}" if st.entry_mcaps else "?")} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
+    lines += ["", "## Groepen: wallets die samen kopen", "",
+              "Kochten bij minstens 2 stijgers binnen 2 seconden na elkaar. Waarschijnlijk één eigenaar",
+              "(bijv. een bekende wallet met zijn verborgen insider-wallets).", "",
+              "| Groep | Wallets | Samen gekocht bij |", "| --- | --- | --- |"]
+    for i, (ws, n) in enumerate(groups[:20], 1):
+        links = ", ".join(f"[{w[:6]}…](https://solscan.io/account/{w})" for w in ws[:12])
+        lines.append(f"| {i} | {links}{' …' if len(ws) > 12 else ''} ({len(ws)}) | {n} stijgers |")
     lines += ["", "## Trades per gecontroleerde wallet", "",
               "SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.", ""]
     for st, ok, res, b in rows[:30]:

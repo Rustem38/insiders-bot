@@ -196,3 +196,41 @@ def bundle_wallets(swaps_by_token, seconds=BUNDLE_SECONDS):
         for w in {s.wallet for s in swaps if s.side == "buy" and s.timestamp - t0 <= seconds}:
             hits[w] += 1
     return dict(hits)
+
+
+def co_buy_groups(swaps_by_token, seconds=BUNDLE_SECONDS, min_tokens=2):
+    """Wallets die bij meerdere stijgers binnen `seconds` na elkaar kochten = waarschijnlijk één eigenaar.
+
+    Idee van Rus: een bekende wallet koopt in een bundel samen met zijn verborgen insider-wallets.
+    Geeft een lijst groepen: (wallets, aantal gedeelde tokens), grootste eerst.
+    """
+    pair = defaultdict(set)
+    for mint, swaps in swaps_by_token.items():
+        buys = sorted((s for s in swaps if s.side == "buy" and s.sol_amount >= MIN_BUY_SOL), key=lambda s: s.timestamp)
+        for i, a in enumerate(buys):
+            for b in buys[i + 1:]:
+                if b.timestamp - a.timestamp > seconds:
+                    break
+                if a.wallet != b.wallet:
+                    pair[tuple(sorted((a.wallet, b.wallet)))].add(mint)
+    # paren met genoeg gedeelde tokens samenvoegen tot groepen
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    shared = defaultdict(set)
+    for (a, b), mints in pair.items():
+        if len(mints) >= min_tokens:
+            parent[find(a)] = find(b)
+    for (a, b), mints in pair.items():
+        if len(mints) >= min_tokens:
+            shared[find(a)] |= mints
+    groups = defaultdict(set)
+    for w in list(parent):
+        groups[find(w)].add(w)
+    return sorted(((sorted(ws), len(shared[r])) for r, ws in groups.items() if len(ws) > 1),
+                  key=lambda g: (g[1], len(g[0])), reverse=True)
