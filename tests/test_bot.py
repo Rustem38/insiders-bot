@@ -111,7 +111,7 @@ class Pipeline(unittest.TestCase):
             def earliest_swaps(self, m):
                 return [sw("W1", m, "buy", 1, 100), sw("W2", m, "buy", 1, 150), sw("Rx", m, "buy", 1, 500)]
 
-            def swaps_for_address(self, w, limit=100, pages=3):
+            def swaps_for_address(self, w, limit=100, pages=1):
                 mult = 5 if w == "W1" else 2  # W2 haalt geen 3x
                 return [s for m in ("T1pump", "T2pump") for s in
                         (sw(w, m, "buy", 1, 100), sw(w, m, "sell", mult, 200))]

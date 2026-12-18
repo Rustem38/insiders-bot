@@ -129,7 +129,7 @@ class HeliusSource:
         oldest = list(reversed(sigs))[:n]
         return sorted(self.parse_signatures(oldest), key=lambda s: s.timestamp)
 
-    def swaps_after(self, mint, since_ts, max_pages=20):
+    def swaps_after(self, mint, since_ts, max_pages=5):
         """Alle swaps van een token vanaf `since_ts` (oud naar nieuw), voor het naspelen van een trade."""
         out, before = [], None
         for _ in range(max_pages):
@@ -171,6 +171,13 @@ class DexScreenerSource:
     def recent_solana_tokens(self):
         """Mints van recente/gepromote Solana-tokens (profielen + boosts)."""
         mints = []
+        for q in ("pump", "pumpfun", "sol meme", "bonk", "cat", "dog", "ai"):
+            try:
+                for p in (_get(f"{self.BASE}/latest/dex/search?q={q.replace(' ', '%20')}") or {}).get("pairs", []):
+                    if p.get("chainId") == "solana":
+                        mints.append(p.get("baseToken", {}).get("address"))
+            except Exception:
+                pass
         for path in ("/token-profiles/latest/v1", "/token-boosts/latest/v1", "/token-boosts/top/v1"):
             try:
                 for t in _get(self.BASE + path) or []:
@@ -178,7 +185,7 @@ class DexScreenerSource:
                         mints.append(t["tokenAddress"])
             except Exception:
                 pass
-        return list(dict.fromkeys(mints))
+        return [m for m in dict.fromkeys(mints) if m]
 
     def pairs_bulk(self, mints):
         """Pool-info voor maximaal 30 mints per verzoek."""

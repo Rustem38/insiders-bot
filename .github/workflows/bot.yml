@@ -1,12 +1,11 @@
 # Insiders bot op GitHub Actions. Geen echt geld: alleen zoeken en testmodus.
-# Gratis tegoed privé repo: 2.000 minuten per maand. Schatting: scan ~15 min/dag (450/mnd)
-# + testronde ~3 min elke 3 uur (720/mnd) = ~1.200 minuten per maand.
+# Gratis tegoed privé repo: 2.000 minuten per maand. Eén run duurt ~1-3 minuten,
+# 8 runs per dag = ~250-750 minuten per maand.
 name: insiders-bot
 
 on:
   schedule:
-    - cron: "7 4 * * *"      # dagelijks 04:07 UTC: nieuwe insiders zoeken
-    - cron: "37 */3 * * *"   # elke 3 uur: testronde
+    - cron: "37 */3 * * *"   # elke 3 uur: nieuwe insiders zoeken + testronde
   workflow_dispatch:
     inputs:
       taak:
@@ -37,10 +36,10 @@ jobs:
         run: |
           if [ -z "$HELIUS_API_KEY" ]; then echo "::error::Zet HELIUS_API_KEY onder Settings > Secrets and variables > Actions"; exit 1; fi
       - name: Insiders zoeken
-        if: github.event.schedule == '7 4 * * *' || (github.event_name == 'workflow_dispatch' && inputs.taak != 'replay')
+        if: github.event_name == 'schedule' || inputs.taak != 'replay'
         run: python insiders.py auto-scan
       - name: Testronde
-        if: github.event.schedule == '37 */3 * * *' || (github.event_name == 'workflow_dispatch' && inputs.taak != 'scan')
+        if: github.event_name == 'schedule' || inputs.taak != 'scan'
         run: python insiders.py replay
       - name: Resultaten opslaan
         if: always()

@@ -1,36 +1,69 @@
 """Volledige automatische zoektocht naar insiders, volgens de regels van Rus."""
+import json
+import os
 import time
+
+from .models import Swap
 
 from . import scoring
 from .discover import find_winners
 
 
-def auto_scan(helius, dex, data_dir="data", max_winners=40, candidates=60):
+# Helius gratis plan: 1M credits/maand; een Enhanced-verzoek kost 100 credits (~330 verzoeken per dag).
+# Daarom: vroege swaps per winnaar maar één keer ophalen (cache), en gecontroleerde wallets 7 dagen onthouden.
+RECHECK_DAYS = 7
+
+
+def _cached_early(helius, mint, cache_dir):
+    path = f"{cache_dir}/{mint}.json"
+    if os.path.exists(path):
+        return [Swap(**d) for d in json.load(open(path))]
+    swaps = helius.earliest_swaps(mint)
+    with open(path, "w") as f:
+        json.dump([s.__dict__ for s in swaps], f)
+    return swaps
+
+
+def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15):
     winners = find_winners(dex, f"{data_dir}/winners_auto.txt")[-max_winners:]
+    cache_dir = f"{data_dir}/early"
+    os.makedirs(cache_dir, exist_ok=True)
+    checked_path = f"{data_dir}/checked.json"
+    checked = json.load(open(checked_path)) if os.path.exists(checked_path) else {}
     early = {}
     for m in winners:
         try:
-            early[m] = helius.earliest_swaps(m)
-            print(f"{m[:8]}…: {len(early[m])} vroege swaps")
+            early[m] = _cached_early(helius, m, cache_dir)
         except Exception as e:
             print(f"[fout bij {m[:8]}: {e}]")
+    print(f"{len(early)} winnaars met vroege swaps")
     ranked = scoring.rank_wallets(early, min_hits=scoring.MIN_HITS)
     bundles = scoring.bundle_wallets(early)
     # bundel-wallets eerst, dan de rest op score
     ranked.sort(key=lambda s: (bundles.get(s.wallet, 0), s.score), reverse=True)
     now, approved, rows = int(time.time()), [], []
-    for st in ranked[:candidates]:
+    n_new = 0
+    for st in ranked:
         if "waarschijnlijk bot" in st.flags:
             continue
-        try:
-            hist = helius.swaps_for_address(st.wallet, limit=100, pages=3)
-        except Exception as e:
-            print(f"[fout bij {st.wallet[:6]}: {e}]")
-            continue
-        ok, res = scoring.strict_check([s for s in hist if s.wallet == st.wallet], now)
+        prev = checked.get(st.wallet)
+        if prev and now - prev["t"] < RECHECK_DAYS * 86400:
+            ok, res = prev["ok"], prev["res"]
+        else:
+            if n_new >= candidates:
+                continue
+            n_new += 1
+            try:
+                hist = helius.swaps_for_address(st.wallet, limit=100, pages=1)
+            except Exception as e:
+                print(f"[fout bij {st.wallet[:6]}: {e}]")
+                continue
+            ok, res = scoring.strict_check([s for s in hist if s.wallet == st.wallet], now)
+            checked[st.wallet] = {"t": now, "ok": ok, "res": res}
         rows.append((st, ok, res, bundles.get(st.wallet, 0)))
         if ok:
             approved.append(st.wallet)
+    json.dump(checked, open(checked_path, "w"))
     with open(f"{data_dir}/watchlist.txt", "w") as f:
         f.write("\n".join(approved) + ("\n" if approved else ""))
     lines = ["# Gevonden insider wallets", "",
@@ -38,7 +71,8 @@ def auto_scan(helius, dex, data_dir="data", max_winners=40, candidates=60):
              "Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.", "",
              "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Trades 3x+ | Verlies | Open | Gem. x |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for st, ok, res, b in rows:
+    rows.sort(key=lambda r: (r[1], r[3], r[2]["winst"]), reverse=True)
+    for st, ok, res, b in rows[:100]:
         avg = sum(res["multiples"]) / len(res["multiples"]) if res["multiples"] else 0
         lines.append(f"| [{st.wallet[:6]}…{st.wallet[-4:]}](https://solscan.io/account/{st.wallet}) | "
                      f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
