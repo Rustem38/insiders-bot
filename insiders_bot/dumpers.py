@@ -30,7 +30,7 @@ def all_swaps(helius, mint, pages=15):
     return out
 
 
-def run(helius, mint, data_dir="data", pages=15, top=20):
+def run(helius, mint, data_dir="data", pages=50, top=25):
     swaps = all_swaps(helius, mint, pages)
     early_path = f"{data_dir}/early/{mint}.json"
     early = [Swap(**d) for d in json.load(open(early_path))] if os.path.exists(early_path) else []
