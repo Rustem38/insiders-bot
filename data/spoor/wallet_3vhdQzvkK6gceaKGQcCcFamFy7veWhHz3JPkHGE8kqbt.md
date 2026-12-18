@@ -1,6 +1,6 @@
 # Spoor vanaf wallet [3vhdQz…kqbt](https://solscan.io/account/3vhdQzvkK6gceaKGQcCcFamFy7veWhHz3JPkHGE8kqbt)
 
-Bijgewerkt: 2026-12-18 08:43 UTC
+Bijgewerkt: 2026-12-18 08:45 UTC
 
 **Financier:** onbekend (meer dan 5000 transacties)
 

@@ -1,6 +1,6 @@
 # Spoor: bundel van [GmgSfo…xvAs](https://dexscreener.com/solana/GmgSfoyQbmriQW3PadGEwJ28FypP8LtGujhKtopAxvAs)
 
-Bijgewerkt: 2026-12-18 08:39 UTC · 22 wallets kochten in de eerste 2 seconden.
+Bijgewerkt: 2026-12-18 08:44 UTC · 22 wallets kochten in de eerste 2 seconden.
 
 ## Gedeelde adressen (waarschijnlijke eigenaar)
 
@@ -8,7 +8,7 @@ Een adres dat meerdere bundel-wallets financierde, of waar meerdere bundel-walle
 
 | Adres | Rol | Aantal bundel-wallets | Soort |
 | --- | --- | --- | --- |
-| [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | ontving tokens | 13 | pool/programma |
+| [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | ontving tokens | 12 | pool/programma |
 | [8DfHuY…m8hU](https://solscan.io/account/8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU) | financier | 2 | wallet |
 
 ## Per bundel-wallet
@@ -16,7 +16,7 @@ Een adres dat meerdere bundel-wallets financierde, of waar meerdere bundel-walle
 | Wallet | Kocht (SOL) | Financier | SOL naar | Tokens naar | Ook vroeg in |
 | --- | --- | --- | --- | --- | --- |
 | [3aoBzd…hXbv](https://solscan.io/account/3aoBzd9sz2vP1tbntUWdPDHDkFP7zDP91yw3V8RVhXbv) | 0.00 | [8DfHuY…m8hU](https://solscan.io/account/8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
-| [timewo…Lsyn](https://solscan.io/account/timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn) | 9.97 | bot (5000+ tx) | [AdyfM3…WjAT](https://solscan.io/account/AdyfM33JzPzWSwYoaZmhxbq7TquSaEDAH9cs7xqQWjAT) (23.2) | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
+| [timewo…Lsyn](https://solscan.io/account/timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn) | 9.97 | bot (5000+ tx) | - | - | 0 andere stijgers |
 | [Gp6z9Q…Hrs5](https://solscan.io/account/Gp6z9QNVJGwS7VhrDCjcbEhLcKXhcuKU9HwoRQnTHrs5) | 1.00 | bot (5000+ tx) | - | - | 0 andere stijgers |
 | [2fqTBP…kdpW](https://solscan.io/account/2fqTBPyXstDZ37dQGivcDRZRSuCRjc2NzbbcnQGnkdpW) | 2.51 | bot (5000+ tx) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
 | [3UEk63…woks](https://solscan.io/account/3UEk63GRCgfurHPbhAWrqAgpLMh6Q6ZNTC8qZLD1woks) | 1.00 | ? | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
@@ -37,3 +37,13 @@ Een adres dat meerdere bundel-wallets financierde, of waar meerdere bundel-walle
 | [3zAUne…drkj](https://solscan.io/account/3zAUneBwQjzx8c8JuhbJUFgQYYpkM58YNr3MVydsdrkj) | 0.20 | bot (5000+ tx) | [5cMKyZ…o2jb](https://solscan.io/account/5cMKyZ58Z3nCMPenf1HiANGkbBfZE8GCtPD1kzZwo2jb) (2.0) | - | 0 andere stijgers |
 | [GEsdSS…B93B](https://solscan.io/account/GEsdSS7kbbKcpvTskkVfbvszUYSJ21vyz7d2pZE5B93B) | 0.10 | [8mowmV…NtBt](https://solscan.io/account/8mowmVCEewZ9W2cEaQyQeQEeSxhGr1hvRviLwozwNtBt) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
 | [A6jQgJ…FvnP](https://solscan.io/account/A6jQgJ8JcRuH331ss8akxpg8BAMU1kybS3eSFjCVFvnP) | 1.50 | bot (5000+ tx) | - | [C3K2Vq…rP9w](https://solscan.io/account/C3K2VqtBYw8deq2A38VPcR2qgdor8bhaTrKv3CUXrP9w) | 0 andere stijgers |
+
+## Top-houders en hun spoor
+
+Per top-houder: wie kocht steeds in dezelfde seconden mee (mogelijke verborgen wallets).
+
+- [DuARUp…c6s6](https://solscan.io/account/DuARUpsEzdVbVpSnbGipLJvWxaXUCPLDJDjNov6Rc6s6): [spoor](wallet_DuARUpsEzdVbVpSnbGipLJvWxaXUCPLDJDjNov6Rc6s6.md)
+- [ACTbvb…y831](https://solscan.io/account/ACTbvbNm5qTLuofNRPxFPMtHAAtdH1CtzhCZatYHy831): [spoor](wallet_ACTbvbNm5qTLuofNRPxFPMtHAAtdH1CtzhCZatYHy831.md)
+- [9z332P…q1Q8](https://solscan.io/account/9z332Pxs4xaz7CdE4sYPEHu9a9qrxcUTkbvMXVo1q1Q8): [spoor](wallet_9z332Pxs4xaz7CdE4sYPEHu9a9qrxcUTkbvMXVo1q1Q8.md)
+- [36nM1d…f7CY](https://solscan.io/account/36nM1dEjUAUx87Y3QYgG77upxd2R6LEz2g2Ss5a9f7CY): [spoor](wallet_36nM1dEjUAUx87Y3QYgG77upxd2R6LEz2g2Ss5a9f7CY.md)
+- [HiRt7q…LAAa](https://solscan.io/account/HiRt7qV2wbpovirDrXbygjZ1wmSz8Tz11anbuqTqLAAa): [spoor](wallet_HiRt7qV2wbpovirDrXbygjZ1wmSz8Tz11anbuqTqLAAa.md)

@@ -1,6 +1,6 @@
 # Spoor vanaf wallet [AcoNeF…z5UK](https://solscan.io/account/AcoNeFQsTPYs7ZrH8RMWaxxGJTTQJJ4H5aTXmptaz5UK)
 
-Bijgewerkt: 2026-12-18 08:42 UTC
+Bijgewerkt: 2026-12-18 08:44 UTC
 
 **Financier:** onbekend (meer dan 5000 transacties)
 

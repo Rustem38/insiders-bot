@@ -1,6 +1,6 @@
 # Spoor: bundel van [7yV9Jz…pump](https://dexscreener.com/solana/7yV9JzdVQoE5NA6A9fpU82kHoZhYJ5YV7ejuND6Kpump)
 
-Bijgewerkt: 2026-12-18 08:42 UTC · 3 wallets kochten in de eerste 2 seconden.
+Bijgewerkt: 2026-12-18 08:44 UTC · 3 wallets kochten in de eerste 2 seconden.
 
 ## Gedeelde adressen (waarschijnlijke eigenaar)
 
