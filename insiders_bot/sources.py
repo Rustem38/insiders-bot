@@ -294,6 +294,53 @@ class GeckoTerminalSource:
         return list(dict.fromkeys(out))
 
 
+class PeakFinder:
+    """Hoogste koers van een coin na een bepaald moment, uit 5-minuten-candles van GeckoTerminal.
+    Verzoeken-budget per run, want de gratis limiet is ca. 30 per minuut. Resultaten worden gecachet."""
+    BASE = "https://api.geckoterminal.com/api/v2/networks/solana"
+
+    def __init__(self, cache, budget=80, window_h=48):
+        self.cache, self.budget, self.window = cache, budget, window_h * 3600
+
+    def _call(self, path):
+        if self.budget <= 0:
+            raise RuntimeError("budget op")
+        self.budget -= 1
+        time.sleep(2.2)
+        return _get(self.BASE + path)
+
+    def __call__(self, mint, ts):
+        key = f"{mint}:{ts // 300}"
+        if key in self.cache:
+            return self.cache[key]
+        try:
+            pools = (self._call(f"/tokens/{mint}/pools?page=1") or {}).get("data", [])
+            if not pools:
+                self.cache[key] = None
+                return None
+            pool = pools[0]["attributes"]["address"]
+            end = min(ts + self.window, int(time.time()))
+            data = self._call(f"/pools/{pool}/ohlcv/minute?aggregate=5&limit=1000&currency=usd&token=base"
+                              f"&before_timestamp={end}")
+            candles = sorted(((data or {}).get("data") or {}).get("attributes", {}).get("ohlcv_list") or [])
+        except Exception as e:
+            print(f"[piek {mint[:8]}: {e}]")
+            return None   # niet cachen: volgende run opnieuw
+        peak = peak_from_candles(candles, ts)
+        self.cache[key] = peak
+        return peak
+
+
+def peak_from_candles(candles, ts):
+    """candles = [[t, open, high, low, close, vol], ...] oplopend. Piek-x = hoogste high na instap / instapprijs."""
+    entry = next((c for c in candles if c[0] <= ts < c[0] + 300), None) \
+        or next((c for c in candles if c[0] >= ts), None)
+    if not entry or not entry[1]:
+        return None
+    high = max((c[2] for c in candles if c[0] >= entry[0]), default=0)
+    return high / entry[1] if high else None
+
+
 class PumpFunSource:
     """Pump.fun's eigen (onofficiële) API. Kan zonder waarschuwing veranderen of blokkeren."""
     BASE = "https://frontend-api-v3.pump.fun"

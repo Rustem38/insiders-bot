@@ -92,8 +92,9 @@ def main():
         os.makedirs("data", exist_ok=True)
         if a.cmd == "auto-scan":
             from insiders_bot.pipeline import auto_scan
-            from insiders_bot.sources import GeckoTerminalSource, PumpFunSource
-            auto_scan(helius(), dex, "data", extra_sources=(GeckoTerminalSource(), PumpFunSource()))
+            from insiders_bot.sources import GeckoTerminalSource, PeakFinder, PumpFunSource
+            auto_scan(helius(), dex, "data", extra_sources=(GeckoTerminalSource(), PumpFunSource()),
+                      peak_finder=lambda cache: PeakFinder(cache, budget=80))
         else:
             from insiders_bot import replay
             from insiders_bot.sources import SOL_USD

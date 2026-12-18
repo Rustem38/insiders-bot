@@ -153,7 +153,7 @@ def trades_per_token(swaps):
     return per
 
 
-def strict_check(wallet_swaps, now, min_mult=MIN_MULT, hold_days=HOLD_DAYS):
+def strict_check(wallet_swaps, now, min_mult=MIN_MULT, hold_days=HOLD_DAYS, peak_fn=None):
     """Past de regel 'elke trade >= 3x' toe op de volledige geschiedenis van één wallet.
 
     Geeft (ok, samenvatting). Per token:
@@ -161,18 +161,28 @@ def strict_check(wallet_swaps, now, min_mult=MIN_MULT, hold_days=HOLD_DAYS):
       - verkocht of >7 dagen oud, en < 3x        -> 'verlies'  (wallet valt af)
       - jonger dan 7 dagen en nog geen 3x        -> 'open'     (telt nog niet)
     Tokens die de wallet kreeg zonder te kopen (airdrop, transfer) worden overgeslagen.
+
+    Idee van Rus: een insider koopt op $6-7k; de coin haalt daarna vaak $50-60k, ook als hij zelf
+    eerder verkoopt. Daarom telt ook: de coin haalde na zijn instap 3x of meer (piek). peak_fn(mint, ts)
+    geeft die piek-x, of None als onbekend. We stoppen bij het eerste echte verlies (scheelt API-verzoeken).
     """
-    res = {"winst": 0, "verlies": 0, "open": 0, "multiples": [], "fout_token": None, "detail": []}
+    res = {"winst": 0, "verlies": 0, "open": 0, "onbekend": 0, "multiples": [], "fout_token": None, "detail": []}
     for mint, t in trades_per_token(wallet_swaps).items():
         if t["sol_in"] <= 0:
             continue
         mult = t["sol_out"] / t["sol_in"]
         fully_sold = t["tok_in"] > 0 and t["tok_out"] >= 0.95 * t["tok_in"]
         old = now - t["first"] > hold_days * 86400
-        res["detail"].append([mint, round(t["sol_in"], 3), round(t["sol_out"], 3), round(mult, 2), fully_sold])
-        if mult >= min_mult:
+        peak = None
+        if mult < min_mult and peak_fn and res["verlies"] == 0:
+            peak = peak_fn(mint, t["first"])
+        res["detail"].append([mint, round(t["sol_in"], 3), round(t["sol_out"], 3), round(mult, 2), fully_sold,
+                              round(peak, 2) if peak else None])
+        if mult >= min_mult or (peak or 0) >= min_mult:
             res["winst"] += 1
-            res["multiples"].append(mult)
+            res["multiples"].append(max(mult, peak or 0))
+        elif peak_fn and peak is None and res["verlies"] == 0:
+            res["onbekend"] += 1
         elif fully_sold or old:
             res["verlies"] += 1
             res["fout_token"] = res["fout_token"] or mint

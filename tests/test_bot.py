@@ -64,6 +64,22 @@ class StrictRule(unittest.TestCase):
         groups = scoring.co_buy_groups(data)
         self.assertEqual(groups, [(["Hidden", "Known"], 2)])
 
+    def test_peak_counts_as_win(self):
+        # verkocht zelf op 1,5x, maar de coin haalde daarna 5x vanaf zijn instap
+        h = [sw("W", "A", "buy", 1, 0), sw("W", "A", "sell", 1.5, 100),
+             sw("W", "B", "buy", 1, 0), sw("W", "B", "sell", 4, 100)]
+        ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: 5.0)
+        self.assertTrue(ok)
+        ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: 2.0)
+        self.assertFalse(ok)
+        ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: None)
+        self.assertEqual(r["onbekend"], 1)
+
+    def test_peak_from_candles(self):
+        from insiders_bot.sources import peak_from_candles
+        c = [[0, 1, 1, 1, 1, 0], [300, 1, 2, 1, 2, 0], [600, 2, 6, 2, 5, 0]]
+        self.assertEqual(peak_from_candles(c, 310), 6.0)   # instap = open van candle 300 (1), piek 6
+
     def test_bundle_detection(self):
         data = {"A": [sw("X", "A", "buy", 1, 100), sw("B1", "A", "buy", 1, 101), sw("Late", "A", "buy", 1, 200)]}
         self.assertEqual(scoring.bundle_wallets(data), {"X": 1, "B1": 1})
@@ -78,10 +94,10 @@ class Replay(unittest.TestCase):
         return dict(mint="M", wallet="INS", insider_ts=1000, status="open", entry_price=None)
 
     def test_take_profit(self):
-        p = replay.simulate(self.pos(), self.series([1, 1, 1.5, 2.5]), Settings(slippage=0, fee_sol=0), now=99999)
+        p = replay.simulate(self.pos(), self.series([1, 1, 1.5, 2.5, 3.5]), Settings(slippage=0, fee_sol=0), now=99999)
         self.assertEqual(p["status"], "dicht")
-        self.assertIn("take profit", p["reason"])
-        self.assertAlmostEqual(p["our_x"], 2.5)
+        self.assertIn("take profit", p["reason"])   # standaard op 3x
+        self.assertAlmostEqual(p["our_x"], 3.5)
 
     def test_stop_loss(self):
         p = replay.simulate(self.pos(), self.series([1, 1, 0.5]), Settings(slippage=0, fee_sol=0), now=99999)

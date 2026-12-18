@@ -24,7 +24,7 @@ class Settings:
     start_sol: float = 10.0       # virtueel startsaldo
     buy_sol: float = 0.25         # inleg per trade
     max_open: int = 10            # max aantal open posities
-    take_profit: float = 2.0      # verkopen bij 2x
+    take_profit: float = 3.0      # Rus: wij verkopen zelf op 3x vanaf onze eigen instap
     stop_loss: float = 0.6        # verkopen bij -40%
     max_hold_h: float = 24.0      # na 24 uur sowieso verkopen
     follow_sell: bool = True      # verkopen als de insider verkoopt

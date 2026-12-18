@@ -24,7 +24,7 @@ def _cached_early(helius, mint, cache_dir):
     return swaps
 
 
-def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extra_sources=()):
+def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extra_sources=(), peak_finder=None):
     winners = find_winners(dex, f"{data_dir}/winners_auto.txt", extra_sources)[-max_winners:]
     cache_dir = f"{data_dir}/early"
     os.makedirs(cache_dir, exist_ok=True)
@@ -132,6 +132,9 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
     ranked.sort(key=lambda s: (s.wallet in in_group, s.hits + held.get(s.wallet, 0), bundles.get(s.wallet, 0), s.score),
                 reverse=True)
     now, approved, rows = int(time.time()), [], []
+    peak_path = f"{data_dir}/peaks.json"
+    peak_cache = json.load(open(peak_path)) if os.path.exists(peak_path) else {}
+    peak_fn = peak_finder(peak_cache) if peak_finder else None
     n_new = 0
     for st in ranked:
         if "waarschijnlijk bot" in st.flags or "bot (5000+ tx)" in st.flags:
@@ -148,17 +151,20 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
             except Exception as e:
                 print(f"[fout bij {st.wallet[:6]}: {e}]")
                 continue
-            ok, res = scoring.strict_check([s for s in hist if s.wallet == st.wallet], now)
-            checked[st.wallet] = {"t": now, "ok": ok, "res": res}
+            ok, res = scoring.strict_check([s for s in hist if s.wallet == st.wallet], now, peak_fn=peak_fn)
+            if not res.get("onbekend"):
+                checked[st.wallet] = {"t": now, "ok": ok, "res": res}  # met onbekende pieken: volgende run opnieuw
         rows.append((st, ok, res, bundles.get(st.wallet, 0)))
         if ok:
             approved.append(st.wallet)
     json.dump(checked, open(checked_path, "w"))
+    json.dump(peak_cache, open(peak_path, "w"))
     with open(f"{data_dir}/watchlist.txt", "w") as f:
         f.write("\n".join(approved) + ("\n" if approved else ""))
     lines = ["# Gevonden insider wallets", "",
              f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · {len(winners)} winnaars bekeken", "",
-             "Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.",
+             "Regel: elke trade minimaal 3x (200% winst): zelf verkocht op 3x+ OF de coin haalde na zijn instap 3x+ (piek).",
+             "Eén trade eronder = afgewezen.",
              "Vroeg = ingestapt onder $30.000 marktwaarde; onder $10.000 geeft extra punten (anders: eerste 50 kopers / 30 min).", "",
              "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Top-houder bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
@@ -186,9 +192,12 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
               "SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.", ""]
     for st, ok, res, b in rows[:30]:
         lines += [f"### {st.wallet[:6]}…{st.wallet[-4:]} ({'goedgekeurd' if ok else 'afgewezen'})", "",
-                  "| Token | SOL in | SOL uit | x | Verkocht |", "| --- | --- | --- | --- | --- |"]
-        for m, si, so, x, sold in sorted(res.get("detail", []), key=lambda d: -d[3])[:25]:
-            lines.append(f"| [{m[:6]}…](https://dexscreener.com/solana/{m}) | {si} | {so} | {x}x | {'ja' if sold else 'nee'} |")
+                  "| Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |", "| --- | --- | --- | --- | --- | --- |"]
+        for d in sorted(res.get("detail", []), key=lambda d: -max(d[3], d[5] if len(d) > 5 and d[5] else 0))[:25]:
+            m, si, so, x, sold = d[:5]
+            pk = d[5] if len(d) > 5 else None
+            lines.append(f"| [{m[:6]}…](https://dexscreener.com/solana/{m}) | {si} | {so} | {x}x | "
+                         f"{(str(pk) + 'x') if pk else '-'} | {'ja' if sold else 'nee'} |")
         if not res.get("detail"):
             lines.append("| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |")
         lines.append("")
