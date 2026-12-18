@@ -53,6 +53,9 @@ jobs:
       - name: Callers checken
         if: inputs.taak == 'callers'
         run: python insiders.py callers "${{ inputs.mint }}"
+      - name: Herkomst
+        if: inputs.taak == 'herkomst'
+        run: python insiders.py herkomst "${{ inputs.mint }}"
       - name: Devs zoeken
         if: inputs.taak == 'devs'
         run: python insiders.py devs
@@ -60,13 +63,13 @@ jobs:
         if: inputs.taak == 'groep'
         run: python insiders.py groep "${{ inputs.mint }}"
       - name: Insiders zoeken
-        if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers')
+        if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst')
         run: python insiders.py auto-scan
       - name: Makers controleren
         if: github.event_name == 'schedule'
         run: python insiders.py makers
       - name: Testronde
-        if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers')
+        if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst')
         run: python insiders.py replay
       - name: Resultaten opslaan
         if: always()
