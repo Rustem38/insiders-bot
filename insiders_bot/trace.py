@@ -114,13 +114,27 @@ def trace(helius, mint, data_dir="data", max_wallets=25, top_n=3, deep_pages=200
         also = [m for m, ws in others.items() if w in ws]
         rows.append((w, bought, f, sol.most_common(2), tok.most_common(2), also))
         time.sleep(0.3)
+    # Tweede laag: wie financierde de financiers? (verstopte bundels: elke wallet een eigen tussen-wallet)
+    fund2_c = Counter()
+    for f in {r[2] for r in rows if r[2] and r[2] != "BOT"}:
+        if f not in funding:
+            try:
+                helius.funder_why = ""
+                funding[f] = helius.funder(f) or ("BOT" if getattr(helius, "funder_why", "").startswith("meer dan") else None)
+            except Exception as e:
+                print(f"[financier2 {f[:6]}: {e}]")
+                funding[f] = None
+        g = funding.get(f)
+        if g and g != "BOT":
+            fund2_c[g] += 1
     json.dump(funding, open(fund_path, "w"))
 
     def link(a):
         return f"[{a[:6]}…{a[-4:]}](https://solscan.io/account/{a})"
     shared = [(a, n, "financier") for a, n in fund_c.items() if n >= 2] + \
              [(a, n, "ontving SOL") for a, n in sol_c.items() if n >= 2] + \
-             [(a, n, "ontving tokens") for a, n in tok_c.items() if n >= 2]
+             [(a, n, "ontving tokens") for a, n in tok_c.items() if n >= 2] + \
+             [(a, n, "financier van de financiers") for a, n in fund2_c.items() if n >= 2]
     shared.sort(key=lambda x: -x[1])
     # Is het adres een gewone wallet, of een pool/programma (dan is het geen eigenaar)?
     kinds = {}
