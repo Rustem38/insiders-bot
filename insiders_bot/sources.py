@@ -109,6 +109,25 @@ class HeliusSource:
         """Totale supply (in hele tokens) via standaard RPC: 1 credit."""
         return float(self._rpc("getTokenSupply", [mint])["value"]["uiAmount"] or 0)
 
+    def top_holders(self, mint, n=20):
+        """Eigenaren (wallets) van de grootste tokenrekeningen, direct van de blockchain.
+        Pools, bonding curves en andere programma-adressen vallen af: alleen gewone wallets."""
+        accts = self._rpc("getTokenLargestAccounts", [mint])["value"][:n]
+        addrs = [a["address"] for a in accts]
+        info = self._rpc("getMultipleAccounts", [addrs, {"encoding": "jsonParsed"}])["value"]
+        owners = []
+        for a, i in zip(accts, info):
+            try:
+                owners.append((i["data"]["parsed"]["info"]["owner"], float(a.get("uiAmount") or 0)))
+            except Exception:
+                pass
+        if not owners:
+            return []
+        oinfo = self._rpc("getMultipleAccounts", [[o for o, _ in owners], {"encoding": "base64"}])["value"]
+        system = "11111111111111111111111111111111"
+        return [o for (o, _), i in zip(owners, oinfo)
+                if o not in IGNORE and (i is None or i.get("owner") == system)]
+
     def parse_signatures(self, sigs):
         out = []
         for i in range(0, len(sigs), 100):
@@ -214,9 +233,11 @@ class GeckoTerminalSource:
 
     def mints(self, pages=3):
         out = []
-        paths = [f"/trending_pools?page={p}" for p in range(1, pages + 1)]
+        # 'duration=5m' = trending van de laatste 5 minuten (vergelijkbaar met DexScreener 5M-trending)
+        paths = [f"/trending_pools?duration=5m&page={p}" for p in range(1, pages + 1)]
+        paths += [f"/trending_pools?duration=1h&page={p}" for p in range(1, 2)]
         paths += [f"/new_pools?page={p}" for p in range(1, pages + 1)]
-        paths += [f"/pools?sort=h24_volume_usd_desc&page={p}" for p in range(1, pages + 1)]
+        paths += [f"/pools?sort=h24_volume_usd_desc&page={p}" for p in range(1, 2)]
         for path in paths:
             try:
                 for pool in (_get(self.BASE + path) or {}).get("data", []):
@@ -225,7 +246,7 @@ class GeckoTerminalSource:
                         out.append(tid[len("solana_"):])
             except Exception as e:
                 print(f"[GeckoTerminal {path}: {e}]")
-            time.sleep(2.1)  # binnen 30 verzoeken per minuut blijven
+            time.sleep(6)  # gratis limiet is krap: liever langzaam dan geblokkeerd (429)
         return list(dict.fromkeys(out))
 
 

@@ -54,10 +54,35 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
         print(f"[geen SOL-prijs: {e}]")
     factors = {m: supply[m] * sol_usd for m in early if supply.get(m) and sol_usd}
     print(f"SOL = ${sol_usd:.2f}; instap-marktwaarde bekend voor {len(factors)} van {len(early)} winnaars")
-    ranked = scoring.rank_wallets(early, min_hits=scoring.MIN_HITS, mcap_factors=factors)
+    ranked = scoring.rank_wallets(early, min_hits=1, mcap_factors=factors)
     bundles = scoring.bundle_wallets(early)
-    # bundel-wallets eerst, dan de rest op score
-    ranked.sort(key=lambda s: (bundles.get(s.wallet, 0), s.score), reverse=True)
+    # Top-houders van elke stijger (direct van de blockchain), één keer per stijger opgehaald.
+    holders_path = f"{data_dir}/holders.json"
+    holders = json.load(open(holders_path)) if os.path.exists(holders_path) else {}
+    for m in early:
+        if m not in holders:
+            try:
+                holders[m] = helius.top_holders(m)
+            except Exception as e:
+                print(f"[geen houders voor {m[:8]}: {e}]")
+    json.dump(holders, open(holders_path, "w"))
+    held = {}
+    for m, ws in holders.items():
+        if m in early:
+            for w in ws:
+                held[w] = held.get(w, 0) + 1
+    by_wallet = {s.wallet: s for s in ranked}
+    for w, n in held.items():
+        if w not in by_wallet:
+            st = scoring.WalletStats(w)
+            st.flags.append("top-houder")
+            by_wallet[w] = st
+        else:
+            by_wallet[w].flags.append("top-houder")
+    ranked = list(by_wallet.values())
+    print(f"{len(held)} top-houders van {len(holders)} stijgers erbij als kandidaat")
+    # Volgorde: bij meerdere stijgers betrokken (vroeg of houder), dan bundel, dan score
+    ranked.sort(key=lambda s: (s.hits + held.get(s.wallet, 0), bundles.get(s.wallet, 0), s.score), reverse=True)
     now, approved, rows = int(time.time()), [], []
     n_new = 0
     for st in ranked:
@@ -87,13 +112,13 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
              f"Bijgewerkt: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · {len(winners)} winnaars bekeken", "",
              "Regel: elke trade minimaal 3x (200% winst); één trade eronder = afgewezen.",
              "Vroeg = ingestapt onder $30.000 marktwaarde; onder $10.000 geeft extra punten (anders: eerste 50 kopers / 30 min).", "",
-             "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "| Wallet | Goedgekeurd | Bundel | Vroeg bij | Top-houder bij | Gem. instap $ | Trades 3x+ | Verlies | Open | Gem. x |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     rows.sort(key=lambda r: (r[1], r[3], r[2]["winst"]), reverse=True)
     for st, ok, res, b in rows[:100]:
         avg = sum(res["multiples"]) / len(res["multiples"]) if res["multiples"] else 0
         lines.append(f"| [{st.wallet[:6]}…{st.wallet[-4:]}](https://solscan.io/account/{st.wallet}) | "
-                     f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {(f"{sum(st.entry_mcaps) / len(st.entry_mcaps):,.0f}" if st.entry_mcaps else "?")} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
+                     f"{'JA' if ok else 'nee'} | {b} | {st.hits} | {held.get(st.wallet, 0)} | {(f"{sum(st.entry_mcaps) / len(st.entry_mcaps):,.0f}" if st.entry_mcaps else "?")} | {res['winst']} | {res['verlies']} | {res['open']} | {avg:.1f}x |")
     lines += ["", "## Trades per gecontroleerde wallet", "",
               "SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.", ""]
     for st, ok, res, b in rows[:30]:

@@ -141,6 +141,9 @@ class Pipeline(unittest.TestCase):
                             "priceChange": {"h24": 500 if m == "T3moon" else 10}} for m in mints}
 
         class Hel:
+            def top_holders(self, m):
+                return ["Holder1"]
+
             def token_supply(self, m):
                 raise RuntimeError("geen supply in test")
 
