@@ -15,8 +15,8 @@ De bot doet **geen echte trades** en vraagt **nooit** om private keys. Automatis
 1. Maak een gratis key op https://dashboard.helius.dev.
 2. Zet hem in deze repo onder **Settings > Secrets and variables > Actions > New repository secret**, naam `HELIUS_API_KEY`.
 3. De bot draait dan vanzelf:
-   - elke 3 uur: zoekt stijgende pump.fun-memecoins, haalt de vroegste kopers op, controleert hun hele geschiedenis
-     (elke trade 3x of meer, bundel-wallets eerst) en zet de goedgekeurde wallets in `data/watchlist.txt`;
+   - elke 3 uur: zoekt hard gestegen Solana-tokens (pump.fun en andere), haalt de vroegste kopers op, controleert hun hele geschiedenis
+     (elke trade 3x of meer, bundel-wallets eerst, geen volume-bots of kopen onder 0,05 SOL) en zet de goedgekeurde wallets in `data/watchlist.txt`;
    - daarna in dezelfde run een testronde. Nieuwe kopen van die wallets worden nagespeeld met de echte swapprijzen, alsof wij 30 seconden
      later hadden meegekocht.
 4. Resultaten: `data/WALLETS.md` (gevonden wallets) en `data/RAPPORT.md` (testresultaat).

@@ -8,7 +8,15 @@ winners_auto.txt, zodat de lijst elke dag groeit.
 import os
 import time
 
-MIN_FDV = 100_000
+MIN_FDV = 100_000           # pump.fun-tokens (start ~$5k)
+# Andere Solana-tokens (Raydium, Meteora, Orca, ...): we kennen de startprijs niet, dus
+# AANNAME: winnaar als hij +300% in 24 uur of +200% in 6 uur deed, of binnen 7 dagen $1M FDV haalde.
+MIN_RISE_24H = 300
+MIN_RISE_6H = 200
+MIN_FDV_OTHER = 1_000_000
+SKIP = {"So11111111111111111111111111111111111111112",
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+        "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}  # USDT
 MIN_LIQ = 20_000
 MAX_AGE_DAYS = 30
 
@@ -18,15 +26,18 @@ def find_winners(dex, path="winners_auto.txt"):
     if os.path.exists(path):
         known = {l.strip() for l in open(path) if l.strip() and not l.startswith("#")}
     allm = dex.recent_solana_tokens()
-    cands = [m for m in allm if m.endswith("pump") and m not in known]
-    print(f"{len(allm)} Solana-tokens gevonden, waarvan {len(cands)} nieuwe pump.fun-tokens")
+    cands = [m for m in allm if m not in known and m not in SKIP]
+    print(f"{len(allm)} Solana-tokens gevonden, waarvan {len(cands)} nieuw")
     new, why = [], {"fdv": 0, "liq": 0, "age": 0}
     now_ms = time.time() * 1000
     for m, p in dex.pairs_bulk(cands).items():
         fdv = p.get("fdv") or 0
         liq = (p.get("liquidity") or {}).get("usd") or 0
         age_d = (now_ms - (p.get("pairCreatedAt") or now_ms)) / 86400000
-        if fdv < MIN_FDV:
+        ch = p.get("priceChange") or {}
+        rose = (m.endswith("pump") and fdv >= MIN_FDV) or (ch.get("h24") or 0) >= MIN_RISE_24H \
+            or (ch.get("h6") or 0) >= MIN_RISE_6H or (age_d <= 7 and fdv >= MIN_FDV_OTHER)
+        if not rose:
             why["fdv"] += 1
         elif liq < MIN_LIQ:
             why["liq"] += 1
@@ -34,7 +45,7 @@ def find_winners(dex, path="winners_auto.txt"):
             why["age"] += 1
         else:
             new.append(m)
-    print(f"afgewezen: te lage FDV {why['fdv']}, te weinig liquiditeit {why['liq']}, te oud {why['age']}")
+    print(f"afgewezen: niet hard genoeg gestegen {why['fdv']}, te weinig liquiditeit {why['liq']}, te oud {why['age']}")
     with open(path, "a") as f:
         for m in new:
             f.write(m + "\n")

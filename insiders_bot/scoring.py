@@ -158,7 +158,11 @@ def strict_check(wallet_swaps, now, min_mult=MIN_MULT, hold_days=HOLD_DAYS):
             res["fout_token"] = res["fout_token"] or mint
         else:
             res["open"] += 1
-    ok = res["verlies"] == 0 and res["winst"] >= MIN_HITS
+    # Volume-bot: koopt en verkoopt hetzelfde token steeds opnieuw rond dezelfde prijs.
+    n_tok = len(res["detail"]) or 1
+    flat = sum(1 for d in res["detail"] if 0.9 <= d[3] <= 1.1)
+    res["volume_bot"] = len(wallet_swaps) / n_tok >= 10 and flat / n_tok >= 0.5
+    ok = res["verlies"] == 0 and res["winst"] >= MIN_HITS and not res["volume_bot"]
     return ok, res
 
 

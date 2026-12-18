@@ -40,6 +40,15 @@ class StrictRule(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(r["open"], 1)
 
+    def test_volume_bot_rejected(self):
+        h = []
+        for m in ("A", "B"):
+            for i in range(12):
+                h += [sw("W", m, "buy", 1, i * 10), sw("W", m, "sell", 1.0, i * 10 + 5)]
+        ok, r = scoring.strict_check(h, now=1000)
+        self.assertTrue(r["volume_bot"])
+        self.assertFalse(ok)
+
     def test_bundle_detection(self):
         data = {"A": [sw("X", "A", "buy", 1, 100), sw("B1", "A", "buy", 1, 101), sw("Late", "A", "buy", 1, 200)]}
         self.assertEqual(scoring.bundle_wallets(data), {"X": 1, "B1": 1})
@@ -112,11 +121,12 @@ class Pipeline(unittest.TestCase):
 
         class Dex:
             def recent_solana_tokens(self):
-                return ["T1pump", "T2pump", "T3moon"]
+                return ["T1pump", "T2pump", "T3moon", "T4flat"]
 
             def pairs_bulk(self, mints):
                 import time
-                return {m: {"fdv": 1e6, "liquidity": {"usd": 5e4}, "pairCreatedAt": time.time() * 1000} for m in mints}
+                return {m: {"fdv": 2e5, "liquidity": {"usd": 5e4}, "pairCreatedAt": time.time() * 1000,
+                            "priceChange": {"h24": 500 if m == "T3moon" else 10}} for m in mints}
 
         class Hel:
             def earliest_swaps(self, m):
@@ -131,7 +141,9 @@ class Pipeline(unittest.TestCase):
             approved = pipeline.auto_scan(Hel(), Dex(), d)
             self.assertEqual(approved, ["W1"])
             self.assertIn("JA", open(f"{d}/WALLETS.md").read())
-            self.assertNotIn("T3moon", open(f"{d}/winners_auto.txt").read())
+            w = open(f"{d}/winners_auto.txt").read()
+            self.assertIn("T3moon", w)        # ander Solana-token, +500% in 24 uur
+            self.assertNotIn("T4flat", w)     # niet gestegen
 
 
 if __name__ == "__main__":
