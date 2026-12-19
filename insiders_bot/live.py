@@ -228,6 +228,12 @@ class Live:
                                                                               and (b.get("x") or 0) > 20)):
                 b["status"], b["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
                 b.pop("pnl", None)
+            if t["mint"].endswith("BAGS"):          # bags-coins doen niet mee (Rus 19-12)
+                for k in ("B", "D", "E"):
+                    if (t.get(k) or {}).get("status") in ("open", "volgt", "koop", "dev zoeken"):
+                        t[k]["status"] = "uitgesloten"
+                if t.get("status") in ("open", "wacht"):
+                    t["status"], t["reden"] = "uitgesloten", "bags-coin"
             if t.get("status") == "open" and (t.get("lag_s") or 0) > MAX_LAG:
                 t["status"], t["reden"] = "gemist", f"te laat ({t['lag_s']:.0f} s na de maker)"
                 t.pop("B", None)
@@ -437,8 +443,8 @@ class Live:
             print(f"OPTIE D VERKOOP {t['mint'][:8]} {d['x']}x: {why} ({d['pnl']:+} SOL)")
 
     def signal(self, maker, mint, how, first_ts):
-        if mint in SKIP_MINTS or maker in self.st.setdefault("muted", {}):
-            return False
+        if mint in SKIP_MINTS or maker in self.st.setdefault("muted", {}) or mint.endswith("BAGS"):
+            return False      # bags-coins volgen we niet (Rus 19-12)
         now = self.clock()
         recent = [x for x in self.st["signals"] if x["maker"] == maker and now - x["t"] <= 600]
         if len(recent) >= MAX_SIGNALS_10MIN:
@@ -623,7 +629,7 @@ class Live:
                 for m, r in self.st["narug"].items()] or ["- nog niets"]), "",
              "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL | Optie B | Optie D (dev) |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-        for t in reversed(trades[-60:]):
+        for t in reversed([t for t in trades if not t["mint"].endswith("BAGS")][-60:]):
             L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} ({t.get('bron', '')}) | "
                      f"{fmt(t['t_signal'])} | {t['how']} | {t.get('lag_s', '')} s | {t.get('x') or ''} | "
                      f"{t.get('peak', '')} | {t['status']} | {t.get('reden', '')} | {t.get('pnl', '')} | "
