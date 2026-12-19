@@ -42,6 +42,12 @@ def auto_scan(helius, dex, data_dir="data", max_winners=150, candidates=15, extr
         devfinder.run(helius, dict(reversed(list(early.items()))), data_dir, budget=25)
     except Exception as e:
         print(f"[devfinder: {e}]")
+    try:   # groepenkaart: financiers die steeds de bundels betalen -> volglijst live-bot
+        from . import groups
+        groups.fill_funding(helius, data_dir, budget_coins=15)
+        groups.build(data_dir, helius=helius)
+    except Exception as e:
+        print(f"[groepen: {e}]")
     # Marktwaarde bij instap: supply (cache) x SOL-prijs in USD.
     supply_path = f"{data_dir}/supply.json"
     supply = json.load(open(supply_path)) if os.path.exists(supply_path) else {}

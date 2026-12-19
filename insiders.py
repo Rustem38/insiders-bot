@@ -83,6 +83,8 @@ def main():
     op.add_argument("mint")
     sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
+    gp = sub.add_parser("groepen", help="groepenkaart: welke financiers betalen steeds de bundels")
+    gp.add_argument("--coins", type=int, default=40)
     sub.add_parser("live", help="altijd-aan bot voor een eigen server (websocket, testmodus)")
     gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
     gr.add_argument("mint", nargs="?", default="")
@@ -161,6 +163,14 @@ def main():
         files = sorted(glob.glob("data/early/*.json"), key=os.path.getmtime, reverse=True)
         early = {os.path.basename(f)[:-5]: [Swap(**d) for d in json.load(open(f))] for f in files}
         devfinder.run(helius(), early, "data", budget=60)
+        return
+
+    if a.cmd == "groepen":
+        from insiders_bot import groups
+        h = helius()
+        groups.fill_funding(h, "data", budget_coins=a.coins)
+        out = groups.build("data", helius=h)
+        print(open("data/GROEPEN.md").read())
         return
 
     if a.cmd == "live":

@@ -378,5 +378,24 @@ class LiveBot(unittest.TestCase):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))
 
+
+class Groups(unittest.TestCase):
+    def test_groups_from_shared_funders(self):
+        from insiders_bot import groups
+        d = tempfile.mkdtemp()
+        os.makedirs(d + "/early")
+        sw = lambda w, t: {"wallet": w, "side": "buy", "sol_amount": 1.0, "timestamp": t, "token_amount": 1, "mint": "x",
+                           "signature": w}
+        json.dump([sw("a1", 100), sw("a2", 101), sw("late", 200)], open(d + "/early/C1.json", "w"))
+        json.dump([sw("b1", 100), sw("b2", 100)], open(d + "/early/C2.json", "w"))
+        json.dump({"a1": "MID1", "MID1": "BOSS", "b1": "BOSS", "a2": "X", "b2": "Y", "late": "BOSS"},
+                  open(d + "/funding.json", "w"))
+        json.dump({"mapped": ["C1", "C2"]}, open(d + "/groups_state.json", "w"))
+        out = groups.build(d)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["funders"], ["BOSS"])
+        self.assertEqual(out[0]["coins"], ["C1", "C2"])
+        self.assertIn("BOSS", open(d + "/financiers.txt").read())
+
 if __name__ == "__main__":
     unittest.main()
