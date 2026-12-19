@@ -130,10 +130,10 @@ def rank_wallets(swaps_by_token, min_hits=MIN_HITS, mcap_factors=None):
 
 
 # ---------------- Regels van Rus (2026-12-18) ----------------
-# 1. ELKE trade van een wallet moet minimaal 200% winst zijn (3x of meer). Eén trade eronder = geen insider.
-# 2. Een token dat langer dan 7 dagen wordt vastgehouden zonder 3x te halen, telt als verliestrade.
+# 1. ELKE trade van een wallet moet minimaal 100% winst zijn (2x of meer; Rus 19-12, was 3x). Eén trade eronder = geen insider.
+# 2. Een token dat langer dan 7 dagen wordt vastgehouden zonder 2x te halen, telt als verliestrade.
 # 3. Focus op bundel-wallets: kopen in (bijna) hetzelfde blok als de eerste trade van een token.
-MIN_MULT = 3.0
+MIN_MULT = 2.0
 HOLD_DAYS = 7
 BUNDLE_SECONDS = 2      # AANNAME: binnen 2 seconden na de eerste trade ~ zelfde of volgend blok
 

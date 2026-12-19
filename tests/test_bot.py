@@ -28,7 +28,7 @@ class StrictRule(unittest.TestCase):
         h = [sw("W", "A", "buy", 1, 0), sw("W", "A", "sell", 10, 100),
              sw("W", "B", "buy", 1, 0), sw("W", "B", "sell", 10, 100),
              sw("W", "C", "buy", 1, 0), sw("W", "C", "sell", 2.5, 100)]  # 2,5x = te weinig
-        ok, r = scoring.strict_check(h, now=10 * DAY)
+        ok, r = scoring.strict_check(h, now=10 * DAY, min_mult=3)
         self.assertFalse(ok)
         self.assertEqual(r["fout_token"], "C")
 
@@ -71,7 +71,7 @@ class StrictRule(unittest.TestCase):
              sw("W", "B", "buy", 1, 0), sw("W", "B", "sell", 4, 100)]
         ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: 5.0)
         self.assertTrue(ok)
-        ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: 2.0)
+        ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: 1.5)
         self.assertFalse(ok)
         ok, r = scoring.strict_check(h, now=10 * DAY, peak_fn=lambda m, ts: None)
         self.assertEqual(r["onbekend"], 1)
@@ -98,8 +98,8 @@ class Replay(unittest.TestCase):
     def test_take_profit(self):
         p = replay.simulate(self.pos(), self.series([1, 1, 1.5, 2.5, 3.5]), Settings(slippage=0, fee_sol=0), now=99999)
         self.assertEqual(p["status"], "dicht")
-        self.assertIn("take profit", p["reason"])   # standaard op 3x
-        self.assertAlmostEqual(p["our_x"], 3.5)
+        self.assertIn("take profit", p["reason"])   # standaard op 2x (Rus 19-12)
+        self.assertAlmostEqual(p["our_x"], 2.5)
 
     def test_stop_loss(self):
         p = replay.simulate(self.pos(), self.series([1, 1, 0.5]), Settings(slippage=0, fee_sol=0), now=99999)
@@ -296,7 +296,7 @@ class Pipeline(unittest.TestCase):
                 return [sw("W1", m, "buy", 1, 100), sw("W2", m, "buy", 1, 150), sw("Rx", m, "buy", 1, 500)]
 
             def swaps_for_address(self, w, limit=100, pages=1):
-                mult = 5 if w == "W1" else 2  # W2 haalt geen 3x
+                mult = 5 if w == "W1" else 1.5  # W2 haalt geen 2x
                 return [s for m in ("T1pump", "T2pump") for s in
                         (sw(w, m, "buy", 1, 100), sw(w, m, "sell", mult, 200))]
 
