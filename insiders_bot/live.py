@@ -26,6 +26,7 @@ import os
 import subprocess
 import threading
 import time
+import urllib.error
 import urllib.request
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -44,6 +45,7 @@ PUBLISH_EVERY = 900
 STATUS_PORT = int(os.environ.get("STATUS_PORT", "8080"))
 
 LOG = deque(maxlen=80)
+_RATE = threading.Lock()
 _SECRETS = []
 
 
@@ -171,15 +173,23 @@ class Live:
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getTransaction",
                            "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0,
                                             "commitment": "confirmed"}]}).encode()
-        for i in range(3):
+        for i in range(5):
+            with _RATE:                 # hooguit ~4 verzoeken per seconde (gratis plan: 10/s, gedeeld met GitHub)
+                time.sleep(0.25)
             try:
                 r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
                 res = json.load(urllib.request.urlopen(r, timeout=15)).get("result")
                 if res:
                     return res
+                wait = 0.5 * (i + 1)    # tx kan net nog niet beschikbaar zijn
+            except urllib.error.HTTPError as e:
+                wait = 2 ** i if e.code == 429 else 1
+                print(f"getTransaction: {e.code} {'te veel verzoeken, wacht ' + str(wait) + ' s' if e.code == 429 else e.reason}")
             except Exception as e:
+                wait = 1
                 print("getTransaction fout:", e)
-            time.sleep(0.4 * (i + 1))   # tx kan net nog niet beschikbaar zijn
+            time.sleep(wait)
+        print(f"tx {sig[:8]} niet opgehaald na 5 pogingen")
         return None
 
     # -- makers
