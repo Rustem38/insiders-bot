@@ -114,7 +114,8 @@ def run(helius, data_dir="data", now=None):
         for tx in _txs(helius, new):
             ts = int(tx.get("timestamp") or 0)
             if tx.get("type") == "CREATE":
-                mints = [t.get("mint") for t in tx.get("tokenTransfers") or [] if t.get("mint")]
+                skip = {"So11111111111111111111111111111111111111112", "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"}
+                mints = [t.get("mint") for t in tx.get("tokenTransfers") or [] if t.get("mint") and t.get("mint") not in skip]
                 if mints:
                     signal(maker, mints[0], "maker maakte de coin", ts)
             for t in tx.get("nativeTransfers") or []:
