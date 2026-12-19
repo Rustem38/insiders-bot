@@ -374,6 +374,26 @@ class LiveBot(unittest.TestCase):
         self.bot.on_tx("B", self.sell("B", "COINpump", 1.5, 1e6))
         self.assertEqual((t["status"], t["reden"]), ("dicht", "maker-groep verkoopt"))
 
+    def test_log_filter(self):
+        L = self.live
+        buy = ["Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [1]", "Program log: Instruction: Buy"]
+        tr = ["Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success"]
+        other = ["Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]"]
+        self.assertEqual(L.log_kind(buy), "trade")
+        self.assertEqual(L.log_kind(tr), "transfer")
+        self.assertEqual(L.log_kind(other), "other")
+        self.assertTrue(L.needs_tx("maker", "transfer"))
+        self.assertFalse(L.needs_tx("follow", "transfer"))
+        self.assertFalse(L.needs_tx("open", "trade"))
+        self.assertTrue(L.needs_tx("wacht", "trade"))
+
+    def test_price_update_closes(self):
+        t = {"mint": "M", "maker": "MAKER", "status": "open", "entry": 1.0, "t_in": self.now[0], "x": 1.0}
+        self.bot.st["trades"].append(t)
+        self.bot.update_price(t, 2.2, self.now[0])
+        self.assertEqual((t["status"], t["reden"]), ("dicht", "2.0x gehaald"))
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))

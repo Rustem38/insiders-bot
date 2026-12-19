@@ -137,6 +137,53 @@ def sol_transfers_from(tx, src):
     return out
 
 
+SYSTEM_PROGRAMS = {"11111111111111111111111111111111", "ComputeBudget111111111111111111111111111111"}
+
+
+def log_kind(logs):
+    """Wat voor tx is dit, alleen aan de logs te zien (gratis, zit in de websocket-melding)?
+    'create' (nieuwe coin), 'trade' (koop/verkoop), 'transfer' (alleen SOL overmaken) of 'other'."""
+    text = " ".join(logs or [])
+    if "Instruction: Create" in text or "InitializeMint" in text:
+        return "create"
+    if any(k in text for k in ("Instruction: Buy", "Instruction: Sell", "Instruction: Swap", "Instruction: Route",
+                                "Instruction: SharedAccountsRoute", "ray_log")):
+        return "trade"
+    progs = {line.split()[1] for line in logs or [] if line.startswith("Program ") and " invoke" in line}
+    if progs and progs <= SYSTEM_PROGRAMS:
+        return "transfer"
+    return "other"
+
+
+def needs_tx(role, kind):
+    """Moeten we de hele tx ophalen (1 credit)? role: 'maker', 'follow', 'wacht' of 'open'."""
+    if role == "maker":
+        return kind in ("create", "trade", "transfer")
+    if role in ("follow", "wacht"):
+        return kind == "trade"
+    return False      # open posities: koers komt gratis van DexScreener
+
+
+def dexscreener_price(mint):
+    """Koers in SOL per token van het drukste SOL-paar (gratis, geen Helius-credits)."""
+    try:
+        r = urllib.request.Request(f"https://api.dexscreener.com/latest/dex/tokens/{mint}",
+                                   headers={"User-Agent": "insiders-live"})
+        pairs = json.load(urllib.request.urlopen(r, timeout=10)).get("pairs") or []
+    except Exception:
+        return None
+    best = None
+    for p in pairs:
+        if p.get("chainId") != "solana" or (p.get("quoteToken") or {}).get("address") != WSOL:
+            continue
+        if (p.get("baseToken") or {}).get("address") != mint or not p.get("priceNative"):
+            continue
+        liq = float((p.get("liquidity") or {}).get("usd") or 0)
+        if not best or liq > best[0]:
+            best = (liq, float(p["priceNative"]))
+    return best[1] if best else None
+
+
 # ---------------------------------------------------------------- de bot
 
 class Live:
@@ -236,6 +283,11 @@ class Live:
         s = swap_of(tx, wallet=addr)
         if s and maker:
             if s["side"] == "buy":
+                f = self.st["follow"].get(addr)
+                if f is not None:
+                    if f.get("bought"):
+                        return            # alleen de EERSTE koop van een verse wallet is de launch
+                    f["bought"] = s["mint"]
                 self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts)
             else:
                 for t in self.st["trades"]:
@@ -266,12 +318,17 @@ class Live:
             t["status"], t["x"], t["peak"] = "open", 1.0, 1.0
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
-        x = s["price"] * (1 - SLIPPAGE) / t["entry"]
+        if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
+            self.update_price(t, s["price"], now)
+            return self._close(t, "maker-groep verkoopt", now)
+        self.update_price(t, s["price"], now)
+
+    def update_price(self, t, price, now):
+        if t["status"] != "open" or not price:
+            return
+        x = price * (1 - SLIPPAGE) / t["entry"]
         t["x"] = round(x, 3)
         t["peak"] = max(t.get("peak", 1.0), round(x, 3))
-        if s["wallet"] in self.makers or s["wallet"] in self.st["follow"]:
-            if s["side"] == "sell":
-                return self._close(t, "maker-groep verkoopt", now)
         if x >= TAKE_PROFIT:
             self._close(t, f"{TAKE_PROFIT}x gehaald", now)
         elif x <= STOP_LOSS:
@@ -302,7 +359,8 @@ class Live:
         fmt = lambda ts: time.strftime("%m-%d %H:%M", time.gmtime(ts)) if ts else ""
         L = ["# Live-bot (testmodus, geen echt geld)", "",
              f"Bijgewerkt: {fmt(self.clock())} UTC · makers gevolgd: {len(self.makers)} · verse wallets: {len(self.st['follow'])}",
-             f"Credits laatste uur: {len(self.st['rpc'])} (limiet {MAX_RPC_PER_HOUR})", "",
+             f"Credits laatste uur: {len(self.st['rpc'])} (limiet {MAX_RPC_PER_HOUR}) · "
+             f"overgeslagen (niet nodig): {self.st.get('skipped', 0)}", "",
              f"**Resultaat:** {len(done)} afgesloten, {pnl:+.3f} SOL "
              f"(inzet {TRADE_SOL} SOL per trade). "
              + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else ""), "",
@@ -377,13 +435,18 @@ class Live:
         for a in self.watching - want:
             await self._unsubscribe(a)
 
-    async def _handle(self, addr, sig):
+    def role_of(self, addr):
         trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
-        if trade and trade["status"] == "open":
-            now = self.clock()
-            if now - self.last_price_fetch[addr] < PRICE_EVERY:
-                return
-            self.last_price_fetch[addr] = now
+        if trade:
+            return trade["status"]
+        if addr in self.makers:
+            return "maker"
+        return "follow"
+
+    async def _handle(self, addr, sig, logs=None):
+        if logs is not None and not needs_tx(self.role_of(addr), log_kind(logs)):
+            self.st["skipped"] = self.st.get("skipped", 0) + 1
+            return
         tx = await asyncio.to_thread(self.get_tx, sig)
         if tx:
             self.on_tx(addr, tx)
@@ -454,6 +517,15 @@ class Live:
                            capture_output=True, text=True)
         return any(f.endswith(".py") for f in r.stdout.split())
 
+    async def _prices(self):
+        """Elke 10 s de koers van open posities via DexScreener (kost geen Helius-credits)."""
+        while True:
+            await asyncio.sleep(10)
+            for t in [t for t in self.st["trades"] if t["status"] == "open"]:
+                price = await asyncio.to_thread(dexscreener_price, t["mint"])
+                self.update_price(t, price, self.clock())
+                await asyncio.sleep(0.3)
+
     async def run(self):
         import websockets   # alleen op de server nodig (pip install websockets)
         _SECRETS[:] = [self.key, self.gh_token]
@@ -461,6 +533,7 @@ class Live:
         self.load_makers()
         print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
         asyncio.create_task(self._housekeeping())
+        asyncio.create_task(self._prices())
         while True:
             try:
                 async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
@@ -480,7 +553,7 @@ class Live:
                         addr = self.subs.get(p["subscription"])
                         v = p["result"]["value"]
                         if addr and not v.get("err"):
-                            asyncio.create_task(self._handle(addr, v["signature"]))
+                            asyncio.create_task(self._handle(addr, v["signature"], v.get("logs")))
             except Exception as e:
                 print("websocket weg, opnieuw verbinden:", e)
                 self.ws = None
