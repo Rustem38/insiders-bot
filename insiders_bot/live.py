@@ -195,7 +195,7 @@ class Live:
         self.wss_url = f"wss://mainnet.helius-rpc.com/?api-key={key}"
         self.path = f"{data_dir}/live_state.json"
         st = json.load(open(self.path)) if os.path.exists(self.path) else {}
-        for k, v in (("follow", {}), ("transfers", {}), ("signals", []), ("trades", []), ("rpc", []),
+        for k, v in (("follow", {}), ("transfers", {}), ("signals", []), ("trades", []), ("rpc", []), ("narug", {}),
                      ("started", int(clock()))):
             st.setdefault(k, v)
         for t in st["trades"]:     # trades van vóór 19-12 09:35 met prijsfout (bronnen niet geijkt)
@@ -203,6 +203,10 @@ class Live:
                     and (t["x"] > 20 or t["x"] < 0.1) and t.get("t_out", 0) - t.get("t_in", 0) < 3600:
                 t["status"], t["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
                 t.pop("pnl", None)
+            if t.get("status") == "dicht" and (t.get("pnl") or 0) < 0 and t.get("entry") \
+                    and clock() - t.get("t_out", 0) < 24 * 3600 and t["mint"] not in st["narug"]:
+                st["narug"][t["mint"]] = {"t0": t.get("t_out"), "entry": t["entry"], "x_out": t.get("x"),
+                                          "low": None, "high": None, "nu": None}
             if t.get("status") == "open" and "B" not in t:   # optie B ook voor posities die al openstonden
                 t["B"] = {"status": "open", "x": t.get("x"), "peak": t.get("peak", 1.0)}
         self.st = st
@@ -310,9 +314,17 @@ class Live:
                         self._close(t, "maker-groep verkoopt", now)
 
     def signal(self, maker, mint, how, first_ts):
-        if mint in SKIP_MINTS or any(s["mint"] == mint for s in self.st["signals"]):
+        if mint in SKIP_MINTS:
             return False
         now = self.clock()
+        if any(s["mint"] == mint for s in self.st["signals"]):
+            # extra optie C (Rus 19-12): na een rug koopt de groep soms opnieuw vanaf de bodem
+            old = next((t for t in self.st["trades"] if t["mint"] == mint and t["status"] == "dicht"
+                        and (t.get("pnl") or 0) < 0 and not t.get("herkocht")), None)
+            if not old or now - old.get("t_out", now) > 24 * 3600:
+                return False
+            old["herkocht"] = True
+            how = "opnieuw na rug: " + how
         self.st["signals"].append({"t": now, "maker": maker, "mint": mint, "how": how, "first": first_ts})
         self.st["trades"].append({"mint": mint, "maker": maker, "how": how, "t_signal": now, "first": first_ts,
                                   "status": "wacht", "x": None,
@@ -372,6 +384,21 @@ class Live:
         elif x <= STOP_LOSS:
             self._close(t, "stop-loss", now)
 
+    def narug_price(self, mint, price, now):
+        """Na een verliestrade 24 uur de koers volgen: komt de coin terug vanaf de bodem?"""
+        r = self.st["narug"].get(mint)
+        if not r or not price:
+            return
+        x = price / r["entry"]
+        r["nu"] = round(x, 3)
+        if r["low"] is None or x < r["low"]:
+            r["low"], r["high"] = round(x, 4), round(x, 4)    # nieuwe bodem: herstel opnieuw meten
+        elif x > (r["high"] or 0):
+            r["high"] = round(x, 4)
+            if r["high"] / r["low"] >= 2 and not r.get("gemeld"):
+                r["gemeld"] = True
+                print(f"TERUGKEER {mint[:8]}: {r['high'] / r['low']:.1f}x vanaf de bodem na de rug")
+
     def tick(self):
         now = self.clock()
         for t in self.st["trades"]:
@@ -389,6 +416,9 @@ class Live:
         t["status"], t["reden"], t["t_out"] = "dicht", why, now
         t["pnl"] = round(TRADE_SOL * ((t["x"] or 0) - 1) - 2 * FEE_SOL, 4)
         print(f"PAPER VERKOOP {t['mint'][:8]} {t['x']}x: {why} ({t['pnl']:+} SOL)")
+        if t["pnl"] < 0 and t.get("entry"):
+            self.st["narug"][t["mint"]] = {"t0": now, "entry": t["entry"], "x_out": t["x"],
+                                           "low": None, "high": None, "nu": None}
 
     def _close_b(self, t, why, now):
         b = t["B"]
@@ -417,6 +447,10 @@ class Live:
              "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 2 uur): " + (lambda bs: (
                  f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
+             "**Na de rug gevolgd** (24 uur, x t.o.v. onze instap; herstel = hoogste na bodem / bodem):",
+             *([f"- {m[:6]}: verkocht op {r['x_out']}x, bodem {r['low']}x, nu {r['nu']}x, herstel "
+                f"{(r['high'] / r['low']):.1f}x vanaf bodem" if r.get('low') else f"- {m[:6]}: nog geen koers"
+                for m, r in self.st["narug"].items()] or ["- nog niets"]), "",
              "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL | Optie B |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for t in reversed(trades[-60:]):
@@ -570,8 +604,19 @@ class Live:
 
     async def _prices(self):
         """Elke 10 s de koers van open posities via DexScreener (kost geen Helius-credits)."""
+        n = 0
         while True:
             await asyncio.sleep(10)
+            n += 1
+            if n % 6 == 0:            # elke minuut: coins die na een rug gevolgd worden
+                now = self.clock()
+                for m in list(self.st["narug"]):
+                    if now - self.st["narug"][m]["t0"] > 24 * 3600:
+                        self.st["narug"][m]["klaar"] = True
+                        continue
+                    p = await asyncio.to_thread(dexscreener_price, m)
+                    self.narug_price(m, p, now)
+                    await asyncio.sleep(0.3)
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"]:
                 price = await asyncio.to_thread(dexscreener_price, t["mint"])

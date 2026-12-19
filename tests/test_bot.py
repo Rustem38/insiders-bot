@@ -416,6 +416,23 @@ class LiveBot(unittest.TestCase):
         self.assertGreater(t["B"]["pnl"], 0)
         self.assertIn("Optie B", self.bot.report())
 
+    def test_after_rug_watch_and_reentry(self):
+        t = {"mint": "R", "maker": "D", "how": "x", "t_signal": 0, "first": 0, "status": "open",
+             "entry": 1.0, "t_in": 0, "x": 0.5, "peak": 1.2, "dex_checked": True}
+        self.bot.st["trades"].append(t)
+        self.bot.st["signals"].append({"t": 0, "maker": "D", "mint": "R", "how": "x", "first": 0})
+        self.bot._close(t, "stop-loss", 1)
+        self.assertIn("R", self.bot.st["narug"])
+        self.bot.narug_price("R", 0.2, 2)
+        self.bot.narug_price("R", 0.5, 3)
+        r = self.bot.st["narug"]["R"]
+        self.assertAlmostEqual(r["high"] / r["low"], 2.5)
+        self.assertTrue(r.get("gemeld"))
+        self.assertTrue(self.bot.signal("D", "R", "verse wallet kocht", 4))
+        self.assertFalse(self.bot.signal("D", "R", "verse wallet kocht", 5))
+        self.assertIn("opnieuw na rug", self.bot.st["trades"][-1]["how"])
+        self.assertIn("Na de rug", self.bot.report())
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))
