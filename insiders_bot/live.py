@@ -853,21 +853,30 @@ class Live:
                 last_pull = now
                 before = self._head()
                 subprocess.run(["git", "-C", self.repo_dir, "pull", "-q"], capture_output=True)
-                self.load_makers()
+                try:
+                    self.load_makers()
+                except Exception as e:
+                    print(f"FOUT bij makers laden: {e}")
                 if before and self._head() != before and self._code_changed(before):
                     print("nieuwe code binnengehaald, herstart")
                     self.save()
                     os._exit(3)          # systemd start de bot opnieuw met de nieuwe code
-            self.tick()
+            try:
+                self.tick()
+            except Exception as e:
+                print(f"FOUT in tick (gaat door): {type(e).__name__}: {e}")
             if self.ws:
                 try:
                     await self._sync_subs()
                 except Exception as e:
                     print("abonnementen bijwerken mislukt:", e)
-            self.save()
-            if now - last_pub >= PUBLISH_EVERY:
-                last_pub = now
-                await asyncio.to_thread(self.publish)
+            try:
+                self.save()
+                if now - last_pub >= PUBLISH_EVERY:
+                    last_pub = now
+                    await asyncio.to_thread(self.publish)
+            except Exception as e:
+                print(f"FOUT bij opslaan/publiceren (gaat door): {type(e).__name__}: {e}")
 
     def _code_changed(self, before):
         r = subprocess.run(["git", "-C", self.repo_dir, "diff", "--name-only", before, "HEAD"],
@@ -875,11 +884,21 @@ class Live:
         return any(f.endswith(".py") for f in r.stdout.split())
 
     async def _prices(self):
-        """Elke 10 s de koers van open posities via DexScreener (kost geen Helius-credits)."""
+        """Lus die nooit mag stoppen: een fout in één ronde wordt gemeld en de volgende ronde gaat door
+        (19-12: lus viel stil -> trades bleven op 'wacht' en optie D zocht geen devs meer)."""
         n = 0
         while True:
             await asyncio.sleep(10)
             n += 1
+            try:
+                await self._prices_round(n)
+            except Exception as e:
+                import traceback
+                print(f"FOUT in koerslus (gaat door): {type(e).__name__}: {e} | "
+                      + traceback.format_exc().strip().splitlines()[-3][:160])
+
+    async def _prices_round(self, n):
+        if True:
             if n % 6 == 0:            # elke minuut: coins die na een rug gevolgd worden
                 now = self.clock()
                 for m in list(self.st["narug"]):
@@ -901,7 +920,13 @@ class Live:
                 for t in [t for t in self.st["trades"] if now_ok(t, self.clock())
                           and (t.get("D") or {"status": "dev zoeken"})["status"] == "dev zoeken"]:
                     t.setdefault("D", {"status": "dev zoeken"})
-                    await asyncio.to_thread(self.lookup_dev, t)
+                    try:
+                        await asyncio.to_thread(self.lookup_dev, t)
+                    except Exception as e:
+                        t["D"]["pogingen"] = t["D"].get("pogingen", 0) + 1
+                        if t["D"]["pogingen"] >= 5:
+                            t["D"]["status"] = "dev niet gevonden"
+                        print(f"dev zoeken {t['mint'][:8]} fout: {type(e).__name__}: {e}")
             for t in [t for t in self.st["trades"] if t["status"] == "wacht"
                       and self.clock() - t["t_signal"] >= EXEC_DELAY + 10]:
                 # nog geen swap van een ander gezien: instap op de koers van DexScreener
@@ -916,9 +941,12 @@ class Live:
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("E") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
-                price = await asyncio.to_thread(dexscreener_price, t["mint"])
-                self.update_price(t, price, self.clock(), source="dex")
-                self.d_price(t, price, self.clock())
+                try:
+                    price = await asyncio.to_thread(dexscreener_price, t["mint"])
+                    self.update_price(t, price, self.clock(), source="dex")
+                    self.d_price(t, price, self.clock())
+                except Exception as e:
+                    print(f"koers {t['mint'][:8]} fout: {type(e).__name__}: {e}")
                 await asyncio.sleep(0.3)
 
     async def run(self):
