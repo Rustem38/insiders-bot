@@ -329,6 +329,8 @@ class Live:
             t["t_in"] = now
             t["lag_s"] = round(now - t["first"], 1)
             t["status"], t["x"], t["peak"] = "open", 1.0, 1.0
+            # extra optie B (Rus 19-12): NIET verkopen als de dev verkoopt, alleen 2x / 0,6x / 2 uur
+            t["B"] = {"status": "open", "x": 1.0, "peak": 1.0}
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
         if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
@@ -337,7 +339,8 @@ class Live:
         self.update_price(t, s["price"], now)
 
     def update_price(self, t, price, now, source="swap"):
-        if t["status"] != "open" or not price:
+        b = t.get("B") or {}
+        if not price or (t["status"] != "open" and b.get("status") != "open"):
             return
         if source == "dex" and not t.get("dex_checked"):
             t["dex_checked"] = True
@@ -347,8 +350,19 @@ class Live:
                 t["entry"] = price * (1 + SLIPPAGE)
                 t["geijkt"] = True
                 t["x"] = t["peak"] = round((1 - SLIPPAGE) / (1 + SLIPPAGE), 3)
+                if b:
+                    b["x"] = b["peak"] = t["x"]
                 return
         x = price * (1 - SLIPPAGE) / t["entry"]
+        if b.get("status") == "open":
+            b["x"] = round(x, 3)
+            b["peak"] = max(b.get("peak", 1.0), round(x, 3))
+            if x >= TAKE_PROFIT:
+                self._close_b(t, f"{TAKE_PROFIT}x gehaald", now)
+            elif x <= STOP_LOSS:
+                self._close_b(t, "stop-loss", now)
+        if t["status"] != "open":
+            return
         t["x"] = round(x, 3)
         t["peak"] = max(t.get("peak", 1.0), round(x, 3))
         if x >= TAKE_PROFIT:
@@ -359,6 +373,8 @@ class Live:
     def tick(self):
         now = self.clock()
         for t in self.st["trades"]:
+            if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD:
+                self._close_b(t, "2 uur voorbij", now)
             if t["status"] == "open" and now - t["t_in"] >= MAX_HOLD:
                 self._close(t, "2 uur voorbij", now)
             elif t["status"] == "wacht" and now - t["t_signal"] >= 600:
@@ -371,6 +387,12 @@ class Live:
         t["status"], t["reden"], t["t_out"] = "dicht", why, now
         t["pnl"] = round(TRADE_SOL * ((t["x"] or 0) - 1) - 2 * FEE_SOL, 4)
         print(f"PAPER VERKOOP {t['mint'][:8]} {t['x']}x: {why} ({t['pnl']:+} SOL)")
+
+    def _close_b(self, t, why, now):
+        b = t["B"]
+        b["status"], b["reden"] = "dicht", why
+        b["pnl"] = round(TRADE_SOL * ((b["x"] or 0) - 1) - 2 * FEE_SOL, 4)
+        print(f"OPTIE B (dev-verkoop negeren) {t['mint'][:8]} {b['x']}x: {why} ({b['pnl']:+} SOL)")
 
     # -- rapport
     def report(self):
@@ -390,12 +412,17 @@ class Live:
                  f"{b}: {len([t for t in done if t.get('bron', 'overig') == b])} trades, "
                  f"{sum(t['pnl'] for t in done if t.get('bron', 'overig') == b):+.3f} SOL"
                  for b in ("dev", "groep", "overig")) if done else "nog geen afgesloten trades"), "",
-             "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 2 uur): " + (lambda bs: (
+                 f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
+                 [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
+             "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL | Optie B |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for t in reversed(trades[-60:]):
             L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} ({t.get('bron', '')}) | "
                      f"{fmt(t['t_signal'])} | {t['how']} | {t.get('lag_s', '')} s | {t.get('x') or ''} | "
-                     f"{t.get('peak', '')} | {t['status']} | {t.get('reden', '')} | {t.get('pnl', '')} |")
+                     f"{t.get('peak', '')} | {t['status']} | {t.get('reden', '')} | {t.get('pnl', '')} | "
+                     + (lambda b: f"{b.get('status')} {b.get('x')}x {b.get('reden', '')} {b.get('pnl', '')}" if b else "")(t.get("B"))
+                     + " |")
         return "\n".join(L) + "\n"
 
     def save(self):
@@ -543,7 +570,8 @@ class Live:
         """Elke 10 s de koers van open posities via DexScreener (kost geen Helius-credits)."""
         while True:
             await asyncio.sleep(10)
-            for t in [t for t in self.st["trades"] if t["status"] == "open"]:
+            for t in [t for t in self.st["trades"]
+                      if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"]:
                 price = await asyncio.to_thread(dexscreener_price, t["mint"])
                 self.update_price(t, price, self.clock(), source="dex")
                 await asyncio.sleep(0.3)

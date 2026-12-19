@@ -402,6 +402,20 @@ class LiveBot(unittest.TestCase):
         self.bot.update_price(t, 220.0, self.now[0], source="dex")
         self.assertEqual(t["status"], "dicht")
 
+    def test_option_b_ignores_dev_sell(self):
+        t = {"mint": "M", "maker": "D", "how": "x", "t_signal": 0, "first": 0, "status": "open",
+             "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
+             "B": {"status": "open", "x": 1.0, "peak": 1.0}}
+        self.bot.st["trades"].append(t)
+        self.bot.update_price(t, 0.9, 1)
+        self.bot._close(t, "maker-groep verkoopt", 1)
+        self.assertEqual(t["status"], "dicht")
+        self.assertEqual(t["B"]["status"], "open")
+        self.bot.update_price(t, 2.2, 2)
+        self.assertEqual(t["B"]["status"], "dicht")
+        self.assertGreater(t["B"]["pnl"], 0)
+        self.assertIn("Optie B", self.bot.report())
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))
