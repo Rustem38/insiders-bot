@@ -16,6 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/Rustem38/insiders-bot/main/deploy/i
 
 ## Handig
 
+- Statuspagina in je browser: http://IP-ADRES:8080 (ververst elke 30 s)
 - Meekijken: `journalctl -u insiders-live -f`
 - Rapport: `cat /opt/insiders-bot/data/LIVE.md`
 - Stoppen: `systemctl stop insiders-live` · weer starten: `systemctl start insiders-live`

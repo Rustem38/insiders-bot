@@ -19,12 +19,16 @@ LIVE.md elke 15 minuten in de branch 'live' van de repo, zodat Claude meekijkt.
 """
 import asyncio
 import base64
+import builtins
+import html
 import json
 import os
 import subprocess
+import threading
 import time
 import urllib.request
-from collections import defaultdict
+from collections import defaultdict, deque
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
                      find_fresh_groups)
@@ -37,6 +41,19 @@ PRICE_EVERY = 3.0         # per coin hooguit elke 3 s een swap ophalen (credits 
 MAX_RPC_PER_HOUR = int(os.environ.get("MAX_RPC_PER_HOUR", "300"))
 REPO_REFRESH = 600        # elke 10 min git pull voor nieuwe makers
 PUBLISH_EVERY = 900
+STATUS_PORT = int(os.environ.get("STATUS_PORT", "8080"))
+
+LOG = deque(maxlen=80)
+_SECRETS = []
+
+
+def print(*a, **k):   # noqa: A001  - ook in de statuspagina tonen, zonder geheimen
+    line = " ".join(str(x) for x in a)
+    for sec in _SECRETS:
+        if sec:
+            line = line.replace(sec, "***")
+    LOG.append(time.strftime("%H:%M:%S ", time.gmtime()) + line)
+    builtins.print(line, **k)
 
 
 # ---------------------------------------------------------------- transactie-ontleding (puur, getest)
@@ -354,6 +371,41 @@ class Live:
             self.on_tx(addr, tx)
             await self._sync_subs()
 
+    def status_page(self):
+        up = int(self.clock() - self.st.get("started", self.clock()))
+        conn = "verbonden" if self.ws else "NIET verbonden"
+        body = (f"<h2>Live-bot: {conn}</h2><p>Draait {up // 3600} u {up % 3600 // 60} min · "
+                f"{len(self.watching)} abonnementen</p><pre>{html.escape(self.report())}</pre>"
+                f"<h3>Laatste meldingen</h3><pre>{html.escape(chr(10).join(LOG))}</pre>")
+        return ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>"
+                "<meta http-equiv=refresh content=30><title>Live-bot</title>"
+                "<body style='font-family:sans-serif;margin:12px'>" + body).encode()
+
+    def start_status_server(self):
+        bot = self
+
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                data = bot.status_page()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def log_message(self, *a):
+                pass
+        try:
+            srv = ThreadingHTTPServer(("0.0.0.0", STATUS_PORT), H)
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            print(f"statuspagina op poort {STATUS_PORT}")
+        except OSError as e:
+            print("statuspagina niet gestart:", e)
+
+    def _head(self):
+        r = subprocess.run(["git", "-C", self.repo_dir, "rev-parse", "HEAD"], capture_output=True, text=True)
+        return r.stdout.strip()
+
     async def _housekeeping(self):
         last_pull = last_pub = 0
         while True:
@@ -361,8 +413,13 @@ class Live:
             now = self.clock()
             if now - last_pull >= REPO_REFRESH:
                 last_pull = now
+                before = self._head()
                 subprocess.run(["git", "-C", self.repo_dir, "pull", "-q"], capture_output=True)
                 self.load_makers()
+                if before and self._head() != before and self._code_changed(before):
+                    print("nieuwe code binnengehaald, herstart")
+                    self.save()
+                    os._exit(3)          # systemd start de bot opnieuw met de nieuwe code
             self.tick()
             if self.ws:
                 try:
@@ -374,8 +431,15 @@ class Live:
                 last_pub = now
                 await asyncio.to_thread(self.publish)
 
+    def _code_changed(self, before):
+        r = subprocess.run(["git", "-C", self.repo_dir, "diff", "--name-only", before, "HEAD"],
+                           capture_output=True, text=True)
+        return any(f.endswith(".py") for f in r.stdout.split())
+
     async def run(self):
         import websockets   # alleen op de server nodig (pip install websockets)
+        _SECRETS[:] = [self.key, self.gh_token]
+        self.start_status_server()
         self.load_makers()
         print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
         asyncio.create_task(self._housekeeping())

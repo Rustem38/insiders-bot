@@ -27,6 +27,7 @@ Wants=network-online.target
 [Service]
 WorkingDirectory=$DIR
 EnvironmentFile=/etc/insiders-bot.env
+ExecStartPre=-/usr/bin/git -C $DIR pull -q
 ExecStart=$DIR/.venv/bin/python -u insiders.py live
 Restart=always
 RestartSec=10
@@ -42,4 +43,5 @@ echo
 echo "== Status"
 systemctl --no-pager --lines=8 status insiders-live || true
 echo
-echo "Klaar. Meekijken:  journalctl -u insiders-live -f     (stoppen met Ctrl+C)"
+IP=$(curl -fsS -4 https://api.ipify.org 2>/dev/null || hostname -I | cut -d' ' -f1)
+echo "Klaar. Statuspagina: http://$IP:8080   ·  logboek: journalctl -u insiders-live -f"
