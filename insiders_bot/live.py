@@ -200,6 +200,8 @@ def now_ok(t, now):
     return now - t["t_signal"] <= 1800 and t["status"] not in ("ongeldig",)
 MAX_SIGNALS_10MIN_DEV = 10  # devs en groepen launchen soms 3+ coins tegelijk (WALTER-dev)
 MUTE_FOR = 3600             # stilzetten duurt een uur
+MAX_SIGNALS_10MIN_DIENST = 25  # bundel-diensten (Axiom e.d.): bundel = signaal (Rus 19-12), alleen bij echte storm stil
+MUTE_FOR_DIENST = 900          # en dan maar 15 minuten
 MAX_SIGNALS_10MIN = 3       # meer signalen van één maker in 10 min = handelsbot, geen launch-groep   # bundel-diensten vullen honderden wallets per dag
 
 
@@ -485,7 +487,8 @@ class Live:
         """Stilgezette makers; na een uur mogen ze weer (een dev kan in golven launchen)."""
         m = self.st.setdefault("muted", {})
         now = self.clock()
-        for k in [k for k, t in m.items() if now - t > MUTE_FOR]:
+        for k in [k for k, t in m.items()
+                  if now - t > (MUTE_FOR_DIENST if getattr(self, "kind", {}).get(k) == "dienst" else MUTE_FOR)]:
             del m[k]
             print(f"maker {k[:6]} weer actief na stilzetten")
         return m
@@ -495,7 +498,9 @@ class Live:
             return False      # bags-coins volgen we niet (Rus 19-12)
         now = self.clock()
         recent = [x for x in self.st["signals"] if x["maker"] == maker and now - x["t"] <= 600]
-        limit = MAX_SIGNALS_10MIN_DEV if getattr(self, "kind", {}).get(maker) in ("dev", "groep") else MAX_SIGNALS_10MIN
+        k = getattr(self, "kind", {}).get(maker)
+        limit = (MAX_SIGNALS_10MIN_DEV if k in ("dev", "groep") else MAX_SIGNALS_10MIN_DIENST if k == "dienst"
+                 else MAX_SIGNALS_10MIN)
         if len(recent) >= limit:
             # te druk: dit is een handelsbot, geen groep die af en toe launcht -> automatisch stil
             self.st["muted"][maker] = now
