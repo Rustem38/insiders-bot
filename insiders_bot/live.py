@@ -190,6 +190,7 @@ MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden 
 D_SOLD = 0.75               # optie D: pas kopen als de DEV (maker van de coin) 75% van zijn tokens verkocht heeft (Rus 19-12)
 D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
+MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
 
 def now_ok(t, now):
@@ -225,6 +226,9 @@ class Live:
                                                                               and (b.get("x") or 0) > 20)):
                 b["status"], b["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
                 b.pop("pnl", None)
+            if t.get("status") == "open" and (t.get("lag_s") or 0) > MAX_LAG:
+                t["status"], t["reden"] = "gemist", f"te laat ({t['lag_s']:.0f} s na de maker)"
+                t.pop("B", None)
             if t.get("status") == "open" and "B" not in t:   # optie B ook voor posities die al openstonden
                 t["B"] = {"status": "open", "x": t.get("x"), "peak": t.get("peak", 1.0)}
         self.st = st
@@ -455,6 +459,9 @@ class Live:
         if t["status"] == "wacht":
             if now < t["t_signal"] + EXEC_DELAY:
                 return                       # deze swap was er eerder dan wij konden zijn
+            if now - t["first"] > MAX_LAG:
+                t["status"], t["reden"] = "gemist", f"te laat ({now - t['first']:.0f} s na de maker)"
+                return
             t["entry"] = s["price"] * (1 + SLIPPAGE)
             t["t_in"] = now
             t["lag_s"] = round(now - t["first"], 1)
