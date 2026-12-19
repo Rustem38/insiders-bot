@@ -35,3 +35,6 @@ FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5  # auto-groep 10: betaalde bundels 
 8mowmVCEewZ9W2cEaQyQeQEeSxhGr1hvRviLwozwNtBt  # auto-groep 13: betaalde bundels in 2 coins
 9FoTJww6TPNBa7e5rrPb9BDybxVhDYo5PPUpBdgJoFbS  # auto-groep 13: betaalde bundels in 2 coins
 gRMNZy8H2DaqGEg6JnysQ17Aa4KrsPMqwDyshRUSNJz  # auto-groep 14: betaalde bundels in 2 coins
+F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db  # groep Collective Engine: verzamel-wallet, kreeg 145 SOL van rug-wallets (19-12)
+Dv34prGm2BT7Ph2n6qKLgzeLgjnii87RJJ7Db6ZQQvKM  # groep Collective Engine: financier van rug-wallet 4LXAFV (19-12)
+4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C  # groep Collective Engine: kocht 40,5 SOL bij launch, financierde 2cy1SZ (19-12)
