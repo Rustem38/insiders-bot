@@ -12,3 +12,4 @@ EuexfF2nGuACmkCZCC7NjCosU9mhd95bsEqfhEoWpump  # tip van Rus 18-12, +20.000%
 yLRgRkXbggc22JADvnJAdTdvMU4P6mXsiVwx2EDwyS9  # Natural Retardation, tip Rus 19-12 (cupsey erin, dev verkocht direct)
 8MrWJd2s8aWXhW8ySmdTsP2U4YA5BgQWuswL8FF8coin  # coin, tip Rus 19-12 (andere bundelgroep)
 7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump  # PlaySixM, tip Rus 19-12 avond
+F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump  # Thor, tip Rus 19-12 avond (rug)
