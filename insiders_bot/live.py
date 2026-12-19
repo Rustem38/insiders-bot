@@ -379,7 +379,8 @@ class Live:
         # een verse wallet die al gekocht heeft, gaf zijn signaal: niet meer apart volgen (scheelt credits;
         # verkopen van de groep zien we via het abonnement op de coin zelf)
         muted = self.muted_now()
-        live = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
+        live = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")
+                or (t.get("G") or {}).get("status") == "open"}     # optie G: blijven kijken of de groep verkoopt
         devs = {t["D"]["dev"] for t in self.st["trades"]
                 if (t.get("D") or {}).get("status") == "volgt" and t["D"].get("dev")}
         fresh = {w for w, v in self.st["follow"].items() if v["maker"] not in muted
@@ -428,8 +429,11 @@ class Live:
                 self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts)
             else:
                 for t in self.st["trades"]:
-                    if t["mint"] == s["mint"] and t["status"] in ("wacht", "open") and t["maker"] == maker:
-                        self._close(t, "maker-groep verkoopt", now)
+                    if t["mint"] == s["mint"] and t["maker"] == maker:
+                        if (t.get("G") or {}).get("status") == "open":
+                            self._close_g(t, "bundel/groep verkoopt", now)
+                        if t["status"] in ("wacht", "open"):
+                            self._close(t, "maker-groep verkoopt", now)
 
     def d_dev_found(self, t, dev, bought, balance, now):
         """Optie D: dev van de coin bekend. bought = tokens die hij kocht, balance = wat hij nu nog heeft."""
@@ -451,13 +455,24 @@ class Live:
 
     def d_price(self, t, price, now):
         d = t.get("D") or {}
-        if not price or d.get("status") not in ("koop", "open"):
+        if not price or (d.get("status") not in ("koop", "open") and (t.get("G") or {}).get("status") != "open"):
             return
         if d["status"] == "koop":
             d.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, x=1.0, peak=1.0)
+            # optie G (idee Rus 19-12): instap als D, maar geen stop-loss; verkopen zodra de bundel/groep verkoopt
+            t["G"] = {"status": "open", "entry": d["entry"], "t_in": now, "x": 1.0, "peak": 1.0}
             print(f"OPTIE D PAPER KOOP {t['mint'][:8]} na de verkoop van de groep")
             return
         x = price * (1 - SLIPPAGE) / d["entry"]
+        g = t.get("G") or {}
+        if g.get("status") == "open":
+            g["x"], g["peak"] = round(x, 3), max(g["peak"], round(x, 3))
+            if x >= TAKE_PROFIT:
+                self._close_g(t, f"{TAKE_PROFIT}x gehaald", now)
+            elif now - g["t_in"] >= MAX_HOLD_B:
+                self._close_g(t, "24 uur voorbij", now)
+        if d.get("status") != "open":
+            return
         d["x"], d["peak"] = round(x, 3), max(d["peak"], round(x, 3))
         why = (f"{TAKE_PROFIT}x gehaald" if x >= TAKE_PROFIT else "stop-loss" if x <= STOP_LOSS
                else "24 uur voorbij" if now - d["t_in"] >= MAX_HOLD_B else None)
@@ -634,6 +649,13 @@ class Live:
         self._nawin(t, k, o, now)
         print(f"OPTIE {k} {t['mint'][:8]} {o['x']}x: {why} ({o['pnl']:+} SOL)")
 
+    def _close_g(self, t, why, now):
+        g = t["G"]
+        g["status"], g["reden"] = "dicht", why
+        g["pnl"] = round(TRADE_SOL * ((g["x"] or 0) - 1) - 2 * FEE_SOL, 4)
+        self._nawin(t, "G", g, now)
+        print(f"OPTIE G {t['mint'][:8]} {g['x']}x: {why} ({g['pnl']:+} SOL)")
+
     def _close_b(self, t, why, now):
         b = t["B"]
         b["status"], b["reden"] = "dicht", why
@@ -661,6 +683,11 @@ class Live:
                  for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")
                  for es in [[t for t in trades if t.get("bron", "overig") == b
                              and (t.get("E") or {}).get("status") == "dicht"]] if es) or "nog geen afgesloten trades"), "",
+             "**Optie G, instap als D, geen stop-loss, verkopen zodra de bundel/groep verkoopt** (of 2x / 24 uur): " + (lambda gs: (
+                 f"{len([x for x in gs if x['status'] == 'dicht'])} afgesloten, "
+                 f"{sum(x.get('pnl', 0) for x in gs if x['status'] == 'dicht'):+.3f} SOL · "
+                 f"{len([x for x in gs if x['status'] == 'open'])} open") if gs else "nog niets")(
+                 [t["G"] for t in trades if t.get("G")]), "",
              "**Optie E, instap bij het signaal, zonder stop-loss** (alleen 2x / 24 uur; optie B is uitgezet op verzoek van Rus): " + (lambda es: (
                  f"{len([x for x in es if x['status'] == 'dicht'])} afgesloten, "
                  f"{sum(x.get('pnl', 0) for x in es if x['status'] == 'dicht'):+.3f} SOL · "
@@ -883,7 +910,7 @@ class Live:
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("E") or {}).get("status") == "open"
-                      or (t.get("D") or {}).get("status") in ("koop", "open")]:
+                      or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
                 price = await asyncio.to_thread(dexscreener_price, t["mint"])
                 self.update_price(t, price, self.clock(), source="dex")
                 self.d_price(t, price, self.clock())

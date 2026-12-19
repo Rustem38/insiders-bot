@@ -460,6 +460,22 @@ class LiveBot(unittest.TestCase):
         self.assertGreater(t["D"]["pnl"], 0)
         self.assertIn("Optie D", self.bot.report())
 
+    def test_option_g_holds_through_dip_sells_when_group_sells(self):
+        self.bot.makers = {"MK"}
+        self.bot.signal("MK", "GCOIN", "maker kocht", self.now[0])
+        t = self.bot.st["trades"][-1]
+        self.bot.d_dev_found(t, "DEV", 1000, 0, self.now[0])
+        self.bot.d_price(t, 1.0, self.now[0])
+        self.assertEqual(t["G"]["status"], "open")
+        self.bot.d_price(t, 0.4, self.now[0] + 30)        # D: stop-loss, G blijft zitten
+        self.assertEqual(t["D"]["status"], "dicht")
+        self.assertEqual(t["G"]["status"], "open")
+        self.bot.d_price(t, 1.6, self.now[0] + 60)
+        self.bot.on_tx("MK", self.sell("MK", "GCOIN", 1, 100))   # groep verkoopt
+        self.assertEqual(t["G"]["status"], "dicht")
+        self.assertGreater(t["G"]["pnl"], 0)
+        self.assertIn("Optie G", self.bot.report())
+
     def test_option_d_dev_already_dumped(self):
         self.bot.signal("MK", "Q48", "maker maakte de coin", self.now[0])
         t = self.bot.st["trades"][-1]
