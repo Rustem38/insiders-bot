@@ -190,6 +190,8 @@ MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden 
 D_SOLD = 0.75               # optie D: pas kopen als de DEV (maker van de coin) 75% van zijn tokens verkocht heeft (Rus 19-12)
 D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
+MAX_FOLLOW_DIENST = 8       # bundel-diensten: hooguit 8 verse wallets tegelijk (credits)
+DIENST_SHARE = 0.6          # boven 60% van de uurlimiet: wallets van bundel-diensten overslaan
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
 
@@ -372,7 +374,8 @@ class Live:
                     print(f"volg verse wallet {w[:6]} van maker {addr[:6]}")
                     mine = sorted((v["since"], x) for x, v in self.st["follow"].items()
                                   if v["maker"] == addr and not v.get("bought"))
-                    for _, x in mine[:-MAX_FOLLOW_PER_MAKER]:   # drukke bundel-dienst: alleen de nieuwste
+                    cap_f = MAX_FOLLOW_DIENST if self.kind.get(addr) == "dienst" else MAX_FOLLOW_PER_MAKER
+                    for _, x in mine[:-cap_f]:   # drukke bundel-dienst: alleen de nieuwste
                         del self.st["follow"][x]
         maker = addr if addr in self.makers else (self.st["follow"].get(addr) or {}).get("maker")
         s = swap_of(tx, wallet=addr)
@@ -559,7 +562,7 @@ class Live:
     def report(self):
         trades = self.st["trades"]
         done = [t for t in trades if t["status"] == "dicht"]
-        lags = [t["lag_s"] for t in trades if t.get("lag_s") is not None]
+        lags = [t["lag_s"] for t in trades if t.get("lag_s") is not None and t["status"] in ("open", "dicht")]
         pnl = sum(t["pnl"] for t in done)
         fmt = lambda ts: time.strftime("%m-%d %H:%M", time.gmtime(ts)) if ts else ""
         L = ["# Live-bot (testmodus, geen echt geld)", "",
@@ -666,6 +669,10 @@ class Live:
         return "follow"
 
     async def _handle(self, addr, sig, logs=None):
+        f = self.st["follow"].get(addr)
+        if f and self.kind.get(f["maker"]) == "dienst" and len(self.st["rpc"]) >= DIENST_SHARE * self.cap():
+            self.st["skipped"] = self.st.get("skipped", 0) + 1    # credits eerst voor groepen en devs
+            return
         if logs is not None and not needs_tx(self.role_of(addr), log_kind(logs)):
             self.st["skipped"] = self.st.get("skipped", 0) + 1
             return
