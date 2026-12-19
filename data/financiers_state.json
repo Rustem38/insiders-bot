@@ -9,9 +9,17 @@
   "5dzAMBJZT41BjwVRWxyjxvGhkuWGWizpE9zoVFdnfY4Z": "3HY89mAv5aQdcGsBGUHTxn99tfmFrZ6nnJruNT1NJnz4zFNPGiGFdAswoYxrb6zYiravfDXqJu1VpcoSt3kGjU4k",
   "FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr": "4uF49R7ZUGkJWkgnu6Dg5MT5gjgJmAmYzYYgj824HcbyJTTXS4JbgqWAtt3wmf3RsKPKo7o9jCeceVB2V7kSRvgC",
   "5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru": "n7AnieJMMxL42MySsbinB7HS8CheH9FoCPYhMVRFrmguHrrWFaSe92GuxTL8tkKjtvkzL3e84LK1fMgHwzTL7wy",
-  "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi": "ZuiBrgL6A3CkkuWKWcA5yU5Vndapo5pot15xu55aogqjvxbeSh5wDF8D3S9VSYTfrvM1qbAnd9GnakkKAWiSCtQ"
+  "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi": "5jo99J2YszJ35fhDtoRtmmWFPZivfHpusBHabAf7mJijiKNx8cFgPghcGPfo2LvxTVSkv2y25rUbmTvDep7XwMgP"
  },
  "events": [
+  {
+   "t": 1797632731,
+   "van": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
+   "note": "dev van AGI 94ToXY (cupsey-coin)",
+   "naar": "2hRHK1fi8PcoTAd2CJPenG3tHig1LVhPD9bEfiWBdx89",
+   "sol": 3.544,
+   "sig": "3Qpr6yhP2MDeZH3HiQ7B822jpf6qapUdR2qjR8BPzsnrQC69QsCxHDe2maEa2zf8D4rUxn2bHJQ5TZ8jgyfP9sYM"
+  },
   {
    "t": 1797630194,
    "van": "5dzAMBJZT41BjwVRWxyjxvGhkuWGWizpE9zoVFdnfY4Z",

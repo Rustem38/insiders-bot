@@ -1,11 +1,12 @@
 # Financiers in de gaten
 
-Bijgewerkt: 2026-12-18 22:17 UTC
+Bijgewerkt: 2026-12-19 01:27 UTC
 
 Wallets die bundel-wallets van meerdere stijgers financierden. Stuurt zo'n financier SOL naar verse wallets, dan komt er mogelijk een nieuwe launch aan.
 
 | Financier | Waarom | Tijd (UTC) | Stuurde SOL naar | SOL |
 | --- | --- | --- | --- | --- |
+| [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | dev van AGI 94ToXY (cupsey-coin) | 12-18 22:25 | [2hRHK1…dx89](https://solscan.io/account/2hRHK1fi8PcoTAd2CJPenG3tHig1LVhPD9bEfiWBdx89) | 3.544 |
 | [5dzAMB…fY4Z](https://solscan.io/account/5dzAMBJZT41BjwVRWxyjxvGhkuWGWizpE9zoVFdnfY4Z) | dev van EuexfF (rug 18-12), financierde verborgen dumper 4HaMt5 | 12-18 21:43 | [AWi2GG…kkUb](https://solscan.io/account/AWi2GGJf2QZ7XcKkNDZNpGv3GbMXJDh1rjqDHonFkkUb) | 7.367 |
 | [5dzAMB…fY4Z](https://solscan.io/account/5dzAMBJZT41BjwVRWxyjxvGhkuWGWizpE9zoVFdnfY4Z) | dev van EuexfF (rug 18-12), financierde verborgen dumper 4HaMt5 | 12-18 21:43 | [Hvtx1x…WVFU](https://solscan.io/account/Hvtx1x1VQmRGJfRfxoSAQDHn4pBumWN4YnfNHfHHWVFU) | 9.833 |
 | [5dzAMB…fY4Z](https://solscan.io/account/5dzAMBJZT41BjwVRWxyjxvGhkuWGWizpE9zoVFdnfY4Z) | dev van EuexfF (rug 18-12), financierde verborgen dumper 4HaMt5 | 12-18 21:43 | [5EyAbS…VmmN](https://solscan.io/account/5EyAbSie6uZbM2qTzejpAeK6vCwNHLnj5HNuVGNqVmmN) | 9.546 |
