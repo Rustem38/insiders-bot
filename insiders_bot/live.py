@@ -198,6 +198,8 @@ MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze stra
 def now_ok(t, now):
     """Optie D alleen voor signalen van de laatste 10 min en niet voor oude/ongeldige trades."""
     return now - t["t_signal"] <= 1800 and t["status"] not in ("ongeldig",)
+MAX_SIGNALS_10MIN_DEV = 10  # devs en groepen launchen soms 3+ coins tegelijk (WALTER-dev)
+MUTE_FOR = 3600             # stilzetten duurt een uur
 MAX_SIGNALS_10MIN = 3       # meer signalen van één maker in 10 min = handelsbot, geen launch-groep   # bundel-diensten vullen honderden wallets per dag
 
 
@@ -355,7 +357,7 @@ class Live:
         open_mints = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
         # een verse wallet die al gekocht heeft, gaf zijn signaal: niet meer apart volgen (scheelt credits;
         # verkopen van de groep zien we via het abonnement op de coin zelf)
-        muted = self.st.setdefault("muted", {})
+        muted = self.muted_now()
         live = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
         devs = {t["D"]["dev"] for t in self.st["trades"]
                 if (t.get("D") or {}).get("status") == "volgt" and t["D"].get("dev")}
@@ -443,12 +445,22 @@ class Live:
             d["pnl"] = round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
             print(f"OPTIE D VERKOOP {t['mint'][:8]} {d['x']}x: {why} ({d['pnl']:+} SOL)")
 
+    def muted_now(self):
+        """Stilgezette makers; na een uur mogen ze weer (een dev kan in golven launchen)."""
+        m = self.st.setdefault("muted", {})
+        now = self.clock()
+        for k in [k for k, t in m.items() if now - t > MUTE_FOR]:
+            del m[k]
+            print(f"maker {k[:6]} weer actief na stilzetten")
+        return m
+
     def signal(self, maker, mint, how, first_ts):
-        if mint in SKIP_MINTS or maker in self.st.setdefault("muted", {}) or mint.endswith("BAGS"):
+        if mint in SKIP_MINTS or maker in self.muted_now() or mint.endswith("BAGS"):
             return False      # bags-coins volgen we niet (Rus 19-12)
         now = self.clock()
         recent = [x for x in self.st["signals"] if x["maker"] == maker and now - x["t"] <= 600]
-        if len(recent) >= MAX_SIGNALS_10MIN:
+        limit = MAX_SIGNALS_10MIN_DEV if getattr(self, "kind", {}).get(maker) in ("dev", "groep") else MAX_SIGNALS_10MIN
+        if len(recent) >= limit:
             # te druk: dit is een handelsbot, geen groep die af en toe launcht -> automatisch stil
             self.st["muted"][maker] = now
             for t in self.st["trades"]:
