@@ -61,3 +61,6 @@ FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q  # groep PlaySixM: financier van de
 DfYiAbtojqFZtJXuazA4eLYQ1dkQjxFxAzuKFexLPCou  # groep Thor (F7eRWk): kocht 3,6 SOL en verdeelde tokens over cupsey + 3 verkoop-wallets (samen ~64 SOL gedumpt)
 2tp2xvNsNKqq5HaWfWgtfr45u4CqZwQjV5e8KVgk8Yjq  # groep Thor: betaald door bundel-wallet EUA3BR, verdeelde tokens over 3 verkoop-wallets
 EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA  # groep Thor: kocht 10,2 SOL op 0 s (bundel), financierde 2tp2xv
+8A9ucDCa8h3Kv8KcwtV33etWMGADLcaZmceDnBWBYzwH  # auto: dev die eigen bundel financierde (1 coins)
+3aSQPKFKsjPYK175yPqzGVkriaB3zW5Ah1UCntp339pU  # auto-groep 8: betaalde bundels in 5 coins
+4Y1JdK29zBY6oi3eDaRsPVyJZhbrm7Kf4Bhci5cbeT9r  # auto-groep 24: betaalde bundels in 2 coins
