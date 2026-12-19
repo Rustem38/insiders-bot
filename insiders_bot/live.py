@@ -317,6 +317,12 @@ class Live:
         self.d_dev_found(t, dev, bought, bal, self.clock())
 
     def get_tx(self, sig):
+        if not hasattr(self, "_txcache"):
+            self._txcache = {}
+        if sig in self._txcache:        # zelfde tx via twee abonnementen: één keer ophalen
+            return self._txcache[sig]
+        if len(self._txcache) > 2000:
+            self._txcache.clear()
         if not self._budget_ok():
             return None
         self.st["rpc"].append(self.clock())
@@ -328,10 +334,17 @@ class Live:
                 time.sleep(0.2)
             try:
                 r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
-                res = json.load(urllib.request.urlopen(r, timeout=15)).get("result")
+                js = json.load(urllib.request.urlopen(r, timeout=15))
+                res = js.get("result")
                 if res:
+                    self._txcache[sig] = res
                     return res
-                wait = 0.5 * (i + 1)    # tx kan net nog niet beschikbaar zijn
+                if js.get("error"):     # bv. rate limit als JSON-fout met status 200
+                    wait = 2 ** i
+                    if i == 0:
+                        print(f"getTransaction fout {sig[:8]}: {str(js['error'])[:120]}")
+                else:
+                    wait = 1.0 * (i + 1)    # tx kan net nog niet beschikbaar zijn
             except urllib.error.HTTPError as e:
                 wait = 2 ** i if e.code == 429 else 1
                 print(f"getTransaction: {e.code} {'te veel verzoeken, wacht ' + str(wait) + ' s' if e.code == 429 else e.reason}")
@@ -339,7 +352,7 @@ class Live:
                 wait = 1
                 print("getTransaction fout:", e)
             time.sleep(wait)
-        print(f"tx {sig[:8]} niet opgehaald na 5 pogingen")
+        print(f"tx {sig[:8]} niet opgehaald na 5 pogingen (~15 s)")
         return None
 
     # -- makers
