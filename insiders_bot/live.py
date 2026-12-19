@@ -800,6 +800,16 @@ class Live:
                           and (t.get("D") or {"status": "dev zoeken"})["status"] == "dev zoeken"]:
                     t.setdefault("D", {"status": "dev zoeken"})
                     await asyncio.to_thread(self.lookup_dev, t)
+            for t in [t for t in self.st["trades"] if t["status"] == "wacht"
+                      and self.clock() - t["t_signal"] >= EXEC_DELAY + 10]:
+                # nog geen swap van een ander gezien: instap op de koers van DexScreener
+                p = await asyncio.to_thread(dexscreener_price, t["mint"])
+                if p and t["status"] == "wacht" and self.clock() - t["first"] <= MAX_LAG:
+                    now = self.clock()
+                    t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
+                             x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener",
+                             B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0})
+                    print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker (koers DexScreener)")
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("E") or {}).get("status") == "open"
