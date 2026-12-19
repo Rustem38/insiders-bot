@@ -10,3 +10,4 @@ EuexfF2nGuACmkCZCC7NjCosU9mhd95bsEqfhEoWpump  # tip van Rus 18-12, +20.000%
 2J9mWPXtGiLSrHRCCHrPCQ3FgCc7MqVr31JXjRu5BAGS  # The Prompter (bags), tip Rus 19-12, caller cwuhn4
 2W7mzxUnYwUqdi5fFVArAi5WpwKPVqTc956xQnkgnWq3  # Banthropic, tip Rus 19-12 (dev dumpte, daarna run)
 yLRgRkXbggc22JADvnJAdTdvMU4P6mXsiVwx2EDwyS9  # Natural Retardation, tip Rus 19-12 (cupsey erin, dev verkocht direct)
+8MrWJd2s8aWXhW8ySmdTsP2U4YA5BgQWuswL8FF8coin  # coin, tip Rus 19-12 (andere bundelgroep)
