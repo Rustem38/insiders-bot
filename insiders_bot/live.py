@@ -190,8 +190,8 @@ MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden 
 D_SOLD = 0.75               # optie D: pas kopen als de DEV (maker van de coin) 75% van zijn tokens verkocht heeft (Rus 19-12)
 D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
-MAX_FOLLOW_DIENST = 8       # bundel-diensten: hooguit 8 verse wallets tegelijk (credits)
-DIENST_SHARE = 0.6          # boven 60% van de uurlimiet: wallets van bundel-diensten overslaan
+MAX_FOLLOW_DIENST = 50      # bundel-diensten: tot 50 verse wallets tegelijk (Rus 19-12: werkend gaat voor zuinig)
+DIENST_SHARE = 0.9          # alleen bij bijna volle uurlimiet diensten overslaan
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
 
@@ -265,7 +265,7 @@ class Live:
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
         for i in range(4):
             with _RATE:
-                time.sleep(0.25)
+                time.sleep(0.2)
             try:
                 r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
                 return json.load(urllib.request.urlopen(r, timeout=15)).get("result")
@@ -309,7 +309,7 @@ class Live:
                                             "commitment": "confirmed"}]}).encode()
         for i in range(5):
             with _RATE:                 # hooguit ~4 verzoeken per seconde (gratis plan: 10/s, gedeeld met GitHub)
-                time.sleep(0.25)
+                time.sleep(0.2)
             try:
                 r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
                 res = json.load(urllib.request.urlopen(r, timeout=15)).get("result")
