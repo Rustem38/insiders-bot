@@ -602,13 +602,14 @@ class Live:
              f"Credits laatste uur: {len(self.st['rpc'])} (limiet {self.cap()}) · "
              f"overgeslagen (niet nodig): {self.st.get('skipped', 0)}"
              + (f" · stilgezet (te druk): {', '.join(m[:6] for m in self.st.get('muted', {}))}" if self.st.get("muted") else ""), "",
-             f"**Resultaat:** {len(done)} afgesloten, {pnl:+.3f} SOL "
-             f"(inzet {TRADE_SOL} SOL per trade). "
-             + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else ""), "",
-             "Per optie: " + (" · ".join(
-                 f"{b}: {len([t for t in done if t.get('bron', 'overig') == b])} trades, "
-                 f"{sum(t['pnl'] for t in done if t.get('bron', 'overig') == b):+.3f} SOL"
-                 for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")) if done else "nog geen afgesloten trades"), "",
+             f"Inzet {TRADE_SOL} SOL per trade. "
+             + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else "")
+             + " (Optie A, verkopen als de dev verkoopt, is uitgezet op verzoek van Rus.)", "",
+             "Bron van de signalen bij optie E: " + (" · ".join(
+                 f"{b}: {len(es)} trades, {sum(x['E']['pnl'] for x in es):+.3f} SOL"
+                 for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")
+                 for es in [[t for t in trades if t.get("bron", "overig") == b
+                             and (t.get("E") or {}).get("status") == "dicht"]] if es) or "nog geen afgesloten trades"), "",
              "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 24 uur): " + (lambda bs: (
                  f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
@@ -628,7 +629,7 @@ class Live:
                 f"{(r['high'] / r['low']):.1f}x vanaf bodem" + ("" if r.get("geijkt", True) else " (instap niet geijkt, kan afwijken)")
                 if r.get('low') else f"- {m[:6]}: nog geen koers"
                 for m, r in self.st["narug"].items()] or ["- nog niets"]), "",
-             "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL | Optie B | Optie D (dev) |",
+             "| Coin | Maker | Signaal | Hoe | Na maker | x (A) | Piek | Status (A) | Reden (A) | SOL (A) | Optie B | Optie D (dev) |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for t in reversed([t for t in trades if not t["mint"].endswith("BAGS")][-60:]):
             L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} ({t.get('bron', '')}) | "
