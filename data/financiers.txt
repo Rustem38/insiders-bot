@@ -58,3 +58,6 @@ FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13  # groep coin (8MrWJd): kocht 11,4 
 J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1  # groep PlaySixM (7V8te6): dev, kocht 4 SOL op 0 s, financierde eigen bundel-wallets, kreeg 15 SOL terug
 FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q  # groep PlaySixM: financier van dev J5ku2M
 2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm  # groep PlaySixM: financier van FpwQQh (2e laag)
+DfYiAbtojqFZtJXuazA4eLYQ1dkQjxFxAzuKFexLPCou  # groep Thor (F7eRWk): kocht 3,6 SOL en verdeelde tokens over cupsey + 3 verkoop-wallets (samen ~64 SOL gedumpt)
+2tp2xvNsNKqq5HaWfWgtfr45u4CqZwQjV5e8KVgk8Yjq  # groep Thor: betaald door bundel-wallet EUA3BR, verdeelde tokens over 3 verkoop-wallets
+EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA  # groep Thor: kocht 10,2 SOL op 0 s (bundel), financierde 2tp2xv
