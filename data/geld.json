@@ -180,5 +180,19 @@
   ],
   "sol": 87.0,
   "kind": "beurs/dienst"
+ },
+ "BtDaZUqHr2mKH5EYQCztuerHBuBEfQNYdquTDtEZp2Ym": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 30.57,
+  "kind": "beurs/dienst"
+ },
+ "4xbeoxDPTUeiaAvt5afxNtLHPYqUW7Xb3X4sK8sMvCqQ": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 22.8,
+  "kind": "beurs/dienst"
  }
 }
