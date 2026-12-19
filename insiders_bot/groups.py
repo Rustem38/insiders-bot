@@ -23,6 +23,7 @@ BUNDLE_SECONDS = 2
 MIN_BUY = 0.05
 MAX_BUNDLE = 25
 MIN_COINS = 2
+MIN_WALLETS = 2
 KNOWN_EXCHANGES = {
     "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9": "Binance",
     "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w": "beurs",
@@ -128,7 +129,7 @@ def build(data_dir="data", helius=None):
                 wallets_of[a].add(w)
 
     cores = [a for a, cs in coins_of.items() if len(cs) >= MIN_COINS]
-    services = {a for a in cores if helius and is_service(helius, a, svc_cache)} | \
+    services = {a for a in cores if (is_service(helius, a, svc_cache) if helius else svc_cache.get(a))} | \
                {a for a in cores if a in KNOWN_EXCHANGES}
     json.dump(svc_cache, open(f"{data_dir}/services.json", "w"))
     cores = [a for a in cores if a not in services]
@@ -154,6 +155,8 @@ def build(data_dir="data", helius=None):
         wallets = set().union(*(wallets_of[a] for a in members))
         out.append({"funders": sorted(members, key=lambda a: -len(coins_of[a])), "coins": sorted(coins),
                     "wallets": len(wallets)})
+    # één wallet die in meerdere coins vroeg kocht = sniper-bot, geen groep: minstens 2 bundel-wallets
+    out = [g for g in out if g["wallets"] >= MIN_WALLETS]
     out.sort(key=lambda g: (-len(g["coins"]), -g["wallets"]))
     json.dump({"groups": out, "services": sorted(services)}, open(f"{data_dir}/groups.json", "w"), indent=1)
     write_report(out, services, coins_of, len(state["mapped"]), f"{data_dir}/GROEPEN.md")
@@ -183,7 +186,11 @@ def write_report(groups, services, coins_of, n_coins, path):
 
 
 def add_to_watch(groups, path):
-    have = open(path).read() if os.path.exists(path) else ""
+    """Zet groep-financiers op de volglijst; oude auto-groep-regels worden steeds vervangen."""
+    lines = open(path).read().splitlines() if os.path.exists(path) else []
+    lines = [x for x in lines if "# auto-groep" not in x]
+    open(path, "w").write("\n".join(lines) + "\n")
+    have = "\n".join(lines)
     add = []
     for i, g in enumerate(groups, 1):
         for a in g["funders"]:
