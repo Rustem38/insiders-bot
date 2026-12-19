@@ -197,7 +197,7 @@ MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze stra
 
 def now_ok(t, now):
     """Optie D alleen voor signalen van de laatste 10 min en niet voor oude/ongeldige trades."""
-    return now - t["t_signal"] <= 600 and t["status"] not in ("ongeldig",)
+    return now - t["t_signal"] <= 1800 and t["status"] not in ("ongeldig",)
 MAX_SIGNALS_10MIN = 3       # meer signalen van één maker in 10 min = handelsbot, geen launch-groep   # bundel-diensten vullen honderden wallets per dag
 
 
@@ -279,7 +279,10 @@ class Live:
         sigs = [x["signature"] for x in (r or {}).get("data", [])]
         tx = self.get_tx(sigs[0]) if sigs else None
         if not tx:
-            t.setdefault("D", {})["status"] = "dev onbekend"
+            d = t.setdefault("D", {})
+            d["pogingen"] = d.get("pogingen", 0) + 1
+            # geen credits of tijdelijke fout: later opnieuw (tot 30 min na het signaal)
+            d["status"] = "dev zoeken" if self.clock() - t["t_signal"] < 1800 and d["pogingen"] < 10 else "dev onbekend"
             return
         dev = _keys(tx)[0]
         first = swap_of(tx, mint=t["mint"], wallet=dev)
@@ -287,7 +290,10 @@ class Live:
         res = self.rpc("getTokenAccountsByOwner", [dev, {"mint": t["mint"]}, {"encoding": "jsonParsed"}]) or {}
         bal = sum(float(a["account"]["data"]["parsed"]["info"]["tokenAmount"]["uiAmount"] or 0)
                   for a in res.get("value", []))
-        if not bought:
+        if not bought and bal == 0:
+            t["D"]["leeg"] = True     # dev heeft niets (meer): telt als 'alles verkocht'
+            bought = 1.0
+        elif not bought:
             bought = bal          # dev kocht niet in de eerste tx: vanaf nu meten
         self.d_dev_found(t, dev, bought, bal, self.clock())
 
@@ -591,13 +597,17 @@ class Live:
                 f"{(r['high'] / r['low']):.1f}x vanaf bodem" + ("" if r.get("geijkt", True) else " (instap niet geijkt, kan afwijken)")
                 if r.get('low') else f"- {m[:6]}: nog geen koers"
                 for m, r in self.st["narug"].items()] or ["- nog niets"]), "",
-             "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL | Optie B |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL | Optie B | Optie D (dev) |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for t in reversed(trades[-60:]):
             L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} ({t.get('bron', '')}) | "
                      f"{fmt(t['t_signal'])} | {t['how']} | {t.get('lag_s', '')} s | {t.get('x') or ''} | "
                      f"{t.get('peak', '')} | {t['status']} | {t.get('reden', '')} | {t.get('pnl', '')} | "
                      + (lambda b: f"{b.get('status')} {b.get('x')}x {b.get('reden', '')} {b.get('pnl', '')}" if b else "")(t.get("B"))
+                     + " | " + (lambda d: (f"dev {d['dev'][:6]} verkocht {d['out'] / d['in']:.0%} · " if d.get("dev") and d.get("in") else
+                                           f"dev {d['dev'][:6]} (geen koop gezien) · " if d.get("dev") else "")
+                                + f"{d.get('status', '')} {str(d['x']) + 'x' if d.get('x') else ''} {d.get('pnl', '')}"
+                                if d else "")(t.get("D"))
                      + " |")
         return "\n".join(L) + "\n"
 
@@ -761,9 +771,11 @@ class Live:
                     p = await asyncio.to_thread(dexscreener_price, m)
                     self.narug_price(m, p, now)
                     await asyncio.sleep(0.3)
-            for t in [t for t in self.st["trades"] if "D" not in t and now_ok(t, self.clock())]:
-                t["D"] = {"status": "dev zoeken"}
-                await asyncio.to_thread(self.lookup_dev, t)
+            if n % 3 == 0:            # elke 30 s: dev opzoeken voor nieuwe signalen (optie D)
+                for t in [t for t in self.st["trades"] if now_ok(t, self.clock())
+                          and (t.get("D") or {"status": "dev zoeken"})["status"] == "dev zoeken"]:
+                    t.setdefault("D", {"status": "dev zoeken"})
+                    await asyncio.to_thread(self.lookup_dev, t)
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open")]:
