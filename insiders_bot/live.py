@@ -187,7 +187,8 @@ def dexscreener_price(mint):
 # ---------------------------------------------------------------- de bot
 
 MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
-MAX_FOLLOW_PER_MAKER = 25   # bundel-diensten vullen honderden wallets per dag
+MAX_FOLLOW_PER_MAKER = 25
+MAX_SIGNALS_10MIN = 3       # meer signalen van één maker in 10 min = handelsbot, geen launch-groep   # bundel-diensten vullen honderden wallets per dag
 
 
 class Live:
@@ -283,8 +284,9 @@ class Live:
         open_mints = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
         # een verse wallet die al gekocht heeft, gaf zijn signaal: niet meer apart volgen (scheelt credits;
         # verkopen van de groep zien we via het abonnement op de coin zelf)
-        fresh = {w for w, v in self.st["follow"].items() if not v.get("bought")}
-        return self.makers | fresh | open_mints
+        muted = self.st.setdefault("muted", {})
+        fresh = {w for w, v in self.st["follow"].items() if not v.get("bought") and v["maker"] not in muted}
+        return (self.makers - set(muted)) | fresh | open_mints
 
     # -- gebeurtenissen (puur, zonder netwerk: getest)
     def on_tx(self, addr, tx):
@@ -325,9 +327,18 @@ class Live:
                         self._close(t, "maker-groep verkoopt", now)
 
     def signal(self, maker, mint, how, first_ts):
-        if mint in SKIP_MINTS:
+        if mint in SKIP_MINTS or maker in self.st.setdefault("muted", {}):
             return False
         now = self.clock()
+        recent = [x for x in self.st["signals"] if x["maker"] == maker and now - x["t"] <= 600]
+        if len(recent) >= MAX_SIGNALS_10MIN:
+            # te druk: dit is een handelsbot, geen groep die af en toe launcht -> automatisch stil
+            self.st["muted"][maker] = now
+            for t in self.st["trades"]:
+                if t["maker"] == maker and t["status"] == "wacht":
+                    t["status"], t["reden"] = "gemist", "maker te druk (stilgezet)"
+            print(f"maker {maker[:6]} stilgezet: {len(recent)} signalen in 10 min (handelsbot)")
+            return False
         if any(s["mint"] == mint for s in self.st["signals"]):
             # extra optie C (Rus 19-12): na een rug koopt de groep soms opnieuw vanaf de bodem
             old = next((t for t in self.st["trades"] if t["mint"] == mint and t["status"] == "dicht"
@@ -447,7 +458,8 @@ class Live:
         L = ["# Live-bot (testmodus, geen echt geld)", "",
              f"Bijgewerkt: {fmt(self.clock())} UTC · makers gevolgd: {len(self.makers)} · verse wallets: {len(self.st['follow'])}",
              f"Credits laatste uur: {len(self.st['rpc'])} (limiet {self.cap()}) · "
-             f"overgeslagen (niet nodig): {self.st.get('skipped', 0)}", "",
+             f"overgeslagen (niet nodig): {self.st.get('skipped', 0)}"
+             + (f" · stilgezet (te druk): {', '.join(m[:6] for m in self.st.get('muted', {}))}" if self.st.get("muted") else ""), "",
              f"**Resultaat:** {len(done)} afgesloten, {pnl:+.3f} SOL "
              f"(inzet {TRADE_SOL} SOL per trade). "
              + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else ""), "",

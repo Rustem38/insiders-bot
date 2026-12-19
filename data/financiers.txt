@@ -39,4 +39,4 @@ F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db  # groep Collective Engine: verzame
 Dv34prGm2BT7Ph2n6qKLgzeLgjnii87RJJ7Db6ZQQvKM  # groep Collective Engine: financier van rug-wallet 4LXAFV (19-12)
 4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C  # groep Collective Engine: kocht 40,5 SOL bij launch, financierde 2cy1SZ (19-12)
 BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6  # bundel-dienst: Q48, Collective; max 25 verse wallets (19-12)
-FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM  # groep The Prompter: verzamelde tokens van 5 bundel-wallets (19-12)
+# (uitgezet 19-12: bags-handelsbot, koopt elke minuut coins) FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM  # groep The Prompter: verzamelde tokens van 5 bundel-wallets (19-12)

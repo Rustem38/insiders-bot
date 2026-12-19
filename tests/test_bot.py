@@ -433,6 +433,13 @@ class LiveBot(unittest.TestCase):
         self.assertIn("opnieuw na rug", self.bot.st["trades"][-1]["how"])
         self.assertIn("Na de rug", self.bot.report())
 
+    def test_busy_maker_muted(self):
+        for k in range(5):
+            self.bot.signal("BUSY", f"C{k}", "maker kocht", 0)
+        self.assertIn("BUSY", self.bot.st["muted"])
+        self.assertEqual(len([t for t in self.bot.st["trades"] if t["maker"] == "BUSY"]), 3)
+        self.assertNotIn("BUSY", self.bot.wanted())
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))
