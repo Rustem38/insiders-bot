@@ -3,8 +3,8 @@
 name: makers
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"   # elke 30 minuten (~300 credits per keer; past in gratis Helius-tegoed)
+  # schedule:   # uit sinds 19-12: de live-bot op de server doet dit sneller
+  #   - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:

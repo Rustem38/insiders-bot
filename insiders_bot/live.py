@@ -208,10 +208,17 @@ class Live:
         self._pending = {}
 
     # -- credits
+    def cap(self):
+        """Limiet per uur: data/live_config.json (uit de repo, door Claude aan te passen) gaat voor."""
+        try:
+            return int(json.load(open(f"{self.data_dir}/live_config.json"))["max_credits_per_hour"])
+        except Exception:
+            return MAX_RPC_PER_HOUR
+
     def _budget_ok(self):
         now = self.clock()
         self.st["rpc"] = [t for t in self.st["rpc"] if now - t < 3600]
-        return len(self.st["rpc"]) < MAX_RPC_PER_HOUR
+        return len(self.st["rpc"]) < self.cap()
 
     def get_tx(self, sig):
         if not self._budget_ok():
@@ -359,7 +366,7 @@ class Live:
         fmt = lambda ts: time.strftime("%m-%d %H:%M", time.gmtime(ts)) if ts else ""
         L = ["# Live-bot (testmodus, geen echt geld)", "",
              f"Bijgewerkt: {fmt(self.clock())} UTC · makers gevolgd: {len(self.makers)} · verse wallets: {len(self.st['follow'])}",
-             f"Credits laatste uur: {len(self.st['rpc'])} (limiet {MAX_RPC_PER_HOUR}) · "
+             f"Credits laatste uur: {len(self.st['rpc'])} (limiet {self.cap()}) · "
              f"overgeslagen (niet nodig): {self.st.get('skipped', 0)}", "",
              f"**Resultaat:** {len(done)} afgesloten, {pnl:+.3f} SOL "
              f"(inzet {TRADE_SOL} SOL per trade). "
