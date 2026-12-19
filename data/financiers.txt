@@ -12,3 +12,5 @@ FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr  # auto: verzamel-wallet na dump Eu
 5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru  # auto: dev die eigen bundel financierde (1 coins)
 FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi  # dev van AGI 94ToXY (cupsey-coin)
 # (handelaar, te duur om elke 5 min te volgen) 8fsKLLtvKNanL4ginCaiRS6UfeemY11rSf8U8fN1dJw4  # kreeg 36+11 SOL van dev AGI
+8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU  # financierde wallets bij PEERSWAP, WALTER en AGI (18-12)
+iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu  # financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)
