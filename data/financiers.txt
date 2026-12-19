@@ -18,3 +18,20 @@ iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu  # financierde dumpers bij AGI en bu
 44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu  # auto: dev die eigen bundel financierde (1 coins)
 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S  # auto-groep 1: betaalde bundels in 3 coins
 GBFSP3s4pU3dDKS2gCzvH8UpE4UJs3XGRuxmuWthHaf9  # auto-groep 2: betaalde bundels in 2 coins
+G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t  # auto-groep 1: betaalde bundels in 12 coins
+DeJy7jXczTm4aM7tsC3k2fXVXRvKU4FisXwwisoSLJQd  # auto-groep 1: betaalde bundels in 12 coins
+4tiLvw9zBsrcxS1WJZN9EEbqJ3p8RVokdTCzrVRGg7sg  # auto-groep 2: betaalde bundels in 5 coins
+GTVrFJCuFtKZVq6WYZFuCwWti1oKZUt8CtGuJJSsfhje  # auto-groep 3: betaalde bundels in 4 coins
+8d9aV5LRyFV17xm3EBhaWbXv6vYMF8AerZCPPCN3EAGj  # auto-groep 5: betaalde bundels in 4 coins
+EPj6VRcqbkMUf9gKnJPSAPUsUYeosNYvnUhfZdwoqRaL  # auto-groep 6: betaalde bundels in 3 coins
+4DDFSVjX2hSBuvnBStyUYJuQwvqZLTuDeWL2bcKuHXxz  # auto-groep 7: betaalde bundels in 3 coins
+3fsEw3NcHfU1oDnZKnWcztMZWta3mnTkjZRGmHmxugQt  # auto-groep 8: betaalde bundels in 3 coins
+S6yXknH7SEM8E8HtY9u4S4Efamm6n5Ur26GRmbJZKw1  # auto-groep 9: betaalde bundels in 3 coins
+GmkxfbFBNBTKYd2PbYMPVqXUVvs3BMiapk7pTKZiYT4X  # auto-groep 9: betaalde bundels in 3 coins
+FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5  # auto-groep 10: betaalde bundels in 2 coins
+9VLoVLTrQ8kivK9jVskpVAbDRzKirwiK8nom8Kj376eC  # auto-groep 11: betaalde bundels in 2 coins
+389w6NURTw1yR6LpnpWQCtc8k8E8XhCx5NuuVBNeDpkU  # auto-groep 12: betaalde bundels in 2 coins
+5wLGjLAcHyCjRk1SHw2F3JajWRoBFfqzN1xLDmkfxVrT  # auto-groep 12: betaalde bundels in 2 coins
+8mowmVCEewZ9W2cEaQyQeQEeSxhGr1hvRviLwozwNtBt  # auto-groep 13: betaalde bundels in 2 coins
+9FoTJww6TPNBa7e5rrPb9BDybxVhDYo5PPUpBdgJoFbS  # auto-groep 13: betaalde bundels in 2 coins
+gRMNZy8H2DaqGEg6JnysQ17Aa4KrsPMqwDyshRUSNJz  # auto-groep 14: betaalde bundels in 2 coins

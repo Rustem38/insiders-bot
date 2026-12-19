@@ -186,11 +186,8 @@ def write_report(groups, services, coins_of, n_coins, path):
 
 
 def add_to_watch(groups, path):
-    """Zet groep-financiers op de volglijst; oude auto-groep-regels worden steeds vervangen."""
-    lines = open(path).read().splitlines() if os.path.exists(path) else []
-    lines = [x for x in lines if "# auto-groep" not in x]
-    open(path, "w").write("\n".join(lines) + "\n")
-    have = "\n".join(lines)
+    """Zet nieuwe groep-financiers op de volglijst (er gaat nooit iets af)."""
+    have = open(path).read() if os.path.exists(path) else ""   # bestaande regels blijven staan
     add = []
     for i, g in enumerate(groups, 1):
         for a in g["funders"]:
