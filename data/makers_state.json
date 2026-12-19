@@ -1,8 +1,8 @@
 {
  "last": {
-  "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": "3bh3ZhZGk973218to29U2fYU6WFrs1eNDKoAjgiG4cSEpWATpbB5WXd7etW4YULiwH8erLtNbNxt8DhDYbYRV4dy",
+  "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": "3ddKSVw1U3Roa9ydUYHCbisAhwHNdCyUAhU2FGfFCCjLs4Foyqe9a6W1KGw8m1ViP4dZKNanbaAE2Jg77cLC5tgG",
   "2UADLZxxVz8Efte2dR4zWkR4v2dDBwPUrwxEX8ddKiHb": "4CmMToUzLo2Gfv5MXF8UbBzeBHEahD8iBQpy39esnUijz7CboR5CaA5y1ryuHacH5pGxE3ZVGFWfBq1qQNAGfDh7",
-  "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc": "2s834SXzQoyPKQiVkqAzA9VDkRNtKLjv8YQsdizqusM2zagB4YA3GzJ4pecn7Bf4DQzTpfUHBY72nKepy12YhHE9",
+  "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc": "4xgyQYfhJeXmwrZsCbGKhwEy7aX6aXmsK4uVvfgRZGhhghZJqr3Vtbnjpr6y7BTSFFYJY5ztMR3eQEBDN4xPg8c3",
   "9HP74hJMgSjtbyKb2phRDTr2kZPZgewCqMNeZ89sLf9i": "3TR3BhenY1xDE3goekmYLuBiq85aWK14JeDTyKvScvo8377kpDBB1zxkuNUgiizonb8dEEQh9b2aR8eQCYPn1QqT",
   "5dzAMBJZT41BjwVRWxyjxvGhkuWGWizpE9zoVFdnfY4Z": "3HY89mAv5aQdcGsBGUHTxn99tfmFrZ6nnJruNT1NJnz4zFNPGiGFdAswoYxrb6zYiravfDXqJu1VpcoSt3kGjU4k",
   "54Z9ZuiRxFBe8orbVeodAGcQA1Ga3WNi2PALS1excd2Q": "4A8Evuauv8AxuSLmcWhScnDM6dnW3MwwM6KYbrZgxka8LYyVVaZTw9mnkvVC7UQ6p6qhpcXa8hL7moQKNn4wcNf3",
@@ -19,6 +19,131 @@
     1797623632,
     "8XFLhxCwDRBu45u6SAaUtC44UFMupyFF6ytfFZs3LsLZ",
     431.953190154
+   ],
+   [
+    1797665309,
+    "AsTra79FET4aCKWspPqeSFvjJNyp96SvAnrmyAxqg5b7",
+    0.001
+   ],
+   [
+    1797665305,
+    "3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT",
+    0.001
+   ],
+   [
+    1797665305,
+    "3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT",
+    0.001
+   ],
+   [
+    1797665301,
+    "astraZW5GLFefxNPAatceHhYjfA1ciq9gvfEg2S47xk",
+    0.0018
+   ],
+   [
+    1797665301,
+    "2cMo87PbQ2vdHt2UZ6LoHzDVviGNJeWvGfDmccuAWatY",
+    0.00093215
+   ],
+   [
+    1797665301,
+    "BFQEk66oWfUoPSQj9VFtec3RpFQnPmQfCpBQ6iE8sE9V",
+    0.00086005
+   ],
+   [
+    1797665301,
+    "EbK3RHTVCC5Xosu4151R4mvS8oeU5xBvXM2DYJSb5Uzz",
+    0.00076735
+   ],
+   [
+    1797665301,
+    "2cMo87PbQ2vdHt2UZ6LoHzDVviGNJeWvGfDmccuAWatY",
+    0.000342475
+   ],
+   [
+    1797665301,
+    "4WVVm51g9Eqvb6g5a47exkytcxi9AKR7zhqCyPVoK61f",
+    0.00076735
+   ],
+   [
+    1797665301,
+    "BFQEk66oWfUoPSQj9VFtec3RpFQnPmQfCpBQ6iE8sE9V",
+    8.0
+   ],
+   [
+    1797664720,
+    "AstrABAu8CBTyuPXpV4eSCJ5fePEPnxN8NqBaPKQ9fHR",
+    0.001
+   ],
+   [
+    1797664720,
+    "6HTYRAL7gAS7UbRGizPUku6UE3njZDpAWgPiE9dU4X1B",
+    0.000754475
+   ],
+   [
+    1797664713,
+    "AstrA1ejL4UeXC2SBP4cpeEmtcFPZVLxx3XGKXyCW6to",
+    0.001
+   ],
+   [
+    1797664713,
+    "6HTYRAL7gAS7UbRGizPUku6UE3njZDpAWgPiE9dU4X1B",
+    0.000754475
+   ],
+   [
+    1797664711,
+    "astraRVUuTHjpwEVvNBeQEgwYx9w9CFyfxjYoobCZhL",
+    0.001
+   ],
+   [
+    1797664711,
+    "6HTYRAL7gAS7UbRGizPUku6UE3njZDpAWgPiE9dU4X1B",
+    0.000754475
+   ],
+   [
+    1797664709,
+    "6HTYRAL7gAS7UbRGizPUku6UE3njZDpAWgPiE9dU4X1B",
+    20.0
+   ],
+   [
+    1797664709,
+    "astrawVNP4xDBKT7rAdxrLYiTSTdqtUr63fSMduivXK",
+    0.0018
+   ],
+   [
+    1797664709,
+    "ESd6J7qgT9AGddrJudeeLY8X49L2xgxj1ivRy1bMChFM",
+    0.00093215
+   ],
+   [
+    1797664709,
+    "6pNRysBPutmY6N2rhswvrCH7kkU6Ta8g7ZSa6LE6Cov",
+    0.00086005
+   ],
+   [
+    1797664709,
+    "4Yp3wPVm2Pz9SyYcw6dJZ7H4tjrjF4H9CiZgsFe3ecJi",
+    0.00076735
+   ],
+   [
+    1797664709,
+    "CaKaXujMZrLoC63zu4xD6sLggYPRYduKdK44xZ4qPMih",
+    0.000790525
+   ],
+   [
+    1797664709,
+    "ESd6J7qgT9AGddrJudeeLY8X49L2xgxj1ivRy1bMChFM",
+    0.00033475
+   ],
+   [
+    1797664709,
+    "6HTYRAL7gAS7UbRGizPUku6UE3njZDpAWgPiE9dU4X1B",
+    0.000754475
+   ],
+   [
+    1797664709,
+    "5gDbvjyNDtNpHPv3in9GrDmvwGVGdU1pPitj9QTaxwG2",
+    0.00076735
    ]
   ],
   "2UADLZxxVz8Efte2dR4zWkR4v2dDBwPUrwxEX8ddKiHb": [],
@@ -417,6 +542,16 @@
     1797662670,
     "Eh7hTLi6iMbT55jAEYVgtN5QaSb6z9Ytzwxs2LGG5qg4",
     0.028148149
+   ],
+   [
+    1797662677,
+    "uxtoRPdPjRekYmxs1uUqVRZWh38iqonc9KgPuZXPeSY",
+    0.014247223
+   ],
+   [
+    1797662676,
+    "uxtoRPdPjRekYmxs1uUqVRZWh38iqonc9KgPuZXPeSY",
+    0.016083444
    ]
   ],
   "9HP74hJMgSjtbyKb2phRDTr2kZPZgewCqMNeZ89sLf9i": [
@@ -1721,6 +1856,20 @@
    "mint": "JMz2owQHsxxaw9G2isvZmtaVBv82u7GSsDTyYPwpump",
    "how": "maker maakte de coin",
    "first_buy": 1797662670
+  },
+  {
+   "t": 1797666300,
+   "maker": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+   "mint": "2cMo87PbQ2vdHt2UZ6LoHzDVviGNJeWvGfDmccuAWatY",
+   "how": "maker maakte de coin",
+   "first_buy": 1797665301
+  },
+  {
+   "t": 1797666300,
+   "maker": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "how": "maker maakte de coin",
+   "first_buy": 1797664709
   }
  ],
  "trades": [
@@ -1747,7 +1896,16 @@
    "t_out": 1797645013,
    "reason": "2 uur voorbij",
    "pnl": -0.0166
+  },
+  {
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "maker": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+   "t_in": 1797666300,
+   "entry": 2.6786724031612352,
+   "status": "open",
+   "lag_s": 1591,
+   "x": 0.941747572815534
   }
  ],
- "checks": 13
+ "checks": 14
 }
