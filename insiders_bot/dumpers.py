@@ -30,6 +30,21 @@ def all_swaps(helius, mint, pages=15):
     return out
 
 
+def token_sources(helius, wallet, mint):
+    """Wie stuurde deze wallet tokens van deze coin (zonder swap)? Verborgen koper -> verkoop-wallet."""
+    from collections import Counter as C
+    from .sources import _get
+    src = C()
+    url = f"{helius.BASE}/addresses/{wallet}/transactions?api-key={helius.key}&limit=100"
+    for tx in _get(url) or []:
+        if tx.get("type") == "SWAP":
+            continue
+        for t in tx.get("tokenTransfers", []):
+            if t.get("mint") == mint and t.get("toUserAccount") == wallet and t.get("fromUserAccount") not in (None, wallet):
+                src[t["fromUserAccount"]] += float(t.get("tokenAmount") or 0)
+    return src
+
+
 def run(helius, mint, data_dir="data", pages=50, top=25):
     swaps = all_swaps(helius, mint, pages)
     early_path = f"{data_dir}/early/{mint}.json"
@@ -94,6 +109,32 @@ def run(helius, mint, data_dir="data", pages=50, top=25):
                  f"{tm(v['first'])} | {tm(st[len(st) // 2]) if st else '-'} | {'ja' if w in bundle else ''} | {fl} |")
         if x >= 2 or w in bundle or (f and f in suspect_funders):
             suspects.append(w)
+    # verkopers zonder (of met weinig) zichtbare koop kregen hun tokens van een andere wallet
+    L += ["", "## Verkochten zonder zelf te kopen: van wie kregen ze de tokens?", "",
+          "Zo'n bron-wallet kocht vroeg en schoof de tokens door: vaak de echte insider.", ""]
+    srcs = {}
+    for w, v in sellers:
+        if v["in"] * 2 > v["out"]:
+            continue
+        try:
+            srcs[w] = token_sources(helius, w, mint)
+        except Exception as e:
+            print(f"[bron {w[:6]}: {e}]")
+            continue
+        for b, amt in srcs[w].most_common(3):
+            if b not in funding:
+                try:
+                    funding[b] = helius.funder(b)
+                except Exception:
+                    funding[b] = None
+            pb = per.get(b, {"in": 0.0, "out": 0.0, "first": None})
+            L.append(f"- {link(w)} (verkocht {v['out']:.1f} SOL) kreeg tokens van {link(b)}"
+                     f" · die kocht {pb['in']:.2f} SOL, eerste koop {tm(pb['first'])}, financier "
+                     f"{(link(funding[b]) if funding.get(b) not in (None, 'BOT') else (funding.get(b) or '?'))}")
+            suspects.append(b)
+    if not srcs:
+        L.append("- geen")
+    json.dump(funding, open(funding_path, "w"))
     shared = [(f, n) for f, n in fc.items() if n >= 2]
     L += ["", "## Financiers van meerdere grote verkopers", ""]
     L += [f"- {link(f)} financierde {n} van de grote verkopers" for f, n in shared] or ["- geen"]
