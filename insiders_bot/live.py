@@ -186,6 +186,7 @@ def dexscreener_price(mint):
 
 # ---------------------------------------------------------------- de bot
 
+MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
 MAX_FOLLOW_PER_MAKER = 25   # bundel-diensten vullen honderden wallets per dag
 
 
@@ -353,7 +354,7 @@ class Live:
             t["t_in"] = now
             t["lag_s"] = round(now - t["first"], 1)
             t["status"], t["x"], t["peak"] = "open", 1.0, 1.0
-            # extra optie B (Rus 19-12): NIET verkopen als de dev verkoopt, alleen 2x / 0,6x / 2 uur
+            # extra optie B (Rus 19-12): NIET verkopen als de dev verkoopt, alleen 2x / 0,6x / 24 uur
             t["B"] = {"status": "open", "x": 1.0, "peak": 1.0}
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
@@ -412,8 +413,8 @@ class Live:
     def tick(self):
         now = self.clock()
         for t in self.st["trades"]:
-            if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD:
-                self._close_b(t, "2 uur voorbij", now)
+            if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
+                self._close_b(t, "24 uur voorbij", now)
             if t["status"] == "open" and now - t["t_in"] >= MAX_HOLD:
                 self._close(t, "2 uur voorbij", now)
             elif t["status"] == "wacht" and now - t["t_signal"] >= 600:
@@ -454,7 +455,7 @@ class Live:
                  f"{b}: {len([t for t in done if t.get('bron', 'overig') == b])} trades, "
                  f"{sum(t['pnl'] for t in done if t.get('bron', 'overig') == b):+.3f} SOL"
                  for b in ("dev", "groep", "dienst", "overig")) if done else "nog geen afgesloten trades"), "",
-             "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 2 uur): " + (lambda bs: (
+             "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 24 uur): " + (lambda bs: (
                  f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
              "**Na de rug gevolgd** (24 uur, x t.o.v. onze instap; herstel = hoogste na bodem / bodem):",
