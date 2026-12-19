@@ -131,5 +131,54 @@
   ],
   "sol": 4.51,
   "kind": "beurs/dienst"
+ },
+ "7DvirKzmrJXV3WpQ5LxiUrudWL3FMBfuLdYe8nYHKz7H": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 87.0,
+  "kind": "wallet"
+ },
+ "7MxWgzDVsVEC8P6gWY3jJuw2LWjYmEeau49kFAs9D96Z": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 16.99,
+  "kind": "beurs/dienst"
+ },
+ "7KT2tVeWVvfGExNQAckVZuQ427C5jqqSv4EGBe8jUW3k": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 16.99,
+  "kind": "beurs/dienst"
+ },
+ "8ztt9Zw3kCdfy8zywGEEcDCwfJZ926xe3Lr7x1qv3mbf": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 9.52,
+  "kind": "beurs/dienst"
+ },
+ "J4o3bqXKr5joKtmhD573swDDCeK8m341DcPFba1xJ8HB": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 9.52,
+  "kind": "beurs/dienst"
+ },
+ "4CHqKaYUobbCuXMoBripa2BdXjNwohReJGBsB4yfyWsi": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 9.52,
+  "kind": "beurs/dienst"
+ },
+ "HjuvLWkeoRVuiDCVjZeWrj3cYzG2KV9CExqEJqJQJqJA": {
+  "coins": [
+   "F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump"
+  ],
+  "sol": 87.0,
+  "kind": "beurs/dienst"
  }
 }
