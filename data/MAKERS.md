@@ -1,6 +1,6 @@
 # Meeliften op launches van makers (testmodus)
 
-Bijgewerkt: 2026-12-19 05:32 UTC · 12 controles
+Bijgewerkt: 2026-12-19 06:44 UTC · 13 controles
 
 Regels: kopen bij launch-signaal (0.25 SOL, 3% slippage), verkopen op 2.0x, bij 0.6x, na 2 uur, of zodra de maker-wallets verkopen.
 
@@ -19,6 +19,7 @@ Volglijst: 0 verse wallets.
 
 | Tijd (UTC) | Maker | Coin | Hoe |
 | --- | --- | --- | --- |
+| 12-19 06:44 | [3io7zv…F1pc](https://solscan.io/account/3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc) | [JMz2ow…pump](https://solscan.io/account/JMz2owQHsxxaw9G2isvZmtaVBv82u7GSsDTyYPwpump) | maker maakte de coin |
 | 12-19 01:50 | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | [So1111…1112](https://solscan.io/account/So11111111111111111111111111111111111111112) | maker maakte de coin |
 | 12-18 23:02 | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | [97wYJC…pump](https://solscan.io/account/97wYJCHwcbUyNHNZSBjPNjg961haongZGMoRKnWHpump) | maker maakte de coin |
 | 12-18 21:52 | [3io7zv…F1pc](https://solscan.io/account/3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc) | [7LvswS…pump](https://solscan.io/account/7LvswSLzk6voSKvLPSw7psHgDGCadkjeSQaTTUkQpump) | maker maakte de coin |
