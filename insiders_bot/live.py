@@ -567,6 +567,8 @@ class Live:
         now = self.clock()
         for t in self.st["trades"]:
             d = t.get("D") or {}
+            if d.get("status") == "koop" and now - d.get("t_trigger", now) > 600:
+                d["status"] = "geen koers (coin dood)"     # 10 min geen DexScreener-koers: niemand handelt
             if d.get("status") == "volgt" and now - t["t_signal"] > D_WATCH:
                 d["status"] = "dev verkocht niet"
             if (t.get("E") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
@@ -641,8 +643,8 @@ class Live:
                 f"{(r['high'] / r['low']):.1f}x vanaf bodem" + ("" if r.get("geijkt", True) else " (instap niet geijkt, kan afwijken)")
                 if r.get('low') else f"- {m[:6]}: nog geen koers"
                 for m, r in self.st["narug"].items()] or ["- nog niets"]), "",
-             "| Coin | Maker | Signaal | Hoe | Na maker | x (A) | Piek | Status (A) | Reden (A) | SOL (A) | Optie B | Optie D (dev) |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "| Coin | Maker | Signaal | Hoe | Na maker | x (A) | Piek | Status (A) | Reden (A) | SOL (A) | Optie B | Optie D (dev) | Optie E |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for t in reversed([t for t in trades if not t["mint"].endswith("BAGS")][-60:]):
             L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} ({t.get('bron', '')}) | "
                      f"{fmt(t['t_signal'])} | {t['how']} | {t.get('lag_s', '')} s | {t.get('x') or ''} | "
@@ -652,6 +654,7 @@ class Live:
                                            f"dev {d['dev'][:6]} (geen koop gezien) · " if d.get("dev") else "")
                                 + f"{d.get('status', '')} {str(d['x']) + 'x' if d.get('x') else ''} {d.get('pnl', '')}"
                                 if d else "")(t.get("D"))
+                     + " | " + (lambda e: f"{e.get('status')} {e.get('x')}x {e.get('reden', '')} {e.get('pnl', '')}" if e else "")(t.get("E"))
                      + " |")
         return "\n".join(L) + "\n"
 
