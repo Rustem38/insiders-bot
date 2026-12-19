@@ -185,12 +185,15 @@ class Live:
     # -- makers
     def load_makers(self):
         p = f"{self.data_dir}/financiers.txt"
-        ms = set()
+        ms, self.kind = set(), {}
         if os.path.exists(p):
             for line in open(p):
                 a = line.split("#")[0].strip()
                 if a:
                     ms.add(a)
+                    note = line.split("#", 1)[1].lower() if "#" in line else ""
+                    self.kind[a] = ("groep" if "groep" in note else "dev" if "dev" in note or "maker" in note
+                                    else "overig")
         self.makers = ms
         return ms
 
@@ -235,7 +238,8 @@ class Live:
         now = self.clock()
         self.st["signals"].append({"t": now, "maker": maker, "mint": mint, "how": how, "first": first_ts})
         self.st["trades"].append({"mint": mint, "maker": maker, "how": how, "t_signal": now, "first": first_ts,
-                                  "status": "wacht", "x": None})
+                                  "status": "wacht", "x": None,
+                                  "bron": getattr(self, "kind", {}).get(maker, "overig")})
         print(f"SIGNAAL {mint[:8]} van maker {maker[:6]} ({how}), {now - first_ts:.1f} s na zijn tx")
         return True
 
@@ -292,10 +296,14 @@ class Live:
              f"**Resultaat:** {len(done)} afgesloten, {pnl:+.3f} SOL "
              f"(inzet {TRADE_SOL} SOL per trade). "
              + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else ""), "",
+             "Per optie: " + (" · ".join(
+                 f"{b}: {len([t for t in done if t.get('bron', 'overig') == b])} trades, "
+                 f"{sum(t['pnl'] for t in done if t.get('bron', 'overig') == b):+.3f} SOL"
+                 for b in ("dev", "groep", "overig")) if done else "nog geen afgesloten trades"), "",
              "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for t in reversed(trades[-60:]):
-            L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} | "
+            L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} ({t.get('bron', '')}) | "
                      f"{fmt(t['t_signal'])} | {t['how']} | {t.get('lag_s', '')} s | {t.get('x') or ''} | "
                      f"{t.get('peak', '')} | {t['status']} | {t.get('reden', '')} | {t.get('pnl', '')} |")
         return "\n".join(L) + "\n"
