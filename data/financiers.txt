@@ -12,8 +12,8 @@ FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr  # auto: verzamel-wallet na dump Eu
 5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru  # auto: dev die eigen bundel financierde (1 coins)
 FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi  # dev van AGI 94ToXY (cupsey-coin)
 # (handelaar, te duur om elke 5 min te volgen) 8fsKLLtvKNanL4ginCaiRS6UfeemY11rSf8U8fN1dJw4  # kreeg 36+11 SOL van dev AGI
-# (bundel-dienst, >1000 tx/dag: te druk, gaf 429-storm 19-12) 8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU  # financierde wallets bij PEERSWAP, WALTER en AGI (18-12)
-# (bundel-dienst, >1000 tx/dag: te druk, gaf 429-storm 19-12) iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu  # financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)
+8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU  # bundel-dienst: PEERSWAP, WALTER, AGI, coal, Collective; max 25 verse wallets (19-12)
+iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu  # bundel-dienst: WALTER, AGI, Collective, The Prompter; max 25 verse wallets (19-12)
 78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2  # auto: dev die eigen bundel financierde (1 coins)
 44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu  # auto: dev die eigen bundel financierde (1 coins)
 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S  # auto-groep 1: betaalde bundels in 3 coins
@@ -38,3 +38,5 @@ gRMNZy8H2DaqGEg6JnysQ17Aa4KrsPMqwDyshRUSNJz  # auto-groep 14: betaalde bundels i
 F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db  # groep Collective Engine: verzamel-wallet, kreeg 145 SOL van rug-wallets (19-12)
 Dv34prGm2BT7Ph2n6qKLgzeLgjnii87RJJ7Db6ZQQvKM  # groep Collective Engine: financier van rug-wallet 4LXAFV (19-12)
 4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C  # groep Collective Engine: kocht 40,5 SOL bij launch, financierde 2cy1SZ (19-12)
+BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6  # bundel-dienst: Q48, Collective; max 25 verse wallets (19-12)
+FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM  # groep The Prompter: verzamelde tokens van 5 bundel-wallets (19-12)

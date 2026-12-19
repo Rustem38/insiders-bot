@@ -186,6 +186,9 @@ def dexscreener_price(mint):
 
 # ---------------------------------------------------------------- de bot
 
+MAX_FOLLOW_PER_MAKER = 25   # bundel-diensten vullen honderden wallets per dag
+
+
 class Live:
     def __init__(self, key, data_dir="data", repo_dir=".", gh_token=None, gh_repo="Rustem38/insiders-bot",
                  clock=time.time):
@@ -267,7 +270,7 @@ class Live:
                 if a:
                     ms.add(a)
                     note = line.split("#", 1)[1].lower() if "#" in line else ""
-                    self.kind[a] = ("groep" if "groep" in note else "dev" if "dev" in note or "maker" in note
+                    self.kind[a] = ("dienst" if "bundel-dienst" in note else "groep" if "groep" in note else "dev" if "dev" in note or "maker" in note
                                     else "overig")
         self.makers = ms
         return ms
@@ -277,7 +280,10 @@ class Live:
         self.st["follow"] = {w: v for w, v in self.st["follow"].items()
                              if now - v["since"] <= FOLLOW_FOR and v["maker"] in self.makers}
         open_mints = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
-        return self.makers | set(self.st["follow"]) | open_mints
+        # een verse wallet die al gekocht heeft, gaf zijn signaal: niet meer apart volgen (scheelt credits;
+        # verkopen van de groep zien we via het abonnement op de coin zelf)
+        fresh = {w for w, v in self.st["follow"].items() if not v.get("bought")}
+        return self.makers | fresh | open_mints
 
     # -- gebeurtenissen (puur, zonder netwerk: getest)
     def on_tx(self, addr, tx):
@@ -298,6 +304,10 @@ class Live:
                 if w not in self.st["follow"] and w not in self.makers:
                     self.st["follow"][w] = {"maker": addr, "since": now}
                     print(f"volg verse wallet {w[:6]} van maker {addr[:6]}")
+                    mine = sorted((v["since"], x) for x, v in self.st["follow"].items()
+                                  if v["maker"] == addr and not v.get("bought"))
+                    for _, x in mine[:-MAX_FOLLOW_PER_MAKER]:   # drukke bundel-dienst: alleen de nieuwste
+                        del self.st["follow"][x]
         maker = addr if addr in self.makers else (self.st["follow"].get(addr) or {}).get("maker")
         s = swap_of(tx, wallet=addr)
         if s and maker:
@@ -443,7 +453,7 @@ class Live:
              "Per optie: " + (" · ".join(
                  f"{b}: {len([t for t in done if t.get('bron', 'overig') == b])} trades, "
                  f"{sum(t['pnl'] for t in done if t.get('bron', 'overig') == b):+.3f} SOL"
-                 for b in ("dev", "groep", "overig")) if done else "nog geen afgesloten trades"), "",
+                 for b in ("dev", "groep", "dienst", "overig")) if done else "nog geen afgesloten trades"), "",
              "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 2 uur): " + (lambda bs: (
                  f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
