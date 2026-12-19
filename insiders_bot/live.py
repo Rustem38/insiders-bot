@@ -211,7 +211,13 @@ class Live:
             if t.get("status") == "dicht" and (t.get("pnl") or 0) < 0 and t.get("entry") \
                     and clock() - t.get("t_out", 0) < 24 * 3600 and t["mint"] not in st["narug"]:
                 st["narug"][t["mint"]] = {"t0": t.get("t_out"), "entry": t["entry"], "x_out": t.get("x"),
+                                          "geijkt": bool(t.get("dex_checked")),
                                           "low": None, "high": None, "nu": None}
+            b = t.get("B") or {}
+            if b.get("status") == "dicht" and (t.get("status") == "ongeldig" or (not t.get("dex_checked")
+                                                                              and (b.get("x") or 0) > 20)):
+                b["status"], b["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
+                b.pop("pnl", None)
             if t.get("status") == "open" and "B" not in t:   # optie B ook voor posities die al openstonden
                 t["B"] = {"status": "open", "x": t.get("x"), "peak": t.get("peak", 1.0)}
         self.st = st
@@ -378,6 +384,8 @@ class Live:
         b = t.get("B") or {}
         if not price or (t["status"] != "open" and b.get("status") != "open"):
             return
+        if source != "dex" and not t.get("dex_checked"):
+            return      # swap-prijzen pas vertrouwen als de instap op DexScreener is geijkt (fout H3efhQ 19-12)
         if source == "dex" and not t.get("dex_checked"):
             t["dex_checked"] = True
             ratio = price / (t["entry"] / (1 + SLIPPAGE))
@@ -440,6 +448,7 @@ class Live:
         print(f"PAPER VERKOOP {t['mint'][:8]} {t['x']}x: {why} ({t['pnl']:+} SOL)")
         if t["pnl"] < 0 and t.get("entry"):
             self.st["narug"][t["mint"]] = {"t0": now, "entry": t["entry"], "x_out": t["x"],
+                                           "geijkt": bool(t.get("dex_checked")),
                                            "low": None, "high": None, "nu": None}
 
     def _close_b(self, t, why, now):
@@ -472,7 +481,8 @@ class Live:
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
              "**Na de rug gevolgd** (24 uur, x t.o.v. onze instap; herstel = hoogste na bodem / bodem):",
              *([f"- {m[:6]}: verkocht op {r['x_out']}x, bodem {r['low']}x, nu {r['nu']}x, herstel "
-                f"{(r['high'] / r['low']):.1f}x vanaf bodem" if r.get('low') else f"- {m[:6]}: nog geen koers"
+                f"{(r['high'] / r['low']):.1f}x vanaf bodem" + ("" if r.get("geijkt", True) else " (instap niet geijkt, kan afwijken)")
+                if r.get('low') else f"- {m[:6]}: nog geen koers"
                 for m, r in self.st["narug"].items()] or ["- nog niets"]), "",
              "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL | Optie B |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]

@@ -352,6 +352,9 @@ class LiveBot(unittest.TestCase):
         self.bot.on_tx("NEWpump", self.buy("Y", "NEWpump", 1, 1000))   # 0.001 -> instap 0.00103
         self.assertEqual(t["status"], "open")
         self.now[0] += 60
+        self.bot.on_tx("NEWpump", self.buy("Z", "NEWpump", 2.2, 1000))   # nog niet geijkt: swap telt niet
+        self.assertEqual(t["status"], "open")
+        self.bot.update_price(t, 0.001, self.now[0], source="dex")          # DexScreener bevestigt de schaal
         self.bot.on_tx("NEWpump", self.buy("Z", "NEWpump", 2.2, 1000))  # 0.0022*0.97/0.00103 = 2.07x
         self.assertEqual(t["status"], "dicht")
         self.assertGreater(t["pnl"], 0)
@@ -389,7 +392,8 @@ class LiveBot(unittest.TestCase):
         self.assertTrue(L.needs_tx("wacht", "trade"))
 
     def test_price_update_closes(self):
-        t = {"mint": "M", "maker": "MAKER", "status": "open", "entry": 1.0, "t_in": self.now[0], "x": 1.0}
+        t = {"mint": "M", "maker": "MAKER", "status": "open", "entry": 1.0, "t_in": self.now[0], "x": 1.0,
+             "dex_checked": True}
         self.bot.st["trades"].append(t)
         self.bot.update_price(t, 2.2, self.now[0])
         self.assertEqual((t["status"], t["reden"]), ("dicht", "2.0x gehaald"))
