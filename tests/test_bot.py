@@ -466,6 +466,19 @@ class LiveBot(unittest.TestCase):
         self.bot.d_dev_found(t, "DEV", 245e6, 0, self.now[0])             # zoals Q48: alles verkocht
         self.assertEqual(t["D"]["status"], "koop")
 
+    def test_option_e_no_stop_loss(self):
+        t = {"mint": "E1", "maker": "D", "how": "x", "t_signal": 0, "first": 0, "status": "open",
+             "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
+             "B": {"status": "open", "x": 1.0, "peak": 1.0}, "E": {"status": "open", "x": 1.0, "peak": 1.0}}
+        self.bot.st["trades"].append(t)
+        self.bot.update_price(t, 0.3, 1)
+        self.assertEqual(t["B"]["status"], "dicht")     # B: stop-loss
+        self.assertEqual(t["E"]["status"], "open")      # E: blijft zitten
+        self.bot.update_price(t, 2.5, 2)
+        self.assertEqual(t["E"]["status"], "dicht")
+        self.assertGreater(t["E"]["pnl"], 0)
+        self.assertIn("Optie E", self.bot.report())
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))
