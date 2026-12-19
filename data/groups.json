@@ -2,175 +2,30 @@
  "groups": [
   {
    "funders": [
-    "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S",
-    "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t"
+    "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S"
    ],
    "coins": [
-    "Huz7Gpt3PEc3EZk1agjJ4hyFCSZssay62MLXkzJuNfKm",
-    "HvLwpXgHhy4xJLX7B8wi8KDHr2nrVpqqftzWzMhfpump",
-    "J3JD1ZNrMRAB5vJQEdVYbJN4PvQ9eNDYk96HU53Wpump",
-    "J9cTn8jbHaQBTSYQUqE5fUTooqA4neivMXQzeWYtpump",
-    "e2JTnfHcWFJKsU8ATyzud6pAo71HLRebg57P4Xipump",
-    "hVV7L9hewWBgE8zPvxhkUN6ZKfbhZdn6AaeDrLVpump",
-    "jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY",
-    "kSdrZDM3gWvFAF3d92vMZijB67UN5pXKoHzeSp1pump",
-    "painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1"
+    "AoNuVeQYumk8XS44TRSZrn1N6pvh6Abo93UuTzPgpump",
+    "BxrVt9JfhWyL1uncmh9VWEp557reJ7pktAR38sDNpump",
+    "DrN6s5cMNTQ8SQXUUWJFc8DZxuG3QD7AeXcPYZPQpump"
    ],
-   "wallets": 14
-  },
-  {
-   "funders": [
-    "GTVrFJCuFtKZVq6WYZFuCwWti1oKZUt8CtGuJJSsfhje"
-   ],
-   "coins": [
-    "Huz7Gpt3PEc3EZk1agjJ4hyFCSZssay62MLXkzJuNfKm",
-    "J516DKnbdZPFVWeaV29Sn1FN258kvZfZbv2zZPoMpump",
-    "T9P5KPHPgg27pMrSQ1Vy4GmhqmKRJhgPmYoR2U6pump",
-    "TwEp1d7VrdUwxSMpodNg8PtFEm96ybxehiTd4kEpump"
-   ],
-   "wallets": 6
-  },
-  {
-   "funders": [
-    "4tiLvw9zBsrcxS1WJZN9EEbqJ3p8RVokdTCzrVRGg7sg"
-   ],
-   "coins": [
-    "HvbyseLAY9S1y5kdtCdEkMsGfXYirgrYEmrLm95gpump",
-    "J516DKnbdZPFVWeaV29Sn1FN258kvZfZbv2zZPoMpump",
-    "Y1gUDHY8vbL4Qcmhr1SBo1QHZsRbV8CKW1M9XjZpump",
-    "hVV7L9hewWBgE8zPvxhkUN6ZKfbhZdn6AaeDrLVpump"
-   ],
-   "wallets": 4
-  },
-  {
-   "funders": [
-    "EPj6VRcqbkMUf9gKnJPSAPUsUYeosNYvnUhfZdwoqRaL"
-   ],
-   "coins": [
-    "Huz7Gpt3PEc3EZk1agjJ4hyFCSZssay62MLXkzJuNfKm",
-    "TAiLxQhVTADM4hng8gRwKuGYv4kVszj6LLhR3z5sCGk",
-    "YzyWMTTqSsbeN8bQoJZcZp1eEzFKJf6Lv9tACFNpump"
-   ],
-   "wallets": 4
+   "wallets": 3
   },
   {
    "funders": [
     "GBFSP3s4pU3dDKS2gCzvH8UpE4UJs3XGRuxmuWthHaf9"
    ],
    "coins": [
-    "J516DKnbdZPFVWeaV29Sn1FN258kvZfZbv2zZPoMpump",
-    "hVV7L9hewWBgE8zPvxhkUN6ZKfbhZdn6AaeDrLVpump",
-    "kSdrZDM3gWvFAF3d92vMZijB67UN5pXKoHzeSp1pump"
-   ],
-   "wallets": 4
-  },
-  {
-   "funders": [
-    "8d9aV5LRyFV17xm3EBhaWbXv6vYMF8AerZCPPCN3EAGj"
-   ],
-   "coins": [
-    "J516DKnbdZPFVWeaV29Sn1FN258kvZfZbv2zZPoMpump",
-    "Y1gUDHY8vbL4Qcmhr1SBo1QHZsRbV8CKW1M9XjZpump",
-    "e2JTnfHcWFJKsU8ATyzud6pAo71HLRebg57P4Xipump"
-   ],
-   "wallets": 3
-  },
-  {
-   "funders": [
-    "4DDFSVjX2hSBuvnBStyUYJuQwvqZLTuDeWL2bcKuHXxz"
-   ],
-   "coins": [
-    "J516DKnbdZPFVWeaV29Sn1FN258kvZfZbv2zZPoMpump",
-    "YzyWMTTqSsbeN8bQoJZcZp1eEzFKJf6Lv9tACFNpump",
-    "painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1"
-   ],
-   "wallets": 3
-  },
-  {
-   "funders": [
-    "3fsEw3NcHfU1oDnZKnWcztMZWta3mnTkjZRGmHmxugQt"
-   ],
-   "coins": [
-    "kSdrZDM3gWvFAF3d92vMZijB67UN5pXKoHzeSp1pump",
-    "qf6h5QhieVNZAKkNU8tTJcg7ySwrNi1x7Np3fMEpump",
-    "wEVwPzpADSb3wDDJ4V2Tzn6cAgsgKpTuhqs8pCWpump"
-   ],
-   "wallets": 3
-  },
-  {
-   "funders": [
-    "S6yXknH7SEM8E8HtY9u4S4Efamm6n5Ur26GRmbJZKw1",
-    "GmkxfbFBNBTKYd2PbYMPVqXUVvs3BMiapk7pTKZiYT4X"
-   ],
-   "coins": [
-    "TAiLxQhVTADM4hng8gRwKuGYv4kVszj6LLhR3z5sCGk",
-    "TwEp1d7VrdUwxSMpodNg8PtFEm96ybxehiTd4kEpump",
-    "kSdrZDM3gWvFAF3d92vMZijB67UN5pXKoHzeSp1pump"
-   ],
-   "wallets": 2
-  },
-  {
-   "funders": [
-    "FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5"
-   ],
-   "coins": [
-    "Huz7Gpt3PEc3EZk1agjJ4hyFCSZssay62MLXkzJuNfKm",
-    "YzyWMTTqSsbeN8bQoJZcZp1eEzFKJf6Lv9tACFNpump"
-   ],
-   "wallets": 4
-  },
-  {
-   "funders": [
-    "9VLoVLTrQ8kivK9jVskpVAbDRzKirwiK8nom8Kj376eC"
-   ],
-   "coins": [
-    "J3JD1ZNrMRAB5vJQEdVYbJN4PvQ9eNDYk96HU53Wpump",
-    "e2JTnfHcWFJKsU8ATyzud6pAo71HLRebg57P4Xipump"
-   ],
-   "wallets": 3
-  },
-  {
-   "funders": [
-    "8mowmVCEewZ9W2cEaQyQeQEeSxhGr1hvRviLwozwNtBt",
-    "9FoTJww6TPNBa7e5rrPb9BDybxVhDYo5PPUpBdgJoFbS"
-   ],
-   "coins": [
-    "Huz7Gpt3PEc3EZk1agjJ4hyFCSZssay62MLXkzJuNfKm",
-    "painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1"
-   ],
-   "wallets": 2
-  },
-  {
-   "funders": [
-    "gRMNZy8H2DaqGEg6JnysQ17Aa4KrsPMqwDyshRUSNJz"
-   ],
-   "coins": [
-    "JANfYUrXt8vrxVyzvTob5iKjqtAyccBZkes9BVxhpump",
-    "W73By9bdVQDA2N6HbYyCr68LHMxt1bUswqpaf9Qpump"
+    "AoNuVeQYumk8XS44TRSZrn1N6pvh6Abo93UuTzPgpump",
+    "nYgUuP552jqWnM3TS6UQfUReEuKpjZJkoCZVyvMpump"
    ],
    "wallets": 2
   }
  ],
  "services": [
-  "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
-  "5F1seMKUqSNhv45f6FhB2cFmgJbk8U1avJw7M6TexUq1",
-  "5g7yNHyGLJ7fiQ9SN9mf47opDnMjc585kqXWt6d7aBWs",
   "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
-  "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
-  "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
-  "A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR",
   "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2",
-  "ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ",
   "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
-  "Biw4eeaiYYYq6xSqEd7GzdwsrrndxA8mqdxfAtG3PTUU",
-  "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
-  "EfwJn8cXCYhcGrsavxWSDbUFHPrCK9gvdCr6AVywFBPg",
-  "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
-  "Fhbh1DTUDKt6qu9zVg8Q5VgnZa1WWWbxBxG6pCoJoggA",
-  "GCRJD52pGwcCSs4oswYxTBCPatxY1P6WpxCC9R9zty6r",
-  "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS",
-  "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
-  "is6MTRHEgyFLNTfYcuV4QBWLjrZBfmhVNYR6ccgr8KV",
-  "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w"
+  "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu"
  ]
 }

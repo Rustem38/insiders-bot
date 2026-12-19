@@ -2,16 +2,326 @@
  "last": {
   "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9": "aqE7ZTzsVRMQ4tBrrFuXoVXVUs49z7NXyUHbWu9Quqj4dyoe6wUQMY3iNvmZSc4NXTQuSJDZjvLmKQTjKJZTcDt",
   "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w": "43LULRobqBzxSLDV3LXSgPguUK5eQzv9oHE8Cmaq2dsopq7R54r5EfbVRSkZY5wfnyWc8YGw6o4Jy3kLD5bqKJMK",
-  "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": "3bh3ZhZGk973218to29U2fYU6WFrs1eNDKoAjgiG4cSEpWATpbB5WXd7etW4YULiwH8erLtNbNxt8DhDYbYRV4dy",
+  "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": "5145fFZNCZSbfUwTFHouXz1eS6RiWyVForL5YLZHJoXXPCUm9wHBocDxDKH2dAnmrxQ3nvDnM8U1ieLkBgZQ1FXP",
   "2UADLZxxVz8Efte2dR4zWkR4v2dDBwPUrwxEX8ddKiHb": "3P8CCdmxMc4VgfzqDEoMn9zCPSQv8vzrqVB4kXJBbAi1KXPxuHeYaY11xoW16SWZZaJvqt9c8w45eJDQMGKx1fdV",
-  "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc": "2HBm48DGk4obVSUnjHmnNXsnPVFoNkUdAYC8S4EA2sqXPHkATwK2gW2GLx1xvZe9n6h7odDAkPmu8Nez1UhoaiRG",
-  "9HP74hJMgSjtbyKb2phRDTr2kZPZgewCqMNeZ89sLf9i": "3TR3BhenY1xDE3goekmYLuBiq85aWK14JeDTyKvScvo8377kpDBB1zxkuNUgiizonb8dEEQh9b2aR8eQCYPn1QqT",
+  "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc": "4xgyQYfhJeXmwrZsCbGKhwEy7aX6aXmsK4uVvfgRZGhhghZJqr3Vtbnjpr6y7BTSFFYJY5ztMR3eQEBDN4xPg8c3",
+  "9HP74hJMgSjtbyKb2phRDTr2kZPZgewCqMNeZ89sLf9i": "4g56hMp1yaMac2ByrJFkt7ihzSgcnsxdYFtb1LuEzB6xBcQmQAjxuGMpb7oxLeFpEVyTY45fLN4a8hVwT4uYVzBp",
   "5dzAMBJZT41BjwVRWxyjxvGhkuWGWizpE9zoVFdnfY4Z": "3HY89mAv5aQdcGsBGUHTxn99tfmFrZ6nnJruNT1NJnz4zFNPGiGFdAswoYxrb6zYiravfDXqJu1VpcoSt3kGjU4k",
   "FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr": "4uF49R7ZUGkJWkgnu6Dg5MT5gjgJmAmYzYYgj824HcbyJTTXS4JbgqWAtt3wmf3RsKPKo7o9jCeceVB2V7kSRvgC",
-  "5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru": "n7AnieJMMxL42MySsbinB7HS8CheH9FoCPYhMVRFrmguHrrWFaSe92GuxTL8tkKjtvkzL3e84LK1fMgHwzTL7wy",
-  "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi": "5jo99J2YszJ35fhDtoRtmmWFPZivfHpusBHabAf7mJijiKNx8cFgPghcGPfo2LvxTVSkv2y25rUbmTvDep7XwMgP"
+  "5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru": "5jzRU3uLgUHJxjm17Lrtj5LARrYtJvGHzFonp4AtQvm1xCertfgfYzMQYMfYtg1VfbZw8u7Tr9WG5F7cBrawFrxw",
+  "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi": "JSphAxfXktFYdostJ3AmtfixKhxqLqNxKUP1qc9PuaFLr1gNWwibRzWvYwjyjew1V87RoXNxqot1kBxPBWAfvx3",
+  "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU": "KWbzKamm9qNpMpf69aAhfCxv9d3NmqauRrvvfutkHZXzshnLzeMWWk5yE5RREVXALR1ccNyKvpBTqk5kZ4Zr29G",
+  "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu": "KWGmWp4iEVntJDzA1wr7JyXQ8BAeynCSofN1RV1t8Bm2pxsw84FJwMnJTsDhPbn9Rn1JiUVsbDU2qbnPvK7SRXD",
+  "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2": "2hTjJbRTbAW2DbYEoDd3gBYLzRdEae7p8Q532GfiCzLHQviFqMQbah5eRNZgD1CZrJuhWF7oHxhsCCKg3aCGUNfh",
+  "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu": "2wcYmfDmZHQxLhyxDQ5DuqVWZxFJCMgAWMMVPphXtW4wBkyxetGpJ1RendA4id11Pw3pirM7gZYngcDpcHWdKHqy",
+  "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S": "2kRPyetWAhhwfkjanYfTPavdday9R62srwSWqzZDVExVuUVxYWD1QWDXiP1ndCfujepLdUvcFaj8EFaxzqTm3A5J",
+  "GBFSP3s4pU3dDKS2gCzvH8UpE4UJs3XGRuxmuWthHaf9": "Qno9wBBM46WqesJzGjCWGJKsQUmdjEsgXHwHxGQHf3XCWD32y9vV1bSfHAAqq47uK2CtDMgNxqmoAaKtVftiRuF"
  },
  "events": [
+  {
+   "t": 1797669276,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "HzcZ9yTNdCVxgi6Jw4MkbznjD838kqZVrZbyw1cD1MNZ",
+   "sol": 0.216,
+   "sig": "KWGmWp4iEVntJDzA1wr7JyXQ8BAeynCSofN1RV1t8Bm2pxsw84FJwMnJTsDhPbn9Rn1JiUVsbDU2qbnPvK7SRXD"
+  },
+  {
+   "t": 1797669268,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "Fc8L7fYeUmnB6VWUhmW3PYKaHz6Mn28rDv6ffPRcpUz8",
+   "sol": 2.535,
+   "sig": "CS99JB9PGcPhbotdjEftN2syMoeZU1CbcmCuWdYAxfGepxHdkXFK2zn7zYoS3LoY9iQC8yFmvENkESDeGwu1prJ"
+  },
+  {
+   "t": 1797669268,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "3yRmuczKtjMHQhsDLvh7ytRBypq4h5SZedYbLgqDqq3j",
+   "sol": 0.397,
+   "sig": "CS99JB9PGcPhbotdjEftN2syMoeZU1CbcmCuWdYAxfGepxHdkXFK2zn7zYoS3LoY9iQC8yFmvENkESDeGwu1prJ"
+  },
+  {
+   "t": 1797669241,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "7Lhmxk96QiBBovCkkbGJL8MjLz7hszvgapkoKNwyNwrJ",
+   "sol": 0.213,
+   "sig": "2c7b4bHZX5RS6rzNbs5xNSZy32xwY341Desz7sx6hoS2nAecyNAYVAWNt1sGp3mCsy5nLRr9Cs4utkhbAYruUEyg"
+  },
+  {
+   "t": 1797669232,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "4cAMaxmSifiUCdnUFqsZdHHPgB6Ptyzb2Db1teTsqMbu",
+   "sol": 43.213,
+   "sig": "37Rg1TyNA9rqqK1F5h5VU5FYonJXU5QMtzo3XHQJTgKjRWhJD3fgjJS5DjetjFxAVhQJfzy7dFDBwwWRUpssKRvy"
+  },
+  {
+   "t": 1797669226,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "CUgQgRzpLCiQRQ53mcnMpgUvozcsXHPXqKJ4KK2DCcME",
+   "sol": 2.035,
+   "sig": "2AJBXP71wQrrvG486GsSbmC1RYNKamdVY5D2XpJWeKYYyXn8pvRktuKzDxtw2bEFpviEbiCGorLwKLfMB8bN3yeY"
+  },
+  {
+   "t": 1797669220,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "9XY1dRA3wMns1vra36z3URM7Qh4Jn58RwJfmuaUDRgjK",
+   "sol": 2.478,
+   "sig": "2cnh5aZjFNTTdb1uMuuGyatDQQ3fB7bvwvuYjVNtNhFUcaMHh6TkMUvMEqqKxmVUJ1uJnHuJTtqeY7FqKT3uqUto"
+  },
+  {
+   "t": 1797669220,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "F3BRZXAxw2oc5yC2kixqiDEoe3Uc3NuLBnAe6bQpgGb3",
+   "sol": 0.079,
+   "sig": "2cnh5aZjFNTTdb1uMuuGyatDQQ3fB7bvwvuYjVNtNhFUcaMHh6TkMUvMEqqKxmVUJ1uJnHuJTtqeY7FqKT3uqUto"
+  },
+  {
+   "t": 1797669220,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "EhQoSuX35deaEwG17j2gtK5NJ23wjEvajALcN3K9F58b",
+   "sol": 10.113,
+   "sig": "2cnh5aZjFNTTdb1uMuuGyatDQQ3fB7bvwvuYjVNtNhFUcaMHh6TkMUvMEqqKxmVUJ1uJnHuJTtqeY7FqKT3uqUto"
+  },
+  {
+   "t": 1797669202,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "2Mpbb2EoW5VmMwc5e44XJATCcACUsyfEMXyDM5AFJjhF",
+   "sol": 14.611,
+   "sig": "2RPkKdBjVpXs67yK4kRyeydXpJUq3TRsvVX9TjC8mefehU8xauNZUtPr9xaXHaawmPTneJiFyvvARRBQQJx1t159"
+  },
+  {
+   "t": 1797669202,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "4BPA9xsTwDWdHaY7rN4STZFXrb9A8hpiSG8k3jyuwCN1",
+   "sol": 0.396,
+   "sig": "2RPkKdBjVpXs67yK4kRyeydXpJUq3TRsvVX9TjC8mefehU8xauNZUtPr9xaXHaawmPTneJiFyvvARRBQQJx1t159"
+  },
+  {
+   "t": 1797669196,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "Hcej97fgrTuQrifHusrh6WxXcWYQhdAKNkYjoHT3RGrN",
+   "sol": 0.087,
+   "sig": "43RvzhsZ1MfPbckQvZY21M4PHpzWYyVtPiq4a2QMUBRzEj7Tw4U2kz8devQC7uWn2NzqCb89Cp6VU6TCdxxgKYnP"
+  },
+  {
+   "t": 1797669196,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "4BdD7iwd7QUNajjzAaqe5spyRFc1u1rtoB567wGRFbAt",
+   "sol": 0.086,
+   "sig": "jUvL6hQ2TUPvhzGuneCuFfKwwFBamLTUdiiN8UPCS8mjxos2gdh9Jkt25M78h34wfghZQuq32dLYiAV5P1NS4XN"
+  },
+  {
+   "t": 1797669185,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "3cgDwuZvkYcF31F4NhH7Zh2ikjBJfJSXSPYV9wXmRSSV",
+   "sol": 0.609,
+   "sig": "Tq6bYQ9MYhZ2RhzQ6MqqHKgi4aitcvEzRULqh3LgTt48RyoKChQeDYc5f8AVurgEhN5BK7rbYW1RoDv8RwR5i54"
+  },
+  {
+   "t": 1797669181,
+   "van": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+   "note": "financierde wallets bij PEERSWAP, WALTER en AGI (18-12)",
+   "naar": "8Nzoe8mGZzepFLSTDDy3BUyx3YJESXVrS7yH8RseQV31",
+   "sol": 0.254,
+   "sig": "4wEB2ZgxkZcobFfxRm3Uw29gbxcazK9LYsPsVZm97PE6yV5LoCFPYYU3y8bCZcMRbTrjTj6baBbn2pEKYzsVgHXa"
+  },
+  {
+   "t": 1797669165,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "DxJGReD8XC6FbFJ2TwHbvxVWUQGwmKqaSPujvszKMwha",
+   "sol": 1.595,
+   "sig": "sQRdJQkMKgLrseFvDBLbZerGBbonmY7WM5evGYAgJMTFEe8hPLwKyoyptuYqm3fFczuNgq7zcFQHtGFRFhgq9GB"
+  },
+  {
+   "t": 1797669156,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "6cyDYv3bs8MzmkQqjq8LPkzfCMCFDnxHtbcom3Lh5grT",
+   "sol": 0.636,
+   "sig": "zZfmsycWACa8q4NV4yY8V2KShLAfVsuGu1zCdmQF5XTLsUgMdcXHY1yXDpqLr19hnafPqUn4qibtsHajFe2wKwa"
+  },
+  {
+   "t": 1797669136,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "t9h65Gom6nLjtNKkXEe68xaV8JL2fjfbnRhU8j5HLXJ",
+   "sol": 0.072,
+   "sig": "4yzKerJSik7DXnZcTogehJxJuMyfpSKxEEyQtwkMeCszbhbnfw54Djww7gspibrDH1qJGXvbyS2i2w1TXYSY6aru"
+  },
+  {
+   "t": 1797669107,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "FEzm558CefeD9eeBufomYinJFErf2ttfG27KuSuac9bb",
+   "sol": 1.546,
+   "sig": "3WQSzTzso5auN3WrDc2bLhmYSHMus9ZBJ85xyLE4KW4Vw33FdMoxfd3f9mc6G2kXJDpLDtSrZkLNZvFnTkcUsSVG"
+  },
+  {
+   "t": 1797669105,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "DaPEpMt1anhe5xatFXtmyqAuwPSja4psbJwgEDCfW56K",
+   "sol": 1.244,
+   "sig": "2Qwt1isiFAj6GAvuVg1atxF11mvAuBvDTdeCygFyu6G6RYQPTKaxTEPYdzQLJrvYHyYQojBzCXXGHt9QmE3FpA5Y"
+  },
+  {
+   "t": 1797669076,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "AX8ascH4PMVt1VErWP6AwBaeEFpnFD4VTdsAwrECQWt5",
+   "sol": 0.387,
+   "sig": "2kmTUxeWhc4WYf7H3rvBy74u6T6e36drgWpvkisWzY64orN85xcMtYnWQx9Go4r7dQM4Tf8faMGGcv2QfqAVYfBs"
+  },
+  {
+   "t": 1797669045,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "99E6vz7DXTTGWLBewWRnNwUo1fhHb9aECoScRRBADi9H",
+   "sol": 0.198,
+   "sig": "3ZuNNrWHer7Lp6aqwKdRDeVBe7WDgrRadFt3YKRGgQBV9QixHLo5YChX1dHgu9zu44P4PuNyo29CUGGoFPRkCRjz"
+  },
+  {
+   "t": 1797668985,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "tRSiJUPmdMq5Jkm9ZxuX4LENgZmHa5eBv1yZAGSrmr8",
+   "sol": 0.9,
+   "sig": "3ZnR4YRTXtD5ossyscUnqvf8yKvFt2j1ddH8KPPQBXf5YsGQpRgtqd9xJ3FT9ct9wj9hsgpeYTLBKF4qL1Pyy1GU"
+  },
+  {
+   "t": 1797668977,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "6m33z3XSS62jfXan8cXTXDWSpw9j2JLXLMJdK6GEZZKa",
+   "sol": 0.075,
+   "sig": "3Q7ujZf3aczQiedMfMEBzwPfGjRCx6xnH4AyME6Ch8nAw7nddHJQT4nY4tG1goPEQ5K74KcmPTWCn7YQHQQmp4Qf"
+  },
+  {
+   "t": 1797668976,
+   "van": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "note": "financierde dumpers bij AGI en bundel-wallets bij WALTER (18-12)",
+   "naar": "2jEDa3wzFqFhAQBEmthQfSvdu7tzsT7yJ9suK3KvhZ1W",
+   "sol": 0.074,
+   "sig": "Ms5UcpYR83CrcUhPqn6L49jpQCoVKTPRJPecEoeN1CyC3UauwHt5PGwV9aZcMEM98RqNwTvcDJT1JXjqucotAY3"
+  },
+  {
+   "t": 1797665301,
+   "van": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+   "note": "maker van WALTER, ontving 162 SOL van bundel, financierde 38 wallets",
+   "naar": "BFQEk66oWfUoPSQj9VFtec3RpFQnPmQfCpBQ6iE8sE9V",
+   "sol": 8.0,
+   "sig": "5XrB1uusi8RmrRMui6iHNJFgDDu35cFsrPv4MZDwrVrwmc26Kg7RKZknZLWMNtc8m79arW7JkK9McvumcPaWCBoD"
+  },
+  {
+   "t": 1797664709,
+   "van": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+   "note": "maker van WALTER, ontving 162 SOL van bundel, financierde 38 wallets",
+   "naar": "6HTYRAL7gAS7UbRGizPUku6UE3njZDpAWgPiE9dU4X1B",
+   "sol": 20.0,
+   "sig": "5dXdcAnVnAX5iLgfyeq8SJar1FZVEae8uM436ifao4gVpG7j8iSEL9NtGLQChf6orMixpRL5YmZSq4sEaUQNetAa"
+  },
+  {
+   "t": 1797662673,
+   "van": "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "8d2mT2uRuqch58GUiMmp24R2k1UJ48q2CXAtam8i7m3o",
+   "sol": 2.111,
+   "sig": "2Xtv43aiNSxJaXZKeWUzXeieNe6SQM3bMk7bCKsBu4WRfkM3tL1QCEeCExadjd3CP2Z8ac61MZ9SFHpV1rnSxNj4"
+  },
+  {
+   "t": 1797662672,
+   "van": "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "8d2mT2uRuqch58GUiMmp24R2k1UJ48q2CXAtam8i7m3o",
+   "sol": 2.383,
+   "sig": "3iiyjoMGvovZVokUKQNJsWAJkTcHrXQKvLa2gsaajAsQva9EiRjXdJn6dAN3Jct7SYTAtbmBvbQ8GZdMNcMhQbFv"
+  },
+  {
+   "t": 1797662670,
+   "van": "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "uxtoRPdPjRekYmxs1uUqVRZWh38iqonc9KgPuZXPeSY",
+   "sol": 0.056,
+   "sig": "2TH4LgdM9ordK1HwX39sMVwBDAhBpx5L67zMRmX3CmGentjxDEx3gGBLJQYz46gJhyUfDzKMy3yTG9wyan6AWJar"
+  },
+  {
+   "t": 1797662670,
+   "van": "3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "5hwj1oJFQWwdwNKJMA9jhYoXGQKwYuWmTDK6hkwjcFpJ",
+   "sol": 5.926,
+   "sig": "2TH4LgdM9ordK1HwX39sMVwBDAhBpx5L67zMRmX3CmGentjxDEx3gGBLJQYz46gJhyUfDzKMy3yTG9wyan6AWJar"
+  },
+  {
+   "t": 1797653418,
+   "van": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
+   "note": "dev van AGI 94ToXY (cupsey-coin)",
+   "naar": "4iw5Z8YtSsWqgrRikJH3JBvgoZCcF3ZSABw9ivzDL4GX",
+   "sol": 1.0,
+   "sig": "5j9QQxxdWSTU8AKqczgCishRTWdLVFSbjh5pBSffnx4pDUswkG3tynL2h2DLwNatDojRGdSWvrTdkjEMsB3ddvJL"
+  },
+  {
+   "t": 1797650986,
+   "van": "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "Eb6yZY5CfRm12iJ2mSyuDksz1WNQrEQkwJJp8eYKMQfY",
+   "sol": 3.365,
+   "sig": "63qhUSpbNAY4WeTaipyTKcJyge7yBSaxNBmgD3YuFtCBnLdCu3hejYHgXkS4hdFpomZ5hFCWVFJdRr9Pv7qH3cuB"
+  },
+  {
+   "t": 1797649422,
+   "van": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
+   "note": "dev van AGI 94ToXY (cupsey-coin)",
+   "naar": "7CNcrdYXAKGaqAZ4nBNkPp34V6prcKAPp3KxzLy4FUuk",
+   "sol": 3.5,
+   "sig": "4SpFShnRcTve5SKy21zX1LMidnY5vB1NDzFp8VZ88phug4Mrm6L5N68xSzNkntaBMxFsmufmoLoyZEpMn6hyKDUr"
+  },
+  {
+   "t": 1797645321,
+   "van": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
+   "note": "dev van AGI 94ToXY (cupsey-coin)",
+   "naar": "A9wEetZCUex4fU3ec74q8odm2TM9zbyU2beafYrE9Tvd",
+   "sol": 3.5,
+   "sig": "2sbSUvNubyDVN3VgkHefDu2yW1ijogWJ8G3HfaTnvu5iFmbJCwWskumcJv67NnRSxgEvarTiH7GCareNdTnxWa8x"
+  },
+  {
+   "t": 1797644451,
+   "van": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
+   "note": "dev van AGI 94ToXY (cupsey-coin)",
+   "naar": "GWgur9PEjD1jqJMcVVYM6iwQGCSCn8tVry2XcqwpMasJ",
+   "sol": 3.5,
+   "sig": "5ZSuUfDUZzJK1YUdzVuS3vv3GtYgxuy42tDBc9gmFk9NJuLqedViE7kRY7K4r22BTHZuZ73QHn9eYFnQLQePj7gA"
+  },
+  {
+   "t": 1797637712,
+   "van": "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "Eb6yZY5CfRm12iJ2mSyuDksz1WNQrEQkwJJp8eYKMQfY",
+   "sol": 4.332,
+   "sig": "o9Ga83PQTXx3n55A7h7t9ZzDdJYp4jtNWNgyZEfFNk9n1jg5Q12BPybGhLy5yZgTKhy6zhtZ6gfnN4jNKFKynAA"
+  },
+  {
+   "t": 1797635135,
+   "van": "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "Eb6yZY5CfRm12iJ2mSyuDksz1WNQrEQkwJJp8eYKMQfY",
+   "sol": 0.869,
+   "sig": "2Srd9WdgvqWFXiJZh8Tq5UknMiUtiSUPpSdoDr2vp4pLFJU7t47sKn5jDbUspLg373htEj9c5cLM8DrBNUgJ9BCp"
+  },
   {
    "t": 1797632731,
    "van": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
@@ -365,12 +675,132 @@
    "sig": "58yR9UYdtzXHaqrFdS9Rj6V2EQ4rjxD1y1YoAnnKzucAfkBhhYAjXvEt6sqnD9u6D1KKs64KaZ6VbtBJrvq4Mz5K"
   },
   {
+   "t": 1797580559,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "5zdrcF6261ZgPqgvSkehsjmsiK9G3Ri5VNu2oj6H5mDR",
+   "sol": 316.007,
+   "sig": "3dX19LUVbJteoAPyQvXp9oo6MonB1zp23ap64NV46sarhfozfbmDjoe9RzUj2V3Wa2TN6Pu2zUSvgRRyz3XXTkrm"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "CA4ivdHpV6fSr1RRqQPUEbSqe9ZFzHXseyRj3VMdYiZh",
+   "sol": 1.5,
+   "sig": "2ef9duRnMndeF96G59xGjStY6z37qSt72SckzHVM9eZa23NQaCLbQm4XHk41XLWC2LipcS6xc7D4sEXLKjKjLjDC"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "4Hb5K6VLHsLiih1XvqCqaCSX8mSh95bLriHbTkoWAwR3",
+   "sol": 1.5,
+   "sig": "32nJNhyjfqvPh7WMNCAiv1dBQnvoNKSGxESF4cPTuX5xWgqyT29kaiV3xWZMj3uUg7EEkTNyFguhAj1L9McSHT2w"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "FEaXRep8fQk7sRTan8rFqAMfPwtnAPEm5oZDNvmw6dv4",
+   "sol": 1.5,
+   "sig": "5tq6nznVuDgEkbcfugN72y1kcD4T81Lgpqkaz9uzs2LJ3Ph4dyXXVbEEvmTXQY3C7Bp2NEkf4T7ig14tfrobS4Rk"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "8yv6gfHAUH6xkNKHos8cEkN1LVTEpFkh5CyknUtAhP6J",
+   "sol": 1.5,
+   "sig": "44W61Ld3Y2Vngk4EwLqmpaz9wMCYhgyjkRonWRWneSYc5WquZKw2K28UdVZMFtPf1sJ85e9JvT1vCp6mWzCco5GE"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "Wj7GbZETMWRWk74QMPp7aChVCHY6vbQC3FN77vhJgqG",
+   "sol": 1.5,
+   "sig": "Zq4modCbS7ZMrRH7rtprLTbMqXMmJsuNc5E7FDSzNQ7ZpCxX8E4aRLJGudAhAKHyDqi2zjKaincviKvxLrXKo9w"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "Cqq4ZBpA8p36253YTZ6v6jQAA3H8Qa63duSGasKJrWqW",
+   "sol": 1.5,
+   "sig": "2R13o6M1Ns9AhtCWnNbLvagpruqwtbS2yyvyzWMe9W7TidTcao6XMprDUHN2jMge9C16RyVx9vgsHdKabXe9UavE"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "J5aMpcTd21AUVp7hCqMq9mPYGJSv8sTo219gb59CbMff",
+   "sol": 1.5,
+   "sig": "485HPpkh65MAjBpfggRbS53g5PN6yP2wzFVVs4QPDBQzHLvQhMS15gkwsVi4vzzLHSPzkhQdTDy7dS2Ws77ph3rp"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "Cmb2TGQjVw8pB6vqTNNbbRHbrZts29UYSKMxMYWPsyzz",
+   "sol": 1.5,
+   "sig": "4TjsT7HbPfRCKjkx7oFKm4F5GvHVgnY3ZHuJuDFc88nXZx3CUzu7QGGbAbdnRrug7cDS44h7Lz82MrS7rjcyCg38"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "4Nh8nFVSLgRVyxvHQX76hCQnLMhopuJfnVLxLxdSx3AK",
+   "sol": 1.5,
+   "sig": "2GjWZJrhc5xCqBxCQ8NzYPfq7S6oLcyNA9V7oEUXuvdU6rHaQE9QoGoT9DFFYo5hwCNo35Lp2qvD2BBod24g21nY"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "8DysvmpChZAp9LfmpzALb4LwH26ztr7qjkDKLMDqE3yt",
+   "sol": 1.5,
+   "sig": "wK4roDormHjTxTF1eYrXrCUf5r8PKD1baNraczUZMz3wM7t25paX31QKr53SACuddKjXuLhNAZMvhHq3hupkym4"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "8XpF4mjSxcwU1JaKNst18HMf6Zzd11c2Bzh5wsm5neMA",
+   "sol": 1.5,
+   "sig": "NksgcwXUH39ZPUUJ5tdpsqGxqNMbWzbTCikAsMBaed2u5K4iy2CJmH17qAjbAxxFmVL9YqdrazPWDghkD4wMWPQ"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "2ZKh1xwqGuLhah7g8EmxCCyo1FbikhxWisHV4ATqtfFN",
+   "sol": 1.5,
+   "sig": "62i17x1Yon9QPSkRVB9ciKoM2wsSg2Z8LFnuMJfLWE2bPSbZPv5wYXJc6gCQqmszqY7zV4hxTtQA7UrZyMrwydQA"
+  },
+  {
+   "t": 1797579597,
+   "van": "44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu",
+   "note": "auto: dev die eigen bundel financierde (1 coins)",
+   "naar": "35poVFkHwvPueJo4ornJMtX1yhDwVFrRnG3byGbraTdW",
+   "sol": 1.5,
+   "sig": "3xpabyEZTtT2kyHWeRpT1UJ8HBJPgBnvoFw3zTayziDkPaA1FqUGJ7Bo7QNb3gUHbA3niUB2PVdPZc4hwXX4x7U6"
+  },
+  {
    "t": 1797011507,
    "van": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
    "note": "financierde bundel van WALTER (3) en H3GCCB (1)",
    "naar": "23oC9UWx5wNsdthuNJK3TsKydJe6nLPVpC3fJWqbSduL",
    "sol": 0.083,
    "sig": "4SSwjk7szWDTmMfxECNzKitpPixF92Scj21x88AXy3g6y26RfWVsVXv8h2cqUnkRNi7PbaunTytbuCe5tCFcWoyn"
+  },
+  {
+   "t": 1776332717,
+   "van": "GBFSP3s4pU3dDKS2gCzvH8UpE4UJs3XGRuxmuWthHaf9",
+   "note": "auto-groep 2: betaalde bundels in 2 coins",
+   "naar": "C3BYRVsoKJ9KUjEjw5m46Hq4qALYAYMDDEAg3FJyKLZL",
+   "sol": 0.05,
+   "sig": "4yxFLHVoBzrUwEHZ93q337WnGLWK3Q5FmQGxmw6hp9v493AQk8fztHWs9AycUYJDAsrqyDWp3HpdtgSr4ybmC8u7"
   }
  ]
 }
