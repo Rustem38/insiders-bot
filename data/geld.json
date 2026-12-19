@@ -54,5 +54,82 @@
   ],
   "sol": 6.28,
   "kind": "beurs/dienst"
+ },
+ "4VJ63sZc1tj45DRmyX4JJavsaog4qGEr2JUh8AfDVCyV": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 12.0,
+  "kind": "wallet"
+ },
+ "y78z35hJdtiKV2qgYLi8LaLwgqBcdoWNRZMQnH6vabC": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 11.6,
+  "kind": "wallet"
+ },
+ "9fEjVjQw58X3CuQtW3CWKJgBCbUc7uNCqj9kv1nvsvec": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 11.47,
+  "kind": "wallet"
+ },
+ "CUkKBmUdTP1NMo6WHih48egp5beh2noAHUjvQa2WV3tU": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 8.27,
+  "kind": "wallet"
+ },
+ "HAKBw3vmdJ3jQwitU6N1DU1D1tmnMN5CfSkrgNAf6Q6s": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 2.84,
+  "kind": "wallet"
+ },
+ "8YcaF2JnEEJxucnBm56xDFh7oTNHYVCsgZ3DEMrgne8r": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 1.71,
+  "kind": "wallet"
+ },
+ "2GdZTPcVXckKmKE7X6rgPmi1JgYd64QhD68DRPvT4f3K": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 1.71,
+  "kind": "wallet"
+ },
+ "CQoeiRV2Xk4qfuZn9CTZxsFBEiUURRLzRUsicoENujcH": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 23.07,
+  "kind": "beurs/dienst"
+ },
+ "6tckHFBpiJ8YgYN8FUskvtvTpXQZ55g5LHeo1kvELoDQ": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 12.0,
+  "kind": "beurs/dienst"
+ },
+ "G9X7F4JzLzbSGMCndiBdWNi5YzZZakmtkdwq7xS3Q3FE": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 8.27,
+  "kind": "beurs/dienst"
+ },
+ "AArB9dpo2foYYHfCRXNWnQuHBWaL5BuJ3vmzb1tPcn6y": {
+  "coins": [
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+  ],
+  "sol": 4.51,
+  "kind": "beurs/dienst"
  }
 }
