@@ -187,9 +187,14 @@ def dexscreener_price(mint):
 # ---------------------------------------------------------------- de bot
 
 MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
-D_SOLD = 0.75               # optie D: pas kopen als de groep 75% van zijn tokens verkocht heeft (Rus 19-12)
+D_SOLD = 0.75               # optie D: pas kopen als de DEV (maker van de coin) 75% van zijn tokens verkocht heeft (Rus 19-12)
 D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
+
+
+def now_ok(t, now):
+    """Optie D alleen voor signalen van de laatste 10 min en niet voor oude/ongeldige trades."""
+    return now - t["t_signal"] <= 600 and t["status"] not in ("ongeldig",)
 MAX_SIGNALS_10MIN = 3       # meer signalen van één maker in 10 min = handelsbot, geen launch-groep   # bundel-diensten vullen honderden wallets per dag
 
 
@@ -244,6 +249,42 @@ class Live:
         self.st["rpc"] = [t for t in self.st["rpc"] if now - t < 3600]
         return len(self.st["rpc"]) < self.cap()
 
+    def rpc(self, method, params, cost=1):
+        if not self._budget_ok():
+            return None
+        self.st["rpc"].extend([self.clock()] * cost)
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+        for i in range(4):
+            with _RATE:
+                time.sleep(0.25)
+            try:
+                r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
+                return json.load(urllib.request.urlopen(r, timeout=15)).get("result")
+            except urllib.error.HTTPError as e:
+                time.sleep(2 ** i if e.code == 429 else 1)
+            except Exception:
+                time.sleep(1)
+        return None
+
+    def lookup_dev(self, t):
+        """Optie D: zoek de maker van de coin (afzender van de eerste tx) en hoeveel hij nog heeft (~12 credits)."""
+        r = self.rpc("getTransactionsForAddress", [t["mint"], {"transactionDetails": "signatures", "sortOrder": "asc",
+                                                               "limit": 1, "filters": {"status": "succeeded"}}], cost=10)
+        sigs = [x["signature"] for x in (r or {}).get("data", [])]
+        tx = self.get_tx(sigs[0]) if sigs else None
+        if not tx:
+            t.setdefault("D", {})["status"] = "dev onbekend"
+            return
+        dev = _keys(tx)[0]
+        first = swap_of(tx, mint=t["mint"], wallet=dev)
+        bought = first["tokens"] if first and first["side"] == "buy" else 0.0
+        res = self.rpc("getTokenAccountsByOwner", [dev, {"mint": t["mint"]}, {"encoding": "jsonParsed"}]) or {}
+        bal = sum(float(a["account"]["data"]["parsed"]["info"]["tokenAmount"]["uiAmount"] or 0)
+                  for a in res.get("value", []))
+        if not bought:
+            bought = bal          # dev kocht niet in de eerste tx: vanaf nu meten
+        self.d_dev_found(t, dev, bought, bal, self.clock())
+
     def get_tx(self, sig):
         if not self._budget_ok():
             return None
@@ -293,11 +334,12 @@ class Live:
         # een verse wallet die al gekocht heeft, gaf zijn signaal: niet meer apart volgen (scheelt credits;
         # verkopen van de groep zien we via het abonnement op de coin zelf)
         muted = self.st.setdefault("muted", {})
-        live = {t["mint"] for t in self.st["trades"]
-                if t["status"] in ("wacht", "open") or (t.get("D") or {}).get("status") == "volgt"}
+        live = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
+        devs = {t["D"]["dev"] for t in self.st["trades"]
+                if (t.get("D") or {}).get("status") == "volgt" and t["D"].get("dev")}
         fresh = {w for w, v in self.st["follow"].items() if v["maker"] not in muted
                  and (not v.get("bought") or v["bought"] in live)}
-        return (self.makers - set(muted)) | fresh | open_mints
+        return (self.makers - set(muted)) | fresh | open_mints | devs
 
     # -- gebeurtenissen (puur, zonder netwerk: getest)
     def on_tx(self, addr, tx):
@@ -307,6 +349,12 @@ class Live:
         trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
         if trade:
             return self._on_coin_tx(trade, tx, now)
+        for t in self.st["trades"]:          # optie D: verkoopt de dev van een coin die we volgen?
+            d = t.get("D") or {}
+            if d.get("dev") == addr and d.get("status") == "volgt":
+                s = swap_of(tx, mint=t["mint"], wallet=addr)
+                if s:
+                    self.d_dev_swap(t, s["side"], s["tokens"], now)
         if addr in self.makers:
             for m in created_mints(tx):
                 self.signal(addr, m, "maker maakte de coin", ts)
@@ -329,28 +377,31 @@ class Live:
                 f = self.st["follow"].get(addr)
                 if f is not None:
                     if f.get("bought"):
-                        return self._track_group(maker, s, now)   # alleen de EERSTE koop is de launch
+                        return            # alleen de EERSTE koop van een verse wallet is de launch
                     f["bought"] = s["mint"]
                 self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts)
-                self._track_group(maker, s, now)
             else:
-                self._track_group(maker, s, now)
                 for t in self.st["trades"]:
                     if t["mint"] == s["mint"] and t["status"] in ("wacht", "open") and t["maker"] == maker:
                         self._close(t, "maker-groep verkoopt", now)
 
-    def _track_group(self, maker, s, now):
-        """Optie D: tel hoeveel tokens de groep kocht en weer verkocht in de coin van een signaal."""
-        t = next((t for t in reversed(self.st["trades"]) if t["mint"] == s["mint"] and t["maker"] == maker), None)
-        if not t or now - t["t_signal"] > D_WATCH:
-            return
-        d = t.setdefault("D", {"in": 0.0, "out": 0.0, "status": "volgt"})
-        if d["status"] != "volgt":
-            return
-        d["in" if s["side"] == "buy" else "out"] += s["tokens"]
-        if d["in"] > 0 and d["out"] / d["in"] >= D_SOLD:
+    def d_dev_found(self, t, dev, bought, balance, now):
+        """Optie D: dev van de coin bekend. bought = tokens die hij kocht, balance = wat hij nu nog heeft."""
+        d = t.setdefault("D", {})
+        d.update(dev=dev, status="volgt", **{"in": float(bought), "out": max(0.0, float(bought) - float(balance))})
+        print(f"OPTIE D {t['mint'][:8]}: dev {dev[:6]} kocht {bought:,.0f}, heeft nog {balance:,.0f}")
+        self._d_check(t, now)
+
+    def d_dev_swap(self, t, side, tokens, now):
+        d = t["D"]
+        d["in" if side == "buy" else "out"] += tokens
+        self._d_check(t, now)
+
+    def _d_check(self, t, now):
+        d = t["D"]
+        if d["status"] == "volgt" and d["in"] > 0 and d["out"] / d["in"] >= D_SOLD:
             d["status"], d["t_trigger"] = "koop", now
-            print(f"OPTIE D {t['mint'][:8]}: groep verkocht {d['out'] / d['in']:.0%} van zijn tokens, nu kopen")
+            print(f"OPTIE D {t['mint'][:8]}: dev verkocht {d['out'] / d['in']:.0%} van zijn tokens, nu kopen")
 
     def d_price(self, t, price, now):
         d = t.get("D") or {}
@@ -471,7 +522,7 @@ class Live:
         for t in self.st["trades"]:
             d = t.get("D") or {}
             if d.get("status") == "volgt" and now - t["t_signal"] > D_WATCH:
-                d["status"] = "groep verkocht niet"
+                d["status"] = "dev verkocht niet"
             if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_b(t, "24 uur voorbij", now)
             if t["status"] == "open" and now - t["t_in"] >= MAX_HOLD:
@@ -519,11 +570,11 @@ class Live:
              "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 24 uur): " + (lambda bs: (
                  f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
-             "**Optie D, pas kopen als de groep 75% verkocht heeft** (daarna 2x / 0,6x / 24 uur): " + (lambda ds: (
+             "**Optie D, pas kopen als de dev 75% van zijn tokens verkocht heeft** (daarna 2x / 0,6x / 24 uur): " + (lambda ds: (
                  f"{len([d for d in ds if d['status'] == 'dicht'])} afgesloten, "
                  f"{sum(d.get('pnl', 0) for d in ds if d['status'] == 'dicht'):+.3f} SOL · "
                  f"{len([d for d in ds if d['status'] == 'open'])} open · "
-                 f"{len([d for d in ds if d['status'] == 'volgt'])} wachten op verkoop groep" if ds else "nog niets"))(
+                 f"{len([d for d in ds if d['status'] == 'volgt'])} wachten op verkoop dev" if ds else "nog niets"))(
                  [t["D"] for t in trades if t.get("D")]), "",
              "**Na de rug gevolgd** (24 uur, x t.o.v. onze instap; herstel = hoogste na bodem / bodem):",
              *([f"- {m[:6]}: verkocht op {r['x_out']}x, bodem {r['low']}x, nu {r['nu']}x, herstel "
@@ -696,6 +747,9 @@ class Live:
                     p = await asyncio.to_thread(dexscreener_price, m)
                     self.narug_price(m, p, now)
                     await asyncio.sleep(0.3)
+            for t in [t for t in self.st["trades"] if "D" not in t and now_ok(t, self.clock())]:
+                t["D"] = {"status": "dev zoeken"}
+                await asyncio.to_thread(self.lookup_dev, t)
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open")]:

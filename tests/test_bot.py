@@ -444,16 +444,14 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(len([t for t in self.bot.st["trades"] if t["maker"] == "BUSY"]), 3)
         self.assertNotIn("BUSY", self.bot.wanted())
 
-    def test_option_d_buys_after_group_sold(self):
-        self.bot.st["follow"]["F1"] = {"maker": "MK", "since": self.now[0]}
+    def test_option_d_buys_after_dev_sold(self):
         self.bot.makers = {"MK"}
-        self.bot.on_tx("F1", self.buy("F1", "DCOIN", 1, 1000))
+        self.bot.signal("MK", "DCOIN", "verse wallet kocht", self.now[0])
         t = self.bot.st["trades"][-1]
+        self.bot.d_dev_found(t, "DEV", 1000, 600, self.now[0])        # al 40% verkocht
         self.assertEqual(t["D"]["status"], "volgt")
-        self.assertIn("F1", self.bot.wanted())          # blijft gevolgd zolang de coin loopt
-        self.bot.on_tx("F1", self.sell("F1", "DCOIN", 0.5, 500))
-        self.assertEqual(t["D"]["status"], "volgt")
-        self.bot.on_tx("F1", self.sell("F1", "DCOIN", 0.5, 300))
+        self.assertIn("DEV", self.bot.wanted())
+        self.bot.on_tx("DEV", self.sell("DEV", "DCOIN", 1, 400))          # nu 80%
         self.assertEqual(t["D"]["status"], "koop")
         self.bot.d_price(t, 1.0, self.now[0])
         self.assertEqual(t["D"]["status"], "open")
@@ -461,6 +459,12 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["D"]["status"], "dicht")
         self.assertGreater(t["D"]["pnl"], 0)
         self.assertIn("Optie D", self.bot.report())
+
+    def test_option_d_dev_already_dumped(self):
+        self.bot.signal("MK", "Q48", "maker maakte de coin", self.now[0])
+        t = self.bot.st["trades"][-1]
+        self.bot.d_dev_found(t, "DEV", 245e6, 0, self.now[0])             # zoals Q48: alles verkocht
+        self.assertEqual(t["D"]["status"], "koop")
 
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
