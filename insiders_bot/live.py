@@ -379,7 +379,7 @@ class Live:
                 f"<h3>Laatste meldingen</h3><pre>{html.escape(chr(10).join(LOG))}</pre>")
         return ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>"
                 "<meta http-equiv=refresh content=30><title>Live-bot</title>"
-                "<body style='font-family:sans-serif;margin:12px'>" + body).encode()
+                "<style>pre{white-space:pre-wrap;font-size:13px}</style><body style='font-family:sans-serif;margin:12px'>" + body).encode()
 
     def start_status_server(self):
         bot = self
