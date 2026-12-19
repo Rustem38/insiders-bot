@@ -648,10 +648,7 @@ class Live:
                  for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")
                  for es in [[t for t in trades if t.get("bron", "overig") == b
                              and (t.get("E") or {}).get("status") == "dicht"]] if es) or "nog geen afgesloten trades"), "",
-             "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 24 uur): " + (lambda bs: (
-                 f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
-                 [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
-             "**Optie E, zoals B maar zonder stop-loss** (alleen 2x / 24 uur): " + (lambda es: (
+             "**Optie E, instap bij het signaal, zonder stop-loss** (alleen 2x / 24 uur; optie B is uitgezet op verzoek van Rus): " + (lambda es: (
                  f"{len([x for x in es if x['status'] == 'dicht'])} afgesloten, "
                  f"{sum(x.get('pnl', 0) for x in es if x['status'] == 'dicht'):+.3f} SOL · "
                  f"{len([x for x in es if x['status'] == 'open'])} open" if es else "nog niets"))(
