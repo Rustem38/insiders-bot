@@ -48,6 +48,10 @@ Voorbeeld: `python3 insiders.py paper watchlist.txt --buy-sol 0.1 --take-profit 
 Waarom geen devnet? Op devnet bestaan de echte tokens, pools en insiders niet, dus daar kun je de
 strategie niet testen. Devnet is alleen nuttig om later de code te testen die echt een transactie verstuurt.
 
+## Live-bot op een eigen server
+
+Snel reageren (binnen ~1 seconde) op launches van makers: zie [deploy/SERVER.md](deploy/SERVER.md).
+
 ## Aannames / beperkingen
 - Helius geeft swaps **nieuwste eerst**; voor grote tokens moet je ver terugbladeren (`--pages`) om de vroegste kopers te zien.
 - Winst = alleen gerealiseerde SOL uit verkopen; nog vastgehouden tokens tellen niet.

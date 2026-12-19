@@ -83,6 +83,7 @@ def main():
     op.add_argument("mint")
     sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
+    sub.add_parser("live", help="altijd-aan bot voor een eigen server (websocket, testmodus)")
     gr = sub.add_parser("groep", help="winst van alle wallets die een financier betaalde")
     gr.add_argument("mint", nargs="?", default="")
     tr = sub.add_parser("trace", help="spoorzoeker: wie zit achter de bundel van een coin")
@@ -160,6 +161,11 @@ def main():
         files = sorted(glob.glob("data/early/*.json"), key=os.path.getmtime, reverse=True)
         early = {os.path.basename(f)[:-5]: [Swap(**d) for d in json.load(open(f))] for f in files}
         devfinder.run(helius(), early, "data", budget=60)
+        return
+
+    if a.cmd == "live":
+        from insiders_bot import live
+        live.main("data", os.path.dirname(os.path.abspath(__file__)))
         return
 
     if a.cmd == "makers":

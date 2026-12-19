@@ -309,5 +309,74 @@ class Pipeline(unittest.TestCase):
             self.assertNotIn("T4flat", w)     # niet gestegen
 
 
+
+def _rawtx(keys, pre, post, pre_tok=(), post_tok=(), logs=(), ins=(), t=1000):
+    tb = lambda l: [{"accountIndex": 0, "owner": o, "mint": m, "uiTokenAmount": {"uiAmount": a}} for o, m, a in l]
+    return {"blockTime": t, "transaction": {"message": {"accountKeys": [{"pubkey": k} for k in keys],
+                                                        "instructions": list(ins)}},
+            "meta": {"err": None, "preBalances": pre, "postBalances": post, "preTokenBalances": tb(pre_tok),
+                     "postTokenBalances": tb(post_tok), "logMessages": list(logs), "innerInstructions": []}}
+
+
+class LiveBot(unittest.TestCase):
+    def setUp(self):
+        from insiders_bot import live
+        self.live = live
+        self.now = [10000.0]
+        self.dir = tempfile.mkdtemp()
+        open(os.path.join(self.dir, "financiers.txt"), "w").write("MAKER  # test\n")
+        self.bot = live.Live("k", data_dir=self.dir, clock=lambda: self.now[0])
+        self.bot.load_makers()
+
+    def buy(self, w, mint, sol, tok, t=1000):
+        return _rawtx([w], [int(10e9)], [int(10e9 - sol * 1e9)], [], [(w, mint, tok)], t=t)
+
+    def sell(self, w, mint, sol, tok, t=1000):
+        return _rawtx([w], [int(10e9)], [int(10e9 + sol * 1e9)], [(w, mint, tok)], [], t=t)
+
+    def test_swap_parse(self):
+        s = self.live.swap_of(self.buy("W", "COIN", 1.0, 1000))
+        self.assertEqual((s["side"], s["wallet"]), ("buy", "W"))
+        self.assertAlmostEqual(s["price"], 0.001)
+
+    def test_create_signal_and_entry_after_delay(self):
+        tx = _rawtx(["MAKER"], [int(5e9)], [int(4e9)], [], [("MAKER", "NEWpump", 5e6)],
+                    logs=["Program log: Instruction: Create"], t=9999)
+        self.bot.on_tx("MAKER", tx)
+        t = self.bot.st["trades"][0]
+        self.assertEqual((t["mint"], t["status"]), ("NEWpump", "wacht"))
+        self.assertIn("NEWpump", self.bot.wanted())
+        self.bot.on_tx("NEWpump", self.buy("X", "NEWpump", 1, 1000))   # zelfde moment: te vroeg voor ons
+        self.assertEqual(t["status"], "wacht")
+        self.now[0] += 2
+        self.bot.on_tx("NEWpump", self.buy("Y", "NEWpump", 1, 1000))   # 0.001 -> instap 0.00103
+        self.assertEqual(t["status"], "open")
+        self.now[0] += 60
+        self.bot.on_tx("NEWpump", self.buy("Z", "NEWpump", 2.2, 1000))  # 0.0022*0.97/0.00103 = 2.07x
+        self.assertEqual(t["status"], "dicht")
+        self.assertGreater(t["pnl"], 0)
+        self.bot.save()
+        self.assertIn("afgesloten", open(os.path.join(self.dir, "LIVE.md")).read())
+
+    def test_fresh_wallets_followed_and_maker_sell_exits(self):
+        ins = [{"program": "system", "parsed": {"type": "transfer", "info": {"source": "MAKER", "destination": d,
+                                                                              "lamports": int(2e9)}}} for d in "ABC"]
+        tx = _rawtx(["MAKER"], [int(9e9)], [int(3e9)], ins=ins, t=int(self.now[0]))
+        self.bot.on_tx("MAKER", tx)
+        self.assertEqual(set(self.bot.st["follow"]), {"A", "B", "C"})
+        self.bot.on_tx("A", self.buy("A", "COINpump", 2, 1e6, t=int(self.now[0])))
+        t = self.bot.st["trades"][0]
+        self.assertEqual(t["how"], "verse wallet kocht")
+        self.now[0] += 2
+        self.bot.on_tx("COINpump", self.buy("Q", "COINpump", 1, 1e6))
+        self.assertEqual(t["status"], "open")
+        self.now[0] += 5
+        self.bot.on_tx("B", self.sell("B", "COINpump", 1.5, 1e6))
+        self.assertEqual((t["status"], t["reden"]), ("dicht", "maker-groep verkoopt"))
+
+    def test_credit_limit(self):
+        self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
+        self.assertIsNone(self.bot.get_tx("sig"))
+
 if __name__ == "__main__":
     unittest.main()

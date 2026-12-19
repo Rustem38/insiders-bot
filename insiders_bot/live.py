@@ -1,0 +1,413 @@
+"""Live-bot voor op een eigen server (alleen testmodus, geen echt geld, geen private keys).
+
+Waarom: GitHub Actions kijkt hooguit elke 30 minuten. Deze bot staat altijd aan en hoort via de
+Helius-websocket binnen ongeveer een seconde dat een dev/maker iets doet.
+
+Werking:
+1. Abonneert op alle makers uit data/financiers.txt (logsSubscribe, Helius gratis plan).
+2. Bij een transactie van een maker (getTransaction, 1 credit):
+   - maakt hij een nieuwe coin           -> launch-signaal;
+   - stuurt hij >= 3 verse wallets ongeveer hetzelfde bedrag -> die wallets volgen (24 uur);
+   - koopt een gevolgde wallet een coin  -> launch-signaal.
+3. Launch-signaal: we volgen de swaps van die coin. De EERSTE swap na onze reactietijd
+   (detectie + EXEC_DELAY) is onze instapprijs, plus 3% slippage. Zo meten we eerlijk hoe snel we zijn.
+4. Verkopen (papier): op 2x, bij 0,6x, na 2 uur, of zodra de maker of zijn wallets verkopen.
+5. Harde limiet op credits per uur, zodat het gratis tegoed niet opraakt.
+
+Uitkomst: data/LIVE.md en data/live_state.json. Met een GitHub-token (optioneel) zet de bot
+LIVE.md elke 15 minuten in de branch 'live' van de repo, zodat Claude meekijkt.
+"""
+import asyncio
+import base64
+import json
+import os
+import subprocess
+import time
+import urllib.request
+from collections import defaultdict
+
+from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
+                     find_fresh_groups)
+
+WSOL = "So11111111111111111111111111111111111111112"
+SKIP_MINTS = {WSOL, "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+              "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
+EXEC_DELAY = 1.0          # seconden die een echte koop extra zou kosten (versturen + blok)
+PRICE_EVERY = 3.0         # per coin hooguit elke 3 s een swap ophalen (credits sparen)
+MAX_RPC_PER_HOUR = int(os.environ.get("MAX_RPC_PER_HOUR", "300"))
+REPO_REFRESH = 600        # elke 10 min git pull voor nieuwe makers
+PUBLISH_EVERY = 900
+
+
+# ---------------------------------------------------------------- transactie-ontleding (puur, getest)
+
+def _keys(tx):
+    return [k["pubkey"] if isinstance(k, dict) else k for k in tx["transaction"]["message"]["accountKeys"]]
+
+
+def token_deltas(tx):
+    """{(owner, mint): verschil in tokens} uit pre/postTokenBalances."""
+    meta = tx.get("meta") or {}
+    d = defaultdict(float)
+    for sign, key in ((-1, "preTokenBalances"), (1, "postTokenBalances")):
+        for b in meta.get(key) or []:
+            amt = (b.get("uiTokenAmount") or {}).get("uiAmount") or 0
+            d[(b.get("owner"), b.get("mint"))] += sign * float(amt)
+    return {k: v for k, v in d.items() if abs(v) > 1e-9}
+
+
+def sol_delta(tx, wallet):
+    meta = tx.get("meta") or {}
+    keys = _keys(tx)
+    if wallet not in keys:
+        return 0.0
+    i = keys.index(wallet)
+    return (meta["postBalances"][i] - meta["preBalances"][i]) / 1e9
+
+
+def _wsol_delta(tx, wallet):
+    return token_deltas(tx).get((wallet, WSOL), 0.0)
+
+
+def swap_of(tx, mint=None, wallet=None):
+    """Zoek de swap in een tx. Geeft dict(wallet, mint, side, sol, tokens, price) of None.
+    Koper/verkoper = eigenaar van de tokens; SOL = native + wrapped SOL van die eigenaar."""
+    if (tx.get("meta") or {}).get("err"):
+        return None
+    best = None
+    for (owner, m), dt in token_deltas(tx).items():
+        if m in SKIP_MINTS or (mint and m != mint) or (wallet and owner != wallet):
+            continue
+        ds = sol_delta(tx, owner) + _wsol_delta(tx, owner)
+        if dt > 0 and ds < 0:
+            side = "buy"
+        elif dt < 0 and ds > 0:
+            side = "sell"
+        else:
+            continue
+        cand = {"wallet": owner, "mint": m, "side": side, "sol": abs(ds), "tokens": abs(dt),
+                "price": abs(ds) / abs(dt)}
+        if not best or cand["sol"] > best["sol"]:
+            best = cand
+    return best
+
+
+def created_mints(tx):
+    """Nieuwe coins die in deze tx gemaakt zijn (pump.fun 'Create' of InitializeMint)."""
+    logs = " ".join((tx.get("meta") or {}).get("logMessages") or [])
+    if "Instruction: Create" not in logs and "InitializeMint" not in logs:
+        return []
+    meta = tx.get("meta") or {}
+    pre = {b.get("mint") for b in meta.get("preTokenBalances") or []}
+    post = {b.get("mint") for b in meta.get("postTokenBalances") or []}
+    return [m for m in post - pre if m and m not in SKIP_MINTS]
+
+
+def sol_transfers_from(tx, src):
+    """[(ontvanger, SOL)] voor gewone SOL-overboekingen vanaf src (ook inner instructions)."""
+    ins = list(tx["transaction"]["message"].get("instructions") or [])
+    for inner in (tx.get("meta") or {}).get("innerInstructions") or []:
+        ins += inner.get("instructions") or []
+    out = []
+    for i in ins:
+        p = i.get("parsed") if isinstance(i, dict) else None
+        if isinstance(p, dict) and p.get("type") == "transfer" and i.get("program") == "system":
+            info = p.get("info") or {}
+            if info.get("source") == src and info.get("destination") != src:
+                out.append((info["destination"], int(info.get("lamports") or 0) / 1e9))
+    return out
+
+
+# ---------------------------------------------------------------- de bot
+
+class Live:
+    def __init__(self, key, data_dir="data", repo_dir=".", gh_token=None, gh_repo="Rustem38/insiders-bot",
+                 clock=time.time):
+        self.key, self.data_dir, self.repo_dir = key, data_dir, repo_dir
+        self.gh_token, self.gh_repo, self.clock = gh_token, gh_repo, clock
+        self.rpc_url = f"https://mainnet.helius-rpc.com/?api-key={key}"
+        self.wss_url = f"wss://mainnet.helius-rpc.com/?api-key={key}"
+        self.path = f"{data_dir}/live_state.json"
+        st = json.load(open(self.path)) if os.path.exists(self.path) else {}
+        for k, v in (("follow", {}), ("transfers", {}), ("signals", []), ("trades", []), ("rpc", []),
+                     ("started", int(clock()))):
+            st.setdefault(k, v)
+        self.st = st
+        self.makers = set()
+        self.subs = {}          # sub id -> adres
+        self.watching = set()   # adressen met een abonnement
+        self.last_price_fetch = defaultdict(float)
+        self.ws = None
+        self._req = 0
+        self._pending = {}
+
+    # -- credits
+    def _budget_ok(self):
+        now = self.clock()
+        self.st["rpc"] = [t for t in self.st["rpc"] if now - t < 3600]
+        return len(self.st["rpc"]) < MAX_RPC_PER_HOUR
+
+    def get_tx(self, sig):
+        if not self._budget_ok():
+            return None
+        self.st["rpc"].append(self.clock())
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getTransaction",
+                           "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0,
+                                            "commitment": "confirmed"}]}).encode()
+        for i in range(3):
+            try:
+                r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
+                res = json.load(urllib.request.urlopen(r, timeout=15)).get("result")
+                if res:
+                    return res
+            except Exception as e:
+                print("getTransaction fout:", e)
+            time.sleep(0.4 * (i + 1))   # tx kan net nog niet beschikbaar zijn
+        return None
+
+    # -- makers
+    def load_makers(self):
+        p = f"{self.data_dir}/financiers.txt"
+        ms = set()
+        if os.path.exists(p):
+            for line in open(p):
+                a = line.split("#")[0].strip()
+                if a:
+                    ms.add(a)
+        self.makers = ms
+        return ms
+
+    def wanted(self):
+        now = self.clock()
+        self.st["follow"] = {w: v for w, v in self.st["follow"].items() if now - v["since"] <= FOLLOW_FOR}
+        open_mints = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
+        return self.makers | set(self.st["follow"]) | open_mints
+
+    # -- gebeurtenissen (puur, zonder netwerk: getest)
+    def on_tx(self, addr, tx):
+        """Verwerk een tx die bij abonnement 'addr' hoort."""
+        now = self.clock()
+        ts = tx.get("blockTime") or int(now)
+        trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
+        if trade:
+            return self._on_coin_tx(trade, tx, now)
+        if addr in self.makers:
+            for m in created_mints(tx):
+                self.signal(addr, m, "maker maakte de coin", ts)
+            tr = self.st["transfers"].setdefault(addr, [])
+            for dest, sol in sol_transfers_from(tx, addr):
+                tr.append([ts, dest, sol])
+            self.st["transfers"][addr] = [x for x in tr if now - x[0] <= FOLLOW_FOR][-300:]
+            for w in find_fresh_groups(self.st["transfers"][addr], int(now)):
+                if w not in self.st["follow"] and w not in self.makers:
+                    self.st["follow"][w] = {"maker": addr, "since": now}
+                    print(f"volg verse wallet {w[:6]} van maker {addr[:6]}")
+        maker = addr if addr in self.makers else (self.st["follow"].get(addr) or {}).get("maker")
+        s = swap_of(tx, wallet=addr)
+        if s and maker:
+            if s["side"] == "buy":
+                self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts)
+            else:
+                for t in self.st["trades"]:
+                    if t["mint"] == s["mint"] and t["status"] in ("wacht", "open") and t["maker"] == maker:
+                        self._close(t, "maker-groep verkoopt", now)
+
+    def signal(self, maker, mint, how, first_ts):
+        if mint in SKIP_MINTS or any(s["mint"] == mint for s in self.st["signals"]):
+            return False
+        now = self.clock()
+        self.st["signals"].append({"t": now, "maker": maker, "mint": mint, "how": how, "first": first_ts})
+        self.st["trades"].append({"mint": mint, "maker": maker, "how": how, "t_signal": now, "first": first_ts,
+                                  "status": "wacht", "x": None})
+        print(f"SIGNAAL {mint[:8]} van maker {maker[:6]} ({how}), {now - first_ts:.1f} s na zijn tx")
+        return True
+
+    def _on_coin_tx(self, t, tx, now):
+        s = swap_of(tx, mint=t["mint"])
+        if not s:
+            return
+        if t["status"] == "wacht":
+            if now < t["t_signal"] + EXEC_DELAY:
+                return                       # deze swap was er eerder dan wij konden zijn
+            t["entry"] = s["price"] * (1 + SLIPPAGE)
+            t["t_in"] = now
+            t["lag_s"] = round(now - t["first"], 1)
+            t["status"], t["x"], t["peak"] = "open", 1.0, 1.0
+            print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
+            return
+        x = s["price"] * (1 - SLIPPAGE) / t["entry"]
+        t["x"] = round(x, 3)
+        t["peak"] = max(t.get("peak", 1.0), round(x, 3))
+        if s["wallet"] in self.makers or s["wallet"] in self.st["follow"]:
+            if s["side"] == "sell":
+                return self._close(t, "maker-groep verkoopt", now)
+        if x >= TAKE_PROFIT:
+            self._close(t, f"{TAKE_PROFIT}x gehaald", now)
+        elif x <= STOP_LOSS:
+            self._close(t, "stop-loss", now)
+
+    def tick(self):
+        now = self.clock()
+        for t in self.st["trades"]:
+            if t["status"] == "open" and now - t["t_in"] >= MAX_HOLD:
+                self._close(t, "2 uur voorbij", now)
+            elif t["status"] == "wacht" and now - t["t_signal"] >= 600:
+                t["status"], t["reden"] = "gemist", "geen swap binnen 10 min"
+
+    def _close(self, t, why, now):
+        if t["status"] == "wacht":
+            t["status"], t["reden"] = "gemist", why + " (voor onze koop)"
+            return
+        t["status"], t["reden"], t["t_out"] = "dicht", why, now
+        t["pnl"] = round(TRADE_SOL * ((t["x"] or 0) - 1) - 2 * FEE_SOL, 4)
+        print(f"PAPER VERKOOP {t['mint'][:8]} {t['x']}x: {why} ({t['pnl']:+} SOL)")
+
+    # -- rapport
+    def report(self):
+        trades = self.st["trades"]
+        done = [t for t in trades if t["status"] == "dicht"]
+        lags = [t["lag_s"] for t in trades if t.get("lag_s") is not None]
+        pnl = sum(t["pnl"] for t in done)
+        fmt = lambda ts: time.strftime("%m-%d %H:%M", time.gmtime(ts)) if ts else ""
+        L = ["# Live-bot (testmodus, geen echt geld)", "",
+             f"Bijgewerkt: {fmt(self.clock())} UTC · makers gevolgd: {len(self.makers)} · verse wallets: {len(self.st['follow'])}",
+             f"Credits laatste uur: {len(self.st['rpc'])} (limiet {MAX_RPC_PER_HOUR})", "",
+             f"**Resultaat:** {len(done)} afgesloten, {pnl:+.3f} SOL "
+             f"(inzet {TRADE_SOL} SOL per trade). "
+             + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else ""), "",
+             "| Coin | Maker | Signaal | Hoe | Na maker | x | Piek | Status | Reden | SOL |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for t in reversed(trades[-60:]):
+            L.append(f"| [{t['mint'][:6]}…](https://dexscreener.com/solana/{t['mint']}) | {t['maker'][:6]} | "
+                     f"{fmt(t['t_signal'])} | {t['how']} | {t.get('lag_s', '')} s | {t.get('x') or ''} | "
+                     f"{t.get('peak', '')} | {t['status']} | {t.get('reden', '')} | {t.get('pnl', '')} |")
+        return "\n".join(L) + "\n"
+
+    def save(self):
+        os.makedirs(self.data_dir, exist_ok=True)
+        json.dump(self.st, open(self.path, "w"))
+        open(f"{self.data_dir}/LIVE.md", "w").write(self.report())
+
+    def publish(self):
+        """Zet LIVE.md in branch 'live' van de repo (alleen met GH_TOKEN)."""
+        if not self.gh_token:
+            return
+        api = f"https://api.github.com/repos/{self.gh_repo}"
+        h = {"Authorization": f"Bearer {self.gh_token}", "Accept": "application/vnd.github+json",
+             "User-Agent": "insiders-live"}
+
+        def call(method, url, body=None):
+            r = urllib.request.Request(url, method=method, headers=h,
+                                       data=json.dumps(body).encode() if body is not None else None)
+            try:
+                return json.load(urllib.request.urlopen(r, timeout=20))
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    return None
+                raise
+        try:
+            if not call("GET", f"{api}/git/ref/heads/live"):
+                main = call("GET", f"{api}/git/ref/heads/main")
+                call("POST", f"{api}/git/refs", {"ref": "refs/heads/live", "sha": main["object"]["sha"]})
+            cur = call("GET", f"{api}/contents/data/LIVE.md?ref=live")
+            body = {"message": "Live-bot: rapport", "branch": "live",
+                    "content": base64.b64encode(self.report().encode()).decode()}
+            if cur:
+                body["sha"] = cur["sha"]
+            call("PUT", f"{api}/contents/data/LIVE.md", body)
+        except Exception as e:
+            print("publiceren mislukt:", e)
+
+    # -- websocket
+    async def _subscribe(self, addr):
+        self._req += 1
+        self._pending[self._req] = addr
+        await self.ws.send(json.dumps({"jsonrpc": "2.0", "id": self._req, "method": "logsSubscribe",
+                                       "params": [{"mentions": [addr]}, {"commitment": "confirmed"}]}))
+        self.watching.add(addr)
+
+    async def _unsubscribe(self, addr):
+        for sid, a in list(self.subs.items()):
+            if a == addr:
+                self._req += 1
+                await self.ws.send(json.dumps({"jsonrpc": "2.0", "id": self._req, "method": "logsUnsubscribe",
+                                               "params": [sid]}))
+                del self.subs[sid]
+        self.watching.discard(addr)
+
+    async def _sync_subs(self):
+        want = self.wanted()
+        for a in want - self.watching:
+            await self._subscribe(a)
+        for a in self.watching - want:
+            await self._unsubscribe(a)
+
+    async def _handle(self, addr, sig):
+        trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
+        if trade and trade["status"] == "open":
+            now = self.clock()
+            if now - self.last_price_fetch[addr] < PRICE_EVERY:
+                return
+            self.last_price_fetch[addr] = now
+        tx = await asyncio.to_thread(self.get_tx, sig)
+        if tx:
+            self.on_tx(addr, tx)
+            await self._sync_subs()
+
+    async def _housekeeping(self):
+        last_pull = last_pub = 0
+        while True:
+            await asyncio.sleep(30)
+            now = self.clock()
+            if now - last_pull >= REPO_REFRESH:
+                last_pull = now
+                subprocess.run(["git", "-C", self.repo_dir, "pull", "-q"], capture_output=True)
+                self.load_makers()
+            self.tick()
+            if self.ws:
+                try:
+                    await self._sync_subs()
+                except Exception as e:
+                    print("abonnementen bijwerken mislukt:", e)
+            self.save()
+            if now - last_pub >= PUBLISH_EVERY:
+                last_pub = now
+                await asyncio.to_thread(self.publish)
+
+    async def run(self):
+        import websockets   # alleen op de server nodig (pip install websockets)
+        self.load_makers()
+        print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
+        asyncio.create_task(self._housekeeping())
+        while True:
+            try:
+                async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
+                    self.ws, self.subs, self.watching, self._pending = ws, {}, set(), {}
+                    await self._sync_subs()
+                    print(f"verbonden, {len(self.watching)} abonnementen")
+                    async for raw in ws:
+                        msg = json.loads(raw)
+                        if "id" in msg and msg["id"] in self._pending:
+                            addr = self._pending.pop(msg["id"])
+                            if isinstance(msg.get("result"), int):
+                                self.subs[msg["result"]] = addr
+                            continue
+                        if msg.get("method") != "logsNotification":
+                            continue
+                        p = msg["params"]
+                        addr = self.subs.get(p["subscription"])
+                        v = p["result"]["value"]
+                        if addr and not v.get("err"):
+                            asyncio.create_task(self._handle(addr, v["signature"]))
+            except Exception as e:
+                print("websocket weg, opnieuw verbinden:", e)
+                self.ws = None
+                await asyncio.sleep(5)
+
+
+def main(data_dir="data", repo_dir="."):
+    key = os.environ.get("HELIUS_API_KEY")
+    if not key:
+        raise SystemExit("HELIUS_API_KEY ontbreekt")
+    bot = Live(key, data_dir=data_dir, repo_dir=repo_dir, gh_token=os.environ.get("GH_TOKEN") or None)
+    asyncio.run(bot.run())
