@@ -50,3 +50,5 @@ AxiomRXZAq1Jgjj9pHmNqVP7Lhu67wLXZJZbaK87TTSk  # auto-groep 17: betaalde bundels 
 AkbiCvpW9sgYP8CCondVmpecNGyJ88jka6t8HXja7zC5  # auto-groep 21: betaalde bundels in 2 coins
 689rD478v4XcXNEfpokFNWn7nntpY8cHspXzwXMKWjA1  # auto-groep 22: betaalde bundels in 2 coins
 FBvxneTq8dY7WKxj924CseuveWzDL5tN9JuSW3S9nJkN  # auto-groep 23: betaalde bundels in 2 coins
+Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk  # sniper: kocht vroeg in 22 van onze stijgers (o.a. WALTER, Banthropic, Natural Retardation); gefinancierd door iGdFcQ (19-12)
+6DQAGJT7VZPVBsuG4kn3AvpyHCEi7B2RFFvMZdbqQqqP  # caller cupsey: kocht Natural Retardation 18 s na launch, direct na dump dev (19-12)

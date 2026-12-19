@@ -342,7 +342,8 @@ class Live:
                 if a:
                     ms.add(a)
                     note = line.split("#", 1)[1].lower() if "#" in line else ""
-                    self.kind[a] = ("dienst" if "bundel-dienst" in note else "groep" if "groep" in note else "dev" if "dev" in note or "maker" in note
+                    self.kind[a] = ("caller" if "caller" in note else "sniper" if "sniper" in note else
+                                    "dienst" if "bundel-dienst" in note else "groep" if "groep" in note else "dev" if "dev" in note or "maker" in note
                                     else "overig")
         self.makers = ms
         return ms
@@ -607,7 +608,7 @@ class Live:
              "Per optie: " + (" · ".join(
                  f"{b}: {len([t for t in done if t.get('bron', 'overig') == b])} trades, "
                  f"{sum(t['pnl'] for t in done if t.get('bron', 'overig') == b):+.3f} SOL"
-                 for b in ("dev", "groep", "dienst", "overig")) if done else "nog geen afgesloten trades"), "",
+                 for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")) if done else "nog geen afgesloten trades"), "",
              "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 24 uur): " + (lambda bs: (
                  f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
