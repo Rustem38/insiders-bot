@@ -212,9 +212,17 @@ class Live:
         self.wss_url = f"wss://mainnet.helius-rpc.com/?api-key={key}"
         self.path = f"{data_dir}/live_state.json"
         st = json.load(open(self.path)) if os.path.exists(self.path) else {}
-        for k, v in (("follow", {}), ("transfers", {}), ("signals", []), ("trades", []), ("rpc", []), ("narug", {}),
+        for k, v in (("follow", {}), ("transfers", {}), ("signals", []), ("trades", []), ("rpc", []), ("narug", {}), ("nawin", {}),
                      ("started", int(clock()))):
             st.setdefault(k, v)
+        for t in st["trades"]:     # winnende opties vanaf nu volgen (piek na onze verkoop)
+            for k in ("B", "D", "E"):
+                o = t.get(k) or {}
+                if o.get("status") == "dicht" and (o.get("x") or 0) >= 2 and t["mint"] not in st["nawin"]:
+                    e = o.get("entry") or t.get("entry")
+                    if e:
+                        st["nawin"][t["mint"]] = {"t0": clock(), "entry": e, "opt": k, "x_out": o["x"],
+                                                  "high": None, "nu": None, "laat": True}
         for t in st["trades"]:     # trades van vóór 19-12 09:35 met prijsfout (bronnen niet geijkt)
             if t.get("status") == "dicht" and not t.get("dex_checked") and t.get("x") is not None \
                     and (t["x"] > 20 or t["x"] < 0.1) and t.get("t_out", 0) - t.get("t_in", 0) < 3600:
@@ -592,16 +600,32 @@ class Live:
                                            "geijkt": bool(t.get("dex_checked")),
                                            "low": None, "high": None, "nu": None}
 
+    def _nawin(self, t, k, o, now):
+        e = o.get("entry") or t.get("entry")
+        if (o.get("x") or 0) >= 2 and e and t["mint"] not in self.st.setdefault("nawin", {}):
+            self.st["nawin"][t["mint"]] = {"t0": now, "entry": e, "opt": k, "x_out": o["x"],
+                                           "high": None, "nu": None}
+
+    def nawin_price(self, mint, price):
+        r = self.st.get("nawin", {}).get(mint)
+        if not r or not price:
+            return
+        x = price / r["entry"]
+        r["nu"] = round(x, 3)
+        r["high"] = round(max(r["high"] or 0, x), 3)
+
     def _close_opt(self, t, k, why, now):
         o = t[k]
         o["status"], o["reden"] = "dicht", why
         o["pnl"] = round(TRADE_SOL * ((o["x"] or 0) - 1) - 2 * FEE_SOL, 4)
+        self._nawin(t, k, o, now)
         print(f"OPTIE {k} {t['mint'][:8]} {o['x']}x: {why} ({o['pnl']:+} SOL)")
 
     def _close_b(self, t, why, now):
         b = t["B"]
         b["status"], b["reden"] = "dicht", why
         b["pnl"] = round(TRADE_SOL * ((b["x"] or 0) - 1) - 2 * FEE_SOL, 4)
+        self._nawin(t, "B", b, now)
         print(f"OPTIE B (dev-verkoop negeren) {t['mint'][:8]} {b['x']}x: {why} ({b['pnl']:+} SOL)")
 
     # -- rapport
@@ -638,6 +662,11 @@ class Live:
                  f"{len([d for d in ds if d['status'] == 'open'])} open · "
                  f"{len([d for d in ds if d['status'] == 'volgt'])} wachten op verkoop dev" if ds else "nog niets"))(
                  [t["D"] for t in trades if t.get("D")]), "",
+             "**Winnaars na onze verkoop op 2x gevolgd** (24 uur, x t.o.v. onze instap):",
+             *([f"- {m[:6]} (optie {r['opt']}): verkocht op {r['x_out']}x, piek daarna {r['high']}x, nu {r['nu']}x"
+                + (" (piek pas gemeten vanaf 19-12 avond)" if r.get("laat") else "")
+                if r.get("high") else f"- {m[:6]} (optie {r['opt']}): nog geen koers"
+                for m, r in self.st.get("nawin", {}).items()] or ["- nog niets"]), "",
              "**Na de rug gevolgd** (24 uur, x t.o.v. onze instap; herstel = hoogste na bodem / bodem):",
              *([f"- {m[:6]}: verkocht op {r['x_out']}x, bodem {r['low']}x, nu {r['nu']}x, herstel "
                 f"{(r['high'] / r['low']):.1f}x vanaf bodem" + ("" if r.get("geijkt", True) else " (instap niet geijkt, kan afwijken)")
@@ -817,6 +846,14 @@ class Live:
                         continue
                     p = await asyncio.to_thread(dexscreener_price, m)
                     self.narug_price(m, p, now)
+                    await asyncio.sleep(0.3)
+                for m in list(self.st.get("nawin", {})):
+                    r = self.st["nawin"][m]
+                    if r.get("klaar") or now - r["t0"] > 24 * 3600:
+                        r["klaar"] = True
+                        continue
+                    p = await asyncio.to_thread(dexscreener_price, m)
+                    self.nawin_price(m, p)
                     await asyncio.sleep(0.3)
             if n % 3 == 0:            # elke 30 s: dev opzoeken voor nieuwe signalen (optie D)
                 for t in [t for t in self.st["trades"] if now_ok(t, self.clock())
