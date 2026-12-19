@@ -444,6 +444,24 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(len([t for t in self.bot.st["trades"] if t["maker"] == "BUSY"]), 3)
         self.assertNotIn("BUSY", self.bot.wanted())
 
+    def test_option_d_buys_after_group_sold(self):
+        self.bot.st["follow"]["F1"] = {"maker": "MK", "since": self.now[0]}
+        self.bot.makers = {"MK"}
+        self.bot.on_tx("F1", self.buy("F1", "DCOIN", 1, 1000))
+        t = self.bot.st["trades"][-1]
+        self.assertEqual(t["D"]["status"], "volgt")
+        self.assertIn("F1", self.bot.wanted())          # blijft gevolgd zolang de coin loopt
+        self.bot.on_tx("F1", self.sell("F1", "DCOIN", 0.5, 500))
+        self.assertEqual(t["D"]["status"], "volgt")
+        self.bot.on_tx("F1", self.sell("F1", "DCOIN", 0.5, 300))
+        self.assertEqual(t["D"]["status"], "koop")
+        self.bot.d_price(t, 1.0, self.now[0])
+        self.assertEqual(t["D"]["status"], "open")
+        self.bot.d_price(t, 2.2, self.now[0] + 60)
+        self.assertEqual(t["D"]["status"], "dicht")
+        self.assertGreater(t["D"]["pnl"], 0)
+        self.assertIn("Optie D", self.bot.report())
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))

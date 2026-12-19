@@ -187,6 +187,8 @@ def dexscreener_price(mint):
 # ---------------------------------------------------------------- de bot
 
 MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
+D_SOLD = 0.75               # optie D: pas kopen als de groep 75% van zijn tokens verkocht heeft (Rus 19-12)
+D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
 MAX_SIGNALS_10MIN = 3       # meer signalen van één maker in 10 min = handelsbot, geen launch-groep   # bundel-diensten vullen honderden wallets per dag
 
@@ -291,7 +293,10 @@ class Live:
         # een verse wallet die al gekocht heeft, gaf zijn signaal: niet meer apart volgen (scheelt credits;
         # verkopen van de groep zien we via het abonnement op de coin zelf)
         muted = self.st.setdefault("muted", {})
-        fresh = {w for w, v in self.st["follow"].items() if not v.get("bought") and v["maker"] not in muted}
+        live = {t["mint"] for t in self.st["trades"]
+                if t["status"] in ("wacht", "open") or (t.get("D") or {}).get("status") == "volgt"}
+        fresh = {w for w, v in self.st["follow"].items() if v["maker"] not in muted
+                 and (not v.get("bought") or v["bought"] in live)}
         return (self.makers - set(muted)) | fresh | open_mints
 
     # -- gebeurtenissen (puur, zonder netwerk: getest)
@@ -324,13 +329,45 @@ class Live:
                 f = self.st["follow"].get(addr)
                 if f is not None:
                     if f.get("bought"):
-                        return            # alleen de EERSTE koop van een verse wallet is de launch
+                        return self._track_group(maker, s, now)   # alleen de EERSTE koop is de launch
                     f["bought"] = s["mint"]
                 self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts)
+                self._track_group(maker, s, now)
             else:
+                self._track_group(maker, s, now)
                 for t in self.st["trades"]:
                     if t["mint"] == s["mint"] and t["status"] in ("wacht", "open") and t["maker"] == maker:
                         self._close(t, "maker-groep verkoopt", now)
+
+    def _track_group(self, maker, s, now):
+        """Optie D: tel hoeveel tokens de groep kocht en weer verkocht in de coin van een signaal."""
+        t = next((t for t in reversed(self.st["trades"]) if t["mint"] == s["mint"] and t["maker"] == maker), None)
+        if not t or now - t["t_signal"] > D_WATCH:
+            return
+        d = t.setdefault("D", {"in": 0.0, "out": 0.0, "status": "volgt"})
+        if d["status"] != "volgt":
+            return
+        d["in" if s["side"] == "buy" else "out"] += s["tokens"]
+        if d["in"] > 0 and d["out"] / d["in"] >= D_SOLD:
+            d["status"], d["t_trigger"] = "koop", now
+            print(f"OPTIE D {t['mint'][:8]}: groep verkocht {d['out'] / d['in']:.0%} van zijn tokens, nu kopen")
+
+    def d_price(self, t, price, now):
+        d = t.get("D") or {}
+        if not price or d.get("status") not in ("koop", "open"):
+            return
+        if d["status"] == "koop":
+            d.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, x=1.0, peak=1.0)
+            print(f"OPTIE D PAPER KOOP {t['mint'][:8]} na de verkoop van de groep")
+            return
+        x = price * (1 - SLIPPAGE) / d["entry"]
+        d["x"], d["peak"] = round(x, 3), max(d["peak"], round(x, 3))
+        why = (f"{TAKE_PROFIT}x gehaald" if x >= TAKE_PROFIT else "stop-loss" if x <= STOP_LOSS
+               else "24 uur voorbij" if now - d["t_in"] >= MAX_HOLD_B else None)
+        if why:
+            d["status"], d["reden"] = "dicht", why
+            d["pnl"] = round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
+            print(f"OPTIE D VERKOOP {t['mint'][:8]} {d['x']}x: {why} ({d['pnl']:+} SOL)")
 
     def signal(self, maker, mint, how, first_ts):
         if mint in SKIP_MINTS or maker in self.st.setdefault("muted", {}):
@@ -432,6 +469,9 @@ class Live:
     def tick(self):
         now = self.clock()
         for t in self.st["trades"]:
+            d = t.get("D") or {}
+            if d.get("status") == "volgt" and now - t["t_signal"] > D_WATCH:
+                d["status"] = "groep verkocht niet"
             if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_b(t, "24 uur voorbij", now)
             if t["status"] == "open" and now - t["t_in"] >= MAX_HOLD:
@@ -479,6 +519,12 @@ class Live:
              "**Optie B, niet verkopen als de dev verkoopt** (alleen 2x / 0,6x / 24 uur): " + (lambda bs: (
                  f"{len(bs)} afgesloten, {sum(x['pnl'] for x in bs):+.3f} SOL" if bs else "nog geen afgesloten trades"))(
                  [t["B"] for t in trades if (t.get("B") or {}).get("status") == "dicht"]), "",
+             "**Optie D, pas kopen als de groep 75% verkocht heeft** (daarna 2x / 0,6x / 24 uur): " + (lambda ds: (
+                 f"{len([d for d in ds if d['status'] == 'dicht'])} afgesloten, "
+                 f"{sum(d.get('pnl', 0) for d in ds if d['status'] == 'dicht'):+.3f} SOL · "
+                 f"{len([d for d in ds if d['status'] == 'open'])} open · "
+                 f"{len([d for d in ds if d['status'] == 'volgt'])} wachten op verkoop groep" if ds else "nog niets"))(
+                 [t["D"] for t in trades if t.get("D")]), "",
              "**Na de rug gevolgd** (24 uur, x t.o.v. onze instap; herstel = hoogste na bodem / bodem):",
              *([f"- {m[:6]}: verkocht op {r['x_out']}x, bodem {r['low']}x, nu {r['nu']}x, herstel "
                 f"{(r['high'] / r['low']):.1f}x vanaf bodem" + ("" if r.get("geijkt", True) else " (instap niet geijkt, kan afwijken)")
@@ -651,9 +697,11 @@ class Live:
                     self.narug_price(m, p, now)
                     await asyncio.sleep(0.3)
             for t in [t for t in self.st["trades"]
-                      if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"]:
+                      if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
+                      or (t.get("D") or {}).get("status") in ("koop", "open")]:
                 price = await asyncio.to_thread(dexscreener_price, t["mint"])
                 self.update_price(t, price, self.clock(), source="dex")
+                self.d_price(t, price, self.clock())
                 await asyncio.sleep(0.3)
 
     async def run(self):
