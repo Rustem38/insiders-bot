@@ -203,6 +203,8 @@ class Live:
                     and (t["x"] > 20 or t["x"] < 0.1) and t.get("t_out", 0) - t.get("t_in", 0) < 3600:
                 t["status"], t["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
                 t.pop("pnl", None)
+            if t.get("status") == "open" and "B" not in t:   # optie B ook voor posities die al openstonden
+                t["B"] = {"status": "open", "x": t.get("x"), "peak": t.get("peak", 1.0)}
         self.st = st
         self.makers = set()
         self.subs = {}          # sub id -> adres
