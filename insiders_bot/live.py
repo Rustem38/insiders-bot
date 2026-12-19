@@ -329,7 +329,7 @@ class Live:
             return None
         self.st["rpc"].append(self.clock())
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getTransaction",
-                           "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0,
+                           "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1,
                                             "commitment": "confirmed"}]}).encode()
         for i in range(5):
             with _RATE:                 # hooguit ~4 verzoeken per seconde (gratis plan: 10/s, gedeeld met GitHub)
@@ -342,6 +342,9 @@ class Live:
                     self._txcache[sig] = res
                     return res
                 if js.get("error"):     # bv. rate limit als JSON-fout met status 200
+                    if (js["error"] or {}).get("code") == -32015:   # tx-versie niet ondersteund: opnieuw proberen helpt niet
+                        print(f"getTransaction {sig[:8]}: {str(js['error'].get('message'))[:80]}")
+                        return None
                     wait = 2 ** i
                     if i == 0:
                         print(f"getTransaction fout {sig[:8]}: {str(js['error'])[:120]}")
