@@ -394,6 +394,14 @@ class LiveBot(unittest.TestCase):
         self.bot.update_price(t, 2.2, self.now[0])
         self.assertEqual((t["status"], t["reden"]), ("dicht", "2.0x gehaald"))
 
+    def test_dex_price_recalibrates_entry(self):
+        t = {"mint": "M", "maker": "MAKER", "status": "open", "entry": 1.03, "t_in": self.now[0], "x": 1.0}
+        self.bot.update_price(t, 100.0, self.now[0], source="dex")     # 100x verschil = andere meetbron
+        self.assertEqual(t["status"], "open")
+        self.assertTrue(t["geijkt"])
+        self.bot.update_price(t, 220.0, self.now[0], source="dex")
+        self.assertEqual(t["status"], "dicht")
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))

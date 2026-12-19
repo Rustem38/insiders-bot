@@ -198,6 +198,11 @@ class Live:
         for k, v in (("follow", {}), ("transfers", {}), ("signals", []), ("trades", []), ("rpc", []),
                      ("started", int(clock()))):
             st.setdefault(k, v)
+        for t in st["trades"]:     # trades van vóór 19-12 09:35 met prijsfout (bronnen niet geijkt)
+            if t.get("status") == "dicht" and not t.get("dex_checked") and t.get("x") is not None \
+                    and (t["x"] > 20 or t["x"] < 0.1) and t.get("t_out", 0) - t.get("t_in", 0) < 3600:
+                t["status"], t["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
+                t.pop("pnl", None)
         self.st = st
         self.makers = set()
         self.subs = {}          # sub id -> adres
@@ -330,9 +335,18 @@ class Live:
             return self._close(t, "maker-groep verkoopt", now)
         self.update_price(t, s["price"], now)
 
-    def update_price(self, t, price, now):
+    def update_price(self, t, price, now, source="swap"):
         if t["status"] != "open" or not price:
             return
+        if source == "dex" and not t.get("dex_checked"):
+            t["dex_checked"] = True
+            ratio = price / (t["entry"] / (1 + SLIPPAGE))
+            if ratio > 3 or ratio < 1 / 3:     # bronnen meten anders: instap opnieuw ijken op DexScreener
+                print(f"prijsbronnen verschillen ({ratio:.2f}x) bij {t['mint'][:8]}: instap geijkt op DexScreener")
+                t["entry"] = price * (1 + SLIPPAGE)
+                t["geijkt"] = True
+                t["x"] = t["peak"] = round((1 - SLIPPAGE) / (1 + SLIPPAGE), 3)
+                return
         x = price * (1 - SLIPPAGE) / t["entry"]
         t["x"] = round(x, 3)
         t["peak"] = max(t.get("peak", 1.0), round(x, 3))
@@ -530,7 +544,7 @@ class Live:
             await asyncio.sleep(10)
             for t in [t for t in self.st["trades"] if t["status"] == "open"]:
                 price = await asyncio.to_thread(dexscreener_price, t["mint"])
-                self.update_price(t, price, self.clock())
+                self.update_price(t, price, self.clock(), source="dex")
                 await asyncio.sleep(0.3)
 
     async def run(self):
