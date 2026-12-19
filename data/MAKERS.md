@@ -1,10 +1,10 @@
 # Meeliften op launches van makers (testmodus)
 
-Bijgewerkt: 2026-12-19 00:54 UTC · 7 controles
+Bijgewerkt: 2026-12-19 01:50 UTC · 8 controles
 
 Regels: kopen bij launch-signaal (0.25 SOL, 3% slippage), verkopen op 2.0x, bij 0.6x, na 2 uur, of zodra de maker-wallets verkopen.
 
-**Resultaat:** 1 afgesloten, -0.086 SOL. Gemiddeld 1892 s na de eerste koop van de maker.
+**Resultaat:** 2 afgesloten, -0.103 SOL. Gemiddeld 1892 s na de eerste koop van de maker.
 
 Volglijst: 0 verse wallets.
 
@@ -12,13 +12,14 @@ Volglijst: 0 verse wallets.
 
 | Coin | Maker | Gekocht | Te laat | x | Status | Reden | SOL |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [97wYJC…pump](https://solscan.io/account/97wYJCHwcbUyNHNZSBjPNjg961haongZGMoRKnWHpump) | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | 12-18 23:02 | 2196 s | 0.94x | open |  |  |
+| [97wYJC…pump](https://solscan.io/account/97wYJCHwcbUyNHNZSBjPNjg961haongZGMoRKnWHpump) | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | 12-18 23:02 | 2196 s | 0.94x | dicht | 2 uur voorbij | -0.0166 |
 | [BWouRH…pump](https://solscan.io/account/BWouRHGfCdUm2vqyDg49s9Ki5xKcy5ySekPdUtaNpump) | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | 12-18 21:52 | 1588 s | 0.66x | dicht | 2 uur voorbij | -0.0863 |
 
 ## Launch-signalen
 
 | Tijd (UTC) | Maker | Coin | Hoe |
 | --- | --- | --- | --- |
+| 12-19 01:50 | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | [So1111…1112](https://solscan.io/account/So11111111111111111111111111111111111111112) | maker maakte de coin |
 | 12-18 23:02 | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | [97wYJC…pump](https://solscan.io/account/97wYJCHwcbUyNHNZSBjPNjg961haongZGMoRKnWHpump) | maker maakte de coin |
 | 12-18 21:52 | [3io7zv…F1pc](https://solscan.io/account/3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc) | [7LvswS…pump](https://solscan.io/account/7LvswSLzk6voSKvLPSw7psHgDGCadkjeSQaTTUkQpump) | maker maakte de coin |
 | 12-18 21:52 | [FvcsG5…ktSi](https://solscan.io/account/FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi) | [BWouRH…pump](https://solscan.io/account/BWouRHGfCdUm2vqyDg49s9Ki5xKcy5ySekPdUtaNpump) | maker maakte de coin |

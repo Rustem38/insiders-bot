@@ -10,7 +10,7 @@
   "BgV1sVWd1KKCFsozLX5pjEWRn7zmQwEPyMPqa9M1BSGg": "cVvNqyMdxcfTo9beiz3TRNSh6PYv6eGQLAVe77U3cNFFxHabjAT4Fv6bVofpkUUAfi5CVVVBLyLngHEfEkAVbF7",
   "FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr": "4uF49R7ZUGkJWkgnu6Dg5MT5gjgJmAmYzYYgj824HcbyJTTXS4JbgqWAtt3wmf3RsKPKo7o9jCeceVB2V7kSRvgC",
   "5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru": "n7AnieJMMxL42MySsbinB7HS8CheH9FoCPYhMVRFrmguHrrWFaSe92GuxTL8tkKjtvkzL3e84LK1fMgHwzTL7wy",
-  "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi": "5jo99J2YszJ35fhDtoRtmmWFPZivfHpusBHabAf7mJijiKNx8cFgPghcGPfo2LvxTVSkv2y25rUbmTvDep7XwMgP",
+  "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi": "28WVr5t1RorVajBfS9bHaXSbYs8qCXnAQsEnfvu5HBcDVSZvnB18ZoYrvPotdcxh6N3mBGcV9PEBrnw7HwiDsaxx",
   "8fsKLLtvKNanL4ginCaiRS6UfeemY11rSf8U8fN1dJw4": "5GdazamQk2EaLJpBT2pnYbhTuYKup9ryJzeFjppx6mtUwqRsJthdsrvpu8oNPmrLNodPMqk61inwRJDbRrJL1FcM"
  },
  "transfers": {
@@ -948,6 +948,136 @@
     1797632731,
     "2hRHK1fi8PcoTAd2CJPenG3tHig1LVhPD9bEfiWBdx89",
     3.54375
+   ],
+   [
+    1797644468,
+    "moonQBUKBpkifLcTd78bfxxt4PYLwmJ5admLW6cBBs8",
+    0.00175
+   ],
+   [
+    1797644468,
+    "jomS3ud2rkFMQQT3edpDY34awzBLNjsmGTCCK2WrDq7",
+    0.007852824
+   ],
+   [
+    1797644468,
+    "5QxHVALyML2P4WGHseGopq3KpajcQKne9pcLPe9xtRRT",
+    0.001963205
+   ],
+   [
+    1797644466,
+    "moonXwpKwoVkMegt5Bc776cSW793X1irL5hHV1vJ3JA",
+    0.00175
+   ],
+   [
+    1797644466,
+    "jjVSfX6aVWJQr1dAQzecfcDioYmKQT98APo2vXxm6c7",
+    0.008052776
+   ],
+   [
+    1797644466,
+    "5QxHVALyML2P4WGHseGopq3KpajcQKne9pcLPe9xtRRT",
+    0.002013193
+   ],
+   [
+    1797644453,
+    "moonZ6u9E2fgk6eWd82621eLPHt9zuJuYECXAYjMY1C",
+    0.00175
+   ],
+   [
+    1797644453,
+    "jJmCqX8u6Zpk96BWqQ53uxLCa8Jb1nrJhDkUSGL6vr7",
+    0.015286755
+   ],
+   [
+    1797644453,
+    "5QxHVALyML2P4WGHseGopq3KpajcQKne9pcLPe9xtRRT",
+    0.003821688
+   ],
+   [
+    1797644452,
+    "moonCJg8476LNFLptX1qrK8PdRsA1HD1R6XWyu9MB93",
+    0.00175
+   ],
+   [
+    1797644452,
+    "G69rpiN4EUNomDYfVqVFHc9QAZWg4jCxCP5eFdNYWZyx",
+    0.000790525
+   ],
+   [
+    1797644452,
+    "BdaBNM4KnCf2gHNpu4wkyGoVGv6RYmrgyBfU4okU7J4A",
+    0.000790525
+   ],
+   [
+    1797644452,
+    "ByVdmCgd5GCQrJSGQMdLT1Naks4D36V25fce2NMdgEsJ",
+    0.0003296
+   ],
+   [
+    1797644452,
+    "jAjcghsKKtxuvE64rTQhvdU7e47QQ8RCpMeSnyEMUb7",
+    0.010599096
+   ],
+   [
+    1797644452,
+    "5QxHVALyML2P4WGHseGopq3KpajcQKne9pcLPe9xtRRT",
+    0.002649774
+   ],
+   [
+    1797644451,
+    "5QxHVALyML2P4WGHseGopq3KpajcQKne9pcLPe9xtRRT",
+    0.0091
+   ],
+   [
+    1797644451,
+    "nozz1yoi1nyjy9Yr4HphDWe9NoJzx1acG25RBYpKhhx",
+    0.0364
+   ],
+   [
+    1797644451,
+    "moonQBUKBpkifLcTd78bfxxt4PYLwmJ5admLW6cBBs8",
+    0.0025
+   ],
+   [
+    1797644451,
+    "CFsfMYmof6NipW5c4dM58nACvLNmhcwcY6VL7FY1pump",
+    0.00093215
+   ],
+   [
+    1797644451,
+    "5kiA7n58HuHfBQEYPG7k1wXP5So9DcctUoFS3qRsfCHm",
+    0.00086005
+   ],
+   [
+    1797644451,
+    "3CnfASEAMdn6ksxDgjABVPEVQKRFTHAHJCZ49encvoGo",
+    0.00076735
+   ],
+   [
+    1797644451,
+    "GdAddCTnqSzXjPNvD6AUSGdUmrsK18BjgmwCZ3qzZTin",
+    0.000790525
+   ],
+   [
+    1797644451,
+    "CFsfMYmof6NipW5c4dM58nACvLNmhcwcY6VL7FY1pump",
+    0.000373375
+   ],
+   [
+    1797644451,
+    "EMuCbA71GuHh1wFQJ9wNAPBzL3GneG15efkHYZL1sYkU",
+    0.00076735
+   ],
+   [
+    1797644451,
+    "GSG8GHpRBUw6XRkuvUkv5qRjQo9FaX7x6y77ePBPSQRA",
+    0.000790525
+   ],
+   [
+    1797644451,
+    "GWgur9PEjD1jqJMcVVYM6iwQGCSCn8tVry2XcqwpMasJ",
+    3.5
    ]
   ],
   "8fsKLLtvKNanL4ginCaiRS6UfeemY11rSf8U8fN1dJw4": [
@@ -1117,6 +1247,13 @@
    "mint": "97wYJCHwcbUyNHNZSBjPNjg961haongZGMoRKnWHpump",
    "how": "maker maakte de coin",
    "first_buy": 1797632731
+  },
+  {
+   "t": 1797645013,
+   "maker": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
+   "mint": "So11111111111111111111111111111111111111112",
+   "how": "maker maakte de coin",
+   "first_buy": 1797644451
   }
  ],
  "trades": [
@@ -1137,10 +1274,13 @@
    "maker": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
    "t_in": 1797634927,
    "entry": 2.935396860691243e-08,
-   "status": "open",
+   "status": "dicht",
    "lag_s": 2196,
-   "x": 0.941747572815534
+   "x": 0.941747572815534,
+   "t_out": 1797645013,
+   "reason": "2 uur voorbij",
+   "pnl": -0.0166
   }
  ],
- "checks": 7
+ "checks": 8
 }
