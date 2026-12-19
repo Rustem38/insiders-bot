@@ -268,7 +268,8 @@ class Live:
 
     def wanted(self):
         now = self.clock()
-        self.st["follow"] = {w: v for w, v in self.st["follow"].items() if now - v["since"] <= FOLLOW_FOR}
+        self.st["follow"] = {w: v for w, v in self.st["follow"].items()
+                             if now - v["since"] <= FOLLOW_FOR and v["maker"] in self.makers}
         open_mints = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
         return self.makers | set(self.st["follow"]) | open_mints
 
