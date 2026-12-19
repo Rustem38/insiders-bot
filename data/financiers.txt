@@ -55,3 +55,6 @@ Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk  # sniper: kocht vroeg in 22 van on
 2DdtVmUQqiqUcefmdfdX1GqcpQEvWmxhkkbRN19EEhB9  # groep coin (8MrWJd): financierde FiwwHe, die 11,4 SOL kocht bij launch (19-12)
 DTvi6ARgZw5ubRxfZgLs3PQKqXchB5UtU8DZibEThBgb  # groep coin (8MrWJd): financierde 2DdtVm en 3DdyWd, kreeg tokens van bundel (19-12)
 FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13  # groep coin (8MrWJd): kocht 11,4 SOL op 0 s, financierde 7sDJW5 (19-12)
+J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1  # groep PlaySixM (7V8te6): dev, kocht 4 SOL op 0 s, financierde eigen bundel-wallets, kreeg 15 SOL terug
+FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q  # groep PlaySixM: financier van dev J5ku2M
+2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm  # groep PlaySixM: financier van FpwQQh (2e laag)
