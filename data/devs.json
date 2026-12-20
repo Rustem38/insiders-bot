@@ -2557,5 +2557,89 @@
   "dev_buy": 5.71,
   "early": 3,
   "t": 1797710663
+ },
+ "8fLtG6bFVb8bdEENJQHyBKfMGsrbciEabXnwLeBDpump": {
+  "dev": "2Bw8Bn2s99YA8QnzZ1jPaaYPzohCfv9fa6u2Gq6XFhjt",
+  "own": [
+   "Eixif3y5sWQRA9t76TgpsjZBvNhZkhy7BVK92aSLBYzj"
+  ],
+  "own_sol": 0.3,
+  "dev_buy": 0.31,
+  "early": 21,
+  "t": 1797754752
+ },
+ "6feQWtVcnx96As3P5Ry2vv5r7TFVbN7vuBbBfHHWETCH": {
+  "dev": "CgZAeGe69gmQKF9fgSk96FnEgEwKXxGXAbK9EgshWJrZ",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 15.36,
+  "early": 11,
+  "t": 1797754755
+ },
+ "KNoTuHz4QEgsuQnTVBuD8NsviNaoLUYbMwuqkRRDfLN": {
+  "dev": "CRsCe3q6UKEutcTHuUAfj3humq6x8YSXAXP8iVABTQCU",
+  "own": [
+   "6228jTH8Z7iewwaWSLsS27zcaHJFRR8WcLr8nxbSqZRT"
+  ],
+  "own_sol": 0.99,
+  "dev_buy": 1.02,
+  "early": 18,
+  "t": 1797754755
+ },
+ "FkptdjkybAo2j2dK73HSyew4YxW6sASy4MBEh79Gpump": {
+  "dev": "AWMUrSzDR6E8aaGZRHprxGiEMtd6FVa4SNaQuiBsJv3D",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 0.51,
+  "early": 0,
+  "t": 1797754759
+ },
+ "EwxfvtCj6P5fy2JaGk2q6qj6o9C4Bt2kf9oM8oDdeYAB": {
+  "dev": "5oo8VsCLpyJ47m76tsoDNswci8sYmxoRmUNeeEAYzroE",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 0,
+  "early": 19,
+  "t": 1797754762
+ },
+ "ELG4Q7ED2AFdSqxZmTX2yVJNcuziGiUUVb5jk9vspump": {
+  "dev": "AzrwKhcsgDyQoGJ6vDcFZq48cfH9VbcNbEHHxNeXgDhf",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 0.02,
+  "early": 5,
+  "t": 1797754765
+ },
+ "E2oUw6jD1LYSf5iCLfJrkhY1gqjutanHZ4ZP2tngpump": {
+  "dev": "9dn8X1zqdu1SCCiNqi9BwffUsyC7hK2sWGT28KU5Bx1y",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 86.07,
+  "early": 15,
+  "t": 1797754767
+ },
+ "E1VyA3Tc1UVaJ2mmwn4jmEuDdo9xb1CA9wwzXfA9pump": {
+  "dev": "EKbxsefLYyvXcvixRMjdVW4ik9vXAHbLBJJdxuwFd8tm",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 86.07,
+  "early": 12,
+  "t": 1797754767
+ },
+ "DXXsrUR4kdBfXh2G66VrykKTr2kWLSWQ8HiCVejqpump": {
+  "dev": "4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 86.07,
+  "early": 12,
+  "t": 1797754772
+ },
+ "DVqnBUqGUqfZjNfGi2Jay5p3zKeJfZabgBrgdZkGj9CM": {
+  "dev": "27HFmP7ccLadGswvQfvea4o3juLw75cPF4V6jWpHM3MX",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 0.0,
+  "early": 13,
+  "t": 1797754776
  }
 }
