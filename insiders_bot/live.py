@@ -671,6 +671,32 @@ class Live:
         self._nawin(t, "B", b, now)
         print(f"OPTIE B (dev-verkoop negeren) {t['mint'][:8]} {b['x']}x: {why} ({b['pnl']:+} SOL)")
 
+    def _per_maker_rows(self, trades):
+        def mtm(o):
+            if not o:
+                return 0.0
+            if o["status"] == "dicht":
+                return o.get("pnl", 0)
+            if o["status"] == "open":
+                return TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL
+            return 0.0
+        rows = {}
+        for t in trades:
+            if t["mint"].endswith("BAGS") or t["status"] == "ongeldig":
+                continue
+            r = rows.setdefault(t["maker"], {"n": 0, "e": 0.0, "e2": 0, "en": 0, "g": 0.0, "g2": 0, "gn": 0})
+            r["n"] += 1
+            for k in ("E", "G"):
+                o = t.get(k)
+                if o and o["status"] in ("open", "dicht"):
+                    r[k.lower()] += mtm(o)
+                    r[k.lower() + "n"] += 1
+                    r[k.lower() + "2"] += (o.get("peak") or o.get("x") or 0) >= 2
+        out = sorted(rows.items(), key=lambda kv: -(kv[1]["e"] + kv[1]["g"]))
+        return [f"| {m[:6]} | {getattr(self, 'kind', {}).get(m, '')} | {r['n']} | {r['e']:+.2f} ({r['en']}) | "
+                f"{r['e2']} van {r['en']} | {r['g']:+.2f} ({r['gn']}) | {r['g2']} van {r['gn']} |"
+                for m, r in out] or ["| nog niets | | | | | | |"]
+
     # -- rapport
     def report(self):
         trades = self.st["trades"]
@@ -713,6 +739,10 @@ class Live:
                           (TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL) if o["status"] == "open" else 0)
                          for o in [t.get(k) for t in trades if t.get(k)]))
                  for k in ("D", "E", "G"))), "",
+             "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
+             "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
+             "| --- | --- | --- | --- | --- | --- | --- |",
+             *self._per_maker_rows(trades), "",
              "**Winnaars na onze verkoop op 2x gevolgd** (24 uur, x t.o.v. onze instap):",
              *([f"- {m[:6]} (optie {r['opt']}): verkocht op {r['x_out']}x, piek daarna {r['high']}x, nu {r['nu']}x"
                 + (" (piek pas gemeten vanaf 19-12 avond)" if r.get("laat") else "")
