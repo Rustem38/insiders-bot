@@ -552,6 +552,19 @@ class LiveBot(unittest.TestCase):
         self.assertIn("Optie I", self.bot.report())
         self.assertIn("1 trades", self.bot.report().split("Optie I")[1][:300])
 
+    def test_option_j_trend_hit(self):
+        self.bot.open_j("MJ", ["F1"])
+        j = self.bot.st["jtrades"][0]
+        self.bot.j_price(j, 1.0, 10)
+        self.assertEqual(j["status"], "open")
+        self.bot.j_price(j, 2.5, 20)
+        self.assertTrue(j["half"])
+        self.bot.j_price(j, 10.0, 30)
+        self.bot.j_price(j, 5.0, 40)
+        self.assertEqual(j["status"], "dicht")
+        self.assertGreater(j["pnl"], 0.5)
+        self.assertIn("Optie J", self.bot.report())
+
     def test_option_h_only_good_sources_after_since(self):
         import json as _j
         _j.dump({"goede_bronnen": ["GOOD"], "goede_bronnen_vanaf": 100}, open(self.bot.data_dir + "/live_config.json", "w"))

@@ -821,6 +821,7 @@ class Live:
                           f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
                  [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
                   and t.get("t_signal", 0) >= I_SINCE]), "",
+             *self.j_lines(),
              *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
              *self.option_h_lines(trades),
              "**Per bron, alleen trades vanaf 20-12 07:20 NL** (na het uitzetten van de drukke bronnen; beste bovenaan):",
@@ -1025,6 +1026,13 @@ class Live:
                       + traceback.format_exc().strip().splitlines()[-3][:160])
 
     async def _prices_round(self, n):
+        for j in [j for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]:
+            try:
+                p = await asyncio.to_thread(dexscreener_price, j["mint"])
+                self.j_price(j, p, self.clock())
+            except Exception as e:
+                print(f"[optie J {j['mint'][:8]}: {e}]")
+            await asyncio.sleep(0.2)
         if True:
             if n % 6 == 0:            # elke minuut: coins die na een rug gevolgd worden
                 now = self.clock()
@@ -1077,6 +1085,50 @@ class Live:
                     print(f"koers {t['mint'][:8]} fout: {type(e).__name__}: {e}")
                 await asyncio.sleep(0.3)
 
+    # -- optie J (20-12): kopen als een coin in de 5m-trend komt EN zijn bundel van een gevolgde groep is.
+    # De trend is het filter: de groep koopt in veel coins, maar alleen een deel loopt. Verkoop als optie I.
+    def open_j(self, mint, via):
+        js = self.st.setdefault("jtrades", [])
+        if mint.endswith("BAGS") or any(j["mint"] == mint for j in js):
+            return
+        js.append({"mint": mint, "via": via, "t_signal": self.clock(), "status": "wacht", "x": None, "peak": None})
+        print(f"OPTIE J: {mint[:8]} in de 5m-trend met bundel van {', '.join(v[:6] for v in via[:3])}, kopen")
+
+    def j_price(self, j, price, now):
+        if not price:
+            return
+        if j["status"] == "wacht":
+            j.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, x=1.0, peak=1.0)
+            return
+        if j["status"] != "open":
+            return
+        x = price * (1 - SLIPPAGE) / j["entry"]
+        j["x"], j["peak"] = round(x, 3), max(j["peak"], round(x, 3))
+        if not j.get("half") and x >= TAKE_PROFIT:
+            j["half"], j["pnl_half"] = round(x, 3), round(0.5 * TRADE_SOL * (x - 1), 4)
+            print(f"OPTIE J {j['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
+        elif j.get("half") and x <= TRAIL_I * j["peak"]:
+            self._close_j(j, f"rest verkocht {int((1 - TRAIL_I) * 100)}% onder de top ({j['peak']}x)")
+        elif now - j["t_in"] >= MAX_HOLD_B:
+            self._close_j(j, "24 uur voorbij")
+
+    def _close_j(self, j, why):
+        j["status"], j["reden"] = "dicht", why
+        j["pnl"] = round(self.i_value({**j, "status": "open"}), 4)
+        print(f"OPTIE J {j['mint'][:8]} {j['x']}x: {why} ({j['pnl']:+} SOL)")
+
+    def j_lines(self):
+        js = [j for j in self.st.get("jtrades", []) if j["status"] in ("open", "dicht")]
+        if not self.st.get("jtrades"):
+            return []
+        tot = sum(self.i_value(j) for j in js)
+        best = sorted(js, key=lambda j: -(j.get("peak") or 0))[:5]
+        return [f"**Optie J, kopen als een coin de 5m-trend haalt én de bundel van een gevolgde groep is** "
+                f"(helft op 2x, rest tot 40% onder de top, max 24 uur): als je nu alles verkoopt **{tot:+.3f} SOL** · "
+                f"{len(js)} trades · {sum(1 for j in js if j.get('half'))} haalden 2x",
+                *[f"- {j['mint'][:8]} via {', '.join(v[:6] for v in j['via'][:3])}: nu {j['x']}x, top {j['peak']}x"
+                  for j in best], ""]
+
     async def _hunt(self):
         """Jacht op de 5m-trend (Rus 20-12): nieuwe trend-coins nasporen, groepen vinden."""
         from .hunt import Hunter
@@ -1085,9 +1137,12 @@ class Live:
         await asyncio.sleep(60)
         while True:
             try:
+                before = len(self.hunter.st["hits"])
                 n = await asyncio.to_thread(self.hunter.step, set(self.makers))
                 if n:
                     self.load_makers()
+                for h in self.hunter.st["hits"][before:]:
+                    self.open_j(h["mint"], h["via"])
             except Exception as e:
                 print(f"FOUT in jacht (gaat door): {e}")
             await asyncio.sleep(120)
