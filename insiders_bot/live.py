@@ -199,6 +199,7 @@ def now_ok(t, now):
     """Optie D alleen voor signalen van de laatste 10 min en niet voor oude/ongeldige trades."""
     return now - t["t_signal"] <= 1800 and t["status"] not in ("ongeldig",)
 MAX_SIGNALS_10MIN_DEV = 10  # devs en groepen launchen soms 3+ coins tegelijk (WALTER-dev)
+TRAIL_I = 0.6               # optie I: rest verkopen als hij 40% onder zijn top zakt
 MUTE_FOR = 3600             # stilzetten duurt een uur
 MAX_SIGNALS_10MIN_DIENST = 25  # bundel-diensten (Axiom e.d.): bundel = signaal (Rus 19-12), alleen bij echte storm stil
 MUTE_FOR_DIENST = 900          # en dan maar 15 minuten
@@ -249,6 +250,8 @@ class Live:
             if t.get("status") == "open" and (t.get("lag_s") or 0) > MAX_LAG:
                 t["status"], t["reden"] = "gemist", f"te laat ({t['lag_s']:.0f} s na de maker)"
                 t.pop("B", None)
+            if "I" not in t and (t.get("E") or {}).get("status") == "open":
+                t["I"] = {"status": "open", "x": t["E"].get("x"), "peak": t["E"].get("peak", 1.0)}
             if "E" not in t and (t.get("status") == "open" or (t.get("B") or {}).get("status") == "open"):
                 src = t if t.get("status") == "open" else t["B"]
                 t["E"] = {"status": "open", "x": src.get("x"), "peak": src.get("peak", 1.0)}
@@ -545,6 +548,9 @@ class Live:
             t["B"] = {"status": "open", "x": 1.0, "peak": 1.0}
             # extra optie E (19-12): zoals B maar ZONDER stop-loss: na een dump komt vaak nog een run (FYoP8i)
             t["E"] = {"status": "open", "x": 1.0, "peak": 1.0}
+            # extra optie I (20-12, fibonacci liep na onze 2x door naar 14x): helft verkopen op 2x,
+            # de rest laten lopen tot hij 40% onder zijn top zakt (of 24 uur)
+            t["I"] = {"status": "open", "x": 1.0, "peak": 1.0}
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
         if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
@@ -555,7 +561,9 @@ class Live:
     def update_price(self, t, price, now, source="swap"):
         b = t.get("B") or {}
         e = t.get("E") or {}
-        if not price or (t["status"] != "open" and b.get("status") != "open" and e.get("status") != "open"):
+        i = t.get("I") or {}
+        if not price or (t["status"] != "open" and b.get("status") != "open" and e.get("status") != "open"
+                         and i.get("status") != "open"):
             return
         if source != "dex" and not t.get("dex_checked"):
             return      # swap-prijzen pas vertrouwen als de instap op DexScreener is geijkt (fout H3efhQ 19-12)
@@ -567,7 +575,7 @@ class Live:
                 t["entry"] = price * (1 + SLIPPAGE)
                 t["geijkt"] = True
                 t["x"] = t["peak"] = round((1 - SLIPPAGE) / (1 + SLIPPAGE), 3)
-                for o in (b, e):
+                for o in (b, e, i):
                     if o:
                         o["x"] = o["peak"] = t["x"]
                 return
@@ -583,6 +591,14 @@ class Live:
             e["x"], e["peak"] = round(x, 3), max(e.get("peak", 1.0), round(x, 3))
             if x >= TAKE_PROFIT:
                 self._close_opt(t, "E", f"{TAKE_PROFIT}x gehaald", now)
+        if i.get("status") == "open":
+            i["x"], i["peak"] = round(x, 3), max(i.get("peak", 1.0), round(x, 3))
+            if not i.get("half") and x >= TAKE_PROFIT:
+                i["half"] = round(x, 3)
+                i["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
+                print(f"OPTIE I {t['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
+            elif i.get("half") and x <= TRAIL_I * i["peak"]:
+                self._close_i(t, f"rest verkocht: {int((1 - TRAIL_I) * 100)}% onder de top ({i['peak']}x)", now)
         if t["status"] != "open":
             return
         t["x"] = round(x, 3)
@@ -617,6 +633,8 @@ class Live:
                 d["status"] = "dev verkocht niet"
             if (t.get("E") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_opt(t, "E", "24 uur voorbij", now)
+            if (t.get("I") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
+                self._close_i(t, "24 uur voorbij", now)
             if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_b(t, "24 uur voorbij", now)
             if t["status"] == "open" and now - t["t_in"] >= MAX_HOLD:
@@ -656,6 +674,28 @@ class Live:
         o["pnl"] = round(TRADE_SOL * ((o["x"] or 0) - 1) - 2 * FEE_SOL, 4)
         self._nawin(t, k, o, now)
         print(f"OPTIE {k} {t['mint'][:8]} {o['x']}x: {why} ({o['pnl']:+} SOL)")
+
+    @staticmethod
+    def i_value(o):
+        """Optie I: waarde nu (dicht = vast, open = tegen de koers van nu)."""
+        if not o or o.get("status") not in ("open", "dicht"):
+            return 0.0
+        if o["status"] == "dicht":
+            return o.get("pnl", 0)
+        x = o.get("x") or 0
+        if o.get("half"):
+            return o.get("pnl_half", 0) + 0.5 * TRADE_SOL * (x - 1) - 2 * FEE_SOL
+        return TRADE_SOL * (x - 1) - 2 * FEE_SOL
+
+    def _close_i(self, t, why, now):
+        o = t["I"]
+        o["status"], o["reden"] = "dicht", why
+        x = o["x"] or 0
+        if o.get("half"):
+            o["pnl"] = round(o.get("pnl_half", 0) + 0.5 * TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
+        else:
+            o["pnl"] = round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
+        print(f"OPTIE I {t['mint'][:8]} {x}x: {why} ({o['pnl']:+} SOL)")
 
     def _close_g(self, t, why, now):
         g = t["G"]
@@ -772,6 +812,12 @@ class Live:
                           (TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL) if o["status"] == "open" else 0)
                          for o in [t.get(k) for t in trades if t.get(k)]))
                  for k in ("D", "E", "G"))), "",
+             (lambda os_: f"**Optie I, helft verkopen op 2x, rest loopt tot 40% onder de top** (instap als E, "
+                          f"geen stop-loss, max 24 uur; telt vanaf 20-12 07:20): als je nu alles verkoopt "
+                          f"**{sum(self.i_value(o) for o in os_):+.3f} SOL** · {len(os_)} trades · "
+                          f"{sum(1 for o in os_ if o.get('half'))} haalden 2x · "
+                          f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
+                 [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")]), "",
              *self.option_h_lines(trades),
              "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
@@ -1008,11 +1054,12 @@ class Live:
                     now = self.clock()
                     t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
                              x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener",
-                             B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0})
+                             B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0},
+                             I={"status": "open", "x": 1.0, "peak": 1.0})
                     print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker (koers DexScreener)")
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
-                      or (t.get("E") or {}).get("status") == "open"
+                      or (t.get("E") or {}).get("status") == "open" or (t.get("I") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
                 try:
                     price = await asyncio.to_thread(dexscreener_price, t["mint"])
