@@ -66,3 +66,7 @@ EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA  # groep Thor: kocht 10,2 SOL op 0 
 4Y1JdK29zBY6oi3eDaRsPVyJZhbrm7Kf4Bhci5cbeT9r  # auto-groep 24: betaalde bundels in 2 coins
 2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s  # groep (auto-groep 3, 1 laag onder GTVrFJ): financierde dev CgZAeG + bundel bij LOLCOIN en 8ztt9Z bij Thor
 CgZAeGe69gmQKF9fgSk96FnEgEwKXxGXAbK9EgshWJrZ  # groep LOLCOIN: dev, kocht 15,4 SOL op 0 s, dumpte na 9 s
+9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE  # groep (geldspoor 20-12): financierde verkopers die ZONDER koop dumpten (o.a. icex9C 16,9 SOL) in LOLCOIN, AGI, Thor, Natural Retardation
+DPqsobysNf5iA9w7zrQM8HLzCKZEDMkZsWbiidsAt1xo  # groep (geldspoor 20-12): financierde H7xe1U die zonder koop 33,6 SOL dumpte; in LOLCOIN, Instar, PEERSWAP
+DQ5JWbJyWdJeyBxZuuyu36sUBud6L6wo3aN1QC1bRmsR  # groep (geldspoor 20-12): bundel-wallets in Instar (4BBCsF 2,2x) + dumper zonder koop; in coin, Instar, Thor
+FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru  # groep (geldspoor 20-12): token-verdeler aan verkopers; in Banthropic, LOLCOIN, Instar, Natural Retardation
