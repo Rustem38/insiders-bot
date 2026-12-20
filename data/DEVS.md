@@ -1,6 +1,6 @@
 # Devs die hun eigen bundel financieren
 
-Bijgewerkt: 2026-12-20 13:41 UTC · 318 stijgers bekeken
+Bijgewerkt: 2026-12-20 19:43 UTC · 318 stijgers bekeken
 
 Patroon: de maker van de coin stuurde SOL naar 3 of meer wallets die in de eerste 10 seconden kochten. Deze devs staan op de volglijst (makers-controle elke 5 minuten).
 

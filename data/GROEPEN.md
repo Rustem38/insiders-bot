@@ -1,6 +1,6 @@
 # Bundel-groepen
 
-Bijgewerkt: 2026-12-20 13:51 UTC · 529 stijgers in kaart · **70 groepen** gevonden.
+Bijgewerkt: 2026-12-20 19:43 UTC · 529 stijgers in kaart · **70 groepen** gevonden.
 
 Een groep = financiers die in minstens 2 verschillende coins de bundel-wallets betaalden (direct of via een tussen-wallet). De live-bot volgt deze financiers.
 
