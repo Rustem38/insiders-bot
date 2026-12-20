@@ -697,6 +697,39 @@ class Live:
                 f"{r['e2']} van {r['en']} | {r['g']:+.2f} ({r['gn']}) | {r['g2']} van {r['gn']} |"
                 for m, r in out] or ["| nog niets | | | | | | |"]
 
+    def good_sources(self):
+        """Optie H: alleen bronnen die Claude/Rus als winstgevend aanwijzen (data/live_config.json).
+        Telt alleen trades NA het moment van aanwijzen, zodat het geen terugkijken is."""
+        try:
+            c = json.load(open(f"{self.data_dir}/live_config.json"))
+            return [str(x) for x in c.get("goede_bronnen", [])], float(c.get("goede_bronnen_vanaf", 0))
+        except Exception:
+            return [], 0.0
+
+    def option_h_lines(self, trades):
+        good, since = self.good_sources()
+        if not good:
+            return []
+        sel = [t for t in trades if t.get("t_signal", 0) >= since and t["status"] != "ongeldig"
+               and not t["mint"].endswith("BAGS") and any(t["maker"].startswith(g) for g in good)]
+
+        def mtm(o):
+            if not o:
+                return 0.0
+            if o["status"] == "dicht":
+                return o.get("pnl", 0)
+            if o["status"] == "open":
+                return TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL
+            return 0.0
+        parts = []
+        for k in ("E", "G"):
+            os_ = [t.get(k) for t in sel if t.get(k) and t[k]["status"] in ("open", "dicht")]
+            n2 = sum(1 for o in os_ if (o.get("peak") or o.get("x") or 0) >= 2)
+            parts.append(f"{k}: {sum(mtm(o) for o in os_):+.3f} SOL ({len(os_)} trades, {n2} haalden 2x)")
+        return [f"**Optie H, alleen winstgevende bronnen** ({', '.join(g[:6] for g in good)}; "
+                f"telt vanaf {time.strftime('%m-%d %H:%M', time.gmtime(since))} UTC, als je nu alles verkoopt): "
+                + " · ".join(parts), ""]
+
     # -- rapport
     def report(self):
         trades = self.st["trades"]
@@ -739,6 +772,7 @@ class Live:
                           (TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL) if o["status"] == "open" else 0)
                          for o in [t.get(k) for t in trades if t.get(k)]))
                  for k in ("D", "E", "G"))), "",
+             *self.option_h_lines(trades),
              "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
              "| --- | --- | --- | --- | --- | --- | --- |",

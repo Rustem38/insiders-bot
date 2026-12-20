@@ -495,6 +495,19 @@ class LiveBot(unittest.TestCase):
         self.assertGreater(t["E"]["pnl"], 0)
         self.assertIn("Optie E", self.bot.report())
 
+    def test_option_h_only_good_sources_after_since(self):
+        import json as _j
+        _j.dump({"goede_bronnen": ["GOOD"], "goede_bronnen_vanaf": 100}, open(self.bot.data_dir + "/live_config.json", "w"))
+        tr = self.bot.st["trades"]
+        tr.append({"mint": "m1", "maker": "GOODxyz", "status": "open", "t_signal": 200,
+                   "E": {"status": "dicht", "pnl": 0.2, "x": 2.0}})
+        tr.append({"mint": "m2", "maker": "GOODxyz", "status": "open", "t_signal": 50,
+                   "E": {"status": "dicht", "pnl": 5.0, "x": 2.0}})
+        tr.append({"mint": "m3", "maker": "BAD", "status": "open", "t_signal": 300,
+                   "E": {"status": "dicht", "pnl": -1.0, "x": 0.1}})
+        line = self.bot.option_h_lines(tr)[0]
+        self.assertIn("E: +0.200 SOL (1 trades, 1 haalden 2x)", line)
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))
