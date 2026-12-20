@@ -12,8 +12,8 @@ FDuwfsGyTdW5EYEoo9AQmGZq6AvT5SiF9yVKP8b47Pgr  # auto: verzamel-wallet na dump Eu
 5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru  # auto: dev die eigen bundel financierde (1 coins)
 FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi  # dev van AGI 94ToXY (cupsey-coin)
 # (handelaar, te duur om elke 5 min te volgen) 8fsKLLtvKNanL4ginCaiRS6UfeemY11rSf8U8fN1dJw4  # kreeg 36+11 SOL van dev AGI
-8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU  # bundel-dienst: PEERSWAP, WALTER, AGI, coal, Collective; max 25 verse wallets (19-12)
-iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu  # bundel-dienst: WALTER, AGI, Collective, The Prompter; max 25 verse wallets (19-12)
+# UIT 20-12 (verlies, Rus akkoord): 8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU  # bundel-dienst: PEERSWAP, WALTER, AGI, coal, Collective; max 25 verse wallets (19-12)
+# UIT 20-12 (verlies, Rus akkoord): iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu  # bundel-dienst: WALTER, AGI, Collective, The Prompter; max 25 verse wallets (19-12)
 78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2  # auto: dev die eigen bundel financierde (1 coins)
 44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu  # auto: dev die eigen bundel financierde (1 coins)
 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S  # auto-groep 1: betaalde bundels in 3 coins
@@ -56,8 +56,8 @@ Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk  # sniper: kocht vroeg in 22 van on
 DTvi6ARgZw5ubRxfZgLs3PQKqXchB5UtU8DZibEThBgb  # groep coin (8MrWJd): financierde 2DdtVm en 3DdyWd, kreeg tokens van bundel (19-12)
 FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13  # groep coin (8MrWJd): kocht 11,4 SOL op 0 s, financierde 7sDJW5 (19-12)
 J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1  # groep PlaySixM (7V8te6): dev, kocht 4 SOL op 0 s, financierde eigen bundel-wallets, kreeg 15 SOL terug
-FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q  # groep PlaySixM: financier van dev J5ku2M
-2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm  # groep PlaySixM: financier van FpwQQh (2e laag)
+# UIT 20-12 (verlies, Rus akkoord): FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q  # groep PlaySixM: financier van dev J5ku2M
+# UIT 20-12 (verlies, Rus akkoord): 2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm  # groep PlaySixM: financier van FpwQQh (2e laag)
 DfYiAbtojqFZtJXuazA4eLYQ1dkQjxFxAzuKFexLPCou  # groep Thor (F7eRWk): kocht 3,6 SOL en verdeelde tokens over cupsey + 3 verkoop-wallets (samen ~64 SOL gedumpt)
 2tp2xvNsNKqq5HaWfWgtfr45u4CqZwQjV5e8KVgk8Yjq  # groep Thor: betaald door bundel-wallet EUA3BR, verdeelde tokens over 3 verkoop-wallets
 EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA  # groep Thor: kocht 10,2 SOL op 0 s (bundel), financierde 2tp2xv
