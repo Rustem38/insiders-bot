@@ -496,7 +496,7 @@ class LiveBot(unittest.TestCase):
         self.assertIn("Optie E", self.bot.report())
 
     def test_option_i_half_at_2x_then_trailing(self):
-        t = {"mint": "I1", "maker": "D", "how": "x", "t_signal": 0, "first": 0, "status": "dicht", "pnl": 0,
+        t = {"mint": "I1", "maker": "D", "how": "x", "t_signal": 1797747700, "first": 0, "status": "dicht", "pnl": 0,
              "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
              "I": {"status": "open", "x": 1.0, "peak": 1.0}}
         self.bot.st["trades"].append(t)
@@ -510,6 +510,7 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["I"]["status"], "dicht")
         self.assertGreater(t["I"]["pnl"], 0.5)
         self.assertIn("Optie I", self.bot.report())
+        self.assertIn("1 trades", self.bot.report().split("Optie I")[1][:300])
 
     def test_option_h_only_good_sources_after_since(self):
         import json as _j

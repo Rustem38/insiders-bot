@@ -199,6 +199,7 @@ def now_ok(t, now):
     """Optie D alleen voor signalen van de laatste 10 min en niet voor oude/ongeldige trades."""
     return now - t["t_signal"] <= 1800 and t["status"] not in ("ongeldig",)
 MAX_SIGNALS_10MIN_DEV = 10  # devs en groepen launchen soms 3+ coins tegelijk (WALTER-dev)
+I_SINCE = 1797747600         # optie I telt pas vanaf 20-12 06:20 UTC (07:20 NL): oudere trades niet meetellen
 TRAIL_I = 0.6               # optie I: rest verkopen als hij 40% onder zijn top zakt
 MUTE_FOR = 3600             # stilzetten duurt een uur
 MAX_SIGNALS_10MIN_DIENST = 25  # bundel-diensten (Axiom e.d.): bundel = signaal (Rus 19-12), alleen bij echte storm stil
@@ -817,7 +818,8 @@ class Live:
                           f"**{sum(self.i_value(o) for o in os_):+.3f} SOL** · {len(os_)} trades · "
                           f"{sum(1 for o in os_ if o.get('half'))} haalden 2x · "
                           f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
-                 [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")]), "",
+                 [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
+                  and t.get("t_signal", 0) >= I_SINCE]), "",
              *self.option_h_lines(trades),
              "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
