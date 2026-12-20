@@ -5,7 +5,7 @@ name: insiders-bot
 
 on:
   schedule:
-    - cron: "37 7,19 * * *"   # 2x per dag (scan kost ~12.000 Helius-credits; gratis plan = 1M per maand)
+    - cron: "37 */3 * * *"    # elke 3 uur actief zoeken (20-12, Rus): nieuwe stijgers + groepenkaart bijwerken
   workflow_dispatch:
     inputs:
       taak:
@@ -70,6 +70,9 @@ jobs:
       - name: Insiders zoeken
         if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst' && inputs.taak != 'groepen')
         run: python insiders.py auto-scan
+      - name: Groepenkaart bijwerken (elke 3 uur, nieuwe stijgers van de scan)
+        if: github.event_name == 'schedule'
+        run: python insiders.py groepen --coins 60 || true
       - name: Makers controleren
         if: github.event_name == 'schedule'
         run: python insiders.py makers
