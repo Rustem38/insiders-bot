@@ -44,8 +44,19 @@ def _count(url, body):
         CREDITS["gtfa" if (body or {}).get("method") == "getTransactionsForAddress" else "rpc"] += 1
 
 
+THROTTLE = 0.0     # min. seconden tussen Helius-verzoeken (de jacht op de server zet dit, zodat de live-bot ruimte houdt)
+_last = [0.0]
+_lock = __import__("threading").Lock()
+
+
 def _get(url, retries=3, body=None):
     _count(url, body)
+    if THROTTLE and "helius" in url:
+        with _lock:
+            wait = _last[0] + THROTTLE - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            _last[0] = time.time()
     for i in range(retries):
         try:
             data = json.dumps(body).encode() if body is not None else None
@@ -53,10 +64,10 @@ def _get(url, retries=3, body=None):
                                                                   "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 return json.loads(r.read())
-        except Exception:
+        except Exception as e:
             if i == retries - 1:
                 raise
-            time.sleep(1.5 * (i + 1))
+            time.sleep((10 if "429" in str(e) else 1.5) * (i + 1))
 
 
 # Tokens die in pump.fun-transacties naast de echte koop/verkoop meelopen

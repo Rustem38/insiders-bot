@@ -1168,6 +1168,8 @@ class Live:
         """Jacht op de 5m-trend (Rus 20-12): nieuwe trend-coins nasporen, groepen vinden."""
         from .hunt import Hunter
         from .sources import HeliusSource
+        from . import sources
+        sources.THROTTLE = 0.4      # jacht max ~2,5 verzoeken/s: anders weigert Helius ook de websocket (429, 20-12)
         self.hunter = Hunter(HeliusSource(self.key), data_dir=self.data_dir)
         await asyncio.sleep(60)
         while True:
@@ -1197,6 +1199,7 @@ class Live:
                     self.ws, self.subs, self.watching, self._pending = ws, {}, set(), {}
                     await self._sync_subs()
                     print(f"verbonden, {len(self.watching)} abonnementen")
+                    self._ws_fail = 0
                     async for raw in ws:
                         msg = json.loads(raw)
                         if "id" in msg and msg["id"] in self._pending:
@@ -1212,9 +1215,11 @@ class Live:
                         if addr and not v.get("err"):
                             asyncio.create_task(self._handle(addr, v["signature"], v.get("logs")))
             except Exception as e:
-                print("websocket weg, opnieuw verbinden:", e)
+                self._ws_fail = getattr(self, "_ws_fail", 0) + 1
+                wait = min(120, 5 * 2 ** min(self._ws_fail - 1, 5))
+                print(f"websocket weg, opnieuw verbinden over {wait} s:", e)
                 self.ws = None
-                await asyncio.sleep(5)
+                await asyncio.sleep(wait)
 
 
 def main(data_dir="data", repo_dir="."):
