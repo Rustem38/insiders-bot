@@ -48,7 +48,7 @@ jobs:
         run: python insiders.py financiers
       - name: Dumpers zoeken
         if: inputs.taak == 'dump'
-        run: python insiders.py dump "${{ inputs.mint }}"
+        run: for m in ${{ inputs.mint }}; do python insiders.py dump "$m"; python insiders.py geld "$m" || true; done
       - name: Bronnen zoeken
         if: inputs.taak == 'bronnen'
         run: python insiders.py bronnen "${{ inputs.mint }}"
