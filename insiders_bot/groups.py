@@ -112,11 +112,16 @@ def build(data_dir="data", helius=None):
     coins_of = defaultdict(set)      # financier -> coins
     wallets_of = defaultdict(set)    # financier -> bundel-wallets
     chains = []                      # [(mint, wallet, [financiers])]
+    money = {}                       # (mint, wallet) -> [SOL in, SOL uit] in de vroege swaps
     for mint in state["mapped"]:
         p = os.path.join(edir, mint + ".json")
         if not os.path.exists(p):
             continue
-        for w in bundle_of(json.load(open(p))):
+        sw = json.load(open(p))
+        for x in sw:
+            mm = money.setdefault((mint, x["wallet"]), [0.0, 0.0])
+            mm[0 if x["side"] == "buy" else 1] += x["sol_amount"]
+        for w in bundle_of(sw):
             chain, a = [], w
             for _ in range(2):
                 a = funding.get(a)
@@ -153,8 +158,14 @@ def build(data_dir="data", helius=None):
     for members in groups.values():
         coins = set().union(*(coins_of[a] for a in members))
         wallets = set().union(*(wallets_of[a] for a in members))
+        ms = set(members)
+        pairs = {(m, w) for m, w, ch in chains if ms & set(ch)}
+        sin = sum(money.get(pw, [0, 0])[0] for pw in pairs)
+        sout = sum(money.get(pw, [0, 0])[1] for pw in pairs)
+        x2 = sum(1 for pw in pairs if money.get(pw, [0, 0])[0] > 0 and money[pw][1] >= 2 * money[pw][0])
         out.append({"funders": sorted(members, key=lambda a: -len(coins_of[a])), "coins": sorted(coins),
-                    "wallets": len(wallets)})
+                    "wallets": len(wallets), "sol_in": round(sin, 2), "sol_uit": round(sout, 2),
+                    "x2": x2, "buys": len(pairs)})
     # één wallet die in meerdere coins vroeg kocht = sniper-bot, geen groep: minstens 2 bundel-wallets
     out = [g for g in out if g["wallets"] >= MIN_WALLETS]
     out.sort(key=lambda g: (-len(g["coins"]), -g["wallets"]))
@@ -174,12 +185,16 @@ def write_report(groups, services, coins_of, n_coins, path):
          f"**{len(groups)} groepen** gevonden.", "",
          "Een groep = financiers die in minstens 2 verschillende coins de bundel-wallets betaalden "
          "(direct of via een tussen-wallet). De live-bot volgt deze financiers.", "",
-         "| # | Coins | Bundel-wallets | Financiers (aantal coins) |", "| --- | --- | --- | --- |"]
+         "Winst = wat hun bundel-wallets in de eerste swaps van die coin al terugverkochten (latere verkopen "
+         "zien we hier niet, dus het is een ondergrens).", "",
+         "| # | Coins | Bundel-wallets | SOL in | SOL uit (vroeg) | Kopen met 2x | Financiers (aantal coins) |",
+         "| --- | --- | --- | --- | --- | --- | --- |"]
     for i, g in enumerate(groups, 1):
         fs = ", ".join(f"{_l(a)} ({len(coins_of[a])})" for a in g["funders"][:4])
         if len(g["funders"]) > 4:
             fs += f" +{len(g['funders']) - 4}"
-        L.append(f"| {i} | {len(g['coins'])} | {g['wallets']} | {fs} |")
+        L.append(f"| {i} | {len(g['coins'])} | {g['wallets']} | {g.get('sol_in', 0):.1f} | {g.get('sol_uit', 0):.1f} | "
+                 f"{g.get('x2', 0)} van {g.get('buys', 0)} | {fs} |")
     if services:
         L += ["", "Niet gevolgd (beurs of dienst, betaalt iedereen): " + ", ".join(_l(a) for a in sorted(services))]
     open(path, "w").write("\n".join(L) + "\n")

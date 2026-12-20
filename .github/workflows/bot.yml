@@ -60,7 +60,7 @@ jobs:
         run: python insiders.py herkomst "${{ inputs.mint }}"
       - name: Groepenkaart
         if: inputs.taak == 'groepen'
-        run: python insiders.py groepen
+        run: python insiders.py groepen --coins 400
       - name: Devs zoeken
         if: inputs.taak == 'devs'
         run: python insiders.py devs
