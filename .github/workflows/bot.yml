@@ -73,9 +73,6 @@ jobs:
       - name: Groepenkaart bijwerken (elke 3 uur, nieuwe stijgers van de scan)
         if: github.event_name == 'schedule'
         run: python insiders.py groepen --coins 60 || true
-      - name: Makers controleren
-        if: github.event_name == 'schedule'
-        run: python insiders.py makers
       - name: Testronde
         if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst' && inputs.taak != 'groepen')
         run: python insiders.py replay
