@@ -1090,7 +1090,7 @@ class Live:
                     self.load_makers()
             except Exception as e:
                 print(f"FOUT in jacht (gaat door): {e}")
-            await asyncio.sleep(300)
+            await asyncio.sleep(120)
 
     async def run(self):
         import websockets   # alleen op de server nodig (pip install websockets)

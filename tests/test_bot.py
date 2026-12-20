@@ -291,6 +291,18 @@ class Hunt(unittest.TestCase):
         self.assertEqual(hu.step({"F1"}), 1)                    # F2 betaalde bundels in m1 en m2
         self.assertIn("F2", open(d + "/hunt_makers.txt").read())
         self.assertTrue(any("Jacht" in x for x in hu.report_lines()))
+        # geldspoor: bundelaars uit m1 en m2 sturen SOL naar dezelfde verzamel-wallet
+        import insiders_bot.trace as tr
+        from collections import Counter
+        orig = tr.outflows
+        tr.outflows = lambda h, w, m: (Counter({"COLL": 5.0}), Counter())
+        try:
+            for b in hu.st["bundles"].values():
+                b["t"] -= 3600
+            self.assertEqual(hu.money_trail({"F1"}), 1)
+            self.assertIn("COLL", open(d + "/hunt_makers.txt").read())
+        finally:
+            tr.outflows = orig
 
 
 class Pipeline(unittest.TestCase):

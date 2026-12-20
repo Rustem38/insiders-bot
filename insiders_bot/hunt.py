@@ -19,8 +19,10 @@ from .groups import KNOWN_EXCHANGES, bundle_of
 
 GT = "https://api.geckoterminal.com/api/v2/networks/solana"
 
-MAX_COINS_PER_HOUR = 8      # ~400 credits per coin
-MAX_BUNDLE_LOOKUP = 12      # alleen de eerste 12 bundel-wallets nasporen
+MAX_COINS_PER_HOUR = 1000   # geen echte limiet meer (Rus 20-12: "vergeet de credit", werkende bot gaat voor)
+MAX_BUNDLE_LOOKUP = 25      # alle bundel-wallets nasporen
+GELD_AFTER = 30 * 60        # geldspoor: 30 min na de trend kijken waar de bundelaars hun SOL heen stuurden
+GELD_UNTIL = 6 * 3600
 MIN_TREND_COINS = 2         # financier in 2+ trend-coins = groep
 
 
@@ -33,7 +35,8 @@ class Hunter:
         self.path = f"{data_dir}/hunt_state.json"
         self.makers_path = f"{data_dir}/hunt_makers.txt"
         st = json.load(open(self.path)) if os.path.exists(self.path) else {}
-        for k, v in (("seen", {}), ("funding", {}), ("funders", {}), ("hits", []), ("added", []), ("done", [])):
+        for k, v in (("seen", {}), ("funding", {}), ("funders", {}), ("hits", []), ("added", []), ("done", []),
+                     ("bundles", {}), ("geld_done", []), ("dests", {}), ("geld_added", [])):
             st.setdefault(k, v)
         self.st = st
 
@@ -42,7 +45,7 @@ class Hunter:
 
     def trending(self):
         out = []
-        for page in (1, 2):
+        for page in (1, 2, 3):
             try:
                 data = self.g(f"/trending_pools?duration=5m&page={page}") or {}
             except Exception as e:
@@ -115,6 +118,7 @@ class Hunter:
             except Exception as e:
                 self.log(f"[jacht: {mint[:8]} mislukt: {e}]")
                 continue
+            self.st["bundles"][mint] = {"t": int(self.clock()), "w": bundle}
             if known:
                 self.st["hits"].append({"t": int(self.clock()), "mint": mint, "via": sorted(known)})
                 self.log(f"TREND-TREFFER {mint[:8]}: bundel via gevolgde {', '.join(k[:6] for k in known)}")
@@ -127,16 +131,60 @@ class Hunter:
                 self.log(f"NIEUWE TREND-GROEP: {', '.join(a[:6] for a in new)} (bundels in 2+ trend-coins), nu gevolgd")
                 added += len(new)
             self.save()
+        added += self.money_trail(makers)
         self.save()
+        return added
+
+    def money_trail(self, makers):
+        """Geld volgen: waar sturen de bundel-wallets van trend-coins hun SOL heen? Een adres dat geld krijgt
+        van bundelaars uit 2+ trend-coins = verzamel-wallet van een groep (zoals F5EhA1): volgen."""
+        from .trace import outflows
+        now, added = self.clock(), 0
+        for mint, b in list(self.st["bundles"].items()):
+            age = now - b["t"]
+            if mint in self.st["geld_done"] or age < GELD_AFTER:
+                continue
+            self.st["geld_done"].append(mint)
+            if age > GELD_UNTIL:
+                continue
+            dests = set()
+            for w in b["w"]:
+                try:
+                    sol, _ = outflows(self.h, w, mint)
+                except Exception as e:
+                    self.log(f"[geldspoor {w[:6]}: {e}]")
+                    continue
+                dests |= {d for d, amt in sol.items() if d not in KNOWN_EXCHANGES and d not in b["w"]}
+            new = []
+            for d in dests:
+                ms = self.st["dests"].setdefault(d, [])
+                if mint not in ms:
+                    ms.append(mint)
+                if len(ms) >= MIN_TREND_COINS and d not in makers and d not in self.st["geld_added"] \
+                        and d not in self.st["added"]:
+                    self.st["geld_added"].append(d)
+                    new.append(d)
+            self.log(f"geldspoor {mint[:8]}: bundelaars stuurden SOL naar {len(dests)} adressen")
+            if new:
+                with open(self.makers_path, "a") as f:
+                    for d in new:
+                        f.write(f"{d}  # trend: verzamel-wallet, kreeg geld van bundelaars uit "
+                                f"{len(self.st['dests'][d])} trend-coins (geldspoor)\n")
+                self.log(f"NIEUWE VERZAMEL-WALLET: {', '.join(d[:6] for d in new)} (geld uit 2+ trend-coins), nu gevolgd")
+                added += len(new)
+            self.save()
         return added
 
     def report_lines(self):
         n = len(self.st["seen"])
         hits = self.st["hits"]
-        L = [f"**Jacht op 5m-trend** (elke 5 min, max {MAX_COINS_PER_HOUR} coins per uur): {n} trend-coins bekeken · "
-             f"{len(hits)} met een groep die we al volgen · {len(self.st['added'])} nieuwe groepen gevonden en gevolgd"]
+        L = [f"**Jacht op 5m-trend** (elke 2 min, alle nieuwe trend-coins): {n} trend-coins bekeken · "
+             f"{len(hits)} met een groep die we al volgen · {len(self.st['added'])} nieuwe financiers gevolgd · "
+             f"geldspoor: {len(self.st['geld_done'])} coins nagegaan, {len(self.st['geld_added'])} verzamel-wallets gevolgd"]
         L += [f"- treffer {h['mint'][:8]} via {', '.join(v[:6] for v in h['via'])} "
               f"({time.strftime('%H:%M', time.gmtime(h['t']))} UTC)" for h in hits[-8:]]
         L += [f"- nieuw gevolgd {a[:6]} (bundels in {len(self.st['funders'].get(a, []))} trend-coins)"
               for a in self.st["added"][-8:]]
+        L += [f"- verzamel-wallet {d[:6]} (geld uit {len(self.st['dests'].get(d, []))} trend-coins)"
+              for d in self.st["geld_added"][-8:]]
         return L + [""]
