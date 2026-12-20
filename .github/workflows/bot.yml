@@ -5,7 +5,7 @@ name: insiders-bot
 
 on:
   schedule:
-    - cron: "37 */3 * * *"    # elke 3 uur actief zoeken (20-12, Rus): nieuwe stijgers + groepenkaart bijwerken
+    - cron: "37 */6 * * *"    # elke 6 uur (de jacht op de server zoekt nu live; 3 uur kostte te veel van het tegoed)
   workflow_dispatch:
     inputs:
       taak:

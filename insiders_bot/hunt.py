@@ -19,8 +19,9 @@ from .groups import KNOWN_EXCHANGES, bundle_of
 
 GT = "https://api.geckoterminal.com/api/v2/networks/solana"
 
-MAX_COINS_PER_HOUR = 1000   # geen echte limiet meer (Rus 20-12: "vergeet de credit", werkende bot gaat voor)
-MAX_BUNDLE_LOOKUP = 25      # alle bundel-wallets nasporen
+MAX_COINS_PER_HOUR = 30     # 20-12 10:00: zonder limiet ging het hele maandtegoed in ~1 uur op (Helius 429)
+MAX_BUNDLE_LOOKUP = 12      # de 12 grootste bundel-kopers nasporen
+GELD_WALLETS = 8            # geldspoor: de 8 grootste bundel-kopers
 GELD_AFTER = 30 * 60        # geldspoor: 30 min na de trend kijken waar de bundelaars hun SOL heen stuurden
 GELD_UNTIL = 6 * 3600
 MIN_TREND_COINS = 2         # financier in 2+ trend-coins = groep
@@ -73,6 +74,12 @@ class Hunter:
         f[w] = r
         return r
 
+    def cap(self):
+        try:
+            return int(json.load(open(f"{self.data_dir}/live_config.json")).get("jacht_coins_per_uur", MAX_COINS_PER_HOUR))
+        except Exception:
+            return MAX_COINS_PER_HOUR
+
     def coins_last_hour(self):
         now = self.clock()
         self.st["done"] = [t for t in self.st["done"] if now - t < 3600]
@@ -81,7 +88,11 @@ class Hunter:
     def check_coin(self, mint, makers):
         """Geeft (bekende financiers, nieuwe groepen) voor één trend-coin."""
         swaps = [asdict(s) if not isinstance(s, dict) else s for s in self.h.earliest_swaps(mint, n=100)]
-        bundle = bundle_of(swaps)[:MAX_BUNDLE_LOOKUP]
+        size = {}
+        for x in swaps:
+            if x["side"] == "buy":
+                size[x["wallet"]] = size.get(x["wallet"], 0) + x["sol_amount"]
+        bundle = sorted(bundle_of(swaps), key=lambda w: -size.get(w, 0))[:MAX_BUNDLE_LOOKUP]
         known, new = set(), []
         for w in bundle:
             chain = []
@@ -109,7 +120,7 @@ class Hunter:
         for mint in self.trending():
             if mint in self.st["seen"]:
                 continue
-            if self.coins_last_hour() >= MAX_COINS_PER_HOUR:
+            if self.coins_last_hour() >= self.cap():
                 break
             self.st["seen"][mint] = int(self.clock())
             self.st["done"].append(self.clock())
@@ -135,10 +146,34 @@ class Hunter:
         self.save()
         return added
 
+    def outflows_cheap(self, w):
+        """SOL die deze wallet naar andere adressen stuurde: gewone RPC (~1 credit per tx) i.p.v. de dure
+        enhanced API (100 credits per verzoek)."""
+        out = {}
+        sigs = self.h._rpc("getSignaturesForAddress", [w, {"limit": 15}]) or []
+        for x in sigs:
+            if x.get("err"):
+                continue
+            tx = self.h._rpc("getTransaction", [x["signature"], {"encoding": "jsonParsed",
+                                                                  "maxSupportedTransactionVersion": 1}])
+            if not tx:
+                continue
+            meta = tx.get("meta") or {}
+            if meta.get("preTokenBalances") or meta.get("postTokenBalances"):
+                continue        # swap of tokenoverboeking: geen pure SOL-overboeking
+            ixs = list(tx["transaction"]["message"]["instructions"])
+            for ix in ixs:
+                pr = ix.get("parsed") if isinstance(ix, dict) else None
+                if isinstance(pr, dict) and pr.get("type") == "transfer" and (pr.get("info") or {}).get("source") == w:
+                    lam = (pr["info"].get("lamports") or 0) / 1e9
+                    d = pr["info"].get("destination")
+                    if d and d != w and lam >= 0.1:
+                        out[d] = out.get(d, 0) + lam
+        return out
+
     def money_trail(self, makers):
         """Geld volgen: waar sturen de bundel-wallets van trend-coins hun SOL heen? Een adres dat geld krijgt
         van bundelaars uit 2+ trend-coins = verzamel-wallet van een groep (zoals F5EhA1): volgen."""
-        from .trace import outflows
         now, added = self.clock(), 0
         for mint, b in list(self.st["bundles"].items()):
             age = now - b["t"]
@@ -148,9 +183,9 @@ class Hunter:
             if age > GELD_UNTIL:
                 continue
             dests = set()
-            for w in b["w"]:
+            for w in b["w"][:GELD_WALLETS]:
                 try:
-                    sol, _ = outflows(self.h, w, mint)
+                    sol = self.outflows_cheap(w)
                 except Exception as e:
                     self.log(f"[geldspoor {w[:6]}: {e}]")
                     continue
@@ -178,7 +213,7 @@ class Hunter:
     def report_lines(self):
         n = len(self.st["seen"])
         hits = self.st["hits"]
-        L = [f"**Jacht op 5m-trend** (elke 2 min, alle nieuwe trend-coins): {n} trend-coins bekeken · "
+        L = [f"**Jacht op 5m-trend** (elke 2 min, max {self.cap()} nieuwe trend-coins per uur): {n} trend-coins bekeken · "
              f"{len(hits)} met een groep die we al volgen · {len(self.st['added'])} nieuwe financiers gevolgd · "
              f"geldspoor: {len(self.st['geld_done'])} coins nagegaan, {len(self.st['geld_added'])} verzamel-wallets gevolgd"]
         L += [f"- treffer {h['mint'][:8]} via {', '.join(v[:6] for v in h['via'])} "
