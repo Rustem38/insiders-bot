@@ -1,6 +1,6 @@
 # Financiers in de gaten
 
-Bijgewerkt: 2026-12-20 08:36 UTC
+Bijgewerkt: 2026-12-20 10:12 UTC
 
 Wallets die bundel-wallets van meerdere stijgers financierden. Stuurt zo'n financier SOL naar verse wallets, dan komt er mogelijk een nieuwe launch aan.
 
