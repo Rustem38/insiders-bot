@@ -64,3 +64,5 @@ EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA  # groep Thor: kocht 10,2 SOL op 0 
 8A9ucDCa8h3Kv8KcwtV33etWMGADLcaZmceDnBWBYzwH  # auto: dev die eigen bundel financierde (1 coins)
 3aSQPKFKsjPYK175yPqzGVkriaB3zW5Ah1UCntp339pU  # auto-groep 8: betaalde bundels in 5 coins
 4Y1JdK29zBY6oi3eDaRsPVyJZhbrm7Kf4Bhci5cbeT9r  # auto-groep 24: betaalde bundels in 2 coins
+2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s  # groep (auto-groep 3, 1 laag onder GTVrFJ): financierde dev CgZAeG + bundel bij LOLCOIN en 8ztt9Z bij Thor
+CgZAeGe69gmQKF9fgSk96FnEgEwKXxGXAbK9EgshWJrZ  # groep LOLCOIN: dev, kocht 15,4 SOL op 0 s, dumpte na 9 s
