@@ -265,6 +265,34 @@ class DevFinder(unittest.TestCase):
         self.assertEqual(json.load(open(f"{d}/devs.json"))["COIN"]["own"], ["W0", "W1", "W2"])
 
 
+class Hunt(unittest.TestCase):
+    def test_trend_hit_and_new_group(self):
+        from insiders_bot.hunt import Hunter
+        from insiders_bot.models import Swap
+
+        class H:
+            fund = {"w1": "F1", "w2": "F2", "w3": "F2", "F1": None, "F2": None}
+
+            def earliest_swaps(self, mint, n=100):
+                ws = {"m1": ["w1", "w2"], "m2": ["w3"]}[mint]
+                return [Swap("s", w, mint, "buy", 1.0, 1.0, 100) for w in ws]
+
+            def funder(self, w):
+                return self.fund.get(w)
+        pages = {"m1": 0}
+        d = tempfile.mkdtemp()
+        trend = [["m1"], ["m1", "m2"]]
+        hu = Hunter(H(), gecko=lambda p: {"data": [{"relationships": {"base_token": {"data": {"id": "solana_" + m}}}}
+                                                   for m in (trend[0] if "page=1" in p else [])]},
+                    data_dir=d, log=lambda *a: None)
+        self.assertEqual(hu.step({"F1"}), 0)
+        self.assertEqual(len(hu.st["hits"]), 1)                 # m1: bundel via gevolgde F1
+        trend.pop(0)
+        self.assertEqual(hu.step({"F1"}), 1)                    # F2 betaalde bundels in m1 en m2
+        self.assertIn("F2", open(d + "/hunt_makers.txt").read())
+        self.assertTrue(any("Jacht" in x for x in hu.report_lines()))
+
+
 class Pipeline(unittest.TestCase):
     def test_auto_scan(self):
         from insiders_bot import pipeline

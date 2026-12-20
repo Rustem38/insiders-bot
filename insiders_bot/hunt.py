@@ -1,0 +1,142 @@
+"""Jacht op de 5-minuten-trend (idee van Rus, 20-12): de live-bot kijkt zelf mee.
+
+Elke paar minuten:
+1. Haal de coins op die nu in de 5-minuten-trend staan (GeckoTerminal trending 5m, de gratis
+   tegenhanger van DexScreener 5M-trending; DexScreener heeft daar geen openbare API voor).
+2. Voor elke NIEUWE trend-coin: de eerste kopers (bundel = eerste 2 seconden) en hun financiers (2 lagen).
+3. Zit er een financier in die we al volgen = TREND-TREFFER (bewijs dat die groep echt runs maakt).
+4. Een financier die de bundel betaalde in 2 of meer trend-coins = nieuwe groep: automatisch volgen
+   (data/hunt_makers.txt, alleen op de server, staat niet in git).
+
+Credits worden begrensd met MAX_COINS_PER_HOUR.
+"""
+import json
+import os
+import time
+from dataclasses import asdict
+
+from .groups import KNOWN_EXCHANGES, bundle_of
+
+GT = "https://api.geckoterminal.com/api/v2/networks/solana"
+
+MAX_COINS_PER_HOUR = 8      # ~400 credits per coin
+MAX_BUNDLE_LOOKUP = 12      # alleen de eerste 12 bundel-wallets nasporen
+MIN_TREND_COINS = 2         # financier in 2+ trend-coins = groep
+
+
+class Hunter:
+    def __init__(self, helius, gecko=None, data_dir="data", log=print, clock=time.time):
+        if gecko is None:
+            from .sources import _get
+            gecko = lambda path: _get(GT + path)    # noqa: E731
+        self.h, self.g, self.data_dir, self.log, self.clock = helius, gecko, data_dir, log, clock
+        self.path = f"{data_dir}/hunt_state.json"
+        self.makers_path = f"{data_dir}/hunt_makers.txt"
+        st = json.load(open(self.path)) if os.path.exists(self.path) else {}
+        for k, v in (("seen", {}), ("funding", {}), ("funders", {}), ("hits", []), ("added", []), ("done", [])):
+            st.setdefault(k, v)
+        self.st = st
+
+    def save(self):
+        json.dump(self.st, open(self.path, "w"))
+
+    def trending(self):
+        out = []
+        for page in (1, 2):
+            try:
+                data = self.g(f"/trending_pools?duration=5m&page={page}") or {}
+            except Exception as e:
+                self.log(f"[jacht: trend ophalen mislukt: {e}]")
+                break
+            for pool in data.get("data", []):
+                tid = (((pool.get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id", "")
+                if tid.startswith("solana_"):
+                    out.append(tid[len("solana_"):])
+            time.sleep(3)
+        return list(dict.fromkeys(out))
+
+    def funder(self, w):
+        f = self.st["funding"]
+        if w in f:
+            return f[w]
+        try:
+            self.h.funder_why = ""
+            r = self.h.funder(w)
+            if not r and getattr(self.h, "funder_why", "").startswith("meer dan"):
+                r = "BOT"
+        except Exception as e:
+            self.log(f"[jacht: financier {w[:6]}: {e}]")
+            r = None
+        f[w] = r
+        return r
+
+    def coins_last_hour(self):
+        now = self.clock()
+        self.st["done"] = [t for t in self.st["done"] if now - t < 3600]
+        return len(self.st["done"])
+
+    def check_coin(self, mint, makers):
+        """Geeft (bekende financiers, nieuwe groepen) voor één trend-coin."""
+        swaps = [asdict(s) if not isinstance(s, dict) else s for s in self.h.earliest_swaps(mint, n=100)]
+        bundle = bundle_of(swaps)[:MAX_BUNDLE_LOOKUP]
+        known, new = set(), []
+        for w in bundle:
+            chain = []
+            a = w
+            for _ in range(2):
+                a = self.funder(a)
+                if not a or a == "BOT" or a in KNOWN_EXCHANGES:
+                    break
+                chain.append(a)
+            for a in [w] + chain:
+                if a in makers:
+                    known.add(a)
+            for a in chain:
+                ms = self.st["funders"].setdefault(a, [])
+                if mint not in ms:
+                    ms.append(mint)
+                if len(ms) >= MIN_TREND_COINS and a not in makers and a not in self.st["added"]:
+                    self.st["added"].append(a)
+                    new.append(a)
+        return bundle, known, new
+
+    def step(self, makers):
+        """Eén ronde. Geeft het aantal nieuw gevolgde financiers (dan moet de bot zijn lijst herladen)."""
+        added = 0
+        for mint in self.trending():
+            if mint in self.st["seen"]:
+                continue
+            if self.coins_last_hour() >= MAX_COINS_PER_HOUR:
+                break
+            self.st["seen"][mint] = int(self.clock())
+            self.st["done"].append(self.clock())
+            try:
+                bundle, known, new = self.check_coin(mint, makers)
+            except Exception as e:
+                self.log(f"[jacht: {mint[:8]} mislukt: {e}]")
+                continue
+            if known:
+                self.st["hits"].append({"t": int(self.clock()), "mint": mint, "via": sorted(known)})
+                self.log(f"TREND-TREFFER {mint[:8]}: bundel via gevolgde {', '.join(k[:6] for k in known)}")
+            else:
+                self.log(f"jacht: trend-coin {mint[:8]} bekeken, {len(bundle)} bundel-wallets, geen bekende groep")
+            if new:
+                with open(self.makers_path, "a") as f:
+                    for a in new:
+                        f.write(f"{a}  # trend: betaalde bundels in {len(self.st['funders'][a])} trend-coins (jacht)\n")
+                self.log(f"NIEUWE TREND-GROEP: {', '.join(a[:6] for a in new)} (bundels in 2+ trend-coins), nu gevolgd")
+                added += len(new)
+            self.save()
+        self.save()
+        return added
+
+    def report_lines(self):
+        n = len(self.st["seen"])
+        hits = self.st["hits"]
+        L = [f"**Jacht op 5m-trend** (elke 5 min, max {MAX_COINS_PER_HOUR} coins per uur): {n} trend-coins bekeken · "
+             f"{len(hits)} met een groep die we al volgen · {len(self.st['added'])} nieuwe groepen gevonden en gevolgd"]
+        L += [f"- treffer {h['mint'][:8]} via {', '.join(v[:6] for v in h['via'])} "
+              f"({time.strftime('%H:%M', time.gmtime(h['t']))} UTC)" for h in hits[-8:]]
+        L += [f"- nieuw gevolgd {a[:6]} (bundels in {len(self.st['funders'].get(a, []))} trend-coins)"
+              for a in self.st["added"][-8:]]
+        return L + [""]

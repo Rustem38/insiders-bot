@@ -366,15 +366,16 @@ class Live:
 
     # -- makers
     def load_makers(self):
-        p = f"{self.data_dir}/financiers.txt"
         ms, self.kind = set(), {}
-        if os.path.exists(p):
+        for p in (f"{self.data_dir}/financiers.txt", f"{self.data_dir}/hunt_makers.txt"):
+            if not os.path.exists(p):
+                continue
             for line in open(p):
                 a = line.split("#")[0].strip()
                 if a:
                     ms.add(a)
                     note = line.split("#", 1)[1].lower() if "#" in line else ""
-                    self.kind[a] = ("caller" if "caller" in note else "sniper" if "sniper" in note else
+                    self.kind[a] = ("trend" if note.strip().startswith("trend:") else "caller" if "caller" in note else "sniper" if "sniper" in note else
                                     "dienst" if "bundel-dienst" in note else "groep" if "groep" in note else "dev" if "dev" in note or "maker" in note
                                     else "overig")
         self.makers = ms
@@ -820,6 +821,7 @@ class Live:
                           f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
                  [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
                   and t.get("t_signal", 0) >= I_SINCE]), "",
+             *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
              *self.option_h_lines(trades),
              "**Per bron, alleen trades vanaf 20-12 07:20 NL** (na het uitzetten van de drukke bronnen; beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
@@ -1075,6 +1077,21 @@ class Live:
                     print(f"koers {t['mint'][:8]} fout: {type(e).__name__}: {e}")
                 await asyncio.sleep(0.3)
 
+    async def _hunt(self):
+        """Jacht op de 5m-trend (Rus 20-12): nieuwe trend-coins nasporen, groepen vinden."""
+        from .hunt import Hunter
+        from .sources import HeliusSource
+        self.hunter = Hunter(HeliusSource(self.key), data_dir=self.data_dir)
+        await asyncio.sleep(60)
+        while True:
+            try:
+                n = await asyncio.to_thread(self.hunter.step, set(self.makers))
+                if n:
+                    self.load_makers()
+            except Exception as e:
+                print(f"FOUT in jacht (gaat door): {e}")
+            await asyncio.sleep(300)
+
     async def run(self):
         import websockets   # alleen op de server nodig (pip install websockets)
         _SECRETS[:] = [self.key, self.gh_token]
@@ -1083,6 +1100,7 @@ class Live:
         print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
         asyncio.create_task(self._housekeeping())
         asyncio.create_task(self._prices())
+        asyncio.create_task(self._hunt())
         while True:
             try:
                 async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
