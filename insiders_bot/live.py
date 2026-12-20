@@ -707,6 +707,12 @@ class Live:
                  f"{len([d for d in ds if d['status'] == 'open'])} open · "
                  f"{len([d for d in ds if d['status'] == 'volgt'])} wachten op verkoop dev" if ds else "nog niets"))(
                  [t["D"] for t in trades if t.get("D")]), "",
+             "**Als je nu alles verkoopt** (afgesloten + open trades tegen de koers van nu, eerlijkste vergelijking): "
+             + " · ".join(f"{k}: {v:+.3f} SOL" for k, v in (
+                 (k, sum((o.get("pnl", 0) if o["status"] == "dicht" else
+                          (TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL) if o["status"] == "open" else 0)
+                         for o in [t.get(k) for t in trades if t.get(k)]))
+                 for k in ("D", "E", "G"))), "",
              "**Winnaars na onze verkoop op 2x gevolgd** (24 uur, x t.o.v. onze instap):",
              *([f"- {m[:6]} (optie {r['opt']}): verkocht op {r['x_out']}x, piek daarna {r['high']}x, nu {r['nu']}x"
                 + (" (piek pas gemeten vanaf 19-12 avond)" if r.get("laat") else "")
