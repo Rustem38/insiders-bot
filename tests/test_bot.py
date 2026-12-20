@@ -552,6 +552,24 @@ class LiveBot(unittest.TestCase):
         self.assertIn("Optie I", self.bot.report())
         self.assertIn("1 trades", self.bot.report().split("Optie I")[1][:300])
 
+    def test_option_k_only_trend_proven_groups(self):
+        class FakeHunter:
+            st = {"funders": {"MAKER": ["a", "b"]}, "dests": {}, "hits": []}
+
+            def report_lines(self):
+                return []
+        self.bot.hunter = FakeHunter()
+        self.assertEqual(self.bot.trend_score("MAKER"), 2)
+        t = {"mint": "K1", "maker": "MAKER", "how": "x", "t_signal": 0, "first": 0, "status": "dicht", "pnl": 0,
+             "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
+             "K": {"status": "open", "x": 1.0, "peak": 1.0}}
+        self.bot.st["trades"].append(t)
+        self.bot.update_price(t, 2.4, 1)
+        self.assertTrue(t["K"]["half"])
+        self.bot.update_price(t, 1.2, 2)
+        self.assertEqual(t["K"]["status"], "dicht")
+        self.assertIn("Optie K", self.bot.report())
+
     def test_option_j_trend_hit(self):
         self.bot.open_j("MJ", ["F1"])
         j = self.bot.st["jtrades"][0]

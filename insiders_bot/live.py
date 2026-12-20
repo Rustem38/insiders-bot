@@ -200,6 +200,7 @@ def now_ok(t, now):
     return now - t["t_signal"] <= 1800 and t["status"] not in ("ongeldig",)
 MAX_SIGNALS_10MIN_DEV = 10  # devs en groepen launchen soms 3+ coins tegelijk (WALTER-dev)
 I_SINCE = 1797747600         # optie I telt pas vanaf 20-12 06:20 UTC (07:20 NL): oudere trades niet meetellen
+K_MIN_TREND = 2              # optie K: groep zat al in 2+ trend-coins
 TRAIL_I = 0.6               # optie I: rest verkopen als hij 40% onder zijn top zakt
 MUTE_FOR = 3600             # stilzetten duurt een uur
 MAX_SIGNALS_10MIN_DIENST = 25  # bundel-diensten (Axiom e.d.): bundel = signaal (Rus 19-12), alleen bij echte storm stil
@@ -553,6 +554,10 @@ class Live:
             # extra optie I (20-12, fibonacci liep na onze 2x door naar 14x): helft verkopen op 2x,
             # de rest laten lopen tot hij 40% onder zijn top zakt (of 24 uur)
             t["I"] = {"status": "open", "x": 1.0, "peak": 1.0}
+            # extra optie K (20-12, Rus: coins vinden VOORDAT ze de 5m-trend halen): alleen kopen als deze groep
+            # al eerder coins in de 5m-trend had (geleerd door de jacht); verkopen als optie I
+            if self.trend_score(t["maker"]) >= K_MIN_TREND:
+                t["K"] = {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
         if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
@@ -564,8 +569,9 @@ class Live:
         b = t.get("B") or {}
         e = t.get("E") or {}
         i = t.get("I") or {}
+        k = t.get("K") or {}
         if not price or (t["status"] != "open" and b.get("status") != "open" and e.get("status") != "open"
-                         and i.get("status") != "open"):
+                         and i.get("status") != "open" and k.get("status") != "open"):
             return
         if source != "dex" and not t.get("dex_checked"):
             return      # swap-prijzen pas vertrouwen als de instap op DexScreener is geijkt (fout H3efhQ 19-12)
@@ -577,7 +583,7 @@ class Live:
                 t["entry"] = price * (1 + SLIPPAGE)
                 t["geijkt"] = True
                 t["x"] = t["peak"] = round((1 - SLIPPAGE) / (1 + SLIPPAGE), 3)
-                for o in (b, e, i):
+                for o in (b, e, i, k):
                     if o:
                         o["x"] = o["peak"] = t["x"]
                 return
@@ -593,14 +599,16 @@ class Live:
             e["x"], e["peak"] = round(x, 3), max(e.get("peak", 1.0), round(x, 3))
             if x >= TAKE_PROFIT:
                 self._close_opt(t, "E", f"{TAKE_PROFIT}x gehaald", now)
-        if i.get("status") == "open":
-            i["x"], i["peak"] = round(x, 3), max(i.get("peak", 1.0), round(x, 3))
-            if not i.get("half") and x >= TAKE_PROFIT:
-                i["half"] = round(x, 3)
-                i["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
-                print(f"OPTIE I {t['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
-            elif i.get("half") and x <= TRAIL_I * i["peak"]:
-                self._close_i(t, f"rest verkocht: {int((1 - TRAIL_I) * 100)}% onder de top ({i['peak']}x)", now)
+        for key, o in (("I", i), ("K", k)):
+            if o.get("status") != "open":
+                continue
+            o["x"], o["peak"] = round(x, 3), max(o.get("peak", 1.0), round(x, 3))
+            if not o.get("half") and x >= TAKE_PROFIT:
+                o["half"] = round(x, 3)
+                o["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
+                print(f"OPTIE {key} {t['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
+            elif o.get("half") and x <= TRAIL_I * o["peak"]:
+                self._close_i(t, f"rest verkocht: {int((1 - TRAIL_I) * 100)}% onder de top ({o['peak']}x)", now, key)
         if t["status"] != "open":
             return
         t["x"] = round(x, 3)
@@ -635,8 +643,9 @@ class Live:
                 d["status"] = "dev verkocht niet"
             if (t.get("E") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_opt(t, "E", "24 uur voorbij", now)
-            if (t.get("I") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
-                self._close_i(t, "24 uur voorbij", now)
+            for key in ("I", "K"):
+                if (t.get(key) or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
+                    self._close_i(t, "24 uur voorbij", now, key)
             if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_b(t, "24 uur voorbij", now)
             if t["status"] == "open" and now - t["t_in"] >= MAX_HOLD:
@@ -689,15 +698,15 @@ class Live:
             return o.get("pnl_half", 0) + 0.5 * TRADE_SOL * (x - 1) - 2 * FEE_SOL
         return TRADE_SOL * (x - 1) - 2 * FEE_SOL
 
-    def _close_i(self, t, why, now):
-        o = t["I"]
+    def _close_i(self, t, why, now, key="I"):
+        o = t[key]
         o["status"], o["reden"] = "dicht", why
         x = o["x"] or 0
         if o.get("half"):
             o["pnl"] = round(o.get("pnl_half", 0) + 0.5 * TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
         else:
             o["pnl"] = round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
-        print(f"OPTIE I {t['mint'][:8]} {x}x: {why} ({o['pnl']:+} SOL)")
+        print(f"OPTIE {key} {t['mint'][:8]} {x}x: {why} ({o['pnl']:+} SOL)")
 
     def _close_g(self, t, why, now):
         g = t["G"]
@@ -821,6 +830,7 @@ class Live:
                           f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
                  [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
                   and t.get("t_signal", 0) >= I_SINCE]), "",
+             *self.k_lines(trades),
              *self.j_lines(),
              *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
              *self.option_h_lines(trades),
@@ -1071,11 +1081,14 @@ class Live:
                     t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
                              x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener",
                              B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0},
-                             I={"status": "open", "x": 1.0, "peak": 1.0})
+                             I={"status": "open", "x": 1.0, "peak": 1.0},
+                             **({"K": {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}}
+                                if self.trend_score(t["maker"]) >= K_MIN_TREND else {}))
                     print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker (koers DexScreener)")
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("E") or {}).get("status") == "open" or (t.get("I") or {}).get("status") == "open"
+                      or (t.get("K") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
                 try:
                     price = await asyncio.to_thread(dexscreener_price, t["mint"])
@@ -1116,6 +1129,28 @@ class Live:
         j["status"], j["reden"] = "dicht", why
         j["pnl"] = round(self.i_value({**j, "status": "open"}), 4)
         print(f"OPTIE J {j['mint'][:8]} {j['x']}x: {why} ({j['pnl']:+} SOL)")
+
+    def trend_score(self, maker):
+        """In hoeveel 5m-trend-coins zat deze groep (bundel betaald, geld ontvangen of in de bundel)?"""
+        h = getattr(self, "hunter", None)
+        if not h:
+            return 0
+        ms = set(h.st["funders"].get(maker, [])) | set(h.st["dests"].get(maker, []))
+        ms |= {x["mint"] for x in h.st["hits"] if maker in x["via"]}
+        return len(ms)
+
+    def k_lines(self, trades):
+        ks = [t["K"] for t in trades if t.get("K") and t["K"]["status"] in ("open", "dicht")]
+        h = getattr(self, "hunter", None)
+        top = []
+        if h:
+            top = sorted(((self.trend_score(m), m) for m in self.makers), reverse=True)[:8]
+        return [f"**Optie K, vroeg kopen bij groepen die al {K_MIN_TREND}+ keer in de 5m-trend zaten** (instap bij hun "
+                f"koop, ruim vóór de trend; helft op 2x, rest tot 40% onder de top): als je nu alles verkoopt "
+                f"**{sum(self.i_value(k) for k in ks):+.3f} SOL** · {len(ks)} trades · "
+                f"{sum(1 for k in ks if k.get('half'))} haalden 2x",
+                "Groepen met de meeste trend-coins: " + (", ".join(f"{m[:6]} ({n})" for n, m in top if n) or "nog geen"),
+                ""]
 
     def j_lines(self):
         js = [j for j in self.st.get("jtrades", []) if j["status"] in ("open", "dicht")]
