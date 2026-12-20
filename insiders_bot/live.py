@@ -821,6 +821,10 @@ class Live:
                  [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
                   and t.get("t_signal", 0) >= I_SINCE]), "",
              *self.option_h_lines(trades),
+             "**Per bron, alleen trades vanaf 20-12 07:20 NL** (na het uitzetten van de drukke bronnen; beste bovenaan):",
+             "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
+             "| --- | --- | --- | --- | --- | --- | --- |",
+             *self._per_maker_rows([t for t in trades if t.get("t_signal", 0) >= I_SINCE]), "",
              "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
              "| --- | --- | --- | --- | --- | --- | --- |",
