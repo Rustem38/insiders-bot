@@ -864,6 +864,7 @@ class Live:
             o["low"] = min(o.get("low", 1.0), round(x, 3))
             if not o.get("half") and x >= TAKE_PROFIT:
                 o["half"] = round(x, 3)
+                o["t_half"] = round(now)      # om te zien of lang wachten iets oplevert
                 if key == "K" or (key == "I" and not t.get("K")):
                     self.jup_queue().append(("helft", t, time.time()))
                 o["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
@@ -1307,9 +1308,9 @@ class Live:
         hs = h.st if h else {}
         keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt", "dex_checked", "px_t")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
-                   **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
+                   **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "t_half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}
-                  for t in self.st["trades"][-1500:]]
+                  for t in self.st["trades"][-2500:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
