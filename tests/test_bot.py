@@ -639,6 +639,17 @@ class LiveBot(unittest.TestCase):
         line = self.bot.option_h_lines(tr)[0]
         self.assertIn("E: +0.200 SOL (1 trades, 1 haalden 2x)", line)
 
+    def test_option_h_keeps_losses_of_removed_source(self):
+        import json as _j
+        _j.dump({"goede_bronnen": ["GOOD"], "goede_bronnen_vanaf": 0, "goede_bronnen_vanaf2": 100,
+                 "bron_tot": {"WEG": 300}}, open(self.bot.data_dir + "/live_config.json", "w"))
+        def tr(maker, ts, pnl):
+            return {"mint": f"m{ts}", "maker": maker, "status": "open", "t_signal": ts,
+                    "I": {"status": "dicht", "pnl": pnl, "x": 1.0, "peak": 1.0}}
+        lines = self.bot.option_h_lines([tr("GOODa", 200, 0.5), tr("WEGa", 200, -0.2), tr("WEGa", 400, -9), tr("GOODa", 50, 7)])
+        self.assertIn("+0.30 SOL", lines[0])
+        self.assertIn("2 trades", lines[0])
+
     def test_credit_limit(self):
         self.bot.st["rpc"] = [self.now[0]] * self.live.MAX_RPC_PER_HOUR
         self.assertIsNone(self.bot.get_tx("sig"))

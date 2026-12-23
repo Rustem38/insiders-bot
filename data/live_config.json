@@ -3,7 +3,6 @@
  "goede_bronnen": [
   "F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db",
   "J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1",
-  "EBiqxz",
   "6YC4Bi",
   "HbJcuA",
   "FretyX",
@@ -16,5 +15,11 @@
  "goede_bronnen_vanaf": 1797991200,
  "jacht_coins_per_uur": 25,
  "opnieuw_vanaf": 1798004100,
- "goede_bronnen_vanaf2": 1798013100
+ "goede_bronnen_vanaf2": 1798013100,
+ "bron_tot": {
+  "EBiqxz": 1798024800
+ },
+ "bron_vanaf": {
+  "CiueJw": 1798018200
+ }
 }

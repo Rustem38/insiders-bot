@@ -940,17 +940,36 @@ class Live:
             return [], 0.0
 
     def option_h_lines(self, trades):
-        out = self._h_lines(trades, *self.good_sources())
+        """Optie H bovenaan het rapport: per winnende bron, alleen trades van ná het aanwijzen.
+        Een bron die eruit gaat houdt zijn oude trades in de telling; anders zou weghalen de winst mooier maken."""
+        good, since = self.good_sources()
+        if not good:
+            return []
         try:
-            s2 = float(json.load(open(f"{self.data_dir}/live_config.json")).get("goede_bronnen_vanaf2", 0))
+            c = json.load(open(f"{self.data_dir}/live_config.json"))
         except Exception:
-            s2 = 0
-        if s2:
-            more = self._h_lines(trades, self.good_sources()[0], s2)
-            if more:
-                out += [more[0].replace("**Optie H, alleen winstgevende bronnen**",
-                                        "**Optie H, tweede teller (pas vanaf het aanwijzen, geen terugkijken)**"), ""]
-        return out
+            c = {}
+        since2, start, stop = c.get("goede_bronnen_vanaf2", 0), c.get("bron_vanaf", {}), c.get("bron_tot", {})
+        allen = good + [b for b in stop if b not in good]
+        out = []
+        if since2:
+            rows, tot, n_all, n2_all = [], 0.0, 0, 0
+            for b in allen:
+                t0, t1 = max(since2, start.get(b[:6], 0)), stop.get(b, 1e12)
+                os_ = [t["I"] for t in trades if t["maker"].startswith(b) and t0 <= t.get("t_signal", 0) < t1
+                       and t["status"] != "ongeldig" and not t["mint"].endswith("BAGS")
+                       and (t.get("I") or {}).get("status") in ("open", "dicht")]
+                v = sum(self.i_value(o) for o in os_)
+                n2 = sum(1 for o in os_ if (o.get("peak") or 0) >= 2)
+                tot, n_all, n2_all = tot + v, n_all + len(os_), n2_all + n2
+                rows.append((v, f"- {b[:6]}: {v:+.2f} SOL ({len(os_)} trades, {n2} haalden 2x)"
+                                + (" · eruit gehaald, oude trades tellen nog mee" if b in stop else "")))
+            out += [f"**WINNENDE BRONNEN (optie H): {tot:+.2f} SOL** als je nu alles verkoopt · {n_all} trades · "
+                    f"{n2_all} haalden 2x",
+                    f"(helft op 2x, rest laten lopen; alleen trades van na het aanwijzen, vanaf "
+                    f"{time.strftime('%d-%m %H:%M', time.gmtime(since2 + 3600))} NL)",
+                    *[r for _, r in sorted(rows, key=lambda r: -r[0])], ""]
+        return out + self._h_lines(trades, allen, since)
 
     def _h_lines(self, trades, good, since):
         if not good:
@@ -973,7 +992,7 @@ class Live:
             os_ = [t.get(k) for t in sel if t.get(k) and t[k]["status"] in ("open", "dicht")]
             n2 = sum(1 for o in os_ if (o.get("peak") or o.get("x") or 0) >= 2)
             parts.append(f"{k}: {sum(mtm(o) for o in os_):+.3f} SOL ({len(os_)} trades, {n2} haalden 2x)")
-        return [f"**Optie H, alleen winstgevende bronnen** ({', '.join(g[:6] for g in good)}; "
+        return [f"**Optie H met terugkijken, te gunstig** ({', '.join(g[:6] for g in good)}; "
                 f"telt vanaf {time.strftime('%m-%d %H:%M', time.gmtime(since))} UTC, als je nu alles verkoopt): "
                 + " · ".join(parts), ""]
 
@@ -998,6 +1017,7 @@ class Live:
              f"Credits laatste uur: {len(self.st['rpc'])} (limiet {self.cap()}) · "
              f"overgeslagen (niet nodig): {self.st.get('skipped', 0)}"
              + (f" · stilgezet (te druk): {', '.join(m[:6] for m in self.st.get('muted', {}))}" if self.st.get("muted") else ""), "",
+             *self.option_h_lines(full),
              f"Inzet {TRADE_SOL} SOL per trade. "
              + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else "")
              + " (Optie A, verkopen als de dev verkoopt, is uitgezet op verzoek van Rus.)", "",
@@ -1040,7 +1060,6 @@ class Live:
              *self.k_lines(full),
              *self.jnew_lines(trades),
              *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
-             *self.option_h_lines(full),
              "**Per bron, alleen trades vanaf 20-12 07:20 NL** (na het uitzetten van de drukke bronnen; beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
              "| --- | --- | --- | --- | --- | --- | --- |",
