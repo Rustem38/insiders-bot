@@ -1,0 +1,95 @@
+# Connecties van 4DhxMogoVZdiDuX4aA99bVp11gzfF4avhG6zZbtT7t9A
+
+Gemaakt 23-12 16:17 NL. 615 transacties gelezen, van 17-12 18:54 tot 23-12 04:53.
+Eigen handel: {"coins": 47, "sol_in": 2067.7, "sol_uit": 2165.2, "klaar": 35, "2x": 4}
+Eigen uren (7 dagen): 00:77 01:25 02:38 03:24 04:30 05:50 06:85 07:23 08:2 09:5 15:7 16:1 18:34 19:7 20:36 21:44 22:57 23:76
+
+- **DzW5NrNTaGkH96VGwE7BGvwHH5sNMmrMnn3DND6qzG8c**: kreeg 1452.00 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 3x tussen 19-12 05:15 en 22-12 02:03
+  - 13 transacties in 7 dagen, laatste 22-12 02:03; 0 uren actief terwijl de hoofdwallet stil was, 4 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 01:3 02:7 05:3
+- **2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s**: kreeg 0.00 SOL, gaf 1150.95 SOL, tokens in/uit 0/0, 9x tussen 17-12 23:43 en 23-12 00:55 · 4000+ transacties in 7 dagen: waarschijnlijk dienst, beurs of volume-bot
+- **6Y6btg9cT6Mid1LccssEFqw7DcfWk48zfC2MhhdaeBv7**: kreeg 1020.00 SOL, gaf 0.00 SOL, tokens in/uit 0/1, 5x tussen 20-12 06:02 en 23-12 00:57
+  - 47 transacties in 7 dagen, laatste 23-12 07:04; 6 uren actief terwijl de hoofdwallet stil was, 13 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (2 transacties) · gedeelde coins: 0
+  - uren: 00:3 01:16 02:6 03:3 05:1 06:2 07:2 17:2 18:5 20:1 21:4 22:1 23:1
+- **iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu**: kreeg 0.00 SOL, gaf 407.16 SOL, tokens in/uit 0/0, 1x tussen 17-12 18:54 en 17-12 18:54 · 4000+ transacties in 7 dagen: waarschijnlijk dienst, beurs of volume-bot
+- **2xb9QVNpNx1BjxirXmn7x1GX7ogKvbMb5EtrwDXyDAE1**: kreeg 177.42 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 19-12 20:55 en 19-12 20:55
+  - 4 transacties in 7 dagen, laatste 19-12 20:55; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 20:4
+- **A43M9DfJP8RKBw95oU6XXBAR7K114y5gypF2ot739TFp**: kreeg 145.00 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 17-12 23:48 en 17-12 23:48
+  - 2 transacties in 7 dagen, laatste 17-12 23:48; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 23:2
+- **9Wd1FTgud7vtqhMZY1JgsPnE6iYQGWyvjymoim4kFXV7**: kreeg 0.00 SOL, gaf 109.88 SOL, tokens in/uit 0/0, 1x tussen 20-12 06:13 en 20-12 06:13
+  - 75 transacties in 7 dagen, laatste 20-12 19:29; 1 uren actief terwijl de hoofdwallet stil was, 8 uren tegelijk
+  - handel: {"coins": 4, "sol_in": 41.7, "sol_uit": 229.2, "klaar": 1, "2x": 1} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 2
+  - uren: 00:3 01:4 02:2 04:4 05:11 06:8 19:1 20:10 23:32
+- **4wpiifbZy8gnzqWF68wR9mgfxiYtcPrUx9TGVq2KBSBB**: kreeg 104.74 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 22-12 22:25 en 22-12 22:25
+  - 3 transacties in 7 dagen, laatste 22-12 22:25; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 22:3
+- **DqAzd2pKTXooGWUfd87Wkzc9C4tMi4gcBfigxJwr8m5H**: kreeg 101.19 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 22-12 03:05 en 22-12 03:05
+  - 5 transacties in 7 dagen, laatste 22-12 03:06; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 03:5
+- **8JqBZs8MaqNVj28zUmk572xwRTmrYwvmYbjbCPpnmfS9**: kreeg 81.31 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 17-12 20:44 en 17-12 20:44
+  - 4 transacties in 7 dagen, laatste 17-12 20:45; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 20:4
+- **4UYtz1PgZTZDeeVA781f1LnaKDZr6ig8tyKhN9oqdG42**: kreeg 0.00 SOL, gaf 58.55 SOL, tokens in/uit 0/0, 1x tussen 20-12 06:13 en 20-12 06:13
+  - 28 transacties in 7 dagen, laatste 20-12 19:29; 1 uren actief terwijl de hoofdwallet stil was, 6 uren tegelijk
+  - handel: {"coins": 4, "sol_in": 1.0, "sol_uit": 110.8, "klaar": 1, "2x": 1} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 2
+  - uren: 01:2 02:1 03:3 06:5 19:1 20:10 23:6
+- **HjMns92KzDPRSGpDbw4JSvjz1iKa1zcUzB6mAzz1PiBr**: kreeg 0.00 SOL, gaf 55.00 SOL, tokens in/uit 0/0, 1x tussen 20-12 03:39 en 20-12 03:39
+  - 230 transacties in 7 dagen, laatste 23-12 07:49; 24 uren actief terwijl de hoofdwallet stil was, 15 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (11 transacties) · gedeelde coins: 0
+  - uren: 00:12 03:15 04:12 05:30 06:26 07:24 08:27 09:21 10:11 11:7 16:1 17:12 18:5 19:4 20:5 22:10 23:8
+- **BqhxUeEJhj3NW2A7LNipzYPHH5yhfLSjiQL3h2QZ5QKq**: kreeg 50.00 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 20-12 00:37 en 20-12 00:37
+  - 2 transacties in 7 dagen, laatste 20-12 00:37; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 00:2
+- **3D6cYjdQFqS4YUEEFJ8BRNVF6fMneuZYb9uQAc1ecUBf**: kreeg 0.00 SOL, gaf 43.05 SOL, tokens in/uit 0/0, 1x tussen 20-12 06:13 en 20-12 06:13
+  - 79 transacties in 7 dagen, laatste 20-12 06:13; 6 uren actief terwijl de hoofdwallet stil was, 9 uren tegelijk
+  - handel: {"coins": 13, "sol_in": 3.1, "sol_uit": 63.6, "klaar": 2, "2x": 1} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 1
+  - uren: 00:1 01:3 06:13 14:1 19:14 20:21 21:9 22:6 23:11
+- **weomPxMc8k6fh5zyXixnAzuZeVj1iCd1f24um5MtiEd**: kreeg 0.00 SOL, gaf 38.70 SOL, tokens in/uit 0/0, 1x tussen 23-12 00:51 en 23-12 00:51
+  - 33 transacties in 7 dagen, laatste 23-12 00:51; 0 uren actief terwijl de hoofdwallet stil was, 2 uren tegelijk
+  - handel: {"coins": 2, "sol_in": 18.0, "sol_uit": 38.2, "klaar": 2, "2x": 1} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 2
+  - uren: 00:30 22:3
+- **2m38w6WdG6JusyzEr5RXLrYahF7TcEZGYuQAHuwVT4Wq**: kreeg 35.00 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 19-12 23:58 en 19-12 23:58
+  - 2 transacties in 7 dagen, laatste 19-12 23:58; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 23:2
+- **4KF73C7eSYnN2QVC8NX8GPZjGKgQNdwQwV3pvPaK6bFB**: kreeg 0.00 SOL, gaf 29.75 SOL, tokens in/uit 0/0, 1x tussen 23-12 00:52 en 23-12 00:52
+  - 174 transacties in 7 dagen, laatste 23-12 00:52; 17 uren actief terwijl de hoofdwallet stil was, 16 uren tegelijk
+  - handel: {"coins": 26, "sol_in": 16.7, "sol_uit": 57.9, "klaar": 5, "2x": 3} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 3
+  - uren: 00:15 03:10 05:7 06:11 10:3 11:9 14:1 17:19 18:33 19:23 20:29 21:9 22:5
+- **HeoG6UeTKsAe5PNEudUTgGJfFete1vz1DnzgXVVRJMcZ**: kreeg 25.00 SOL, gaf 0.00 SOL, tokens in/uit 0/0, 1x tussen 19-12 23:57 en 19-12 23:57
+  - 2 transacties in 7 dagen, laatste 19-12 23:57; 0 uren actief terwijl de hoofdwallet stil was, 1 uren tegelijk
+  - handel: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} · na het stilvallen: {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0} (0 transacties) · gedeelde coins: 0
+  - uren: 23:2
+
+## Eén stap verder (gevuld door een tegenpartij)
+
+- CQoeiRV2Xk4qfuZn9CTZxsFBEiUURRLzRUsicoENujcH: 4000+ transacties, dienst of beurs
+- **6jEBp7G7uQc4vkpnR4BoVSszm66ojUWJ9yApYrmDJe3i** via HjMns9 (9601.0 SOL, 18-12 05:15): 78 transacties, 18-12 01:38 tot 23-12 08:25, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 7 uren alleen / 8 samen, gedeelde coins 0
+- **ByYaNkvLuSqV5NiFaHGzAffcKzcboDAapZtkXFUyoZeN** via HjMns9 (4505.0 SOL, 18-12 00:28): 12 transacties, 18-12 00:28 tot 18-12 05:19, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 3 uren alleen / 0 samen, gedeelde coins 0
+- **9SLPTL41SPsYkgdsMzdfJsxymEANKr5bYoBsQzJyKpKS** via DzW5Nr (2302.48 SOL, 19-12 05:16): 2972 transacties, 16-12 16:17 tot 23-12 16:16, {"coins": 1, "sol_in": 0.0, "sol_uit": 0.0, "klaar": 0, "2x": 0}, 103 uren alleen / 62 samen, gedeelde coins 0
+- **34Kq3jEpUxjr41CCE9ot6nSgdANgvqA44hLpYwuPHTB6** via 6Y6btg (1838.38 SOL, 17-12 18:27): 277 transacties, 16-12 17:33 tot 23-12 04:53, {"coins": 24, "sol_in": 237.4, "sol_uit": 142.9, "klaar": 19, "2x": 3}, 19 uren alleen / 24 samen, gedeelde coins 12
+- **B7BetEiTFPbQXPgSTZ5Qq2xawPZc4fHYn5uc7wCxgMow** via HjMns9 (805.8 SOL, 17-12 07:35): 4 transacties, 17-12 07:35 tot 17-12 08:07, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 2 uren alleen / 0 samen, gedeelde coins 0
+- **6JZAdgZoMBd3tart55e5fWJZjDZbW6iAVJGMW2CjuoEL** via HjMns9 (349.04 SOL, 21-12 20:06): 35 transacties, 18-12 22:15 tot 21-12 23:57, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 3 uren alleen / 2 samen, gedeelde coins 0
+- **6oGPufURF3Qssu4Ke6hkCqo5jGnM966ABN8GFFapbb7G** via 2xb9QV (175.19 SOL, 19-12 20:55): 34 transacties, 19-12 20:55 tot 19-12 20:57, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 0 uren alleen / 1 samen, gedeelde coins 0
+- **ARGuf9vNVk39Uf3Y8JqazaW7ycRshGd5bU3RmefG3csk** via DqAzd2 (100.11 SOL, 22-12 03:06): 18 transacties, 22-12 03:06 tot 22-12 03:08, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 0 uren alleen / 1 samen, gedeelde coins 0
+- **CiP2795p3knADX24v32cZjFnECY7kBMdcVggAMqvq9C5** via HjMns9 (87.78 SOL, 22-12 06:45): 54 transacties, 21-12 09:42 tot 22-12 08:45, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 2 uren alleen / 8 samen, gedeelde coins 0
+- **6SAThprd9fmSmn2tazugeQDfcXQwBd8pgW86W6gvBEZT** via 8JqBZs (80.09 SOL, 17-12 20:44): 19 transacties, 17-12 20:44 tot 17-12 20:46, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 0 uren alleen / 1 samen, gedeelde coins 0
+- **BLumS6v9u56JrH6EH5heVpHHb956fkiYVxn4oL9BtBvm** via HjMns9 (62.34 SOL, 20-12 07:04): 35 transacties, 19-12 21:53 tot 20-12 08:30, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 0 uren alleen / 5 samen, gedeelde coins 0
+- **3jhFNoCrn6VUa9BJMnNdxCoyC1VULSpyqunfz7GqprMD** via HjMns9 (17.1 SOL, 23-12 07:23): 7 transacties, 22-12 00:35 tot 23-12 07:23, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 1 uren alleen / 1 samen, gedeelde coins 0
+- **FMmYqmUtAWSAXLYmvCrgTYaLbEyy3hUVhoM8fShm5Fdd** via HjMns9 (10.0 SOL, 21-12 06:26): 2 transacties, 21-12 06:26 tot 21-12 06:26, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 1 uren alleen / 0 samen, gedeelde coins 0
+- **CZvxpPFvMMLAtGsoiRL3LFKfB5GtuzftorBw8nhnLrtw** via HjMns9 (10.0 SOL, 21-12 05:57): 2 transacties, 21-12 05:57 tot 21-12 05:57, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 1 uren alleen / 0 samen, gedeelde coins 0
+- **EaBkuGEcVL5KajhTidPGeDs5FYYDYiK55NyeK3gcL6KM** via HjMns9 (10.0 SOL, 21-12 04:34): 2 transacties, 21-12 04:34 tot 21-12 04:34, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 0 uren alleen / 1 samen, gedeelde coins 0
+- **6DYJ2yQkNZ1NxUfQ3EANq3KwqEuEwkdQoyWLxCxWMnap** via HjMns9 (9.71 SOL, 19-12 10:41): 22 transacties, 19-12 10:41 tot 23-12 02:03, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 5 uren alleen / 4 samen, gedeelde coins 0
+- **75Z6JSNmb7UNnuNadCVnd1huexzmE5suGhGBXhSfBMq1** via HjMns9 (9.0 SOL, 21-12 06:24): 2 transacties, 21-12 06:24 tot 21-12 06:24, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 1 uren alleen / 0 samen, gedeelde coins 0
+- **49jj6h2cnLChXX9p3hmeKVCXhmZzdSWfRV5RvmDN7wYf** via HjMns9 (8.88 SOL, 17-12 09:39): 18 transacties, 17-12 09:39 tot 22-12 20:50, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 2 uren alleen / 1 samen, gedeelde coins 0
+- **DruiTZWncKSjuRzmckBWzReMCLn8eaX1uUkpkwqVLGZq** via HjMns9 (8.0 SOL, 21-12 05:56): 2 transacties, 21-12 05:56 tot 21-12 05:56, {"coins": 0, "sol_in": 0, "sol_uit": 0, "klaar": 0, "2x": 0}, 1 uren alleen / 0 samen, gedeelde coins 0
