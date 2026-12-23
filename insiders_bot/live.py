@@ -750,7 +750,13 @@ class Live:
         if source == "dex" and not t.get("dex_checked"):
             t["dex_checked"] = True
             ratio = price / (t["entry"] / (1 + SLIPPAGE))
-            if ratio > 3 or ratio < 1 / 3:     # bronnen meten anders: instap opnieuw ijken op DexScreener
+            sol = SOL_USD_EST.get("v") or 0
+            entry_ok = sol and t["entry"] * 1e9 * sol < 10e6
+            if ratio < 1 / 3 and entry_ok:
+                # instapprijs past bij een launch: dan is dit een echte rug vlak na onze koop, geen meetfout.
+                # Opnieuw ijken zou het verlies laten verdwijnen.
+                print(f"snelle rug bij {t['mint'][:8]}: eerste koers {ratio:.2f}x van onze instap, telt als verlies")
+            elif ratio > 3 or ratio < 1 / 3:   # bronnen meten anders: instap opnieuw ijken op DexScreener
                 print(f"prijsbronnen verschillen ({ratio:.2f}x) bij {t['mint'][:8]}: instap geijkt op DexScreener")
                 t["entry"] = price * (1 + SLIPPAGE)
                 t["geijkt"] = True
@@ -809,9 +815,10 @@ class Live:
             r["low"], r["high"] = round(x, 4), round(x, 4)    # nieuwe bodem: herstel opnieuw meten
         elif x > (r["high"] or 0):
             r["high"] = round(x, 4)
-            if r["high"] / r["low"] >= 2 and not r.get("gemeld"):
+            low = max(r["low"], 1e-4)      # leeggetrokken pool: bodem is afgerond 0
+            if r["high"] / low >= 2 and not r.get("gemeld"):
                 r["gemeld"] = True
-                print(f"TERUGKEER {mint[:8]}: {r['high'] / r['low']:.1f}x vanaf de bodem na de rug")
+                print(f"TERUGKEER {mint[:8]}: {r['high'] / low:.1f}x vanaf de bodem na de rug")
 
     def tick(self):
         now = self.clock()
@@ -1196,7 +1203,7 @@ class Live:
         """Alles wat Claude nodig heeft om mee te zoeken (geen geheimen: alleen publieke adressen en papertrades)."""
         h = getattr(self, "hunter", None)
         hs = h.st if h else {}
-        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in")
+        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}

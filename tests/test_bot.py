@@ -639,6 +639,23 @@ class LiveBot(unittest.TestCase):
         line = self.bot.option_h_lines(tr)[0]
         self.assertIn("E: +0.200 SOL (1 trades, 1 haalden 2x)", line)
 
+    def test_fast_rug_is_a_loss_not_a_recalibration(self):
+        from insiders_bot import live as L
+        old, L.SOL_USD_EST["v"] = L.SOL_USD_EST["v"], 60.0
+        try:
+            for entry, want in ((2e-7, 0.1), (2e-3, 0.9)):      # $12K = launch, $120M = meetfout
+                t = {"mint": "RUGSNEL1", "maker": "M", "status": "dicht", "pnl": 0, "entry": entry, "t_in": 0,
+                     "t_signal": 0, "x": 1.0, "peak": 1.0, "K": {"status": "open", "x": 1.0, "peak": 1.0}}
+                self.bot.update_price(t, entry * 0.1, 10, source="dex")
+                self.assertAlmostEqual(t["K"]["x"], want, delta=0.05)
+        finally:
+            L.SOL_USD_EST["v"] = old
+
+    def test_after_rug_with_zero_bottom(self):
+        self.bot.st["narug"]["Z"] = {"entry": 1.0, "low": 0.0, "high": 0.0, "t0": 0}
+        self.bot.narug_price("Z", 0.5, 1)
+        self.assertTrue(self.bot.st["narug"]["Z"]["gemeld"])
+
     def test_option_h_keeps_losses_of_removed_source(self):
         import json as _j
         _j.dump({"goede_bronnen": ["GOOD"], "goede_bronnen_vanaf": 0, "goede_bronnen_vanaf2": 100,
