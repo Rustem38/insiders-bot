@@ -167,6 +167,9 @@ def needs_tx(role, kind):
     return False      # open posities: koers komt gratis van DexScreener
 
 
+SOL_USD_EST = {"v": 0.0}     # SOL-koers in dollars, afgeleid uit DexScreener (voor marktwaarde bij instap)
+
+
 def dexscreener_price(mint):
     """Koers in SOL per token van het drukste SOL-paar (gratis, geen Helius-credits)."""
     try:
@@ -182,6 +185,11 @@ def dexscreener_price(mint):
         if (p.get("baseToken") or {}).get("address") != mint or not p.get("priceNative"):
             continue
         liq = float((p.get("liquidity") or {}).get("usd") or 0)
+        try:
+            if p.get("priceUsd") and float(p["priceNative"]) > 0:
+                SOL_USD_EST["v"] = float(p["priceUsd"]) / float(p["priceNative"])
+        except (TypeError, ValueError):
+            pass
         if liq < 3000:
             continue          # te dunne pools geven onzinkoersen
         if not best or liq > best[0]:
@@ -619,12 +627,14 @@ class Live:
                 self._close_b(t, "stop-loss", now)
         if e.get("status") == "open":
             e["x"], e["peak"] = round(x, 3), max(e.get("peak", 1.0), round(x, 3))
+            e["low"] = min(e.get("low", 1.0), round(x, 3))
             if x >= TAKE_PROFIT:
                 self._close_opt(t, "E", f"{TAKE_PROFIT}x gehaald", now)
         for key, o in (("I", i), ("K", k)):
             if o.get("status") != "open":
                 continue
             o["x"], o["peak"] = round(x, 3), max(o.get("peak", 1.0), round(x, 3))
+            o["low"] = min(o.get("low", 1.0), round(x, 3))
             if not o.get("half") and x >= TAKE_PROFIT:
                 o["half"] = round(x, 3)
                 o["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
@@ -979,18 +989,27 @@ class Live:
                 "<meta http-equiv=refresh content=30><title>Live-bot</title>"
                 "<style>pre{white-space:pre-wrap;font-size:13px}</style><body style='font-family:sans-serif;margin:12px'>" + body).encode()
 
+    @staticmethod
+    def entry_mc(t):
+        """Marktwaarde in dollars bij onze instap (pump.fun: 1 miljard tokens)."""
+        if t.get("entry_mc"):
+            return t["entry_mc"]
+        if t.get("entry") and SOL_USD_EST["v"]:
+            return round(t["entry"] / (1 + SLIPPAGE) * 1e9 * SOL_USD_EST["v"])
+        return None
+
     def data_json(self):
         """Alles wat Claude nodig heeft om mee te zoeken (geen geheimen: alleen publieke adressen en papertrades)."""
         h = getattr(self, "hunter", None)
         hs = h.st if h else {}
-        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl")
-        trades = [{**{k: t.get(k) for k in keep},
-                   **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "pnl", "half", "reden")}
+        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in")
+        trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t),
+                   **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
                       for o in ("D", "E", "G", "I", "K") if t.get(o)}}
                   for t in self.st["trades"][-1500:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
-               "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
+               "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
         for sec in _SECRETS:
