@@ -1,6 +1,6 @@
 # Devs die hun eigen bundel financieren
 
-Bijgewerkt: 2026-12-23 13:36 UTC · 390 stijgers bekeken
+Bijgewerkt: 2026-12-23 19:28 UTC · 397 stijgers bekeken
 
 Patroon: de maker van de coin stuurde SOL naar 3 of meer wallets die in de eerste 10 seconden kochten. Deze devs staan op de volglijst (makers-controle elke 5 minuten).
 
@@ -16,5 +16,6 @@ Patroon: de maker van de coin stuurde SOL naar 3 of meer wallets die in de eerst
 | [9HP74h…Lf9i](https://solscan.io/account/9HP74hJMgSjtbyKb2phRDTr2kZPZgewCqMNeZ89sLf9i) | [GJ4Mkm…pump](https://solscan.io/token/GJ4Mkm7fiuXLkE7VsgS5fhvrXY3o6JqfviDZmLqrpump) | 3 van 10 | 2.1 | 0.09 |
 | [5iQRq9…wsru](https://solscan.io/account/5iQRq9uxYEZUz22hSYgZM9EJenAoRv61SW8CkrX2wsru) | [AkttAq…wrGh](https://solscan.io/token/AkttAq2c9HruXdSK6wWeaP52WcZH2e8DrFzkuM78wrGh) | 3 van 11 | 1.2 | 0 |
 | [EUA3BR…PNKA](https://solscan.io/account/EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA) | [F7eRWk…pump](https://solscan.io/token/F7eRWkWd3oz1gsRNebynNsqY6917FrQe8kLNAdn9pump) | 3 van 14 | 28.55 | 10.19 |
+| [83LxbK…gtcj](https://solscan.io/account/83LxbK3GXgKJFCvNC1HE6KdCnscD1i3h3bCspRSTgtcj) | [HdCVMe…pump](https://solscan.io/token/HdCVMeLsLrzATA6KaadBZ8tiaocJWfRKZ4fQoUDopump) | 3 van 4 | 6.07 | 2.05 |
 
 Devs die meerdere keren voorkomen: nog geen

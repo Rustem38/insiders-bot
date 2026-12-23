@@ -194,3 +194,5 @@ JCt7RH13tnoiJqwSe6kDzd1UttcxGxpGFQWD6zXFgpKv  # groep F5EhA1 (23-12): handelt me
 # UIT 23-12 avond (1 van 18 op 2x) HaiRCDQzRYPF6RdrthVZbkaT3oVHzgdT8sfEqVTLU81j
 # UIT 23-12 avond (0 van 9 op 2x) FuGnt4ad8EYGAoSiLintqAs15Py9euZSWtcPhzCccETB
 # UIT 23-12 avond (0 van 15 op 2x) Q2PMEjrJ92FRXobznWpYWUdrb7t1sSqKU48awAHAbfr
+83LxbK3GXgKJFCvNC1HE6KdCnscD1i3h3bCspRSTgtcj  # auto: dev die eigen bundel financierde (1 coins)
+79xd1zT47nNnivCyA5dVqvmwFJgTTByZyZVmzc7hVgFP  # auto-groep 77: betaalde bundels in 2 coins
