@@ -1,6 +1,6 @@
 # Financiers om in de gaten te houden (adres  # waarom)
 # Let op: 5tzFki en u6PJ8D bleken beurs-wallets (stuurden 155.000 en 126.000 SOL weg): geen team, niet volgen.
-AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz  # maker van WALTER, ontving 162 SOL van bundel, financierde 38 wallets
+# UIT 23-12 avond (0 van 18 op 2x) AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz  # maker van WALTER, ontving 162 SOL van bundel, financierde 38 wallets
 # (handelaar, te duur om elke 5 min te volgen) 2UADLZxxVz8Efte2dR4zWkR4v2dDBwPUrwxEX8ddKiHb  # kocht bij launch van WALTER en H3GCCB
 3io7zvqvAhidLG3hkkWMhAsz68nPrtNdxK1ruSd4F1pc  # auto: dev die eigen bundel financierde (1 coins)
 9HP74hJMgSjtbyKb2phRDTr2kZPZgewCqMNeZ89sLf9i  # auto: dev die eigen bundel financierde (1 coins)
@@ -79,7 +79,7 @@ BY4StcU9Y2BpgH8quZzorg31EGE4L1rjomN8FNsCBEcx  # auto-groep 15: betaalde bundels 
 # UIT 20-12 (veel signalen, bijna nooit 2x) 8TPkrBcRayR3EJzaxXb87XGmJs9k1U8tdc7wX3GJgw1z  # auto-groep 16: betaalde bundels in 14 coins
 J6DdwTar52hc1Bk7idh8c4wJ8XwHkH2tkyHimXtKJuBk  # auto-groep 16: betaalde bundels in 14 coins
 2xDqdqJp138ucRP6qWqTyBXNq17CLhmNX6fQ7fBt6D36  # auto-groep 18: betaalde bundels in 11 coins
-F34Pd6DgZKE6iRDe5CRLauHSaonkqxZHv9dSjsR7syJd  # auto-groep 19: betaalde bundels in 9 coins
+# UIT 23-12 avond (0 van 24 op 2x) F34Pd6DgZKE6iRDe5CRLauHSaonkqxZHv9dSjsR7syJd  # auto-groep 19: betaalde bundels in 9 coins
 C2bNMEUu5jsnhpA3yKmUz2fVML4HkqLW3DV3kJwZftfi  # auto-groep 19: betaalde bundels in 9 coins
 BfP2dBiHbiqYvsmESsgHEL8wQtZt25sbDNKnwmNRB34G  # auto-groep 22: betaalde bundels in 8 coins
 6nYqyfBv9TUWuvhJC1P4CJLEjPJteuWPXp3ZNJLDPgtT  # auto-groep 24: betaalde bundels in 7 coins
@@ -143,7 +143,7 @@ Bfxwc6ZJDtguEuE79qoCKbdFAjW4zPh1RkgMuqhZQ62V  # auto-groep 50: betaalde bundels 
 FDdLwDybDGjUY1XuGFm6Na4HRQKykG27u2WB18TYC1iz  # auto-groep 66: betaalde bundels in 2 coins
 FcGDnpGRNcEFGTG4GnzmfGkbk2Kn5NCjeGFkyVRpSYse  # auto-groep 66: betaalde bundels in 2 coins
 3SiQo8MJMzXaZcJexMivmk5CRgrNxDUh4bDbgb3wFAmW  # auto-groep 66: betaalde bundels in 2 coins
-CWNAJ1ZTPxWpKH3CTGpZPAtFpTzsVuuXabCw16RbaVjp  # auto-groep 31: betaalde bundels in 6 coins
+# UIT 23-12 avond (2 van 13 op 2x) CWNAJ1ZTPxWpKH3CTGpZPAtFpTzsVuuXabCw16RbaVjp  # auto-groep 31: betaalde bundels in 6 coins
 C1BCbpmxMZsP2FD48zzX3t5uER4quXFYhGnC3mcjfqSq  # auto: dev die eigen bundel financierde (1 coins)
 1UuWqxxuNY26k9yNTqwFLDCnUMgoxuXsBkacg7mjjKt  # auto-groep 68: betaalde bundels in 2 coins
 5VCwKtCXgCJ6kit5FybXjvriW3xELsFDhYrPSqtJNmcD  # auto-groep 39: betaalde bundels in 5 coins
@@ -187,3 +187,10 @@ GVsbAYYWAZDWZLLxXMzc8Y1ZSgLXJBD3SoJ5NfX6xQFr  # dev: launch-wallet van F5EhA1 (2
 FTaeCBK9fhv1rsnx91yAPKLax5RoHvAZb1n8HMb2zu3  # dev: launch-wallet van F5EhA1 (23-12): koopt 40-46 SOL bij de launch en verkoopt alles binnen ~1 min
 Fev2anmUmfZ9bAigaGiJUgKoPXoA5kaa7vdJ6w9wjW2W  # groep F5EhA1 (23-12): handelt mee in dezelfde coins (33 van 36), kreeg 75 SOL van F5EhA1
 JCt7RH13tnoiJqwSe6kDzd1UttcxGxpGFQWD6zXFgpKv  # groep F5EhA1 (23-12): handelt mee in dezelfde coins (13 van 15), kreeg 95 SOL van F5EhA1
+# UIT 23-12 avond (0 van 12 op 2x) CbiyBm8iUpNSTPxE2DTN64NATRkKDnUs5jxaYw9j7kDT
+# UIT 23-12 avond (1 van 11 op 2x) AhtptJbB7qGcu9ZXHcvmpDLcp3csbDrnLuNRxhtYexq4
+# UIT 23-12 avond (4 van 37 op 2x) HK3J9zTFz3qBTNtcja3v9cZmSRfGEM3upXwK6GBuKHrT
+# UIT 23-12 avond (1 van 9 op 2x) GdGVQS3jJAZMrw6iEmgWnRYQBhiRy36iZ65f7iYAfeUZ
+# UIT 23-12 avond (1 van 18 op 2x) HaiRCDQzRYPF6RdrthVZbkaT3oVHzgdT8sfEqVTLU81j
+# UIT 23-12 avond (0 van 9 op 2x) FuGnt4ad8EYGAoSiLintqAs15Py9euZSWtcPhzCccETB
+# UIT 23-12 avond (0 van 15 op 2x) Q2PMEjrJ92FRXobznWpYWUdrb7t1sSqKU48awAHAbfr

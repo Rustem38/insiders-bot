@@ -575,6 +575,28 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["K"]["status"], "open")        # K heeft geen stop-loss
         self.assertIn("Optie J (nieuw", self.bot.report())
 
+    def test_impossible_pump_price(self):
+        import insiders_bot.live as L
+        self.assertEqual(L.drop_impossible({"Apump": 1e-10, "Bpump": 5e-8, "C": 1e-10}), {"Bpump": 5e-8, "C": 1e-10})
+        # instap 770x te laag: niet afdoen als 'andere decimalen'
+        t = {"mint": "Apump", "status": "dicht", "entry": 1.385e-10, "dex_checked": True,
+             "ECHT": {"tokens": 2340234213605}, "I": {"status": "dicht", "x": 6781, "half": 2.0, "pnl": 847.0}}
+        L.fix_entry(t)
+        self.assertEqual((t["status"], t["I"]["status"]), ("ongeldig", "ongeldig"))
+        # 9 decimalen bij een gewoon token is wel goed
+        t = {"mint": "Abc", "status": "open", "entry": 1e-6, "ECHT": {"tokens": 0.25 / 1e-6 * 1e9}}
+        L.fix_entry(t)
+        self.assertEqual((t["status"], t["entry"]), ("open", 1e-6))
+        # rest: echte prijs als de bot veel te hoog zat, anders met rust laten
+        t = {"mint": "Abc", "status": "dicht", "ECHT": {"rest": 0.125},
+             "I": {"status": "dicht", "x": 50, "half": 2.0, "pnl": 6.2, "reden": "rest verkocht: 40% onder de top"}}
+        L.check_rest(t)
+        self.assertEqual((t["I"]["x"], t["I"]["pnl"]), (1.0, round(0.125 - 2 * L.FEE_SOL, 4)))
+        t = {"mint": "Abc", "status": "dicht", "D": {"status": "dicht", "x": 1839.0, "pnl": 459.0},
+             "G": {"status": "dicht", "x": 2.4, "pnl": 0.3}}
+        L.void_bad_prices(t)
+        self.assertEqual((t["D"]["status"], t["G"]["status"]), ("ongeldig", "dicht"))
+
     def test_jupiter_real_value(self):
         from insiders_bot import live as L
         calls = []

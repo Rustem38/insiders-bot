@@ -210,6 +210,53 @@ def _best_prices(pairs, wanted):
     return {m: v[1] for m, v in best.items()}
 
 
+PUMP_FLOOR = 1e-8                 # SOL per token; een pump.fun-coin begint op ~2,8e-8 en kan door zijn vaste pool niet lager dan ~1,5e-8
+MAX_FIRST_2X = 10                 # in één meting van onder 2x naar boven 10x: de instap- of verkoopkoers was fout
+
+
+def impossible_price(mint, p):
+    return bool(p) and mint.endswith("pump") and p < PUMP_FLOOR
+
+
+def drop_impossible(got):
+    """Koers van een verkeerd paar weglaten, zodat de volgende bron het kan proberen."""
+    return {m: p for m, p in got.items() if not impossible_price(m, p)}
+
+
+def void_bad_prices(t):
+    """Opties met een onmogelijke instap- of verkoopkoers tellen niet mee."""
+    if impossible_price(t["mint"], t.get("entry")):
+        if t.get("status") in ("open", "dicht"):
+            t["status"], t["reden"] = "ongeldig", "onmogelijke instapkoers"
+        for k in "BEIKJ":
+            if isinstance(t.get(k), dict):
+                t[k]["status"] = "ongeldig"
+    for k in "DG":
+        o = t.get(k)
+        if isinstance(o, dict) and (impossible_price(t["mint"], o.get("entry"))
+                                    or o.get("status") == "dicht" and (o.get("x") or 0) > MAX_FIRST_2X):
+            o["status"], o["reden"] = "ongeldig", "koers klopte niet"
+
+
+def check_rest(t):
+    """Biedt Jupiter voor de rest minder dan een derde van wat de bot zag? Boek dan de echte prijs."""
+    r = t.get("ECHT") or {}
+    if r.get("rest") is None or t.get("rest_ok") or t.get("status") == "ongeldig":
+        return
+    t["rest_ok"] = True
+    for k in "IKJ":
+        o = t.get(k)
+        if not isinstance(o, dict) or o.get("status") != "dicht" or not o.get("half") \
+                or not (o.get("reden") or "").startswith("rest verkocht"):
+            continue
+        x = r["rest"] / (0.5 * TRADE_SOL)
+        if x < (o.get("x") or 0) / 3:
+            print(f"[{t['mint'][:8]} optie {k}: rest op {o['x']}x, Jupiter gaf {x:.2f}x; echte prijs geboekt]")
+            o["x"] = round(x, 3)
+            o["pnl"] = round(0.5 * TRADE_SOL * (o["half"] - 1) + 0.5 * TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
+            o["reden"] = "rest verkocht, echte Jupiter-prijs"
+
+
 def dexscreener_prices(mints, rpc_url=None):
     """Koersen van tot 30 coins in één verzoek (DexScreener staat ~300 verzoeken per minuut toe)."""
     out = {}
@@ -226,7 +273,7 @@ def dexscreener_prices(mints, rpc_url=None):
         except Exception as e:
             print(f"[DexScreener batch fout: {type(e).__name__}]")
             continue
-        got = _best_prices(pairs, set(chunk))
+        got = drop_impossible(_best_prices(pairs, set(chunk)))
         PRICE_SOURCE.update(dict.fromkeys(got, "DexScreener"))
         out.update(got)
         time.sleep(0.3)
@@ -235,7 +282,7 @@ def dexscreener_prices(mints, rpc_url=None):
         missing = [m for m in mints if m not in out]
         if not missing:
             break
-        got = bron(missing)
+        got = drop_impossible(bron(missing))
         PRICE_SOURCE.update(dict.fromkeys(got, naam))
         for m in got:      # zonder bekende liquiditeit telt zo'n koers wel als verlies, maar nooit als winst
             thin = naam == "Jupiter" or (naam == "GeckoTerminal" and m in chainprice.THIN)
@@ -261,8 +308,8 @@ def fix_entry(t):
     ratio = real / t["entry"]
     if (r.get("impact_in") or 0) > 0.3:        # pool zo leeg dat 0,25 SOL de prijs zelf wegdrukt: niet te kopen
         why = "pool te leeg om te kopen"
-    elif 1 / 3 <= ratio <= 3 or 1 / 3 <= ratio / 1000 <= 3 or 1 / 3 <= ratio * 1000 <= 3:
-        return                                 # klopt (of alleen een ander aantal decimalen)
+    elif 1 / 3 <= ratio <= 3 or (not t["mint"].endswith("pump") and 1 / 3 <= ratio * 1000 <= 3):
+        return                                 # klopt (of een token met 9 decimalen; pump.fun heeft er altijd 6)
     elif t.get("geijkt") or t.get("dex_checked"):
         why = "koersbron klopt niet"           # de koers die we volgen is zelf fout: elke volgende stand is onzin
     else:
@@ -396,6 +443,8 @@ def dexscreener_price(mint):
 # ---------------------------------------------------------------- de bot
 
 J_STOP = 0.8                # optie J (nieuw): alles verkopen als de koers 20% onder onze instap zakt (vóór 2x)
+M_MC = (8000, 80000)       # optie M (extra, 23-12): als I, maar alleen instap tussen deze marktwaardes (dollars)
+M_SINCE = 1798052400       # 23-12 20:00 NL: telt alleen nieuwe trades, want de grens is uit oudere trades gekozen
 L_MAX_MC = 30000            # optie L: alleen instappen onder deze marktwaarde (dollars)
 BAD_PRICE_MINTS = {"DpJseKaR6C5yKyGr35E37X5koRKWL2opiTsCauJwjoWe",
                    "MxRRudmZRoiL1VLHvnvBVq6Red9B4GJRWw4hZSUNfWz"}   # 23-12: foute koers (1230x), niet meetellen
@@ -442,8 +491,14 @@ class Live:
                         st["nawin"][t["mint"]] = {"t0": clock(), "entry": e, "opt": k, "x_out": o["x"],
                                                   "high": None, "nu": None, "laat": True}
         for t in st["trades"]:     # trades van vóór 19-12 09:35 met prijsfout (bronnen niet geijkt)
+            r = t.get("ECHT") or {}
+            if t.get("instap_ok") and r.get("tokens") and t.get("entry") \
+                    and TRADE_SOL / (r["tokens"] / 1e6) / t["entry"] > 3:
+                t.pop("instap_ok")     # tot 23-12 19:45 ging een 1000x te lage instap door voor 'andere decimalen'
             fix_entry(t)
             check_sale(t)
+            check_rest(t)
+            void_bad_prices(t)
             for k in "IKJ":            # top boven 2x zonder verkoop kan niet: restje van een herstelde instap
                 o = t.get(k)
                 if isinstance(o, dict) and o.get("status") == "open" and not o.get("half") and (o.get("peak") or 0) > 2:
@@ -712,6 +767,7 @@ class Live:
             g["x"], g["peak"] = round(x, 3), max(g["peak"], round(x, 3))
             if x >= TAKE_PROFIT:
                 self._close_g(t, f"{TAKE_PROFIT}x gehaald", now)
+                void_bad_prices(t)
             elif now - g["t_in"] >= MAX_HOLD_B:
                 self._close_g(t, "24 uur voorbij", now)
         if d.get("status") != "open":
@@ -723,6 +779,7 @@ class Live:
             d["status"], d["reden"] = "dicht", why
             d["pnl"] = round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
             print(f"OPTIE D VERKOOP {t['mint'][:8]} {d['x']}x: {why} ({d['pnl']:+} SOL)")
+            void_bad_prices(t)
 
     def muted_now(self):
         """Stilgezette makers; na een uur mogen ze weer (een dev kan in golven launchen)."""
@@ -964,7 +1021,7 @@ class Live:
     def _close_i(self, t, why, now, key="I"):
         o = t[key]
         o["status"], o["reden"] = "dicht", why
-        if key == "K":
+        if key == "K" or (key == "I" and not t.get("K")):
             self.jup_queue().append(("rest", t, time.time()))
         x = o["x"] or 0
         if o.get("half"):
@@ -1066,8 +1123,10 @@ class Live:
         in_h = lambda t: any(t["maker"].startswith(g) for g in good) or \
             any(t["maker"].startswith(b) and t.get("t_signal", 0) < end for b, end in stop.items())
         early = [t for t in trades if (self.entry_mc(t) or 1e12) < L_MAX_MC]
-        rows = [("H", "alleen winnende bronnen", "I", [t for t in trades if in_h(t)]),
+        mid = [t for t in trades if t.get("t_signal", 0) >= M_SINCE and M_MC[0] <= (self.entry_mc(t) or 0) < M_MC[1]]
+        rows = [("H", "alleen gekozen bronnen", "I", [t for t in trades if in_h(t)]),
                 ("K", "groepen uit de trend", "K", trades), ("L", "K, instap onder $30K", "K", early),
+                ("M", "I, instap $8K-$80K, vanaf 20:00", "I", mid),
                 ("J", "K met stop-loss", "J", trades), ("I", "alle bronnen, helft op 2x", "I", trades),
                 ("E", "alle bronnen, alles op 2x", "E", trades), ("D", "kopen na dev-verkoop", "D", trades),
                 ("G", "D, verkopen met de groep", "G", trades)]
@@ -1489,6 +1548,7 @@ class Live:
                 if qt:
                     r["impact_" + kind] = qt["impact"]
                     check_sale(t)
+                    check_rest(t)
             time.sleep(1.1)              # gratis Jupiter: ~1 verzoek per seconde
         self._jq.extend(q[40:])
 
