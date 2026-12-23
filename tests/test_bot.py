@@ -651,6 +651,20 @@ class LiveBot(unittest.TestCase):
         finally:
             L.SOL_USD_EST["v"] = old
 
+    def test_runaway_price_drops_coin_everywhere(self):
+        from insiders_bot import live as L
+        old, L.SOL_USD_EST["v"] = L.SOL_USD_EST["v"], 60.0
+        try:
+            t = {"mint": "RAAR1111", "maker": "M", "status": "open", "t_signal": 0, "entry": 5e-7,
+                 "K": {"status": "open", "x": 7.7, "peak": 7.7, "half": 2.0}}
+            self.bot.st["trades"].append(t)
+            self.bot.st["narug"]["RAAR1111"] = {"entry": 1, "low": 1, "high": 1, "t0": 0}
+            self.assertIsNone(self.bot.sane_price("RAAR1111", 0.02, 1))
+            self.assertEqual((t["status"], t["K"]["status"]), ("ongeldig", "ongeldig"))
+            self.assertNotIn("RAAR1111", self.bot._round_mints())
+        finally:
+            L.SOL_USD_EST["v"] = old
+
     def test_after_rug_with_zero_bottom(self):
         self.bot.st["narug"]["Z"] = {"entry": 1.0, "low": 0.0, "high": 0.0, "t0": 0}
         self.bot.narug_price("Z", 0.5, 1)

@@ -1304,6 +1304,22 @@ class Live:
                 print(f"FOUT in koerslus (gaat door): {type(e).__name__}: {e} | "
                       + traceback.format_exc().strip().splitlines()[-3][:160])
 
+    def drop_mint(self, mint):
+        """Coin met een ontspoorde koers (of een bestaand token): nergens meer meetellen en niet meer opvragen.
+        Voorzichtig gekozen: ook winst die er al op stond vervalt, want of die te verkopen was is niet te controleren."""
+        for t in self.st["trades"]:
+            if t["mint"] == mint:
+                if t["status"] in ("wacht", "open", "dicht"):
+                    t["status"], t["reden"] = "ongeldig", "koers ontspoord of geen launch"
+                for k in "BDEGIKJ":
+                    if isinstance(t.get(k), dict):
+                        t[k]["status"] = "ongeldig"
+        for j in self.st.get("jtrades", []):
+            if j["mint"] == mint:
+                j["status"] = "ongeldig"
+        for lijst in ("narug", "nawin"):
+            self.st.get(lijst, {}).pop(mint, None)
+
     def sane_price(self, mint, p, now=None):
         """Koers-sprongen van meer dan 10x tussen twee metingen (~10 s) zijn bijna altijd een fout
         (ander paar, foute decimalen). Zo'n sprong telt pas als de volgende meting hem bevestigt."""
@@ -1312,6 +1328,7 @@ class Live:
         now = now or self.clock()
         sol = SOL_USD_EST.get("v") or 0
         if sol and p * 1e9 * sol > MAX_MC_USD:      # onmogelijk hoge marktwaarde = foute koers
+            self.drop_mint(mint)
             print(f"[koers {mint[:8]} genegeerd: marktwaarde ${p * 1e9 * sol / 1e6:,.0f}M kan niet, bron {PRICE_SOURCE.get(mint, 'onbekend')}]")
             return None
         mem = self.__dict__.setdefault("_px", {})
@@ -1419,7 +1436,9 @@ class Live:
                     self.narug_price(m, p, now)
                     await asyncio.sleep(0)
                 for m in list(self.st.get("nawin", {})):
-                    r = self.st["nawin"][m]
+                    r = self.st["nawin"].get(m)
+                    if not r:
+                        continue
                     if r.get("klaar") or now - r["t0"] > 24 * 3600:
                         r["klaar"] = True
                         continue
