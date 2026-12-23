@@ -125,9 +125,9 @@ def run(data_dir="data", budget_s=22 * 60):
     d = json.load(gzip.open(f"{data_dir}/server/data.json.gz"))
     cfg = json.load(open(f"{data_dir}/live_config.json"))
     good = cfg.get("goede_bronnen", []) + list(cfg.get("bron_tot", {}))   # weggehaalde bronnen blijven meetellen
-    since_h = float(cfg.get("goede_bronnen_vanaf", 0))
-    since_r = float(cfg.get("opnieuw_vanaf", 0))
-    since_h2 = float(cfg.get("goede_bronnen_vanaf2", 0))
+    since_h = float((cfg.get("h_vorige") or cfg).get("goede_bronnen_vanaf", 0))     # ook de trades van vóór de reset
+    since_r = float(cfg.get("opnieuw_vanaf_vorige", cfg.get("opnieuw_vanaf", 0)))
+    since_h2 = float((cfg.get("h_vorige") or cfg).get("goede_bronnen_vanaf2", 0))
     sol = float(d.get("sol_usd") or 0)
     cpath = f"{data_dir}/candles_cache.json.gz"
     cache = json.load(gzip.open(cpath, "rt")) if os.path.exists(cpath) else {}

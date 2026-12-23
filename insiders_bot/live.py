@@ -963,6 +963,8 @@ class Live:
             rows, tot, n_all, n2_all = [], 0.0, 0, 0
             for b in allen:
                 t0, t1 = max(since2, start.get(b[:6], 0)), stop.get(b, 1e12)
+                if t1 <= t0:
+                    continue
                 os_ = [t["I"] for t in trades if t["maker"].startswith(b) and t0 <= t.get("t_signal", 0) < t1
                        and t["status"] != "ongeldig" and not t["mint"].endswith("BAGS")
                        and (t.get("I") or {}).get("status") in ("open", "dicht")]
@@ -976,7 +978,28 @@ class Live:
                     f"(helft op 2x, rest laten lopen; alleen trades van na het aanwijzen, vanaf "
                     f"{time.strftime('%d-%m %H:%M', time.gmtime(since2 + 3600))} NL)",
                     *[r for _, r in sorted(rows, key=lambda r: -r[0])], ""]
-        return out + self._h_lines(trades, allen, since)
+        return out if since2 and since2 <= since else out + self._h_lines(trades, allen, since)
+
+    def overview_lines(self, trades, since):
+        """Eén regel per optie, allemaal op dezelfde manier geteld, zodat ze eerlijk te vergelijken zijn."""
+        good = self.good_sources()[0]
+        early = [t for t in trades if (self.entry_mc(t) or 1e12) < L_MAX_MC]
+        rows = [("H", "alleen winnende bronnen", "I", [t for t in trades if any(t["maker"].startswith(g) for g in good)]),
+                ("K", "groepen uit de trend", "K", trades), ("L", "K, instap onder $30K", "K", early),
+                ("J", "K met stop-loss", "J", trades), ("I", "alle bronnen, helft op 2x", "I", trades),
+                ("E", "alle bronnen, alles op 2x", "E", trades), ("D", "kopen na dev-verkoop", "D", trades),
+                ("G", "D, verkopen met de groep", "G", trades)]
+        out = [f"**ALLES OP NUL SINDS {time.strftime('%d-%m %H:%M', time.gmtime(since + 3600))} NL**" if since else "**OVERZICHT**",
+               "(als je nu alles verkoopt; W = trades op winst, V = op verlies)"]
+        for naam, uitleg, key, ts in rows:
+            os_ = [t[key] for t in ts if isinstance(t.get(key), dict) and t[key].get("status") in ("open", "dicht")]
+            vals = [self.i_value(o) for o in os_]
+            out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
+                       f"{sum(1 for o in os_ if (o.get('peak') or 0) >= TAKE_PROFIT)} haalden 2x · "
+                       f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}")
+        blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open" and not t.get("dex_checked"))
+        return out + [f"Open trades zonder koers: {blind}" + (" (die staan nu op ongeveer 1,0x, de stand kan dus nog veranderen)"
+                                                              if blind else ""), ""]
 
     def _h_lines(self, trades, good, since):
         if not good:
@@ -1014,7 +1037,7 @@ class Live:
     def report(self):
         full = self.st["trades"]
         since = self.reset_since()
-        trades = [t for t in full if t.get("t_signal", 0) >= since]
+        trades = full = [t for t in full if t.get("t_signal", 0) >= since]     # Rus 23-12: alles op nul, ook K, L en H
         done = [t for t in trades if t["status"] == "dicht"]
         lags = [t["lag_s"] for t in trades if t.get("lag_s") is not None and t["status"] in ("open", "dicht")]
         pnl = sum(t["pnl"] for t in done)
@@ -1024,12 +1047,11 @@ class Live:
              f"Credits laatste uur: {len(self.st['rpc'])} (limiet {self.cap()}) · "
              f"overgeslagen (niet nodig): {self.st.get('skipped', 0)}"
              + (f" · stilgezet (te druk): {', '.join(m[:6] for m in self.st.get('muted', {}))}" if self.st.get("muted") else ""), "",
+             *self.overview_lines(trades, since),
              *self.option_h_lines(full),
              f"Inzet {TRADE_SOL} SOL per trade. "
              + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else "")
              + " (Optie A, verkopen als de dev verkoopt, is uitgezet op verzoek van Rus.)", "",
-             *([f"**Opties D, E, G, I en J tellen opnieuw vanaf {time.strftime('%d-%m %H:%M', time.gmtime(since + 3600))} NL** "
-                "(alleen met de bronnen die nu nog aan staan; K, L en H tellen door)", ""] if since else []),
              "Bron van de signalen bij optie E: " + (" · ".join(
                  f"{b}: {len(es)} trades, {sum(x['E']['pnl'] for x in es):+.3f} SOL"
                  for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")
@@ -1058,7 +1080,7 @@ class Live:
                          for o in [t.get(k) for t in trades if t.get(k)]))
                  for k in ("D", "E", "G"))), "",
              (lambda os_: f"**Optie I, helft verkopen op 2x, rest loopt tot 40% onder de top** (instap als E, "
-                          f"geen stop-loss, max 24 uur; telt vanaf 20-12 07:20): als je nu alles verkoopt "
+                          f"geen stop-loss, max 24 uur): als je nu alles verkoopt "
                           f"**{sum(self.i_value(o) for o in os_):+.3f} SOL** · {len(os_)} trades · "
                           f"{sum(1 for o in os_ if o.get('half'))} haalden 2x · "
                           f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
@@ -1067,10 +1089,6 @@ class Live:
              *self.k_lines(full),
              *self.jnew_lines(trades),
              *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
-             "**Per bron, alleen trades vanaf 20-12 07:20 NL** (na het uitzetten van de drukke bronnen; beste bovenaan):",
-             "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
-             "| --- | --- | --- | --- | --- | --- | --- |",
-             *self._per_maker_rows([t for t in full if t.get("t_signal", 0) >= I_SINCE]), "",
              "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
              "| --- | --- | --- | --- | --- | --- | --- |",
@@ -1079,12 +1097,12 @@ class Live:
              *([f"- {m[:6]} (optie {r['opt']}): verkocht op {r['x_out']}x, piek daarna {r['high']}x, nu {r['nu']}x"
                 + (" (piek pas gemeten vanaf 19-12 avond)" if r.get("laat") else "")
                 if r.get("high") else f"- {m[:6]} (optie {r['opt']}): nog geen koers"
-                for m, r in self.st.get("nawin", {}).items()] or ["- nog niets"]), "",
+                for m, r in self.st.get("nawin", {}).items() if r.get("t0", 0) >= since] or ["- nog niets"]), "",
              "**Na de rug gevolgd** (24 uur, x t.o.v. onze instap; herstel = hoogste na bodem / bodem):",
              *([f"- {m[:6]}: verkocht op {r['x_out']}x, bodem {r['low']}x, nu {r['nu']}x, herstel "
                 f"{(r['high'] / r['low']):.1f}x vanaf bodem" + ("" if r.get("geijkt", True) else " (instap niet geijkt, kan afwijken)")
                 if r.get('low') else f"- {m[:6]}: nog geen koers"
-                for m, r in self.st["narug"].items()] or ["- nog niets"]), "",
+                for m, r in self.st["narug"].items() if r.get("t0", 0) >= since] or ["- nog niets"]), "",
              "| Coin | Maker | Signaal | Hoe | Na maker | x (A) | Piek | Status (A) | Reden (A) | SOL (A) | Optie B | Optie D (dev) | Optie E |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for t in reversed([t for t in trades if not t["mint"].endswith("BAGS")][-60:]):
@@ -1203,7 +1221,7 @@ class Live:
         """Alles wat Claude nodig heeft om mee te zoeken (geen geheimen: alleen publieke adressen en papertrades)."""
         h = getattr(self, "hunter", None)
         hs = h.st if h else {}
-        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt")
+        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt", "dex_checked")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}

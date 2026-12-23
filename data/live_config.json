@@ -12,14 +12,19 @@
   "4HaeqK",
   "CiueJwuBw1cZVz4YzY4TpPtyaEQJEpmYZmxkLAuXurDC"
  ],
- "goede_bronnen_vanaf": 1797991200,
+ "goede_bronnen_vanaf": 1798026600,
  "jacht_coins_per_uur": 25,
- "opnieuw_vanaf": 1798004100,
- "goede_bronnen_vanaf2": 1798013100,
+ "opnieuw_vanaf": 1798026600,
+ "goede_bronnen_vanaf2": 1798026600,
  "bron_tot": {
   "EBiqxz": 1798024800
  },
  "bron_vanaf": {
   "CiueJw": 1798018200
+ },
+ "opnieuw_vanaf_vorige": 1798004100,
+ "h_vorige": {
+  "goede_bronnen_vanaf": 1797991200,
+  "goede_bronnen_vanaf2": 1798013100
  }
 }
