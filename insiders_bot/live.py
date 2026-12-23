@@ -45,6 +45,7 @@ PUBLISH_EVERY = 900
 STATUS_PORT = int(os.environ.get("STATUS_PORT", "8080"))
 
 LOG = deque(maxlen=80)
+LOG_LONG = deque(maxlen=2000)     # voor /data.json: Claude haalt dit via GitHub op en analyseert mee
 _RATE = threading.Lock()
 _SECRETS = []
 
@@ -55,6 +56,7 @@ def print(*a, **k):   # noqa: A001  - ook in de statuspagina tonen, zonder gehei
         if sec:
             line = line.replace(sec, "***")
     LOG.append(time.strftime("%H:%M:%S ", time.gmtime()) + line)
+    LOG_LONG.append(time.strftime("%m-%d %H:%M:%S ", time.gmtime()) + line)
     builtins.print(line, **k)
 
 
@@ -957,11 +959,38 @@ class Live:
                 "<meta http-equiv=refresh content=30><title>Live-bot</title>"
                 "<style>pre{white-space:pre-wrap;font-size:13px}</style><body style='font-family:sans-serif;margin:12px'>" + body).encode()
 
+    def data_json(self):
+        """Alles wat Claude nodig heeft om mee te zoeken (geen geheimen: alleen publieke adressen en papertrades)."""
+        h = getattr(self, "hunter", None)
+        hs = h.st if h else {}
+        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl")
+        trades = [{**{k: t.get(k) for k in keep},
+                   **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "pnl", "half", "reden")}
+                      for o in ("D", "E", "G", "I", "K") if t.get(o)}}
+                  for t in self.st["trades"][-1500:]]
+        out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
+               "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
+               "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
+               "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
+        txt = json.dumps(out)
+        for sec in _SECRETS:
+            if sec:
+                txt = txt.replace(sec, "***")
+        return txt.encode()
+
     def start_status_server(self):
         bot = self
 
         class H(BaseHTTPRequestHandler):
             def do_GET(self):
+                if self.path.startswith("/data.json"):
+                    data = bot.data_json()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
                 data = bot.status_page()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")

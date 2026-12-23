@@ -564,6 +564,13 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["K"]["status"], "dicht")
         self.assertIn("Optie K", self.bot.report())
 
+    def test_data_json(self):
+        import json as _j
+        self.bot.ws = None
+        d = _j.loads(self.bot.data_json())
+        self.assertIn("trades", d)
+        self.assertIn("hunt", d)
+
     def test_option_j_trend_hit(self):
         self.bot.open_j("MJ", ["F1"])
         j = self.bot.st["jtrades"][0]
