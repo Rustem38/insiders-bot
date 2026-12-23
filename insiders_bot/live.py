@@ -190,8 +190,8 @@ def dexscreener_price(mint):
                 SOL_USD_EST["v"] = float(p["priceUsd"]) / float(p["priceNative"])
         except (TypeError, ValueError):
             pass
-        if liq < 3000:
-            continue          # te dunne pools geven onzinkoersen
+        if liq < 500:
+            continue          # heel dunne pools geven onzinkoersen (jonge pump.fun-coins hebben maar ~$1-3k, die tellen wel)
         if not best or liq > best[0]:
             best = (liq, float(p["priceNative"]))
     return best[1] if best else None
