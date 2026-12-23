@@ -218,9 +218,15 @@ def dexscreener_prices(mints):
     return out
 
 
+MAX_MC_USD = 300e6                # boven $300M marktwaarde (bij 1 mld tokens) is een koers vrijwel zeker fout
+JUP_PAUSE = {"until": 0.0}
+
+
 def jupiter_prices(mints):
     """Reserve: Jupiter-koersen (ook voor jonge pump.fun-coins die DexScreener mist), omgerekend naar SOL."""
     out = {}
+    if time.time() < JUP_PAUSE["until"]:
+        return out
     for i in range(0, len(mints), 49):
         chunk = mints[i:i + 49]
         try:
@@ -228,8 +234,9 @@ def jupiter_prices(mints):
                                        headers={"User-Agent": "insiders-live"})
             d = json.load(urllib.request.urlopen(r, timeout=15)) or {}
         except Exception as e:
-            print(f"[Jupiter-koers fout: {type(e).__name__}]")
-            continue
+            print(f"[Jupiter-koers fout: {type(e).__name__} {getattr(e, 'code', '')}; 2 min pauze]")
+            JUP_PAUSE["until"] = time.time() + 120
+            break
         try:
             sol = float((d.get(WSOL) or {}).get("usdPrice") or 0) or SOL_USD_EST.get("v") or 0
         except (TypeError, ValueError):
@@ -295,7 +302,8 @@ def dexscreener_price(mint):
 
 J_STOP = 0.8                # optie J (nieuw): alles verkopen als de koers 20% onder onze instap zakt (vóór 2x)
 L_MAX_MC = 30000            # optie L: alleen instappen onder deze marktwaarde (dollars)
-BAD_PRICE_MINTS = {"DpJseKaR6C5yKyGr35E37X5koRKWL2opiTsCauJwjoWe"}   # 23-12: foute koers (1230x), niet meetellen
+BAD_PRICE_MINTS = {"DpJseKaR6C5yKyGr35E37X5koRKWL2opiTsCauJwjoWe",
+                   "MxRRudmZRoiL1VLHvnvBVq6Red9B4GJRWw4hZSUNfWz"}   # 23-12: foute koers (1230x), niet meetellen
 MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
 D_SOLD = 0.75               # optie D: pas kopen als de DEV (maker van de coin) 75% van zijn tokens verkocht heeft (Rus 19-12)
 D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
@@ -1242,6 +1250,10 @@ class Live:
         if not p:
             return None
         now = now or self.clock()
+        sol = SOL_USD_EST.get("v") or 0
+        if sol and p * 1e9 * sol > MAX_MC_USD:      # onmogelijk hoge marktwaarde = foute koers
+            print(f"[koers {mint[:8]} genegeerd: marktwaarde ${p * 1e9 * sol / 1e6:,.0f}M kan niet]")
+            return None
         mem = self.__dict__.setdefault("_px", {})
         last = mem.get(mint)
         if last and (p > 10 * last["p"] or p < last["p"] / 10):
