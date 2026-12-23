@@ -860,7 +860,19 @@ class Live:
             return [], 0.0
 
     def option_h_lines(self, trades):
-        good, since = self.good_sources()
+        out = self._h_lines(trades, *self.good_sources())
+        try:
+            s2 = float(json.load(open(f"{self.data_dir}/live_config.json")).get("goede_bronnen_vanaf2", 0))
+        except Exception:
+            s2 = 0
+        if s2:
+            more = self._h_lines(trades, self.good_sources()[0], s2)
+            if more:
+                out += [more[0].replace("**Optie H, alleen winstgevende bronnen**",
+                                        "**Optie H, tweede teller (pas vanaf het aanwijzen, geen terugkijken)**"), ""]
+        return out
+
+    def _h_lines(self, trades, good, since):
         if not good:
             return []
         sel = [t for t in trades if t.get("t_signal", 0) >= since and t["status"] != "ongeldig"
