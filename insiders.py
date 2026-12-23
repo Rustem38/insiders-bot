@@ -168,6 +168,10 @@ def main():
         devfinder.run(helius(), early, "data", budget=60)
         return
 
+    if a.cmd == "verkoopcheck":
+        from insiders_bot import verkoopcheck
+        verkoopcheck.run(helius(), a.mints, "data")
+        return
     if a.cmd == "herbereken":
         from insiders_bot import herbereken
         herbereken.run("data")
