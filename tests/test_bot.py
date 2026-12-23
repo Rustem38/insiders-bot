@@ -704,6 +704,36 @@ class Groups(unittest.TestCase):
         self.assertEqual(out[0]["coins"], ["C1", "C2"])
         self.assertIn("BOSS", open(d + "/financiers.txt").read())
 
+class TestChainPrice(unittest.TestCase):
+    def test_known_address_and_curve(self):
+        from insiders_bot import chainprice as C
+        self.assertEqual(C.pda([b"global"], C.PUMP), "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf")
+        head = bytes(8) + (1073 * 10 ** 12).to_bytes(8, "little") + (30 * 10 ** 9).to_bytes(8, "little") + bytes(24)
+        self.assertAlmostEqual(C.curve_price(head + b"\0") * 1e9, 27.96, places=2)
+        self.assertIsNone(C.curve_price(head + b"\1"))       # doorgestroomd naar een beurs
+
+    def test_fallback_order(self):
+        from insiders_bot import live as L
+        saved = (L.chainprice.chain_prices, L.chainprice.gecko_prices, L.jupiter_prices, L.urllib.request.urlopen)
+        asked = []
+
+        def src(name, give):
+            def f(ms, *a):
+                asked.append((name, list(ms)))
+                return {m: 1.0 for m in ms if m == give}
+            return f
+
+        def down(*a, **k):
+            raise OSError("weg")
+        try:
+            L.chainprice.chain_prices, L.chainprice.gecko_prices = src("keten", "A"), src("gecko", "B")
+            L.jupiter_prices, L.urllib.request.urlopen = src("jup", "C"), down
+            self.assertEqual(L.dexscreener_prices(["A", "B", "C", "D"], "http://rpc"), {"A": 1.0, "B": 1.0, "C": 1.0})
+            self.assertEqual(asked, [("keten", ["A", "B", "C", "D"]), ("gecko", ["B", "C", "D"]), ("jup", ["C", "D"])])
+        finally:
+            L.chainprice.chain_prices, L.chainprice.gecko_prices, L.jupiter_prices, L.urllib.request.urlopen = saved
+
+
 class TestBestPrices(unittest.TestCase):
     def test_empty_pool_and_usdc_pair_still_give_a_price(self):
         from insiders_bot import live

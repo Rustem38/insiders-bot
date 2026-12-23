@@ -33,6 +33,7 @@ import urllib.request
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from . import chainprice
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
                      find_fresh_groups)
 
@@ -171,6 +172,7 @@ def needs_tx(role, kind):
 SOL_USD_EST = {"v": 0.0}     # SOL-koers in dollars, afgeleid uit DexScreener (voor marktwaarde bij instap)
 
 
+BLIND_AFTER = 180   # zoveel seconden zonder koers = "zonder verse koers" in het overzicht
 LOW_LIQ = set()      # coins waarvan alleen een vrijwel lege pool over is (vaak gerugd)
 
 
@@ -208,7 +210,7 @@ def _best_prices(pairs, wanted):
     return {m: v[1] for m, v in best.items()}
 
 
-def dexscreener_prices(mints):
+def dexscreener_prices(mints, rpc_url=None):
     """Koersen van tot 30 coins in één verzoek (DexScreener staat ~300 verzoeken per minuut toe)."""
     out = {}
     mints = list(dict.fromkeys(mints))
@@ -228,9 +230,16 @@ def dexscreener_prices(mints):
         PRICE_SOURCE.update(dict.fromkeys(got, "DexScreener"))
         out.update(got)
         time.sleep(0.3)
-    missing = [m for m in mints if m not in out]
-    if missing:
-        out.update(jupiter_prices(missing))
+    for naam, bron in (("blockchain", lambda ms: chainprice.chain_prices(ms, rpc_url) if rpc_url else {}),
+                       ("GeckoTerminal", chainprice.gecko_prices), ("Jupiter", jupiter_prices)):
+        missing = [m for m in mints if m not in out]
+        if not missing:
+            break
+        got = bron(missing)
+        PRICE_SOURCE.update(dict.fromkeys(got, naam))
+        for m in got:
+            LOW_LIQ.discard(m)
+        out.update(got)
     return out
 
 
@@ -997,8 +1006,11 @@ class Live:
             out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
                        f"{sum(1 for o in os_ if (o.get('peak') or 0) >= TAKE_PROFIT)} haalden 2x · "
                        f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}")
-        blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open" and not t.get("dex_checked"))
-        return out + [f"Open trades zonder koers: {blind}" + (" (die staan nu op ongeveer 1,0x, de stand kan dus nog veranderen)"
+        now = self.clock() if trades else 0
+        blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open"
+                    and now - max(t.get("px_t") or 0, t.get("t_in") or 0) > BLIND_AFTER)
+        n_open = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open")
+        return out + [f"Open trades zonder verse koers (langer dan {BLIND_AFTER // 60} min): {blind} van {n_open}" + (" (hun stand staat stil en kan dus nog veranderen)"
                                                               if blind else ""), ""]
 
     def _h_lines(self, trades, good, since):
@@ -1221,7 +1233,7 @@ class Live:
         """Alles wat Claude nodig heeft om mee te zoeken (geen geheimen: alleen publieke adressen en papertrades)."""
         h = getattr(self, "hunter", None)
         hs = h.st if h else {}
-        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt", "dex_checked")
+        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt", "dex_checked", "px_t")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}
@@ -1435,7 +1447,7 @@ class Live:
                 await asyncio.to_thread(self._jup_process)
             except Exception as e:
                 print(f"[Jupiter: {type(e).__name__}: {e}]")
-        self._batch = await asyncio.to_thread(dexscreener_prices, self._round_mints())
+        self._batch = await asyncio.to_thread(dexscreener_prices, self._round_mints(), self.rpc_url)
         for j in [j for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]:
             try:
                 p = await self.dex(j["mint"])
@@ -1497,6 +1509,8 @@ class Live:
                     if void_if_no_launch(t):
                         continue
                     price = await self.dex(t["mint"])
+                    if price:
+                        t["px_t"] = round(self.clock())
                     if price and t["mint"] in LOW_LIQ and price > (t.get("entry") or 0):
                         continue      # winst in een lege pool kun je niet verkopen: niet meetellen
                     self.update_price(t, price, self.clock(), source="dex")
