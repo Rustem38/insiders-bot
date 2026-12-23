@@ -1,6 +1,6 @@
 # Bundel-groepen
 
-Bijgewerkt: 2026-12-23 08:02 UTC · 631 stijgers in kaart · **77 groepen** gevonden.
+Bijgewerkt: 2026-12-23 13:47 UTC · 633 stijgers in kaart · **77 groepen** gevonden.
 
 Een groep = financiers die in minstens 2 verschillende coins de bundel-wallets betaalden (direct of via een tussen-wallet). De live-bot volgt deze financiers.
 
@@ -8,7 +8,7 @@ Winst = wat hun bundel-wallets in de eerste swaps van die coin al terugverkochte
 
 | # | Coins | Bundel-wallets | SOL in | SOL uit (vroeg) | Kopen met 2x | Financiers (aantal coins) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 127 | 120 | 422.7 | 156.9 | 2 van 176 | [2ojv9B…HG8S](https://solscan.io/account/2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S) (123), [G2YxRa…wd3t](https://solscan.io/account/G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t) (14), [DeJy7j…LJQd](https://solscan.io/account/DeJy7jXczTm4aM7tsC3k2fXVXRvKU4FisXwwisoSLJQd) (5) |
+| 1 | 128 | 120 | 422.8 | 156.9 | 2 van 177 | [2ojv9B…HG8S](https://solscan.io/account/2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S) (124), [G2YxRa…wd3t](https://solscan.io/account/G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t) (14), [DeJy7j…LJQd](https://solscan.io/account/DeJy7jXczTm4aM7tsC3k2fXVXRvKU4FisXwwisoSLJQd) (5) |
 | 2 | 83 | 61 | 142.8 | 68.7 | 4 van 106 | [4tiLvw…g7sg](https://solscan.io/account/4tiLvw9zBsrcxS1WJZN9EEbqJ3p8RVokdTCzrVRGg7sg) (83) |
 | 3 | 51 | 59 | 285.6 | 141.2 | 1 van 72 | [GTVrFJ…fhje](https://solscan.io/account/GTVrFJCuFtKZVq6WYZFuCwWti1oKZUt8CtGuJJSsfhje) (51) |
 | 4 | 42 | 26 | 76006.7 | 19.2 | 0 van 47 | [3fsEw3…ugQt](https://solscan.io/account/3fsEw3NcHfU1oDnZKnWcztMZWta3mnTkjZRGmHmxugQt) (42) |

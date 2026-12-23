@@ -182,3 +182,4 @@ BThY85WeRSHgwuuj2SPFN4MAzBdc3Mcs5VDwQPe2EtSJ  # auto-groep 35: betaalde bundels 
 # UIT 23-12 (1 van 32 op 2x) AMDEmVocLtN5ji2gBY7BrmSHEyM5vt6TGszBbg4crMXg
 # UIT 23-12 (1 van 28 op 2x) 9dVSVwrUJfnFqRZ8ChaGExowQbxWBSRgQbtgEQecCkis
 # UIT 23-12 (0 van 17 op 2x) 53DnQU1dJZNHfKBpv2Lhsd4EBGNpwsF4tS13Egc1m6Tv
+2iJ6GBYiMqwuy7EhWnwpn3aa8H2bN8DaV3XuWT2bufg9  # auto: dev die eigen bundel financierde (1 coins)
