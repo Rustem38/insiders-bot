@@ -884,10 +884,12 @@ class Live:
             if o["status"] == "dicht":
                 return o.get("pnl", 0)
             if o["status"] == "open":
+                if o.get("half"):
+                    return (o.get("pnl_half") or TRADE_SOL / 2 * (o["half"] - 1)) + TRADE_SOL / 2 * ((o.get("x") or 0) - 1) - 2 * FEE_SOL
                 return TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL
             return 0.0
         parts = []
-        for k in ("E", "G"):
+        for k in ("E", "I", "G"):
             os_ = [t.get(k) for t in sel if t.get(k) and t[k]["status"] in ("open", "dicht")]
             n2 = sum(1 for o in os_ if (o.get("peak") or o.get("x") or 0) >= 2)
             parts.append(f"{k}: {sum(mtm(o) for o in os_):+.3f} SOL ({len(os_)} trades, {n2} haalden 2x)")
