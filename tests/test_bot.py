@@ -575,6 +575,32 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["K"]["status"], "open")        # K heeft geen stop-loss
         self.assertIn("Optie J (nieuw", self.bot.report())
 
+    def test_jupiter_real_value(self):
+        from insiders_bot import live as L
+        calls = []
+
+        def fake(i, o, amt):
+            calls.append((i, o, amt))
+            return {"out": 1000 if o == "MJ" else int(0.25e9), "impact": 0.05}
+        old, L.jupiter_quote = L.jupiter_quote, fake
+        old_sleep, L.time.sleep = L.time.sleep, lambda s: None
+        try:
+            t = {"mint": "MJ", "maker": "M", "how": "x", "t_signal": 0, "first": 0, "status": "dicht", "pnl": 0,
+                 "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
+                 "K": {"status": "open", "x": 1.0, "peak": 1.0}}
+            self.bot.st["trades"].append(t)
+            self.bot.jup_queue().append(("koop", "MJ"))
+            self.bot._jup_process()
+            self.assertEqual(t["REAL"]["tokens"], 1000)
+            self.bot.update_price(t, 2.4, 1)          # helft verkocht
+            self.bot.update_price(t, 1.2, 2)          # rest verkocht
+            self.bot._jup_process()
+            self.assertIsNotNone(self.bot.real_value(t))
+            self.assertEqual(calls[-1][2], 500)       # rest = de andere helft van de tokens
+            self.assertIn("echte prijzen", self.bot.report())
+        finally:
+            L.jupiter_quote, L.time.sleep = old, old_sleep
+
     def test_data_json(self):
         import json as _j
         self.bot.ws = None

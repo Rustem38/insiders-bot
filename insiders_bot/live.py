@@ -28,6 +28,7 @@ import subprocess
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -207,6 +208,22 @@ def dexscreener_prices(mints):
         out.update(_best_prices(pairs, set(chunk)))
         time.sleep(0.3)
     return out
+
+
+JUP_QUOTE = "https://lite-api.jup.ag/swap/v1/quote"
+
+
+def jupiter_quote(input_mint, output_mint, amount):
+    """Wat levert een echte swap nu op? (gratis Jupiter-API, geen sleutel; alleen een offerte, er wordt niets gekocht)."""
+    try:
+        q = urllib.parse.urlencode({"inputMint": input_mint, "outputMint": output_mint, "amount": int(amount),
+                                    "slippageBps": 1500, "restrictIntermediateTokens": "true"})
+        r = urllib.request.Request(f"{JUP_QUOTE}?{q}", headers={"User-Agent": "insiders-live"})
+        d = json.load(urllib.request.urlopen(r, timeout=10))
+        return {"out": int(d["outAmount"]), "impact": float(d.get("priceImpactPct") or 0)}
+    except Exception as e:
+        print(f"[Jupiter-offerte mislukt: {type(e).__name__}]")
+        return None
 
 
 def dexscreener_price(mint):
@@ -631,6 +648,7 @@ class Live:
                 t["K"] = {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}
                 # optie J (nieuw, Rus 23-12): als K, maar met stop-loss (winnaars stijgen meteen na onze instap)
                 t["J"] = {"status": "open", "x": 1.0, "peak": 1.0}
+                self.jup_queue().append(("koop", t["mint"]))
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
         if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
@@ -685,6 +703,8 @@ class Live:
             o["low"] = min(o.get("low", 1.0), round(x, 3))
             if not o.get("half") and x >= TAKE_PROFIT:
                 o["half"] = round(x, 3)
+                if key == "K":
+                    self.jup_queue().append(("helft", t["mint"]))
                 o["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
                 print(f"OPTIE {key} {t['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
             elif o.get("half") and x <= TRAIL_I * o["peak"]:
@@ -781,6 +801,8 @@ class Live:
     def _close_i(self, t, why, now, key="I"):
         o = t[key]
         o["status"], o["reden"] = "dicht", why
+        if key == "K":
+            self.jup_queue().append(("rest", t["mint"]))
         x = o["x"] or 0
         if o.get("half"):
             o["pnl"] = round(o.get("pnl_half", 0) + 0.5 * TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
@@ -1062,7 +1084,7 @@ class Live:
         h = getattr(self, "hunter", None)
         hs = h.st if h else {}
         keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in")
-        trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t),
+        trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("REAL"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}
                   for t in self.st["trades"][-1500:]]
@@ -1194,7 +1216,65 @@ class Live:
                or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIKJ")]
         return ms
 
+    def jup_queue(self):
+        return self.__dict__.setdefault("_jq", [])
+
+    def _jup_process(self):
+        """Echte offertes van Jupiter voor optie K: bij instap (SOL -> tokens) en bij elke verkoop (tokens -> SOL)."""
+        lam = int(TRADE_SOL * 1e9)
+        for t in [t for t in self.st["trades"] if t.pop("jup_wacht", False)]:
+            self.jup_queue().append(("koop", t["mint"]))
+        q, self._jq = self.jup_queue(), []
+        for kind, mint in q[:40]:
+            t = next((x for x in reversed(self.st["trades"]) if x["mint"] == mint and x.get("K")), None)
+            if not t:
+                continue
+            r = t.setdefault("REAL", {})
+            if kind == "koop" and "tokens" not in r:
+                qt = jupiter_quote(WSOL, mint, lam)
+                if qt:
+                    r.update(tokens=qt["out"], impact_in=qt["impact"])
+            elif kind in ("helft", "rest") and r.get("tokens") and kind not in r:
+                amt = r["tokens"] // 2 if (kind == "helft" or "helft" in r) else r["tokens"]
+                qt = jupiter_quote(mint, WSOL, amt)
+                r[kind] = (qt["out"] / 1e9) if qt else None
+                if qt:
+                    r["impact_" + kind] = qt["impact"]
+            time.sleep(1.1)              # gratis Jupiter: ~1 verzoek per seconde
+        self._jq.extend(q[40:])
+
+    @staticmethod
+    def real_value(t):
+        """Optie K met echte Jupiter-prijzen: alleen voor afgesloten trades waarvan alle offertes bekend zijn."""
+        r, k = t.get("REAL") or {}, t.get("K") or {}
+        if k.get("status") != "dicht" or not r.get("tokens"):
+            return None
+        if k.get("half"):
+            if r.get("helft") is None or r.get("rest") is None:
+                return None
+            return r["helft"] + r["rest"] - TRADE_SOL - 3 * FEE_SOL
+        if r.get("rest") is None:
+            return None
+        return r["rest"] - TRADE_SOL - 2 * FEE_SOL
+
+    def real_lines(self, trades):
+        rs = [(t, self.real_value(t)) for t in trades if t.get("REAL")]
+        done = [(t, v) for t, v in rs if v is not None]
+        if not rs:
+            return []
+        paper = sum(t["K"].get("pnl", 0) for t, v in done)
+        imp = [t["REAL"]["impact_in"] for t, _ in rs if t["REAL"].get("impact_in") is not None]
+        return [f"**Optie K met echte prijzen (Jupiter-offertes, testmodus)**: {len(done)} afgesloten trades: "
+                f"**{sum(v for _, v in done):+.3f} SOL** echt tegen {paper:+.3f} SOL op papier · "
+                f"gemiddelde koersimpact bij instap {100 * sum(imp) / len(imp):.1f}%" if imp else
+                f"**Optie K met echte prijzen (Jupiter-offertes)**: nog geen offertes binnen", ""]
+
     async def _prices_round(self, n):
+        if self.jup_queue() or any(t.get("jup_wacht") for t in self.st["trades"][-50:]):
+            try:
+                await asyncio.to_thread(self._jup_process)
+            except Exception as e:
+                print(f"[Jupiter: {type(e).__name__}: {e}]")
         self._batch = await asyncio.to_thread(dexscreener_prices, self._round_mints())
         for j in [j for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]:
             try:
@@ -1243,7 +1323,7 @@ class Live:
                              B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0},
                              I={"status": "open", "x": 1.0, "peak": 1.0},
                              **({"K": {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])},
-                                 "J": {"status": "open", "x": 1.0, "peak": 1.0}}
+                                 "J": {"status": "open", "x": 1.0, "peak": 1.0}, "jup_wacht": True}
                                 if self.trend_score(t["maker"]) >= K_MIN_TREND else {}))
                     print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker (koers DexScreener)")
             for t in [t for t in self.st["trades"]
@@ -1311,7 +1391,7 @@ class Live:
                 f"**{sum(self.i_value(k) for k in ks):+.3f} SOL** · {len(ks)} trades · "
                 f"{sum(1 for k in ks if k.get('half'))} haalden 2x",
                 "Groepen met de meeste trend-coins: " + (", ".join(f"{m[:6]} ({n})" for n, m in top if n) or "nog geen"),
-                ""] + self.l_lines(trades)
+                ""] + self.l_lines(trades) + self.real_lines(trades)
 
     def l_lines(self, trades):
         """Optie L (23-12): optie K, maar alleen trades met instap onder $30K marktwaarde (echt vroeg)."""
