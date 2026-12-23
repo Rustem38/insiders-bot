@@ -620,6 +620,17 @@ class Groups(unittest.TestCase):
         self.assertEqual(out[0]["coins"], ["C1", "C2"])
         self.assertIn("BOSS", open(d + "/financiers.txt").read())
 
+class TestPriceSanity(unittest.TestCase):
+    def test_jump_needs_confirmation(self):
+        import tempfile
+        from insiders_bot import live
+        b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: 1000.0)
+        self.assertEqual(b.sane_price("M", 1.0, 1000), 1.0)
+        self.assertIsNone(b.sane_price("M", 50.0, 1010))       # sprong: eerst negeren
+        self.assertEqual(b.sane_price("M", 52.0, 1020), 52.0)  # bevestigd
+        self.assertIsNone(b.sane_price("N", None, 1000))
+
+
 class TestRecurringBuyers(unittest.TestCase):
     def test_buyer_in_three_trend_coins_is_followed(self):
         import tempfile

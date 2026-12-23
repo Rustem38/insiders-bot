@@ -182,6 +182,8 @@ def dexscreener_price(mint):
         if (p.get("baseToken") or {}).get("address") != mint or not p.get("priceNative"):
             continue
         liq = float((p.get("liquidity") or {}).get("usd") or 0)
+        if liq < 3000:
+            continue          # te dunne pools geven onzinkoersen
         if not best or liq > best[0]:
             best = (liq, float(p["priceNative"]))
     return best[1] if best else None
@@ -189,6 +191,7 @@ def dexscreener_price(mint):
 
 # ---------------------------------------------------------------- de bot
 
+BAD_PRICE_MINTS = {"DpJseKaR6C5yKyGr35E37X5koRKWL2opiTsCauJwjoWe"}   # 23-12: foute koers (1230x), niet meetellen
 MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
 D_SOLD = 0.75               # optie D: pas kopen als de DEV (maker van de coin) 75% van zijn tokens verkocht heeft (Rus 19-12)
 D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
@@ -262,6 +265,11 @@ class Live:
                 t["E"] = {"status": "open", "x": src.get("x"), "peak": src.get("peak", 1.0)}
             if t.get("status") == "open" and "B" not in t:   # optie B ook voor posities die al openstonden
                 t["B"] = {"status": "open", "x": t.get("x"), "peak": t.get("peak", 1.0)}
+        for t in st.get("trades", []):
+            if t.get("mint") in BAD_PRICE_MINTS:
+                for k in "DEGIK":
+                    if isinstance(t.get(k), dict) and t[k].get("status") in ("open", "dicht"):
+                        t[k]["status"] = "ongeldig"
         self.st = st
         self.makers = set()
         self.subs = {}          # sub id -> adres
@@ -1076,10 +1084,32 @@ class Live:
                 print(f"FOUT in koerslus (gaat door): {type(e).__name__}: {e} | "
                       + traceback.format_exc().strip().splitlines()[-3][:160])
 
+    def sane_price(self, mint, p, now=None):
+        """Koers-sprongen van meer dan 10x tussen twee metingen (~10 s) zijn bijna altijd een fout
+        (ander paar, foute decimalen). Zo'n sprong telt pas als de volgende meting hem bevestigt."""
+        if not p:
+            return None
+        now = now or self.clock()
+        mem = self.__dict__.setdefault("_px", {})
+        last = mem.get(mint)
+        if last and (p > 10 * last["p"] or p < last["p"] / 10):
+            pend = last.get("pending")
+            if pend and abs(p / pend - 1) <= 0.3 and now - last.get("pt", 0) >= 8:
+                mem[mint] = {"p": p}
+                return p
+            last["pending"], last["pt"] = p, now
+            print(f"[koers {mint[:8]} sprong {p / last['p']:.1f}x genegeerd tot bevestiging]")
+            return None
+        mem[mint] = {"p": p}
+        return p
+
+    async def dex(self, mint):
+        return self.sane_price(mint, await asyncio.to_thread(dexscreener_price, mint))
+
     async def _prices_round(self, n):
         for j in [j for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]:
             try:
-                p = await asyncio.to_thread(dexscreener_price, j["mint"])
+                p = await self.dex(j["mint"])
                 self.j_price(j, p, self.clock())
             except Exception as e:
                 print(f"[optie J {j['mint'][:8]}: {e}]")
@@ -1091,7 +1121,7 @@ class Live:
                     if now - self.st["narug"][m]["t0"] > 24 * 3600:
                         self.st["narug"][m]["klaar"] = True
                         continue
-                    p = await asyncio.to_thread(dexscreener_price, m)
+                    p = await self.dex(m)
                     self.narug_price(m, p, now)
                     await asyncio.sleep(0.3)
                 for m in list(self.st.get("nawin", {})):
@@ -1099,7 +1129,7 @@ class Live:
                     if r.get("klaar") or now - r["t0"] > 24 * 3600:
                         r["klaar"] = True
                         continue
-                    p = await asyncio.to_thread(dexscreener_price, m)
+                    p = await self.dex(m)
                     self.nawin_price(m, p)
                     await asyncio.sleep(0.3)
             if n % 3 == 0:            # elke 30 s: dev opzoeken voor nieuwe signalen (optie D)
@@ -1116,7 +1146,7 @@ class Live:
             for t in [t for t in self.st["trades"] if t["status"] == "wacht"
                       and self.clock() - t["t_signal"] >= EXEC_DELAY + 10]:
                 # nog geen swap van een ander gezien: instap op de koers van DexScreener
-                p = await asyncio.to_thread(dexscreener_price, t["mint"])
+                p = await self.dex(t["mint"])
                 if p and t["status"] == "wacht" and self.clock() - t["first"] <= MAX_LAG:
                     now = self.clock()
                     t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
@@ -1132,7 +1162,7 @@ class Live:
                       or (t.get("K") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
                 try:
-                    price = await asyncio.to_thread(dexscreener_price, t["mint"])
+                    price = await self.dex(t["mint"])
                     self.update_price(t, price, self.clock(), source="dex")
                     self.d_price(t, price, self.clock())
                 except Exception as e:
