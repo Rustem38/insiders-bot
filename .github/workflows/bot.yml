@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ inputs.taak == 'activiteit' && 'insiders-activiteit' || 'insiders-bot' }}
+  group: ${{ (inputs.taak == 'activiteit' || inputs.taak == 'serverdata') && 'insiders-activiteit' || 'insiders-bot' }}
   cancel-in-progress: false
 
 jobs:
