@@ -199,6 +199,7 @@ def dexscreener_price(mint):
 
 # ---------------------------------------------------------------- de bot
 
+L_MAX_MC = 30000            # optie L: alleen instappen onder deze marktwaarde (dollars)
 BAD_PRICE_MINTS = {"DpJseKaR6C5yKyGr35E37X5koRKWL2opiTsCauJwjoWe"}   # 23-12: foute koers (1230x), niet meetellen
 MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
 D_SOLD = 0.75               # optie D: pas kopen als de DEV (maker van de coin) 75% van zijn tokens verkocht heeft (Rus 19-12)
@@ -1240,7 +1241,17 @@ class Live:
                 f"**{sum(self.i_value(k) for k in ks):+.3f} SOL** · {len(ks)} trades · "
                 f"{sum(1 for k in ks if k.get('half'))} haalden 2x",
                 "Groepen met de meeste trend-coins: " + (", ".join(f"{m[:6]} ({n})" for n, m in top if n) or "nog geen"),
-                ""]
+                ""] + self.l_lines(trades)
+
+    def l_lines(self, trades):
+        """Optie L (23-12): optie K, maar alleen trades met instap onder $30K marktwaarde (echt vroeg)."""
+        ls = [t["K"] for t in trades if t.get("K") and t["K"]["status"] in ("open", "dicht")
+              and (self.entry_mc(t) or 1e12) < L_MAX_MC]
+        if not ls:
+            return []
+        return [f"**Optie L, als K maar alleen instap onder ${L_MAX_MC // 1000}K marktwaarde** (echt vroeg): "
+                f"als je nu alles verkoopt **{sum(self.i_value(k) for k in ls):+.3f} SOL** · {len(ls)} trades · "
+                f"{sum(1 for k in ls if k.get('half'))} haalden 2x", ""]
 
     def j_lines(self):
         js = [j for j in self.st.get("jtrades", []) if j["status"] in ("open", "dicht")]
