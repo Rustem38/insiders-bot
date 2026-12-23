@@ -222,6 +222,21 @@ MAX_MC_USD = 300e6                # boven $300M marktwaarde (bij 1 mld tokens) i
 JUP_PAUSE = {"until": 0.0}
 
 
+def void_if_no_launch(t):
+    """Bestaande tokens met weinig stuks (instap al boven MAX_MC_USD bij 1 mld stuks) zijn geen memecoin-launch.
+    Kijkt alleen naar de instapprijs, nooit naar winst of verlies, zodat dit de cijfers niet mooier maakt."""
+    sol = SOL_USD_EST.get("v") or 0
+    if not sol or not t.get("entry") or t["entry"] * 1e9 * sol <= MAX_MC_USD:
+        return False
+    if t["status"] in ("open", "dicht"):
+        t["status"], t["reden"] = "ongeldig", "geen launch (bestaand token)"
+    for k in "BDEGIKJ":
+        if isinstance(t.get(k), dict):
+            t[k]["status"] = "ongeldig"
+    print(f"[{t['mint'][:8]} telt niet mee: geen launch maar een bestaand token]")
+    return True
+
+
 def jupiter_prices(mints):
     """Reserve: Jupiter-koersen (ook voor jonge pump.fun-coins die DexScreener mist), omgerekend naar SOL."""
     out = {}
@@ -1396,6 +1411,8 @@ class Live:
                       or (t.get("K") or {}).get("status") == "open" or (t.get("J") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
                 try:
+                    if void_if_no_launch(t):
+                        continue
                     price = await self.dex(t["mint"])
                     self.update_price(t, price, self.clock(), source="dex")
                     self.d_price(t, price, self.clock())

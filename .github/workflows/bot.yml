@@ -59,7 +59,7 @@ jobs:
         if: inputs.taak == 'herkomst'
         run: python insiders.py herkomst "${{ inputs.mint }}"
       - name: Gegevens van de live-server ophalen (voor Claude)
-        if: inputs.taak == 'serverdata' || github.event_name == 'schedule'
+        if: inputs.taak == 'serverdata' || inputs.taak == 'herbereken' || github.event_name == 'schedule'
         env:
           LIVE_URL: ${{ secrets.LIVE_URL }}
         run: |

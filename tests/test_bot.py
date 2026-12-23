@@ -657,6 +657,22 @@ class Groups(unittest.TestCase):
         self.assertEqual(out[0]["coins"], ["C1", "C2"])
         self.assertIn("BOSS", open(d + "/financiers.txt").read())
 
+class TestNoLaunch(unittest.TestCase):
+    def test_only_entry_price_counts(self):
+        from insiders_bot import live
+        old = live.SOL_USD_EST["v"]
+        live.SOL_USD_EST["v"] = 60.0
+        try:
+            big = {"mint": "BESTAAND1", "status": "open", "entry": 1.0, "K": {"status": "open", "x": 3.0}}
+            coin = {"mint": "LAUNCH111", "status": "open", "entry": 1e-7, "K": {"status": "open", "x": 0.01}}
+            self.assertTrue(live.void_if_no_launch(big))
+            self.assertEqual((big["status"], big["K"]["status"]), ("ongeldig", "ongeldig"))
+            self.assertFalse(live.void_if_no_launch(coin))
+            self.assertEqual(coin["K"]["status"], "open")
+        finally:
+            live.SOL_USD_EST["v"] = old
+
+
 class TestPriceSanity(unittest.TestCase):
     def test_jump_needs_confirmation(self):
         import tempfile

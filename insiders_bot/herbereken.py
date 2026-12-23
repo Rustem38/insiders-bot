@@ -19,11 +19,33 @@ FEE = 0.002
 TRAIL = 0.6
 STOP_J = 0.8
 HOLD = 24 * 3600
+PAUSE = 6.0      # GitHub deelt zijn IP-adressen: sneller geeft 429 en kost dan 65 s per keer
+
+
+def find_pools(mints):
+    """Pool-adressen via DexScreener, 30 coins per verzoek (scheelt één GeckoTerminal-verzoek per coin)."""
+    out = {}
+    for i in range(0, len(mints), 30):
+        try:
+            req = urllib.request.Request("https://api.dexscreener.com/tokens/v1/solana/" + ",".join(mints[i:i + 30]),
+                                         headers={"User-Agent": "insiders-bot/0.1"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                pairs = json.loads(r.read())
+        except Exception as e:
+            print(f"[DexScreener: {e}]")
+            continue
+        for p in pairs or []:
+            m = (p.get("baseToken") or {}).get("address")
+            vol = float((p.get("volume") or {}).get("h24") or 0)
+            if m and p.get("pairAddress") and (m not in out or vol > out[m][0]):
+                out[m] = (vol, p["pairAddress"])
+        time.sleep(0.5)
+    return {m: v[1] for m, v in out.items()}
 
 
 def _get(url):
     for attempt in range(4):
-        time.sleep(2.2)
+        time.sleep(PAUSE)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "insiders-bot/0.1", "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=20) as r:
@@ -38,14 +60,15 @@ def _get(url):
             raise
 
 
-def candles_for(mint, t0, cache):
+def candles_for(mint, t0, cache, pool=None):
     if mint in cache:
         return cache[mint]
-    pools = (_get(f"{BASE}/tokens/{mint}/pools?page=1") or {}).get("data") or []
-    if not pools:
-        cache[mint] = []
-        return []
-    pool = pools[0]["attributes"]["address"]
+    if not pool:
+        pools = (_get(f"{BASE}/tokens/{mint}/pools?page=1") or {}).get("data") or []
+        if not pools:
+            cache[mint] = []
+            return []
+        pool = pools[0]["attributes"]["address"]
     out = []
     before = int(min(t0 + HOLD + 600, time.time()))
     for _ in range(2):   # 2 x 1000 candles van 1 min = ruim 24 uur
@@ -56,22 +79,23 @@ def candles_for(mint, t0, cache):
             break
         out.extend(lst)
         oldest = min(c[0] for c in lst)
-        if oldest <= t0 - 120:
+        if oldest <= t0 - 120 or len(lst) < 1000:
             break
         before = oldest
-    out = sorted({c[0]: c for c in out}.values())
+    out = sorted({c[0]: c[:5] for c in out if c[0] >= t0 - 120}.values())
     cache[mint] = out
     return out
 
 
-def simulate(candles, t_in, stop=None, half_at=2.0, trail=True):
-    """Geeft (pnl_sol, haalde_2x, uitleg). Koersen relatief aan de candle waarin we instapten."""
+def simulate(candles, t_in, stop=None, half_at=2.0, trail=True, entry_usd=None):
+    """Geeft (pnl_sol, haalde_2x, uitleg). Koersen tegenover onze echte instapprijs (entry_usd, met slippage);
+    zonder die prijs tegenover de opening van de candle, wat te gunstig is: wij kopen seconden later, dus hoger."""
     cs = [c for c in candles if c[0] + 60 > t_in and c[0] <= t_in + HOLD]
     if not cs:
         return None
-    ref = cs[0][1] or cs[0][4]
-    if not ref:
-        return None
+    ref = entry_usd or cs[0][1] or cs[0][4]
+    if not ref or not cs[0][1] or not 0.2 <= ref / cs[0][1] <= 5:
+        return None      # grafiek en instap passen niet bij elkaar (ander paar): niet meetellen
     half = None
     peak = 0
     for c in cs[1:] if len(cs) > 1 else cs:
@@ -102,28 +126,39 @@ def run(data_dir="data", budget_s=22 * 60):
     good = cfg.get("goede_bronnen", [])
     since_h = float(cfg.get("goede_bronnen_vanaf", 0))
     since_r = float(cfg.get("opnieuw_vanaf", 0))
-    cpath = f"{data_dir}/candles_cache.json"
-    cache = json.load(open(cpath)) if os.path.exists(cpath) else {}
+    since_h2 = float(cfg.get("goede_bronnen_vanaf2", 0))
+    sol = float(d.get("sol_usd") or 0)
+    cpath = f"{data_dir}/candles_cache.json.gz"
+    cache = json.load(gzip.open(cpath, "rt")) if os.path.exists(cpath) else {}
+
+    def save():
+        with gzip.open(cpath, "wt") as f:
+            json.dump(cache, f)
+
+    is_good = lambda t: any(t["maker"].startswith(g) for g in good)
     trades = [t for t in d["trades"] if t.get("status") != "ongeldig" and t.get("t_signal", 0) >= since_h
-              and isinstance(t.get("K") or t.get("I"), dict)]
+              and isinstance(t.get("K") or t.get("I"), dict) and t.get("entry") and t.get("t_in")]
+    first = {t["mint"] for t in trades if is_good(t)}      # winnende bronnen eerst
     mints = {}
     for t in trades:
         mints[t["mint"]] = min(mints.get(t["mint"], 1e12), t.get("t_in") or t["t_signal"])
     start = time.time()
     done = 0
-    for m, t0 in sorted(mints.items(), key=lambda kv: kv[1]):
+    pools = find_pools([m for m in mints if m not in cache])
+    print(f"{len(pools)} pool-adressen via DexScreener")
+    for m, t0 in sorted(mints.items(), key=lambda kv: (kv[0] not in first, kv[1])):
         if m in cache:
             continue
         if time.time() - start > budget_s:
             break
         try:
-            candles_for(m, int(t0), cache)
+            candles_for(m, int(t0), cache, pools.get(m))
             done += 1
         except Exception as e:
             print(f"[{m[:8]}: {e}]")
         if done % 20 == 0:
-            json.dump(cache, open(cpath, "w"))
-    json.dump(cache, open(cpath, "w"))
+            save()
+    save()
     have = sum(1 for m in mints if m in cache)
     print(f"candles: {have} van {len(mints)} coins")
 
@@ -135,7 +170,8 @@ def run(data_dir="data", budget_s=22 * 60):
         "K (alle bronnen)": lambda t: opt(t, "K"),
         "J (K met stop 0,8x)": lambda t: opt(t, "J"),
         "I (vanaf 06:35)": lambda t: opt(t, "I") and t["t_signal"] >= since_r,
-        "H met I (winnende bronnen)": lambda t: opt(t, "I") and any(t["maker"].startswith(g) for g in good),
+        "H met I (winnende bronnen)": lambda t: opt(t, "I") and is_good(t),
+        "H na aanwijzen (vanaf 09:05)": lambda t: opt(t, "I") and is_good(t) and t["t_signal"] >= since_h2,
     }
     lines = ["# Herberekening met volledige koersgrafiek (GeckoTerminal, 1-min candles)", "",
              f"Coins met grafiek: {have} van {len(mints)}. Trades vanaf {time.strftime('%d-%m %H:%M', time.gmtime(since_h))} UTC.",
@@ -152,7 +188,7 @@ def run(data_dir="data", budget_s=22 * 60):
             if not c:
                 nm += 1
                 continue
-            r = simulate(c, t.get("t_in") or t["t_signal"], stop=stop)
+            r = simulate(c, t["t_in"], stop=stop, entry_usd=t["entry"] * sol if sol else None)
             if r is None:
                 nm += 1
                 continue
