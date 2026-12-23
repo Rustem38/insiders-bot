@@ -19,6 +19,7 @@ FEE = 0.002
 TRAIL = 0.6
 STOP_J = 0.8
 HOLD = 24 * 3600
+MAX_PRICE_USD = 0.3
 PAUSE = 6.0      # GitHub deelt zijn IP-adressen: sneller geeft 429 en kost dan 65 s per keer
 
 
@@ -93,6 +94,8 @@ def simulate(candles, t_in, stop=None, half_at=2.0, trail=True, entry_usd=None):
     cs = [c for c in candles if c[0] + 60 > t_in and c[0] <= t_in + HOLD]
     if not cs:
         return None
+    if max(c[4] for c in cs) > MAX_PRICE_USD:
+        return None      # ontspoorde koers (> $300M bij 1 mld tokens): telt ook in de live-bot nergens mee
     ref = entry_usd or cs[0][1] or cs[0][4]
     if not ref or not cs[0][1] or not 0.2 <= ref / cs[0][1] <= 5:
         return None      # grafiek en instap passen niet bij elkaar (ander paar): niet meetellen

@@ -83,6 +83,8 @@ def main():
     op.add_argument("mint")
     sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
+    vp = sub.add_parser("verkoopcheck", help="kun je deze coins echt verkopen (contract, kopers tegenover verkopers)")
+    vp.add_argument("mints", nargs="+")
     sub.add_parser("herbereken", help="live-trades opnieuw naspelen met volledige koersgrafiek (GeckoTerminal)")
     gp = sub.add_parser("groepen", help="groepenkaart: welke financiers betalen steeds de bundels")
     gp.add_argument("--coins", type=int, default=40)
