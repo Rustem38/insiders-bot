@@ -586,7 +586,7 @@ class LiveBot(unittest.TestCase):
         old_sleep, L.time.sleep = L.time.sleep, lambda s: None
         try:
             t = {"mint": "MJ", "maker": "M", "how": "x", "t_signal": 0, "first": 0, "status": "dicht", "pnl": 0,
-                 "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
+                 "entry": 250.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
                  "K": {"status": "open", "x": 1.0, "peak": 1.0}}
             self.bot.st["trades"].append(t)
             other = {"mint": "MJ", "maker": "N", "t_signal": 5, "status": "dicht", "K": {"status": "open", "x": 1.0}}
@@ -597,8 +597,8 @@ class LiveBot(unittest.TestCase):
             self.assertEqual(t["ECHT"]["tokens"], 1000)
             self.assertNotIn("tokens", other["ECHT"])
             self.bot.st["trades"].remove(other)
-            self.bot.update_price(t, 2.4, 1)          # helft verkocht
-            self.bot.update_price(t, 1.2, 2)          # rest verkocht
+            self.bot.update_price(t, 600.0, 1)          # helft verkocht
+            self.bot.update_price(t, 300.0, 2)          # rest verkocht
             self.bot._jup_process()
             self.assertIsNotNone(self.bot.real_value(t))
             self.assertEqual(calls[-1][2], 500)       # rest = de andere helft van de tokens
