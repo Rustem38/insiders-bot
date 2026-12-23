@@ -65,7 +65,11 @@ jobs:
         run: |
           if [ -z "$LIVE_URL" ]; then echo "geheim LIVE_URL ontbreekt, overgeslagen"; exit 0; fi
           mkdir -p data/server
-          curl -sf --max-time 60 "$LIVE_URL/data.json" | gzip -9 > data/server/data.json.gz.tmp && mv data/server/data.json.gz.tmp data/server/data.json.gz || echo "server niet bereikbaar"
+          U="${LIVE_URL%/}"
+          echo "statuspagina: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$U/" || echo fout)"
+          code=$(curl -s --max-time 90 -o /tmp/data.json -w '%{http_code}' "$U/data.json" || echo fout)
+          echo "data.json: http $code, $(wc -c < /tmp/data.json 2>/dev/null || echo 0) bytes"
+          if [ "$code" = 200 ] && [ -s /tmp/data.json ]; then gzip -9c /tmp/data.json > data/server/data.json.gz; else rm -f data/server/data.json.gz; fi
       - name: Groepenkaart
         if: inputs.taak == 'groepen'
         run: python insiders.py groepen --coins 400
