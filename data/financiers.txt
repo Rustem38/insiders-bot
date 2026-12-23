@@ -156,3 +156,11 @@ H13ASe44mjrcjV4Yq7TMabuGmmEEp8c83iwa72nLjnV8  # auto-groep 54: betaalde bundels 
 # UIT 23-12 (11 trades, -0,42 SOL) 6gzhX4M9Si9EaiX7R8vsfoNFFJad2i9ZnrunyRbE2FmQ
 # UIT 23-12 (5 trades, -0,55 SOL) GdNwymbP1QQahosJRSbTXD253CKgwnk92qMdprWyVWCr
 # UIT 23-12 (5 trades, 0x 2x, -0,46 SOL) H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS
+# UIT 23-12 06:30 (sinds 03:00 NL: 6 trades, -0,96 SOL) 3Y7thjY4SqChKcg6cSE5vsUhSkBF8FUKywi9uDhP7faK
+# UIT 23-12 06:30 (sinds 03:00 NL: 5 trades, -0,89 SOL) DnPy15SMu9a8QkPPQmk8CcYkNqvZiRUrsj8WZbMKPetd
+# UIT 23-12 06:30 (sinds 03:00 NL: 8 trades, 0x 2x, -0,32 SOL) 6Z91Dgiz9E44bMW11rQuMBjt1NwwPoQGXFNZieGfVtAb
+# UIT 23-12 06:30 (sinds 03:00 NL: 7 trades, 0x 2x, -0,26 SOL) 9wNmyCwjB7Sj2YPchDb8xSMKmh7qC1PAac5GjizHzVUK
+# UIT 23-12 06:30 (sinds 03:00 NL: 11 trades, 0x 2x, -0,26 SOL) is6MTRHEgyFLNTfYcuV4QBWLjrZBfmhVNYR6ccgr8KV
+# UIT 23-12 06:30 (sinds 03:00 NL: 7 trades, 0x 2x, -0,25 SOL) 4tKsNpytub77nNCTtGpmjqjnVzLahaaT5qY14evx42iY
+# UIT 23-12 06:30 (sinds 03:00 NL: 5 trades, 0x 2x, -0,32 SOL) EZbw9MrMwGKE3PCYDos7Y7cQsaqoRAby9i18MjGjzxMk
+# UIT 23-12 06:30 (sinds 03:00 NL: 8 trades, 0x 2x, -0,28 SOL) Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk
