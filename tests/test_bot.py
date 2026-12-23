@@ -768,10 +768,11 @@ class TestChainPrice(unittest.TestCase):
         t = trade(1e-8)                 # bot dacht 10x te duur: open trade omrekenen, verkochte telt niet mee
         L.fix_entry(t)
         self.assertAlmostEqual(t["entry"], 1e-8)
-        self.assertAlmostEqual(t["K"]["x"], 2.0, places=3)
+        self.assertEqual((t["K"]["x"], t["K"]["peak"]), (1.0, 1.0))
         self.assertEqual((t["E"]["status"], t["D"]["x"]), ("ongeldig", 1.1))
+        t["K"]["x"] = 1.5
         L.fix_entry(t)                  # maar één keer
-        self.assertAlmostEqual(t["K"]["x"], 2.0, places=3)
+        self.assertEqual(t["K"]["x"], 1.5)
         t = trade(1e-10)                # 9 decimalen in plaats van 6: zelfde prijs
         L.fix_entry(t)
         self.assertEqual(t["entry"], 1e-7)

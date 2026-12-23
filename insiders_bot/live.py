@@ -277,9 +277,8 @@ def fix_entry(t):
         if t["status"] == "ongeldig" or (k not in "DG" and (o.get("status") == "dicht" or o.get("half"))):
             o["status"] = "ongeldig"           # al verkocht tegen een foute prijs
         elif k not in "DG" and o.get("status") == "open":
-            for f in ("x", "peak", "low"):
-                if o.get(f):
-                    o[f] = round(o[f] / ratio, 4)
+            o["x"] = o["peak"] = 1.0           # er is nog geen koers gemeten, alleen de instap was fout
+            o.pop("low", None)
     if t["status"] != "ongeldig":
         t["entry"] = real
 
@@ -445,6 +444,10 @@ class Live:
         for t in st["trades"]:     # trades van vóór 19-12 09:35 met prijsfout (bronnen niet geijkt)
             fix_entry(t)
             check_sale(t)
+            for k in "IKJ":            # top boven 2x zonder verkoop kan niet: restje van een herstelde instap
+                o = t.get(k)
+                if isinstance(o, dict) and o.get("status") == "open" and not o.get("half") and (o.get("peak") or 0) > 2:
+                    o["peak"] = max(1.0, o.get("x") or 1.0)
             if t.get("status") == "dicht" and not t.get("dex_checked") and t.get("x") is not None \
                     and (t["x"] > 20 or t["x"] < 0.1) and t.get("t_out", 0) - t.get("t_in", 0) < 3600:
                 t["status"], t["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
