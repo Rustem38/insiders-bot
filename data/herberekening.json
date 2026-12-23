@@ -1,42 +1,42 @@
 {
  "K (alle bronnen)": {
-  "n": 208,
-  "live": -6.14,
-  "echt": 11.23,
-  "x2_live": 42,
-  "x2_echt": 84,
-  "zonder": 233
+  "n": 240,
+  "live": -7.56,
+  "echt": 10.19,
+  "x2_live": 47,
+  "x2_echt": 89,
+  "zonder": 225
  },
  "J (K met stop 0,8x)": {
-  "n": 135,
-  "live": -4.8,
-  "echt": 7.75,
-  "x2_live": 21,
+  "n": 141,
+  "live": -4.78,
+  "echt": 7.43,
+  "x2_live": 23,
   "x2_echt": 46,
-  "zonder": 185
+  "zonder": 203
  },
  "I (vanaf 06:35)": {
-  "n": 188,
-  "live": -4.84,
-  "echt": 8.48,
-  "x2_live": 41,
-  "x2_echt": 67,
-  "zonder": 385
+  "n": 195,
+  "live": -4.61,
+  "echt": 8.33,
+  "x2_live": 44,
+  "x2_echt": 68,
+  "zonder": 422
  },
  "H met I (winnende bronnen)": {
-  "n": 216,
-  "live": -3.71,
-  "echt": 8.61,
-  "x2_live": 43,
+  "n": 220,
+  "live": -3.68,
+  "echt": 8.22,
+  "x2_live": 45,
   "x2_echt": 66,
-  "zonder": 18
+  "zonder": 22
  },
  "H na aanwijzen (vanaf 09:05)": {
-  "n": 87,
-  "live": -2.98,
-  "echt": -0.33,
-  "x2_live": 17,
+  "n": 91,
+  "live": -2.79,
+  "echt": -0.66,
+  "x2_live": 19,
   "x2_echt": 22,
-  "zonder": 5
+  "zonder": 9
  }
 }
