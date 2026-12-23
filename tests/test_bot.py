@@ -743,6 +743,31 @@ class TestChainPrice(unittest.TestCase):
         finally:
             h._get = saved
 
+    def test_entry_is_checked_against_real_quote(self):
+        from insiders_bot import live as L
+
+        def trade(price, **k):
+            real = L.TRADE_SOL / price * 1e6
+            return dict({"mint": "M", "status": "open", "entry": 1e-7, "ECHT": {"tokens": real, "impact_in": 0.01},
+                         "K": {"status": "open", "x": 0.2, "peak": 1.0}, "E": {"status": "dicht", "x": 2.1, "pnl": .2},
+                         "D": {"status": "open", "entry": 5e-8, "x": 1.1}}, **k)
+        t = trade(1.2e-7)
+        L.fix_entry(t)
+        self.assertEqual((t["entry"], t["K"]["x"], t["E"]["status"]), (1e-7, 0.2, "dicht"))
+        t = trade(1e-8)                 # bot dacht 10x te duur: open trade omrekenen, verkochte telt niet mee
+        L.fix_entry(t)
+        self.assertAlmostEqual(t["entry"], 1e-8)
+        self.assertAlmostEqual(t["K"]["x"], 2.0, places=3)
+        self.assertEqual((t["E"]["status"], t["D"]["x"]), ("ongeldig", 1.1))
+        L.fix_entry(t)                  # maar één keer
+        self.assertAlmostEqual(t["K"]["x"], 2.0, places=3)
+        t = trade(1e-10)                # 9 decimalen in plaats van 6: zelfde prijs
+        L.fix_entry(t)
+        self.assertEqual(t["entry"], 1e-7)
+        t = trade(1e-2, ECHT={"tokens": 25, "impact_in": 0.63})
+        L.fix_entry(t)
+        self.assertEqual((t["status"], t["K"]["status"]), ("ongeldig", "ongeldig"))
+
     def test_fallback_order(self):
         from insiders_bot import live as L
         saved = (L.chainprice.chain_prices, L.chainprice.gecko_prices, L.jupiter_prices, L.urllib.request.urlopen)

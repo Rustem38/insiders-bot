@@ -250,6 +250,38 @@ JUP_MAX_WAIT = 30                 # een offerte die later komt telt niet mee
 PRICE_SOURCE = {}                 # mint -> wie de laatste koers gaf, voor het logboek
 
 
+def fix_entry(t):
+    """Vergelijk onze instapprijs met wat Jupiter op dat moment echt gaf (0,25 SOL -> tokens) en herstel grove fouten.
+    Werkt twee kanten op en kijkt alleen naar de instap, nooit naar de uitkomst, zodat de cijfers er niet mooier van worden."""
+    r = t.get("ECHT") or {}
+    if not r.get("tokens") or not t.get("entry") or t.get("instap_ok") or t.get("status") == "ongeldig":
+        return
+    t["instap_ok"] = True
+    real = TRADE_SOL / (r["tokens"] / 1e6)
+    ratio = real / t["entry"]
+    if (r.get("impact_in") or 0) > 0.3:        # pool zo leeg dat 0,25 SOL de prijs zelf wegdrukt: niet te kopen
+        why = "pool te leeg om te kopen"
+    elif 1 / 3 <= ratio <= 3 or 1 / 3 <= ratio / 1000 <= 3 or 1 / 3 <= ratio * 1000 <= 3:
+        return                                 # klopt (of alleen een ander aantal decimalen)
+    else:
+        why = "instapprijs klopte niet"
+    print(f"[{t['mint'][:8]}: {why}, bot {t['entry']:.3g} tegen Jupiter {real:.3g} SOL]")
+    if why != "instapprijs klopte niet" and t["status"] in ("open", "dicht"):
+        t["status"], t["reden"] = "ongeldig", why
+    for k in "BDEGIKJ":
+        o = t.get(k)
+        if not isinstance(o, dict):
+            continue
+        if t["status"] == "ongeldig" or (k not in "DG" and (o.get("status") == "dicht" or o.get("half"))):
+            o["status"] = "ongeldig"           # al verkocht tegen een foute prijs
+        elif k not in "DG" and o.get("status") == "open":
+            for f in ("x", "peak", "low"):
+                if o.get(f):
+                    o[f] = round(o[f] / ratio, 4)
+    if t["status"] != "ongeldig":
+        t["entry"] = real
+
+
 def void_if_no_launch(t):
     """Bestaande tokens met weinig stuks (instap al boven MAX_MC_USD bij 1 mld stuks) zijn geen memecoin-launch.
     Kijkt alleen naar de instapprijs, nooit naar winst of verlies, zodat dit de cijfers niet mooier maakt."""
@@ -391,6 +423,7 @@ class Live:
                         st["nawin"][t["mint"]] = {"t0": clock(), "entry": e, "opt": k, "x_out": o["x"],
                                                   "high": None, "nu": None, "laat": True}
         for t in st["trades"]:     # trades van vóór 19-12 09:35 met prijsfout (bronnen niet geijkt)
+            fix_entry(t)
             if t.get("status") == "dicht" and not t.get("dex_checked") and t.get("x") is not None \
                     and (t["x"] > 20 or t["x"] < 0.1) and t.get("t_out", 0) - t.get("t_in", 0) < 3600:
                 t["status"], t["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
@@ -1409,6 +1442,7 @@ class Live:
                 qt = jupiter_quote(WSOL, mint, lam)
                 if qt:
                     r.update(tokens=qt["out"], impact_in=qt["impact"])
+                    fix_entry(t)
             elif kind in ("helft", "rest") and r.get("tokens") and kind not in r:
                 amt = r["tokens"] // 2 if (kind == "helft" or "helft" in r) else r["tokens"]
                 qt = jupiter_quote(mint, WSOL, amt)
