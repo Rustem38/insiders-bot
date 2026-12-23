@@ -210,7 +210,9 @@ def dexscreener_prices(mints):
         except Exception as e:
             print(f"[DexScreener batch fout: {type(e).__name__}]")
             continue
-        out.update(_best_prices(pairs, set(chunk)))
+        got = _best_prices(pairs, set(chunk))
+        PRICE_SOURCE.update(dict.fromkeys(got, "DexScreener"))
+        out.update(got)
         time.sleep(0.3)
     missing = [m for m in mints if m not in out]
     if missing:
@@ -220,6 +222,7 @@ def dexscreener_prices(mints):
 
 MAX_MC_USD = 300e6                # boven $300M marktwaarde (bij 1 mld tokens) is een koers vrijwel zeker fout
 JUP_PAUSE = {"until": 0.0}
+PRICE_SOURCE = {}                 # mint -> wie de laatste koers gaf, voor het logboek
 
 
 def void_if_no_launch(t):
@@ -266,6 +269,7 @@ def jupiter_prices(mints):
                 continue
             if usd > 0:
                 out[m] = usd / sol
+                PRICE_SOURCE[m] = "Jupiter"
         time.sleep(0.3)
     return out
 
@@ -1267,7 +1271,7 @@ class Live:
         now = now or self.clock()
         sol = SOL_USD_EST.get("v") or 0
         if sol and p * 1e9 * sol > MAX_MC_USD:      # onmogelijk hoge marktwaarde = foute koers
-            print(f"[koers {mint[:8]} genegeerd: marktwaarde ${p * 1e9 * sol / 1e6:,.0f}M kan niet]")
+            print(f"[koers {mint[:8]} genegeerd: marktwaarde ${p * 1e9 * sol / 1e6:,.0f}M kan niet, bron {PRICE_SOURCE.get(mint, 'onbekend')}]")
             return None
         mem = self.__dict__.setdefault("_px", {})
         last = mem.get(mint)
@@ -1277,7 +1281,7 @@ class Live:
                 mem[mint] = {"p": p}
                 return p
             last["pending"], last["pt"] = p, now
-            print(f"[koers {mint[:8]} sprong {p / last['p']:.1f}x genegeerd tot bevestiging]")
+            print(f"[koers {mint[:8]} sprong {p / last['p']:.1f}x genegeerd tot bevestiging, bron {PRICE_SOURCE.get(mint, 'onbekend')}]")
             return None
         mem[mint] = {"p": p}
         return p
