@@ -102,7 +102,8 @@ def simulate(candles, t_in, stop=None, half_at=2.0, trail=True, entry_usd=None):
         hi, lo, cl = c[2] / ref, c[3] / ref, c[4] / ref
         if half is None:
             if stop and lo <= stop:      # voorzichtig: in dezelfde candle eerst de stop
-                return TRADE * (stop - 1) - 2 * FEE, False, f"stop {stop}x"
+                x = min(stop, cl)        # rugs vallen in één klap door de stop heen: reken met het slot
+                return TRADE * (x - 1) - 2 * FEE, False, f"stop op {x:.2f}x"
             if hi >= half_at:
                 if not trail:
                     return TRADE * (half_at - 1) - 2 * FEE, True, "alles op 2x"

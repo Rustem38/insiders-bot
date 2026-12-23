@@ -589,9 +589,14 @@ class LiveBot(unittest.TestCase):
                  "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
                  "K": {"status": "open", "x": 1.0, "peak": 1.0}}
             self.bot.st["trades"].append(t)
-            self.bot.jup_queue().append(("koop", "MJ"))
+            other = {"mint": "MJ", "maker": "N", "t_signal": 5, "status": "dicht", "K": {"status": "open", "x": 1.0}}
+            self.bot.st["trades"].append(other)      # nieuwere trade in dezelfde coin mag niets krijgen
+            self.bot.jup_queue().append(("koop", t, L.time.time()))
+            self.bot.jup_queue().append(("koop", other, L.time.time() - 99))
             self.bot._jup_process()
-            self.assertEqual(t["REAL"]["tokens"], 1000)
+            self.assertEqual(t["ECHT"]["tokens"], 1000)
+            self.assertNotIn("tokens", other["ECHT"])
+            self.bot.st["trades"].remove(other)
             self.bot.update_price(t, 2.4, 1)          # helft verkocht
             self.bot.update_price(t, 1.2, 2)          # rest verkocht
             self.bot._jup_process()

@@ -236,6 +236,7 @@ def dexscreener_prices(mints):
 
 MAX_MC_USD = 300e6                # boven $300M marktwaarde (bij 1 mld tokens) is een koers vrijwel zeker fout
 JUP_PAUSE = {"until": 0.0}
+JUP_MAX_WAIT = 30                 # een offerte die later komt telt niet mee
 PRICE_SOURCE = {}                 # mint -> wie de laatste koers gaf, voor het logboek
 
 
@@ -727,7 +728,7 @@ class Live:
                 t["K"] = {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}
                 # optie J (nieuw, Rus 23-12): als K, maar met stop-loss (winnaars stijgen meteen na onze instap)
                 t["J"] = {"status": "open", "x": 1.0, "peak": 1.0}
-                self.jup_queue().append(("koop", t["mint"]))
+                self.jup_queue().append(("koop", t, time.time()))
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
         if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
@@ -783,7 +784,7 @@ class Live:
             if not o.get("half") and x >= TAKE_PROFIT:
                 o["half"] = round(x, 3)
                 if key == "K":
-                    self.jup_queue().append(("helft", t["mint"]))
+                    self.jup_queue().append(("helft", t, time.time()))
                 o["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
                 print(f"OPTIE {key} {t['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
             elif o.get("half") and x <= TRAIL_I * o["peak"]:
@@ -881,7 +882,7 @@ class Live:
         o = t[key]
         o["status"], o["reden"] = "dicht", why
         if key == "K":
-            self.jup_queue().append(("rest", t["mint"]))
+            self.jup_queue().append(("rest", t, time.time()))
         x = o["x"] or 0
         if o.get("half"):
             o["pnl"] = round(o.get("pnl_half", 0) + 0.5 * TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
@@ -1177,7 +1178,7 @@ class Live:
         h = getattr(self, "hunter", None)
         hs = h.st if h else {}
         keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in")
-        trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("REAL"),
+        trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}
                   for t in self.st["trades"][-1500:]]
@@ -1320,13 +1321,13 @@ class Live:
         """Echte offertes van Jupiter voor optie K: bij instap (SOL -> tokens) en bij elke verkoop (tokens -> SOL)."""
         lam = int(TRADE_SOL * 1e9)
         for t in [t for t in self.st["trades"] if t.pop("jup_wacht", False)]:
-            self.jup_queue().append(("koop", t["mint"]))
+            self.jup_queue().append(("koop", t, time.time()))
         q, self._jq = self.jup_queue(), []
-        for kind, mint in q[:40]:
-            t = next((x for x in reversed(self.st["trades"]) if x["mint"] == mint and x.get("K")), None)
-            if not t:
+        for kind, t, asked in q[:40]:      # de trade zelf, niet de coin: één coin kan meerdere trades hebben
+            mint, r = t["mint"], t.setdefault("ECHT", {})
+            if time.time() - asked > JUP_MAX_WAIT:
+                r.setdefault(kind, None)   # te laat gevraagd: de prijs van nu hoort niet bij dit moment
                 continue
-            r = t.setdefault("REAL", {})
             if kind == "koop" and "tokens" not in r:
                 qt = jupiter_quote(WSOL, mint, lam)
                 if qt:
@@ -1343,7 +1344,7 @@ class Live:
     @staticmethod
     def real_value(t):
         """Optie K met echte Jupiter-prijzen: alleen voor afgesloten trades waarvan alle offertes bekend zijn."""
-        r, k = t.get("REAL") or {}, t.get("K") or {}
+        r, k = t.get("ECHT") or {}, t.get("K") or {}
         if k.get("status") != "dicht" or not r.get("tokens"):
             return None
         if k.get("half"):
@@ -1355,14 +1356,15 @@ class Live:
         return r["rest"] - TRADE_SOL - 2 * FEE_SOL
 
     def real_lines(self, trades):
-        rs = [(t, self.real_value(t)) for t in trades if t.get("REAL")]
+        rs = [(t, self.real_value(t)) for t in trades if t.get("ECHT")]
         done = [(t, v) for t, v in rs if v is not None]
         if not rs:
             return []
         paper = sum(t["K"].get("pnl", 0) for t, v in done)
-        imp = [t["REAL"]["impact_in"] for t, _ in rs if t["REAL"].get("impact_in") is not None]
+        imp = [t["ECHT"]["impact_in"] for t, _ in rs if t["ECHT"].get("impact_in") is not None]
         return [f"**Optie K met echte prijzen (Jupiter-offertes, testmodus)**: {len(done)} afgesloten trades: "
-                f"**{sum(v for _, v in done):+.3f} SOL** echt tegen {paper:+.3f} SOL op papier · "
+                f"**{sum(v for _, v in done):+.3f} SOL** echt tegen {paper:+.3f} SOL op papier "
+                f"(vooral winnaars: verliezers sluiten bij K pas na 24 uur, dus dit is géén totale winst) · "
                 f"gemiddelde koersimpact bij instap {100 * sum(imp) / len(imp):.1f}%" if imp else
                 f"**Optie K met echte prijzen (Jupiter-offertes)**: nog geen offertes binnen", ""]
 
