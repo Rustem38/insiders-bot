@@ -168,6 +168,24 @@ def run(data_dir="data", budget_s=22 * 60):
         mints[t["mint"]] = min(mints.get(t["mint"], 1e12), t.get("t_in") or t["t_signal"])
     start = time.time()
     done = 0
+    end = float(d["t"]) if float(d["t"]) < 1e11 else float(d["t"]) / 1000
+    after = {t["mint"] for t in trades if is_good(t) and t["t_signal"] >= since_h2}
+
+    def later_pools(until):
+        more = 0
+        for m, t0 in sorted(mints.items(), key=lambda kv: (kv[0] not in after, kv[0] not in first, kv[1])):
+            if m not in cache or "+" + m in cache:
+                continue
+            if time.time() - start > until:
+                break
+            try:
+                more += add_later_pools(m, t0, cache, end)
+            except Exception as e:
+                print(f"[{m[:8]}: {e}]")
+        save()
+        print(f"vervolg-pool gevonden bij {more} coins, nagekeken {sum(1 for m in mints if '+' + m in cache)}")
+
+    later_pools(budget_s * 0.7)      # eerst de grafieken die we al hebben volledig maken, winnende bronnen voorop
     pools = find_pools([m for m in mints if m not in cache])
     print(f"{len(pools)} pool-adressen via DexScreener")
     for m, t0 in sorted(mints.items(), key=lambda kv: (kv[0] not in first, kv[1])):
@@ -183,20 +201,7 @@ def run(data_dir="data", budget_s=22 * 60):
         if done % 20 == 0:
             save()
     save()
-    end = float(d["t"]) if float(d["t"]) < 1e11 else float(d["t"]) / 1000
-    after = {t["mint"] for t in trades if is_good(t) and t["t_signal"] >= since_h2}
-    more = 0
-    for m, t0 in sorted(mints.items(), key=lambda kv: (kv[0] not in after, kv[0] not in first, kv[1])):
-        if m not in cache or "+" + m in cache:
-            continue
-        if time.time() - start > budget_s:
-            break
-        try:
-            more += add_later_pools(m, t0, cache, end)
-        except Exception as e:
-            print(f"[{m[:8]}: {e}]")
-    save()
-    print(f"vervolg-pool gevonden bij {more} coins, nagekeken {sum(1 for m in mints if '+' + m in cache)}")
+    later_pools(budget_s)
     have = sum(1 for m in mints if m in cache)
     print(f"candles: {have} van {len(mints)} coins")
 
