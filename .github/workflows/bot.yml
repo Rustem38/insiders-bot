@@ -65,7 +65,9 @@ jobs:
         run: |
           if [ -z "$LIVE_URL" ]; then echo "geheim LIVE_URL ontbreekt, overgeslagen"; exit 0; fi
           mkdir -p data/server
-          U="${LIVE_URL%/}"
+          U="$(echo "${LIVE_URL%/}" | tr -d '[:space:]')"
+          case "$U" in http://*|https://*) ;; *) U="http://$U";; esac
+          echo "geheim: ${#U} tekens, begint met ${U:0:7}, poort-deel: $(echo "$U" | grep -oE ':[0-9]+$' || echo geen)"
           echo "statuspagina: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$U/" || echo fout)"
           code=$(curl -s --max-time 90 -o /tmp/data.json -w '%{http_code}' "$U/data.json" || echo fout)
           echo "data.json: http $code, $(wc -c < /tmp/data.json 2>/dev/null || echo 0) bytes"
