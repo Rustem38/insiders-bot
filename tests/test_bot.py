@@ -620,5 +620,18 @@ class Groups(unittest.TestCase):
         self.assertEqual(out[0]["coins"], ["C1", "C2"])
         self.assertIn("BOSS", open(d + "/financiers.txt").read())
 
+class TestRecurringBuyers(unittest.TestCase):
+    def test_buyer_in_three_trend_coins_is_followed(self):
+        import tempfile
+        from insiders_bot.hunt import Hunter
+        d = tempfile.mkdtemp()
+        h = Hunter(helius=None, gecko=object(), data_dir=d, log=lambda *a: None)
+        h.st["bundles"] = {"m1": {"w": ["GOODw1x", "nnnBOT"]}, "m2": {"w": ["GOODw1x", "nnnBOT"]},
+                           "m3": {"w": ["GOODw1x", "nnnBOT", "once"]}}
+        self.assertEqual(h.recurring_buyers(set()), 1)
+        self.assertIn("GOODw1x", open(f"{d}/hunt_makers.txt").read())
+        self.assertEqual(h.recurring_buyers(set()), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

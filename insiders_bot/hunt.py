@@ -25,6 +25,7 @@ GELD_WALLETS = 8            # geldspoor: de 8 grootste bundel-kopers
 GELD_AFTER = 30 * 60        # geldspoor: 30 min na de trend kijken waar de bundelaars hun SOL heen stuurden
 GELD_UNTIL = 6 * 3600
 MIN_TREND_COINS = 2         # financier in 2+ trend-coins = groep
+MIN_KOPER_COINS = 3         # zelfde vroege koper (bundel-wallet) in 3+ trend-coins = zelf volgen (zoals EBiqxz)
 
 
 class Hunter:
@@ -37,7 +38,7 @@ class Hunter:
         self.makers_path = f"{data_dir}/hunt_makers.txt"
         st = json.load(open(self.path)) if os.path.exists(self.path) else {}
         for k, v in (("seen", {}), ("funding", {}), ("funders", {}), ("hits", []), ("added", []), ("done", []),
-                     ("bundles", {}), ("geld_done", []), ("dests", {}), ("geld_added", [])):
+                     ("bundles", {}), ("geld_done", []), ("dests", {}), ("geld_added", []), ("koper_added", [])):
             st.setdefault(k, v)
         self.st = st
 
@@ -143,8 +144,31 @@ class Hunter:
                 added += len(new)
             self.save()
         added += self.money_trail(makers)
+        added += self.recurring_buyers(makers)
         self.save()
         return added
+
+    @staticmethod
+    def _vanity(w):
+        """Adressen als haqq...qqqq / nnn... / AAAAA... zijn bijna altijd handelsbots."""
+        import re as _re
+        return bool(_re.search(r"(.)\1{2,}", w[:6] + "|" + w[-6:]))
+
+    def recurring_buyers(self, makers):
+        """Wallets die zelf in de bundel van 3+ trend-coins zaten: die kopen steeds vroeg in coins die gaan lopen."""
+        cnt = {}
+        for v in self.st["bundles"].values():
+            for w in set(v.get("w", [])):
+                cnt[w] = cnt.get(w, 0) + 1
+        new = [w for w, n in cnt.items() if n >= MIN_KOPER_COINS and w not in makers and not self._vanity(w)
+               and w not in self.st["koper_added"] and w not in self.st["added"] and w not in self.st["geld_added"]]
+        if new:
+            with open(self.makers_path, "a") as f:
+                for w in new:
+                    self.st["koper_added"].append(w)
+                    f.write(f"{w}  # trend: vroege koper in {cnt[w]} trend-coins (jacht)\n")
+            self.log(f"NIEUWE VROEGE KOPERS: {', '.join(w[:6] for w in new)} (in de bundel van 3+ trend-coins), nu gevolgd")
+        return len(new)
 
     def outflows_cheap(self, w):
         """SOL die deze wallet naar andere adressen stuurde: gewone RPC (~1 credit per tx) i.p.v. de dure
@@ -215,11 +239,13 @@ class Hunter:
         hits = self.st["hits"]
         L = [f"**Jacht op 5m-trend** (elke 2 min, max {self.cap()} nieuwe trend-coins per uur): {n} trend-coins bekeken · "
              f"{len(hits)} met een groep die we al volgen · {len(self.st['added'])} nieuwe financiers gevolgd · "
-             f"geldspoor: {len(self.st['geld_done'])} coins nagegaan, {len(self.st['geld_added'])} verzamel-wallets gevolgd"]
+             f"geldspoor: {len(self.st['geld_done'])} coins nagegaan, {len(self.st['geld_added'])} verzamel-wallets gevolgd · "
+             f"{len(self.st.get('koper_added', []))} vroege kopers gevolgd (in de bundel van 3+ trend-coins)"]
         L += [f"- treffer {h['mint'][:8]} via {', '.join(v[:6] for v in h['via'])} "
               f"({time.strftime('%H:%M', time.gmtime(h['t']))} UTC)" for h in hits[-8:]]
         L += [f"- nieuw gevolgd {a[:6]} (bundels in {len(self.st['funders'].get(a, []))} trend-coins)"
               for a in self.st["added"][-8:]]
         L += [f"- verzamel-wallet {d[:6]} (geld uit {len(self.st['dests'].get(d, []))} trend-coins)"
               for d in self.st["geld_added"][-8:]]
+        L += [f"- vroege koper {w[:6]}" for w in self.st.get("koper_added", [])[-8:]]
         return L + [""]
