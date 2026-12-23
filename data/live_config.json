@@ -1,9 +1,12 @@
 {
- "max_credits_per_hour": 4000,
+ "max_credits_per_hour": 6000,
  "goede_bronnen": [
   "F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db",
-  "J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1"
+  "J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1",
+  "EBiqxz",
+  "6YC4Bi",
+  "EVhGPs"
  ],
- "goede_bronnen_vanaf": 1797746400,
+ "goede_bronnen_vanaf": 1797991200,
  "jacht_coins_per_uur": 15
 }

@@ -22,6 +22,7 @@ import base64
 import builtins
 import html
 import json
+import re
 import os
 import subprocess
 import threading
@@ -370,12 +371,20 @@ class Live:
     # -- makers
     def load_makers(self):
         ms, self.kind = set(), {}
+        # bronnen die we bewust uitzetten ("# UIT ..." in financiers.txt) mag de jacht niet terugzetten
+        off = set()
+        fp = f"{self.data_dir}/financiers.txt"
+        if os.path.exists(fp):
+            for line in open(fp):
+                if line.lstrip("# ").upper().startswith("UIT"):
+                    off.update(re.findall(r"\b[1-9A-HJ-NP-Za-km-z]{32,44}\b", line))
+        self.off = off
         for p in (f"{self.data_dir}/financiers.txt", f"{self.data_dir}/hunt_makers.txt"):
             if not os.path.exists(p):
                 continue
             for line in open(p):
                 a = line.split("#")[0].strip()
-                if a:
+                if a and a not in off:
                     ms.add(a)
                     note = line.split("#", 1)[1].lower() if "#" in line else ""
                     self.kind[a] = ("trend" if note.strip().startswith("trend:") else "caller" if "caller" in note else "sniper" if "sniper" in note else
