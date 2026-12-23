@@ -13,6 +13,7 @@ Zet je gratis Helius key in de omgeving: export HELIUS_API_KEY=...
 """
 import argparse
 import csv
+import json
 import os
 import sys
 import time
@@ -85,6 +86,8 @@ def main():
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
     vp = sub.add_parser("verkoopcheck", help="kun je deze coins echt verkopen (contract, kopers tegenover verkopers)")
     vp.add_argument("mints", nargs="+")
+    ap2 = sub.add_parser("activiteit", help="op welke uren zijn deze wallets actief")
+    ap2.add_argument("wallets", nargs="*")
     sub.add_parser("herbereken", help="live-trades opnieuw naspelen met volledige koersgrafiek (GeckoTerminal)")
     gp = sub.add_parser("groepen", help="groepenkaart: welke financiers betalen steeds de bundels")
     gp.add_argument("--coins", type=int, default=40)
@@ -168,6 +171,11 @@ def main():
         devfinder.run(helius(), early, "data", budget=60)
         return
 
+    if a.cmd == "activiteit":
+        from insiders_bot import activiteit
+        cfg = json.load(open("data/live_config.json"))
+        activiteit.run(helius().key, a.wallets or cfg["goede_bronnen"] + list(cfg.get("bron_tot", {})), "data")
+        return
     if a.cmd == "verkoopcheck":
         from insiders_bot import verkoopcheck
         verkoopcheck.run(helius(), a.mints, "data")
