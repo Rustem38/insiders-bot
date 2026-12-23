@@ -67,7 +67,7 @@ EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA  # groep Thor: kocht 10,2 SOL op 0 
 2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s  # groep (auto-groep 3, 1 laag onder GTVrFJ): financierde dev CgZAeG + bundel bij LOLCOIN en 8ztt9Z bij Thor
 CgZAeGe69gmQKF9fgSk96FnEgEwKXxGXAbK9EgshWJrZ  # groep LOLCOIN: dev, kocht 15,4 SOL op 0 s, dumpte na 9 s
 # UIT 20-12 (0 van 10 op 2x, -1,06 SOL) 9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE  # groep (geldspoor 20-12): financierde verkopers die ZONDER koop dumpten (o.a. icex9C 16,9 SOL) in LOLCOIN, AGI, Thor, Natural Retardation
-DPqsobysNf5iA9w7zrQM8HLzCKZEDMkZsWbiidsAt1xo  # groep (geldspoor 20-12): financierde H7xe1U die zonder koop 33,6 SOL dumpte; in LOLCOIN, Instar, PEERSWAP
+# (zie UIT 23-12) DPqsobysNf5iA9w7zrQM8HLzCKZEDMkZsWbiidsAt1xo  # groep (geldspoor 20-12): financierde H7xe1U die zonder koop 33,6 SOL dumpte; in LOLCOIN, Instar, PEERSWAP
 DQ5JWbJyWdJeyBxZuuyu36sUBud6L6wo3aN1QC1bRmsR  # groep (geldspoor 20-12): bundel-wallets in Instar (4BBCsF 2,2x) + dumper zonder koop; in coin, Instar, Thor
 # UIT 20-12 (10 signalen in 20 min = handelsbot): FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru  # groep (geldspoor 20-12): token-verdeler aan verkopers; in Banthropic, LOLCOIN, Instar, Natural Retardation
 ECGGgZDLZr9qdRR5YK3b6NZi5aCLLPasf8EE5NQvPbdf  # auto-groep 10: betaalde bundels in 21 coins
@@ -116,7 +116,7 @@ ABNL41SwMLVRaCq6okEWsWyvLwm56nazUNwMrTHgmuyf  # auto-groep 47: betaalde bundels 
 5qqY1UVbvSLJqNehs2Wfa6A9bH3mkixdAm8Ap29CiAyt  # auto-groep 48: betaalde bundels in 3 coins
 2LKN9Zfg7kAuL4ZCrG2ywb3BcG3YbWMiwJhNgHmu2zqp  # auto-groep 49: betaalde bundels in 3 coins
 3BCfpXrtYCSzMg5UMMHWET5KXTRjwNnobi1oznnbPrs7  # auto-groep 49: betaalde bundels in 3 coins
-6gzhX4M9Si9EaiX7R8vsfoNFFJad2i9ZnrunyRbE2FmQ  # auto-groep 51: betaalde bundels in 2 coins
+# (zie UIT 23-12) 6gzhX4M9Si9EaiX7R8vsfoNFFJad2i9ZnrunyRbE2FmQ  # auto-groep 51: betaalde bundels in 2 coins
 bWtHqS8UGuRLtMe168Gyby7NgsHYNeBRw22LbvYbZZC  # auto-groep 51: betaalde bundels in 2 coins
 GrwuVxpLsTPcvASi3HGLtwsQpzYCyxQgu4DQ9tpmVAW8  # auto-groep 52: betaalde bundels in 2 coins
 4upjXWEfsCxEBua7xVCuPvryyvk4riLX3iyURTFpEi8Q  # auto-groep 52: betaalde bundels in 2 coins
@@ -138,7 +138,7 @@ FkLz4wZTyiHtvUw6cenwS99bnaxgNpEX1Vjn4A36jLZZ  # auto-groep 64: betaalde bundels 
 2s67iM8DR83JHEx64W93M5dq2F5oCdg6GbT79b4JPxC8  # auto-groep 65: betaalde bundels in 2 coins
 4xLpwxgYuPwPvtQjE94RLS4WZ4aD8NJYYKr2AJk99Qdg  # auto-groep 66: betaalde bundels in 2 coins
 Bfxwc6ZJDtguEuE79qoCKbdFAjW4zPh1RkgMuqhZQ62V  # auto-groep 50: betaalde bundels in 3 coins
-GdNwymbP1QQahosJRSbTXD253CKgwnk92qMdprWyVWCr  # auto-groep 50: betaalde bundels in 3 coins
+# (zie UIT 23-12) GdNwymbP1QQahosJRSbTXD253CKgwnk92qMdprWyVWCr  # auto-groep 50: betaalde bundels in 3 coins
 8UBsR4xKDz8FCh3efXrNPMEjnCogTzrpKkC9Pax5ETgN  # auto-groep 64: betaalde bundels in 2 coins
 FDdLwDybDGjUY1XuGFm6Na4HRQKykG27u2WB18TYC1iz  # auto-groep 66: betaalde bundels in 2 coins
 FcGDnpGRNcEFGTG4GnzmfGkbk2Kn5NCjeGFkyVRpSYse  # auto-groep 66: betaalde bundels in 2 coins
@@ -151,3 +151,8 @@ BFP8Fws5vcQshqDeLyPknerrRzE28dRwMtoPpehnWGEu  # auto-groep 39: betaalde bundels 
 H13ASe44mjrcjV4Yq7TMabuGmmEEp8c83iwa72nLjnV8  # auto-groep 54: betaalde bundels in 3 coins
 2h8nhgpoLxpDUNVzhodFmoYNEAAiCK3eapvubuaPXAq7  # auto-groep 70: betaalde bundels in 2 coins
 5wLkxVfAmZwpiLm5h9QHBPyD34SPtp9MZ2Ux3JPzvbDT  # auto-groep 73: betaalde bundels in 2 coins
+# UIT 23-12 (servergegevens: 18 trades, 1x 2x, -1,47 SOL) DPqsobysNf5iA9w7zrQM8HLzCKZEDMkZsWbiidsAt1xo
+# UIT 23-12 (11 trades, -1,13 SOL) 7sNoGcoSmj18CMrhRA6a2zkTz2Yf6kAmFugdfoCBj7Tn
+# UIT 23-12 (11 trades, -0,42 SOL) 6gzhX4M9Si9EaiX7R8vsfoNFFJad2i9ZnrunyRbE2FmQ
+# UIT 23-12 (5 trades, -0,55 SOL) GdNwymbP1QQahosJRSbTXD253CKgwnk92qMdprWyVWCr
+# UIT 23-12 (5 trades, 0x 2x, -0,46 SOL) H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS

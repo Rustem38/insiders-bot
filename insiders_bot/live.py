@@ -507,6 +507,9 @@ class Live:
         """Stilgezette makers; na een uur mogen ze weer (een dev kan in golven launchen)."""
         m = self.st.setdefault("muted", {})
         now = self.clock()
+        good = self.good_sources()[0]
+        for k in [k for k in m if any(k.startswith(g) for g in good)]:
+            del m[k]          # bewezen winstgevende bronnen (optie H) nooit stilzetten
         for k in [k for k, t in m.items()
                   if now - t > (MUTE_FOR_DIENST if getattr(self, "kind", {}).get(k) == "dienst" else MUTE_FOR)]:
             del m[k]
