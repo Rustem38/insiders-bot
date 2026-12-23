@@ -263,6 +263,8 @@ def fix_entry(t):
         why = "pool te leeg om te kopen"
     elif 1 / 3 <= ratio <= 3 or 1 / 3 <= ratio / 1000 <= 3 or 1 / 3 <= ratio * 1000 <= 3:
         return                                 # klopt (of alleen een ander aantal decimalen)
+    elif t.get("geijkt") or t.get("dex_checked"):
+        why = "koersbron klopt niet"           # de koers die we volgen is zelf fout: elke volgende stand is onzin
     else:
         why = "instapprijs klopte niet"
     print(f"[{t['mint'][:8]}: {why}, bot {t['entry']:.3g} tegen Jupiter {real:.3g} SOL]")
@@ -280,6 +282,24 @@ def fix_entry(t):
                     o[f] = round(o[f] / ratio, 4)
     if t["status"] != "ongeldig":
         t["entry"] = real
+
+
+def check_sale(t):
+    """Zegt de bot '2x', maar geeft Jupiter voor de helft van de tokens minder dan een derde daarvan? Dan was die koers
+    niet te krijgen. Boek dan wat je echt had gekregen (winst of verlies), in plaats van de trade weg te laten."""
+    r, o = t.get("ECHT") or {}, t.get("K") or t.get("I") or {}
+    if r.get("helft") is None or not o.get("half") or t.get("verkoop_ok") or t.get("status") == "ongeldig":
+        return
+    t["verkoop_ok"] = True
+    if r["helft"] >= 0.5 * TRADE_SOL * o["half"] / 3:
+        return
+    x = r["helft"] / (0.5 * TRADE_SOL)
+    print(f"[{t['mint'][:8]}: bot zag {o['half']}x, Jupiter gaf {x:.2f}x; echte prijs geboekt]")
+    for k in "BEIKJ":
+        if isinstance(t.get(k), dict) and (t[k].get("half") or t[k].get("status") == "dicht" and (t[k].get("x") or 0) >= 2):
+            t[k].update(status="dicht", x=round(x, 3), peak=round(x, 3), half=None,
+                        pnl=round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4), reden="echte Jupiter-prijs, koers van de site klopte niet")
+            t[k].pop("pnl_half", None)
 
 
 def void_if_no_launch(t):
@@ -424,6 +444,7 @@ class Live:
                                                   "high": None, "nu": None, "laat": True}
         for t in st["trades"]:     # trades van vóór 19-12 09:35 met prijsfout (bronnen niet geijkt)
             fix_entry(t)
+            check_sale(t)
             if t.get("status") == "dicht" and not t.get("dex_checked") and t.get("x") is not None \
                     and (t["x"] > 20 or t["x"] < 0.1) and t.get("t_out", 0) - t.get("t_in", 0) < 3600:
                 t["status"], t["reden"] = "ongeldig", "prijsfout (meetbronnen niet geijkt)"
@@ -771,7 +792,7 @@ class Live:
                 t["K"] = {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}
                 # optie J (nieuw, Rus 23-12): als K, maar met stop-loss (winnaars stijgen meteen na onze instap)
                 t["J"] = {"status": "open", "x": 1.0, "peak": 1.0}
-                self.jup_queue().append(("koop", t, time.time()))
+            self.jup_queue().append(("koop", t, time.time()))      # van elke trade, niet alleen optie K
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
         if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
@@ -799,6 +820,14 @@ class Live:
                 # instapprijs past bij een launch: dan is dit een echte rug vlak na onze koop, geen meetfout.
                 # Opnieuw ijken zou het verlies laten verdwijnen.
                 print(f"snelle rug bij {t['mint'][:8]}: eerste koers {ratio:.2f}x van onze instap, telt als verlies")
+            elif ratio > 3 and t.get("instap_ok"):
+                # onze instap is al bevestigd door Jupiter: dan klopt de koers van de site niet
+                print(f"[{t['mint'][:8]}: koers van de site {ratio:.1f}x boven de echte instap, telt niet mee]")
+                t["status"], t["reden"] = "ongeldig", "koersbron klopt niet"
+                for o in (b, e, i, k, jj):
+                    if o:
+                        o["status"] = "ongeldig"
+                return
             elif ratio > 3 or ratio < 1 / 3:   # bronnen meten anders: instap opnieuw ijken op DexScreener
                 print(f"prijsbronnen verschillen ({ratio:.2f}x) bij {t['mint'][:8]}: instap geijkt op DexScreener")
                 t["entry"] = price * (1 + SLIPPAGE)
@@ -832,7 +861,7 @@ class Live:
             o["low"] = min(o.get("low", 1.0), round(x, 3))
             if not o.get("half") and x >= TAKE_PROFIT:
                 o["half"] = round(x, 3)
-                if key == "K":
+                if key == "K" or (key == "I" and not t.get("K")):
                     self.jup_queue().append(("helft", t, time.time()))
                 o["pnl_half"] = round(0.5 * TRADE_SOL * (x - 1), 4)
                 print(f"OPTIE {key} {t['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
@@ -1455,6 +1484,7 @@ class Live:
                 r[kind] = (qt["out"] / 1e9) if qt else None
                 if qt:
                     r["impact_" + kind] = qt["impact"]
+                    check_sale(t)
             time.sleep(1.1)              # gratis Jupiter: ~1 verzoek per seconde
         self._jq.extend(q[40:])
 
@@ -1539,9 +1569,9 @@ class Live:
                     t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
                              x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener",
                              B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0},
-                             I={"status": "open", "x": 1.0, "peak": 1.0},
+                             I={"status": "open", "x": 1.0, "peak": 1.0}, jup_wacht=True,
                              **({"K": {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])},
-                                 "J": {"status": "open", "x": 1.0, "peak": 1.0}, "jup_wacht": True}
+                                 "J": {"status": "open", "x": 1.0, "peak": 1.0}}
                                 if self.trend_score(t["maker"]) >= K_MIN_TREND else {}))
                     print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker (koers DexScreener)")
             for t in [t for t in self.st["trades"]

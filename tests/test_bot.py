@@ -779,6 +779,30 @@ class TestChainPrice(unittest.TestCase):
         L.fix_entry(t)
         self.assertEqual((t["status"], t["K"]["status"]), ("ongeldig", "ongeldig"))
 
+    def test_wrong_price_source_books_real_sale(self):
+        from insiders_bot import live as L
+
+        def trade(helft):
+            o = {"status": "open", "x": 140.0, "peak": 140.0, "half": 140.0, "pnl_half": 17.4}
+            return {"mint": "M", "status": "dicht", "entry": 1e-7, "ECHT": {"tokens": 1, "helft": helft},
+                    "K": dict(o), "I": dict(o), "E": {"status": "dicht", "x": 140.0, "pnl": 34.7}}
+        t = trade(0.1136)
+        L.check_sale(t)
+        for k in "KIE":
+            self.assertEqual((t[k]["status"], t[k]["x"], t[k]["half"]), ("dicht", 0.909, t[k]["half"]))
+            self.assertAlmostEqual(t[k]["pnl"], 0.25 * (0.9088 - 1) - 2 * L.FEE_SOL, places=3)
+            self.assertIsNone(t[k]["half"])
+        t = trade(16.0)
+        L.check_sale(t)
+        self.assertEqual(t["K"]["status"], "open")
+
+    def test_wrong_tracking_price_is_voided(self):
+        from insiders_bot import live as L
+        t = {"mint": "M", "status": "open", "entry": 1e-5, "geijkt": True, "K": {"status": "open", "x": 1.0},
+             "ECHT": {"tokens": L.TRADE_SOL / 7e-8 * 1e6, "impact_in": 0.02}}
+        L.fix_entry(t)
+        self.assertEqual((t["status"], t["K"]["status"]), ("ongeldig", "ongeldig"))
+
     def test_fallback_order(self):
         from insiders_bot import live as L
         saved = (L.chainprice.chain_prices, L.chainprice.gecko_prices, L.jupiter_prices, L.urllib.request.urlopen)
