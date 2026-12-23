@@ -606,6 +606,17 @@ class LiveBot(unittest.TestCase):
         finally:
             L.jupiter_quote, L.time.sleep = old, old_sleep
 
+    def test_removed_source_keeps_its_old_loss_in_h(self):
+        import tempfile
+        from insiders_bot import live as L
+        self.bot.data_dir = tempfile.mkdtemp()
+        with open(f"{self.bot.data_dir}/live_config.json", "w") as f:
+            json.dump({"goede_bronnen": ["GOOD"], "bron_tot": {"WEG": 100}}, f)
+        o = {"status": "dicht", "x": 0.2, "peak": 1.0, "pnl": -0.2}
+        ts = [{"maker": "WEG1", "mint": "m", "status": "dicht", "t_signal": t, "I": dict(o)} for t in (50, 150)]
+        line = next(l for l in self.bot.overview_lines(ts, 0) if l.startswith("- H"))
+        self.assertIn("-0.20 SOL · 1 trades", line)
+
     def test_data_json(self):
         import json as _j
         self.bot.ws = None

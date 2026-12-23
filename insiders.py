@@ -13,7 +13,6 @@ Zet je gratis Helius key in de omgeving: export HELIUS_API_KEY=...
 """
 import argparse
 import csv
-import json
 import os
 import sys
 import time
@@ -173,7 +172,8 @@ def main():
 
     if a.cmd == "activiteit":
         from insiders_bot import activiteit
-        cfg = json.load(open("data/live_config.json"))
+        import json as _json
+        cfg = _json.load(open("data/live_config.json"))
         activiteit.run(helius().key, a.wallets or cfg["goede_bronnen"] + list(cfg.get("bron_tot", {})), "data")
         return
     if a.cmd == "verkoopcheck":
