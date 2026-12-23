@@ -183,3 +183,7 @@ BThY85WeRSHgwuuj2SPFN4MAzBdc3Mcs5VDwQPe2EtSJ  # auto-groep 35: betaalde bundels 
 # UIT 23-12 (1 van 28 op 2x) 9dVSVwrUJfnFqRZ8ChaGExowQbxWBSRgQbtgEQecCkis
 # UIT 23-12 (0 van 17 op 2x) 53DnQU1dJZNHfKBpv2Lhsd4EBGNpwsF4tS13Egc1m6Tv
 2iJ6GBYiMqwuy7EhWnwpn3aa8H2bN8DaV3XuWT2bufg9  # auto: dev die eigen bundel financierde (1 coins)
+GVsbAYYWAZDWZLLxXMzc8Y1ZSgLXJBD3SoJ5NfX6xQFr  # dev: launch-wallet van F5EhA1 (23-12): koopt 40-46 SOL bij de launch en verkoopt alles binnen ~1 min
+FTaeCBK9fhv1rsnx91yAPKLax5RoHvAZb1n8HMb2zu3  # dev: launch-wallet van F5EhA1 (23-12): koopt 40-46 SOL bij de launch en verkoopt alles binnen ~1 min
+Fev2anmUmfZ9bAigaGiJUgKoPXoA5kaa7vdJ6w9wjW2W  # groep F5EhA1 (23-12): handelt mee in dezelfde coins (33 van 36), kreeg 75 SOL van F5EhA1
+JCt7RH13tnoiJqwSe6kDzd1UttcxGxpGFQWD6zXFgpKv  # groep F5EhA1 (23-12): handelt mee in dezelfde coins (13 van 15), kreeg 95 SOL van F5EhA1
