@@ -164,3 +164,7 @@ H13ASe44mjrcjV4Yq7TMabuGmmEEp8c83iwa72nLjnV8  # auto-groep 54: betaalde bundels 
 # UIT 23-12 06:30 (sinds 03:00 NL: 7 trades, 0x 2x, -0,25 SOL) 4tKsNpytub77nNCTtGpmjqjnVzLahaaT5qY14evx42iY
 # UIT 23-12 06:30 (sinds 03:00 NL: 5 trades, 0x 2x, -0,32 SOL) EZbw9MrMwGKE3PCYDos7Y7cQsaqoRAby9i18MjGjzxMk
 # UIT 23-12 06:30 (sinds 03:00 NL: 8 trades, 0x 2x, -0,28 SOL) Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk
+# UIT 23-12 08:05 (I 0/13, K 0/10) H9kuqGKNYgPFYCA17uUTkaqXGum7MK8y1GwbS7cxsjDg
+# UIT 23-12 08:05 (K 0/5, -0,37) 2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS
+# UIT 23-12 08:05 (K 1/10, -0,22) B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn
+# UIT 23-12 08:05 (I 0/10, -0,39) AobVSwdW9BbpMdJvTqeCN4hPAmh4rHm7vwLnQ5ATSyrS
