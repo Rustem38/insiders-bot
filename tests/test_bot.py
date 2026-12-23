@@ -715,6 +715,17 @@ class Groups(unittest.TestCase):
         self.assertEqual(out[0]["coins"], ["C1", "C2"])
         self.assertIn("BOSS", open(d + "/financiers.txt").read())
 
+class TestConnecties(unittest.TestCase):
+    def test_flows_and_takeover(self):
+        from insiders_bot import connecties as C
+        sol = lambda a, b, n, t: {"timestamp": t, "type": "TRANSFER", "feePayer": a, "tokenTransfers": [],
+                                  "nativeTransfers": [{"fromUserAccount": a, "toUserAccount": b, "amount": n * 1e9}]}
+        p = C.flows([sol("W", "X", 2, 10), sol("X", "W", 3, 50), sol("W", "Y", 0.001, 60)], "W")
+        self.assertEqual(set(p), {"X"})
+        self.assertEqual((p["X"]["uit"], p["X"]["in"], p["X"]["t0"], p["X"]["t1"]), (2, 3, 10, 50))
+        self.assertEqual(C.takeover([0, 3600], [3700, 7300, 11000]), (2 / 3, 1, 2))
+
+
 class TestChainPrice(unittest.TestCase):
     def test_known_address_and_curve(self):
         from insiders_bot import chainprice as C

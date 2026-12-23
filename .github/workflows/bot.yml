@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ (inputs.taak == 'activiteit' || inputs.taak == 'serverdata') && 'insiders-activiteit' || 'insiders-bot' }}
+  group: ${{ (inputs.taak == 'activiteit' || inputs.taak == 'connecties' || inputs.taak == 'serverdata') && 'insiders-activiteit' || 'insiders-bot' }}
   cancel-in-progress: false
 
 jobs:
@@ -75,6 +75,9 @@ jobs:
       - name: Herberekening met volledige koersgrafiek
         if: inputs.taak == 'herbereken'
         run: python insiders.py herbereken
+      - name: Connecties
+        if: inputs.taak == 'connecties'
+        run: python insiders.py connecties ${{ inputs.mint }}
       - name: Actieve uren
         if: inputs.taak == 'activiteit'
         run: python insiders.py activiteit ${{ inputs.mint }}
@@ -91,13 +94,13 @@ jobs:
         if: inputs.taak == 'groep'
         run: python insiders.py groep "${{ inputs.mint }}"
       - name: Insiders zoeken
-        if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst' && inputs.taak != 'groepen' && inputs.taak != 'serverdata' && inputs.taak != 'herbereken' && inputs.taak != 'verkoopcheck' && inputs.taak != 'activiteit')
+        if: github.event_name == 'schedule' || (inputs.taak != 'replay' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst' && inputs.taak != 'groepen' && inputs.taak != 'serverdata' && inputs.taak != 'herbereken' && inputs.taak != 'verkoopcheck' && inputs.taak != 'activiteit' && inputs.taak != 'connecties')
         run: python insiders.py auto-scan
       - name: Groepenkaart bijwerken (elke 3 uur, nieuwe stijgers van de scan)
         if: github.event_name == 'schedule'
         run: python insiders.py groepen --coins 60 || true
       - name: Testronde
-        if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst' && inputs.taak != 'groepen' && inputs.taak != 'serverdata' && inputs.taak != 'herbereken' && inputs.taak != 'verkoopcheck' && inputs.taak != 'activiteit')
+        if: github.event_name == 'schedule' || (inputs.taak != 'scan' && inputs.taak != 'trace' && inputs.taak != 'financiers' && inputs.taak != 'groep' && inputs.taak != 'devs' && inputs.taak != 'dump' && inputs.taak != 'bronnen' && inputs.taak != 'callers' && inputs.taak != 'herkomst' && inputs.taak != 'groepen' && inputs.taak != 'serverdata' && inputs.taak != 'herbereken' && inputs.taak != 'verkoopcheck' && inputs.taak != 'activiteit' && inputs.taak != 'connecties')
         run: python insiders.py replay
       - name: Resultaten opslaan
         if: always()

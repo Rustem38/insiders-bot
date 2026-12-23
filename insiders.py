@@ -85,6 +85,8 @@ def main():
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
     vp = sub.add_parser("verkoopcheck", help="kun je deze coins echt verkopen (contract, kopers tegenover verkopers)")
     vp.add_argument("mints", nargs="+")
+    cp = sub.add_parser("connecties", help="met welke wallets hoort deze wallet samen, en wie neemt het over")
+    cp.add_argument("wallets", nargs="+")
     ap2 = sub.add_parser("activiteit", help="op welke uren zijn deze wallets actief")
     ap2.add_argument("wallets", nargs="*")
     sub.add_parser("herbereken", help="live-trades opnieuw naspelen met volledige koersgrafiek (GeckoTerminal)")
@@ -170,6 +172,11 @@ def main():
         devfinder.run(helius(), early, "data", budget=60)
         return
 
+    if a.cmd == "connecties":
+        from insiders_bot import connecties
+        for w in a.wallets:
+            connecties.run(helius(), w, "data")
+        return
     if a.cmd == "activiteit":
         from insiders_bot import activiteit
         import json as _json
