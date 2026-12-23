@@ -170,6 +170,45 @@ def needs_tx(role, kind):
 SOL_USD_EST = {"v": 0.0}     # SOL-koers in dollars, afgeleid uit DexScreener (voor marktwaarde bij instap)
 
 
+def _best_prices(pairs, wanted):
+    best = {}
+    for p in pairs:
+        mint = (p.get("baseToken") or {}).get("address")
+        if mint not in wanted or p.get("chainId") != "solana" or (p.get("quoteToken") or {}).get("address") != WSOL:
+            continue
+        if not p.get("priceNative"):
+            continue
+        liq = float((p.get("liquidity") or {}).get("usd") or 0)
+        try:
+            if p.get("priceUsd") and float(p["priceNative"]) > 0:
+                SOL_USD_EST["v"] = float(p["priceUsd"]) / float(p["priceNative"])
+        except (TypeError, ValueError):
+            pass
+        if liq < 500:
+            continue
+        if mint not in best or liq > best[mint][0]:
+            best[mint] = (liq, float(p["priceNative"]))
+    return {m: v[1] for m, v in best.items()}
+
+
+def dexscreener_prices(mints):
+    """Koersen van tot 30 coins in één verzoek (DexScreener staat ~300 verzoeken per minuut toe)."""
+    out = {}
+    mints = list(dict.fromkeys(mints))
+    for i in range(0, len(mints), 30):
+        chunk = mints[i:i + 30]
+        try:
+            r = urllib.request.Request(f"https://api.dexscreener.com/latest/dex/tokens/{','.join(chunk)}",
+                                       headers={"User-Agent": "insiders-live"})
+            pairs = json.load(urllib.request.urlopen(r, timeout=15)).get("pairs") or []
+        except Exception as e:
+            print(f"[DexScreener batch fout: {type(e).__name__}]")
+            continue
+        out.update(_best_prices(pairs, set(chunk)))
+        time.sleep(0.3)
+    return out
+
+
 def dexscreener_price(mint):
     """Koers in SOL per token van het drukste SOL-paar (gratis, geen Helius-credits)."""
     try:
@@ -1124,16 +1163,27 @@ class Live:
         return p
 
     async def dex(self, mint):
+        b = getattr(self, "_batch", None)
+        if b is not None:          # deze ronde al in één keer opgehaald; niet gevonden = geen bruikbaar paar
+            return self.sane_price(mint, b.get(mint))
         return self.sane_price(mint, await asyncio.to_thread(dexscreener_price, mint))
 
+    def _round_mints(self):
+        ms = [j["mint"] for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]
+        ms += list(self.st.get("narug", {})) + list(self.st.get("nawin", {}))
+        ms += [t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")
+               or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIK")]
+        return ms
+
     async def _prices_round(self, n):
+        self._batch = await asyncio.to_thread(dexscreener_prices, self._round_mints())
         for j in [j for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]:
             try:
                 p = await self.dex(j["mint"])
                 self.j_price(j, p, self.clock())
             except Exception as e:
                 print(f"[optie J {j['mint'][:8]}: {e}]")
-            await asyncio.sleep(0.2)
+            await asyncio.sleep(0)
         if True:
             if n % 6 == 0:            # elke minuut: coins die na een rug gevolgd worden
                 now = self.clock()
@@ -1143,7 +1193,7 @@ class Live:
                         continue
                     p = await self.dex(m)
                     self.narug_price(m, p, now)
-                    await asyncio.sleep(0.3)
+                    await asyncio.sleep(0)
                 for m in list(self.st.get("nawin", {})):
                     r = self.st["nawin"][m]
                     if r.get("klaar") or now - r["t0"] > 24 * 3600:
@@ -1151,7 +1201,7 @@ class Live:
                         continue
                     p = await self.dex(m)
                     self.nawin_price(m, p)
-                    await asyncio.sleep(0.3)
+                    await asyncio.sleep(0)
             if n % 3 == 0:            # elke 30 s: dev opzoeken voor nieuwe signalen (optie D)
                 for t in [t for t in self.st["trades"] if now_ok(t, self.clock())
                           and (t.get("D") or {"status": "dev zoeken"})["status"] == "dev zoeken"]:
@@ -1187,7 +1237,7 @@ class Live:
                     self.d_price(t, price, self.clock())
                 except Exception as e:
                     print(f"koers {t['mint'][:8]} fout: {type(e).__name__}: {e}")
-                await asyncio.sleep(0.3)
+                await asyncio.sleep(0)
 
     # -- optie J (20-12): kopen als een coin in de 5m-trend komt EN zijn bundel van een gevolgde groep is.
     # De trend is het filter: de groep koopt in veel coins, maar alleen een deel loopt. Verkoop als optie I.
