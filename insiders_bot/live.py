@@ -237,8 +237,9 @@ def dexscreener_prices(mints, rpc_url=None):
             break
         got = bron(missing)
         PRICE_SOURCE.update(dict.fromkeys(got, naam))
-        for m in got:
-            LOW_LIQ.discard(m)
+        for m in got:      # zonder bekende liquiditeit telt zo'n koers wel als verlies, maar nooit als winst
+            thin = naam == "Jupiter" or (naam == "GeckoTerminal" and m in chainprice.THIN)
+            (LOW_LIQ.add if thin else LOW_LIQ.discard)(m)
         out.update(got)
     return out
 
@@ -1363,6 +1364,9 @@ class Live:
             return None
         mem = self.__dict__.setdefault("_px", {})
         last = mem.get(mint)
+        src = PRICE_SOURCE.get(mint)
+        if last and src in ("GeckoTerminal", "Jupiter") and p > 3 * last["p"]:
+            return None        # een reservebron kijkt soms naar een andere pool: zo'n sprong omhoog geloven we niet
         if last and (p > 10 * last["p"] or p < last["p"] / 10):
             pend = last.get("pending")
             if pend and abs(p / pend - 1) <= 0.3 and now - last.get("pt", 0) >= 8:

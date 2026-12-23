@@ -712,6 +712,37 @@ class TestChainPrice(unittest.TestCase):
         self.assertAlmostEqual(C.curve_price(head + b"\0") * 1e9, 27.96, places=2)
         self.assertIsNone(C.curve_price(head + b"\1"))       # doorgestroomd naar een beurs
 
+    def test_reserve_source_cannot_book_profit(self):
+        import io
+        from insiders_bot import chainprice as C, live as L
+        saved, C._gecko["next"] = C.urllib.request.urlopen, 0
+        d = {"data": {"attributes": {"token_prices": {"A": "2", "B": "2", C.WSOL: "100"},
+                                     "total_reserve_in_usd": {"A": "9000", "B": "12"}}}}
+        try:
+            C.urllib.request.urlopen = lambda *a, **k: io.BytesIO(json.dumps(d).encode())
+            self.assertEqual(C.gecko_prices(["A", "B"], now=1e12), {"A": 0.02, "B": 0.02})
+        finally:
+            C.urllib.request.urlopen, C._gecko["next"] = saved, 0
+        self.assertEqual(("A" in C.THIN, "B" in C.THIN), (False, True))
+        bot = L.Live.__new__(L.Live)
+        L.PRICE_SOURCE["A"] = "GeckoTerminal"
+        self.assertEqual(bot.sane_price("A", 1e-9, now=1), 1e-9)
+        self.assertIsNone(bot.sane_price("A", 9e-9, now=2))
+        self.assertIsNone(bot.sane_price("A", 9e-9, now=60))      # ook niet na bevestiging
+        self.assertEqual(bot.sane_price("A", 5e-10, now=61), 5e-10)
+
+    def test_later_pool_is_appended(self):
+        from insiders_bot import herbereken as h
+        saved = h._get
+        h._get = lambda u: {"data": [{"attributes": {"address": "P"}}]} if "/tokens/" in u else \
+            {"data": {"attributes": {"ohlcv_list": [[1060, 1, 1, 1, 1, 5], [1200, 3, 3, 3, 3, 5]]}}}
+        try:
+            cache = {"M": [[1060, 1, 1, 1, 1]]}
+            self.assertTrue(h.add_later_pools("M", 1000, cache, 9000))
+            self.assertEqual(cache["M"], [[1060, 1, 1, 1, 1], [1200, 3, 3, 3, 3]])
+        finally:
+            h._get = saved
+
     def test_fallback_order(self):
         from insiders_bot import live as L
         saved = (L.chainprice.chain_prices, L.chainprice.gecko_prices, L.jupiter_prices, L.urllib.request.urlopen)

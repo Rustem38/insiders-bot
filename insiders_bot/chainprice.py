@@ -17,6 +17,8 @@ _B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 _P = 2 ** 255 - 19
 _D = -121665 * pow(121666, _P - 2, _P) % _P
 _pda = {}
+THIN = set()        # coins waarvan GeckoTerminal geen of bijna geen liquiditeit meldt
+MIN_RESERVE_USD = 500
 _gecko = {"next": 0.0, "i": 0}
 
 
@@ -97,10 +99,13 @@ def gecko_prices(mints, now=None):
     _gecko["i"] = start + len(chunk)
     try:
         r = urllib.request.Request("https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/"
-                                   + ",".join(chunk + [WSOL]),
+                                   + ",".join(chunk + [WSOL]) + "?include_total_reserve_in_usd=true",
                                    headers={"User-Agent": "insiders-live", "Accept": "application/json"})
         d = json.load(urllib.request.urlopen(r, timeout=15))
         px = d["data"]["attributes"]["token_prices"]
+        reserve = d["data"]["attributes"].get("total_reserve_in_usd") or {}
+        for m in chunk:
+            (THIN.discard if float(reserve.get(m) or 0) >= MIN_RESERVE_USD else THIN.add)(m)
         sol = float(px.get(WSOL) or 0)
         return {m: float(px[m]) / sol for m in chunk if sol and px.get(m) and float(px[m]) > 0}
     except Exception as e:

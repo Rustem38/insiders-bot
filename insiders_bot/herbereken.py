@@ -88,6 +88,26 @@ def candles_for(mint, t0, cache, pool=None):
     return out
 
 
+def add_later_pools(mint, t0, cache, end):
+    """Een grafiek stopt als de coin naar een andere pool verhuist (bonding curve -> beurs). Vul het vervolg aan.
+    Geeft True als er iets bijkwam. Elke coin wordt één keer nagekeken (sleutel "+<mint>")."""
+    cs = cache.get(mint) or []
+    last = cs[-1][0] if cs else int(t0) - 120
+    cache["+" + mint] = 1
+    if last > end - 900 or last > t0 + HOLD:
+        return False         # grafiek loopt nog door tot het einde
+    pools = (_get(f"{BASE}/tokens/{mint}/pools?page=1") or {}).get("data") or []
+    extra = {}
+    for p in pools[:3]:
+        d = _get(f"{BASE}/pools/{p['attributes']['address']}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token={mint}"
+                 f"&before_timestamp={int(min(t0 + HOLD + 600, end))}") or {}
+        for c in ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []:
+            if c[0] > last and (c[0] not in extra or c[5] > extra[c[0]][5]):      # drukste pool wint
+                extra[c[0]] = c
+    cache[mint] = cs + [extra[k][:5] for k in sorted(extra)]
+    return bool(extra)
+
+
 def simulate(candles, t_in, stop=None, half_at=2.0, trail=True, entry_usd=None):
     """Geeft (pnl_sol, haalde_2x, uitleg). Koersen tegenover onze echte instapprijs (entry_usd, met slippage);
     zonder die prijs tegenover de opening van de candle, wat te gunstig is: wij kopen seconden later, dus hoger."""
@@ -163,6 +183,20 @@ def run(data_dir="data", budget_s=22 * 60):
         if done % 20 == 0:
             save()
     save()
+    end = float(d["t"]) if float(d["t"]) < 1e11 else float(d["t"]) / 1000
+    after = {t["mint"] for t in trades if is_good(t) and t["t_signal"] >= since_h2}
+    more = 0
+    for m, t0 in sorted(mints.items(), key=lambda kv: (kv[0] not in after, kv[0] not in first, kv[1])):
+        if m not in cache or "+" + m in cache:
+            continue
+        if time.time() - start > budget_s:
+            break
+        try:
+            more += add_later_pools(m, t0, cache, end)
+        except Exception as e:
+            print(f"[{m[:8]}: {e}]")
+    save()
+    print(f"vervolg-pool gevonden bij {more} coins, nagekeken {sum(1 for m in mints if '+' + m in cache)}")
     have = sum(1 for m in mints if m in cache)
     print(f"candles: {have} van {len(mints)} coins")
 
