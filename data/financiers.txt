@@ -168,3 +168,7 @@ H13ASe44mjrcjV4Yq7TMabuGmmEEp8c83iwa72nLjnV8  # auto-groep 54: betaalde bundels 
 # UIT 23-12 08:05 (K 0/5, -0,37) 2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS
 # UIT 23-12 08:05 (K 1/10, -0,22) B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn
 # UIT 23-12 08:05 (I 0/10, -0,39) AobVSwdW9BbpMdJvTqeCN4hPAmh4rHm7vwLnQ5ATSyrS
+B7kqPfwG28UXE8YLQ1UPGKqiK6kuW7FwYt8JY8TKq5H8  # auto-groep 74: betaalde bundels in 2 coins
+DJuih94g8eb9dSGYKwJoLqoC541peLbutm58JPFVsFmz  # auto-groep 74: betaalde bundels in 2 coins
+BThY85WeRSHgwuuj2SPFN4MAzBdc3Mcs5VDwQPe2EtSJ  # auto-groep 35: betaalde bundels in 6 coins
+5fGKzC3bRLFPV1tRoN5xHfUU2qRQNwukoGRNBfDebknw  # auto-groep 66: betaalde bundels in 2 coins
