@@ -83,6 +83,7 @@ def main():
     op.add_argument("mint")
     sub.add_parser("devs", help="zoek devs die hun eigen bundel financieren (alle coins in data/early)")
     sub.add_parser("makers", help="launches van makers volgen + papertrades (elke paar minuten)")
+    sub.add_parser("herbereken", help="live-trades opnieuw naspelen met volledige koersgrafiek (GeckoTerminal)")
     gp = sub.add_parser("groepen", help="groepenkaart: welke financiers betalen steeds de bundels")
     gp.add_argument("--coins", type=int, default=40)
     sub.add_parser("live", help="altijd-aan bot voor een eigen server (websocket, testmodus)")
@@ -165,6 +166,10 @@ def main():
         devfinder.run(helius(), early, "data", budget=60)
         return
 
+    if a.cmd == "herbereken":
+        from insiders_bot import herbereken
+        herbereken.run("data")
+        return
     if a.cmd == "groepen":
         from insiders_bot import groups
         h = helius()

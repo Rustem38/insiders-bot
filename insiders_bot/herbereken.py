@@ -1,0 +1,177 @@
+"""Achteraf nagaan wat de live-trades écht hadden opgeleverd als de bot elke koers had gezien.
+
+Aanleiding (23-12): ~190 trades kregen urenlang geen koers (DexScreener gaf niets terug) en bleven
+op 1,0x staan. Een deel ging eerst naar 2x en rugde daarna, zonder dat de bot verkocht.
+Dit script haalt per coin de 5-minuten-candles van GeckoTerminal op en speelt de opties opnieuw na.
+
+Werkt in stappen: candles worden bewaard in data/candles_cache.json, dus een volgende run gaat
+verder waar de vorige stopte (GeckoTerminal staat maar ~30 verzoeken per minuut toe).
+"""
+import gzip
+import json
+import os
+import time
+import urllib.request
+
+BASE = "https://api.geckoterminal.com/api/v2/networks/solana"
+TRADE = 0.25
+FEE = 0.002
+TRAIL = 0.6
+STOP_J = 0.8
+HOLD = 24 * 3600
+
+
+def _get(url):
+    for attempt in range(4):
+        time.sleep(2.2)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "insiders-bot/0.1", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read())
+        except Exception as e:
+            if "429" in str(e) and attempt < 3:
+                print("[GeckoTerminal 429: 65 s wachten]")
+                time.sleep(65)
+                continue
+            if "404" in str(e):
+                return None
+            raise
+
+
+def candles_for(mint, t0, cache):
+    if mint in cache:
+        return cache[mint]
+    pools = (_get(f"{BASE}/tokens/{mint}/pools?page=1") or {}).get("data") or []
+    if not pools:
+        cache[mint] = []
+        return []
+    pool = pools[0]["attributes"]["address"]
+    out = []
+    before = int(min(t0 + HOLD + 600, time.time()))
+    for _ in range(2):   # 2 x 1000 candles van 1 min = ruim 24 uur
+        d = _get(f"{BASE}/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token=base"
+                 f"&before_timestamp={before}") or {}
+        lst = ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
+        if not lst:
+            break
+        out.extend(lst)
+        oldest = min(c[0] for c in lst)
+        if oldest <= t0 - 120:
+            break
+        before = oldest
+    out = sorted({c[0]: c for c in out}.values())
+    cache[mint] = out
+    return out
+
+
+def simulate(candles, t_in, stop=None, half_at=2.0, trail=True):
+    """Geeft (pnl_sol, haalde_2x, uitleg). Koersen relatief aan de candle waarin we instapten."""
+    cs = [c for c in candles if c[0] + 60 > t_in and c[0] <= t_in + HOLD]
+    if not cs:
+        return None
+    ref = cs[0][1] or cs[0][4]
+    if not ref:
+        return None
+    half = None
+    peak = 0
+    for c in cs[1:] if len(cs) > 1 else cs:
+        hi, lo, cl = c[2] / ref, c[3] / ref, c[4] / ref
+        if half is None:
+            if stop and lo <= stop:      # voorzichtig: in dezelfde candle eerst de stop
+                return TRADE * (stop - 1) - 2 * FEE, False, f"stop {stop}x"
+            if hi >= half_at:
+                if not trail:
+                    return TRADE * (half_at - 1) - 2 * FEE, True, "alles op 2x"
+                half = half_at
+                peak = hi
+                continue
+        else:
+            peak = max(peak, hi)
+            if lo <= TRAIL * peak:
+                x = max(TRAIL * peak, lo)
+                return TRADE / 2 * (half - 1) + TRADE / 2 * (x - 1) - 2 * FEE, True, f"rest op {x:.2f}x (top {peak:.1f}x)"
+    last = cs[-1][4] / ref
+    if half is None:
+        return TRADE * (last - 1) - 2 * FEE, False, f"nog {last:.2f}x"
+    return TRADE / 2 * (half - 1) + TRADE / 2 * (last - 1) - 2 * FEE, True, f"rest nog {last:.2f}x"
+
+
+def run(data_dir="data", budget_s=22 * 60):
+    d = json.load(gzip.open(f"{data_dir}/server/data.json.gz"))
+    cfg = json.load(open(f"{data_dir}/live_config.json"))
+    good = cfg.get("goede_bronnen", [])
+    since_h = float(cfg.get("goede_bronnen_vanaf", 0))
+    since_r = float(cfg.get("opnieuw_vanaf", 0))
+    cpath = f"{data_dir}/candles_cache.json"
+    cache = json.load(open(cpath)) if os.path.exists(cpath) else {}
+    trades = [t for t in d["trades"] if t.get("status") != "ongeldig" and t.get("t_signal", 0) >= since_h
+              and isinstance(t.get("K") or t.get("I"), dict)]
+    mints = {}
+    for t in trades:
+        mints[t["mint"]] = min(mints.get(t["mint"], 1e12), t.get("t_in") or t["t_signal"])
+    start = time.time()
+    done = 0
+    for m, t0 in sorted(mints.items(), key=lambda kv: kv[1]):
+        if m in cache:
+            continue
+        if time.time() - start > budget_s:
+            break
+        try:
+            candles_for(m, int(t0), cache)
+            done += 1
+        except Exception as e:
+            print(f"[{m[:8]}: {e}]")
+        if done % 20 == 0:
+            json.dump(cache, open(cpath, "w"))
+    json.dump(cache, open(cpath, "w"))
+    have = sum(1 for m in mints if m in cache)
+    print(f"candles: {have} van {len(mints)} coins")
+
+    def opt(t, key):
+        o = t.get(key)
+        return isinstance(o, dict) and o.get("status") in ("open", "dicht")
+
+    groups = {
+        "K (alle bronnen)": lambda t: opt(t, "K"),
+        "J (K met stop 0,8x)": lambda t: opt(t, "J"),
+        "I (vanaf 06:35)": lambda t: opt(t, "I") and t["t_signal"] >= since_r,
+        "H met I (winnende bronnen)": lambda t: opt(t, "I") and any(t["maker"].startswith(g) for g in good),
+    }
+    lines = ["# Herberekening met volledige koersgrafiek (GeckoTerminal, 1-min candles)", "",
+             f"Coins met grafiek: {have} van {len(mints)}. Trades vanaf {time.strftime('%d-%m %H:%M', time.gmtime(since_h))} UTC.",
+             "Per optie: wat de bot zag (live) tegenover wat er was gebeurd als hij elke koers had gezien.", ""]
+    summary = {}
+    for name, sel in groups.items():
+        live_sum, re_sum, n, n2_live, n2_re, nm = 0.0, 0.0, 0, 0, 0, 0
+        stop = STOP_J if name.startswith("J") else None
+        key = "J" if name.startswith("J") else ("K" if name.startswith("K") else "I")
+        for t in trades:
+            if not sel(t):
+                continue
+            c = cache.get(t["mint"])
+            if not c:
+                nm += 1
+                continue
+            r = simulate(c, t.get("t_in") or t["t_signal"], stop=stop)
+            if r is None:
+                nm += 1
+                continue
+            o = t[key]
+            x = min(o.get("x") or 0, 50)
+            if o["status"] == "dicht":
+                lv = o.get("pnl") or 0
+            elif o.get("half"):
+                lv = (o.get("pnl_half") or TRADE / 2 * (o["half"] - 1)) + TRADE / 2 * (x - 1) - 2 * FEE
+            else:
+                lv = TRADE * (x - 1) - 2 * FEE
+            n += 1
+            live_sum += lv
+            re_sum += r[0]
+            n2_live += (o.get("peak") or 0) >= 2
+            n2_re += r[1]
+        summary[name] = dict(n=n, live=round(live_sum, 2), echt=round(re_sum, 2), x2_live=n2_live, x2_echt=n2_re, zonder=nm)
+        lines.append(f"- **{name}**: {n} trades · live {live_sum:+.2f} SOL ({n2_live}x 2x) · "
+                     f"met volledige grafiek {re_sum:+.2f} SOL ({n2_re}x 2x) · {nm} zonder grafiek")
+    open(f"{data_dir}/HERBEREKENING.md", "w").write("\n".join(lines) + "\n")
+    json.dump(summary, open(f"{data_dir}/herberekening.json", "w"), indent=1)
+    print("\n".join(lines))
