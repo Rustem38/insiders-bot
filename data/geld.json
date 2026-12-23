@@ -106,9 +106,10 @@
  },
  "CQoeiRV2Xk4qfuZn9CTZxsFBEiUURRLzRUsicoENujcH": {
   "coins": [
-   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump"
+   "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump",
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
   ],
-  "sol": 23.07,
+  "sol": 94.93,
   "kind": "beurs/dienst"
  },
  "6tckHFBpiJ8YgYN8FUskvtvTpXQZ55g5LHeo1kvELoDQ": {
@@ -385,5 +386,75 @@
   ],
   "sol": 5.91,
   "kind": "wallet"
+ },
+ "6YWWdHyLC7ULydYEbKmqWpK96iPKzUPM4LHdMn9eXodY": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 69.57,
+  "kind": "wallet"
+ },
+ "CWd1xLAjUfRb4XxpTa7Syp38C7hTz88vDbUgovmLuDxP": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 9.5,
+  "kind": "wallet"
+ },
+ "Hgg5PieErK1Q3q4gcRZF2hTCaLXHHz7NwsWkh3ccwD7j": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 9.12,
+  "kind": "beurs/dienst"
+ },
+ "iDfWGYQb2QMEfXRQK6yfojgpRDYnbvgSFTYgp9JZNTN": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 7.89,
+  "kind": "wallet"
+ },
+ "FoKQZoxHFiQJNTSLntxHQUjALXn2v1wxD4uwVh3RGzpT": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 7.84,
+  "kind": "wallet"
+ },
+ "3JwSU9KdEiRycBWrgSSfCUeQc4nS919teZ9VaAUqQHJ3": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 6.0,
+  "kind": "wallet"
+ },
+ "2ko18VKqu8781cdQy5yEDBjUpyCDNVzDGpQJ7dq5eXvM": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 2.3,
+  "kind": "wallet"
+ },
+ "FBCma1APN4Gncy8TV5Gm1ktyaJFSj5LxkJkvjmpxiV5A": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 1.4,
+  "kind": "wallet"
+ },
+ "8UxzBLMse8wxeDftCAegFjtYjzPieoS9iffyQPXbtv2F": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 1.4,
+  "kind": "wallet"
+ },
+ "9cDDJ5g2wPqVZUZwpPuwqzxN7ouvc6QFauFwrX2TTTAX": {
+  "coins": [
+   "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump"
+  ],
+  "sol": 14.0,
+  "kind": "beurs/dienst"
  }
 }
