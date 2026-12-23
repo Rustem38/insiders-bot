@@ -171,26 +171,40 @@ def needs_tx(role, kind):
 SOL_USD_EST = {"v": 0.0}     # SOL-koers in dollars, afgeleid uit DexScreener (voor marktwaarde bij instap)
 
 
+LOW_LIQ = set()      # coins waarvan alleen een vrijwel lege pool over is (vaak gerugd)
+
+
 def _best_prices(pairs, wanted):
+    """Koers in SOL per coin, uit het paar met de meeste liquiditeit. Is er alleen een bijna lege pool of een
+    paar tegen USDC, dan telt dat ook: anders blijft een gerugde coin op 1,0x staan en lijkt het geen verlies."""
+    for p in pairs:
+        if (p.get("quoteToken") or {}).get("address") == WSOL:
+            try:
+                if p.get("priceUsd") and float(p["priceNative"]) > 0:
+                    SOL_USD_EST["v"] = float(p["priceUsd"]) / float(p["priceNative"])
+            except (KeyError, TypeError, ValueError):
+                pass
     best = {}
     for p in pairs:
         mint = (p.get("baseToken") or {}).get("address")
-        if mint not in wanted or p.get("chainId") != "solana" or (p.get("quoteToken") or {}).get("address") != WSOL:
+        if mint not in wanted or p.get("chainId") != "solana":
             continue
-        if not p.get("priceNative"):
+        try:
+            if (p.get("quoteToken") or {}).get("address") == WSOL:
+                price = float(p.get("priceNative") or 0)
+            else:
+                price = float(p.get("priceUsd") or 0) / SOL_USD_EST["v"] if SOL_USD_EST["v"] else 0
+        except (TypeError, ValueError):
+            continue
+        if price <= 0:
             continue
         liq = float((p.get("liquidity") or {}).get("usd") or 0)
-        try:
-            if p.get("priceUsd") and float(p["priceNative"]) > 0:
-                SOL_USD_EST["v"] = float(p["priceUsd"]) / float(p["priceNative"])
-        except (TypeError, ValueError):
-            pass
         if not liq and p.get("dexId") in ("pumpfun", "pumpswap", "moonshot", "launchlab"):
             liq = 600   # bonding curve: DexScreener geeft daar vaak geen liquiditeit
-        if liq < 500:
-            continue
         if mint not in best or liq > best[mint][0]:
-            best[mint] = (liq, float(p["priceNative"]))
+            best[mint] = (liq, price)
+    for m, (liq, _) in best.items():
+        (LOW_LIQ.add if liq < 500 else LOW_LIQ.discard)(m)
     return {m: v[1] for m, v in best.items()}
 
 
@@ -1399,7 +1413,7 @@ class Live:
                       and self.clock() - t["t_signal"] >= EXEC_DELAY + 10]:
                 # nog geen swap van een ander gezien: instap op de koers van DexScreener
                 p = await self.dex(t["mint"])
-                if p and t["status"] == "wacht" and self.clock() - t["first"] <= MAX_LAG:
+                if p and t["mint"] not in LOW_LIQ and t["status"] == "wacht" and self.clock() - t["first"] <= MAX_LAG:
                     now = self.clock()
                     t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
                              x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener",
@@ -1418,6 +1432,8 @@ class Live:
                     if void_if_no_launch(t):
                         continue
                     price = await self.dex(t["mint"])
+                    if price and t["mint"] in LOW_LIQ and price > (t.get("entry") or 0):
+                        continue      # winst in een lege pool kun je niet verkopen: niet meetellen
                     self.update_price(t, price, self.clock(), source="dex")
                     self.d_price(t, price, self.clock())
                 except Exception as e:

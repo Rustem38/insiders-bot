@@ -657,6 +657,26 @@ class Groups(unittest.TestCase):
         self.assertEqual(out[0]["coins"], ["C1", "C2"])
         self.assertIn("BOSS", open(d + "/financiers.txt").read())
 
+class TestBestPrices(unittest.TestCase):
+    def test_empty_pool_and_usdc_pair_still_give_a_price(self):
+        from insiders_bot import live
+        old = live.SOL_USD_EST["v"]
+        def pair(mint, quote, native, usd, liq):
+            return {"chainId": "solana", "dexId": "raydium", "baseToken": {"address": mint},
+                    "quoteToken": {"address": quote}, "priceNative": native, "priceUsd": usd, "liquidity": {"usd": liq}}
+        try:
+            out = live._best_prices([pair("U", "USDC", "3", "3", 9000), pair("RUG", live.WSOL, "0.001", "0.1", 20),
+                                     pair("OK", live.WSOL, "0.02", "2", 9000), pair("OK", live.WSOL, "9", "900", 10)],
+                                    {"U", "RUG", "OK"})
+            self.assertAlmostEqual(out["U"], 0.03)
+            self.assertEqual((out["RUG"], out["OK"]), (0.001, 0.02))
+            self.assertIn("RUG", live.LOW_LIQ)
+            self.assertNotIn("OK", live.LOW_LIQ)
+        finally:
+            live.SOL_USD_EST["v"] = old
+            live.LOW_LIQ.clear()
+
+
 class TestNoLaunch(unittest.TestCase):
     def test_only_entry_price_counts(self):
         from insiders_bot import live
