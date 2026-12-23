@@ -51,7 +51,7 @@ AkbiCvpW9sgYP8CCondVmpecNGyJ88jka6t8HXja7zC5  # auto-groep 21: betaalde bundels 
 689rD478v4XcXNEfpokFNWn7nntpY8cHspXzwXMKWjA1  # auto-groep 22: betaalde bundels in 2 coins
 FBvxneTq8dY7WKxj924CseuveWzDL5tN9JuSW3S9nJkN  # auto-groep 23: betaalde bundels in 2 coins
 Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk  # sniper: kocht vroeg in 22 van onze stijgers (o.a. WALTER, Banthropic, Natural Retardation); gefinancierd door iGdFcQ (19-12)
-6DQAGJT7VZPVBsuG4kn3AvpyHCEi7B2RFFvMZdbqQqqP  # caller cupsey: kocht Natural Retardation 18 s na launch, direct na dump dev (19-12)
+# UIT 23-12 (caller cupsey, 0 van 12 op 2x) 6DQAGJT7VZPVBsuG4kn3AvpyHCEi7B2RFFvMZdbqQqqP  # caller cupsey: kocht Natural Retardation 18 s na launch, direct na dump dev (19-12)
 2DdtVmUQqiqUcefmdfdX1GqcpQEvWmxhkkbRN19EEhB9  # groep coin (8MrWJd): financierde FiwwHe, die 11,4 SOL kocht bij launch (19-12)
 DTvi6ARgZw5ubRxfZgLs3PQKqXchB5UtU8DZibEThBgb  # groep coin (8MrWJd): financierde 2DdtVm en 3DdyWd, kreeg tokens van bundel (19-12)
 FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13  # groep coin (8MrWJd): kocht 11,4 SOL op 0 s, financierde 7sDJW5 (19-12)
@@ -172,3 +172,5 @@ B7kqPfwG28UXE8YLQ1UPGKqiK6kuW7FwYt8JY8TKq5H8  # auto-groep 74: betaalde bundels 
 DJuih94g8eb9dSGYKwJoLqoC541peLbutm58JPFVsFmz  # auto-groep 74: betaalde bundels in 2 coins
 BThY85WeRSHgwuuj2SPFN4MAzBdc3Mcs5VDwQPe2EtSJ  # auto-groep 35: betaalde bundels in 6 coins
 5fGKzC3bRLFPV1tRoN5xHfUU2qRQNwukoGRNBfDebknw  # auto-groep 66: betaalde bundels in 2 coins
+# UIT 23-12 (0 van 16 op 2x) EDjdWbYGR5ZsFVT3YyBuyZtKeRHPfabSFPykafLcy8RG  # uit hunt/makers
+# UIT 23-12 (0 van 8 op 2x) 8YGtC27PJ4HSTB4Qi9gUKbenBc6xZBu6wki3zeEGermL  # uit hunt/makers

@@ -185,6 +185,8 @@ def _best_prices(pairs, wanted):
                 SOL_USD_EST["v"] = float(p["priceUsd"]) / float(p["priceNative"])
         except (TypeError, ValueError):
             pass
+        if not liq and p.get("dexId") in ("pumpfun", "pumpswap", "moonshot", "launchlab"):
+            liq = 600   # bonding curve: DexScreener geeft daar vaak geen liquiditeit
         if liq < 500:
             continue
         if mint not in best or liq > best[mint][0]:
@@ -199,13 +201,49 @@ def dexscreener_prices(mints):
     for i in range(0, len(mints), 30):
         chunk = mints[i:i + 30]
         try:
-            r = urllib.request.Request(f"https://api.dexscreener.com/latest/dex/tokens/{','.join(chunk)}",
+            # /tokens/v1 geeft paren per token; /latest/dex/tokens kapt af op ~30 paren in totaal
+            r = urllib.request.Request(f"https://api.dexscreener.com/tokens/v1/solana/{','.join(chunk)}",
                                        headers={"User-Agent": "insiders-live"})
-            pairs = json.load(urllib.request.urlopen(r, timeout=15)).get("pairs") or []
+            pairs = json.load(urllib.request.urlopen(r, timeout=15))
+            if isinstance(pairs, dict):
+                pairs = pairs.get("pairs") or []
         except Exception as e:
             print(f"[DexScreener batch fout: {type(e).__name__}]")
             continue
         out.update(_best_prices(pairs, set(chunk)))
+        time.sleep(0.3)
+    missing = [m for m in mints if m not in out]
+    if missing:
+        out.update(jupiter_prices(missing))
+    return out
+
+
+def jupiter_prices(mints):
+    """Reserve: Jupiter-koersen (ook voor jonge pump.fun-coins die DexScreener mist), omgerekend naar SOL."""
+    out = {}
+    for i in range(0, len(mints), 49):
+        chunk = mints[i:i + 49]
+        try:
+            r = urllib.request.Request("https://lite-api.jup.ag/price/v3?ids=" + ",".join(chunk + [WSOL]),
+                                       headers={"User-Agent": "insiders-live"})
+            d = json.load(urllib.request.urlopen(r, timeout=15)) or {}
+        except Exception as e:
+            print(f"[Jupiter-koers fout: {type(e).__name__}]")
+            continue
+        try:
+            sol = float((d.get(WSOL) or {}).get("usdPrice") or 0) or SOL_USD_EST.get("v") or 0
+        except (TypeError, ValueError):
+            sol = SOL_USD_EST.get("v") or 0
+        if not sol:
+            continue
+        SOL_USD_EST["v"] = sol
+        for m in chunk:
+            try:
+                usd = float((d.get(m) or {}).get("usdPrice") or 0)
+            except (TypeError, ValueError):
+                continue
+            if usd > 0:
+                out[m] = usd / sol
         time.sleep(0.3)
     return out
 
