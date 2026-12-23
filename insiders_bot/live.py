@@ -854,8 +854,17 @@ class Live:
                 + " · ".join(parts), ""]
 
     # -- rapport
+    def reset_since(self):
+        """Opties D/E/G/I/J tellen opnieuw vanaf dit moment (Rus 23-12: alleen met de bronnen die nu nog aan staan)."""
+        try:
+            return float(json.load(open(f"{self.data_dir}/live_config.json")).get("opnieuw_vanaf", 0))
+        except Exception:
+            return 0.0
+
     def report(self):
-        trades = self.st["trades"]
+        full = self.st["trades"]
+        since = self.reset_since()
+        trades = [t for t in full if t.get("t_signal", 0) >= since]
         done = [t for t in trades if t["status"] == "dicht"]
         lags = [t["lag_s"] for t in trades if t.get("lag_s") is not None and t["status"] in ("open", "dicht")]
         pnl = sum(t["pnl"] for t in done)
@@ -868,6 +877,8 @@ class Live:
              f"Inzet {TRADE_SOL} SOL per trade. "
              + (f"Gemiddeld **{sum(lags) / len(lags):.1f} s** na de maker binnen." if lags else "")
              + " (Optie A, verkopen als de dev verkoopt, is uitgezet op verzoek van Rus.)", "",
+             *([f"**Opties D, E, G, I en J tellen opnieuw vanaf {time.strftime('%d-%m %H:%M', time.gmtime(since + 3600))} NL** "
+                "(alleen met de bronnen die nu nog aan staan; K, L en H tellen door)", ""] if since else []),
              "Bron van de signalen bij optie E: " + (" · ".join(
                  f"{b}: {len(es)} trades, {sum(x['E']['pnl'] for x in es):+.3f} SOL"
                  for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")
@@ -902,18 +913,18 @@ class Live:
                           f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
                  [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
                   and t.get("t_signal", 0) >= I_SINCE]), "",
-             *self.k_lines(trades),
+             *self.k_lines(full),
              *self.j_lines(),
              *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
-             *self.option_h_lines(trades),
+             *self.option_h_lines(full),
              "**Per bron, alleen trades vanaf 20-12 07:20 NL** (na het uitzetten van de drukke bronnen; beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
              "| --- | --- | --- | --- | --- | --- | --- |",
-             *self._per_maker_rows([t for t in trades if t.get("t_signal", 0) >= I_SINCE]), "",
+             *self._per_maker_rows([t for t in full if t.get("t_signal", 0) >= I_SINCE]), "",
              "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
              "| --- | --- | --- | --- | --- | --- | --- |",
-             *self._per_maker_rows(trades), "",
+             *self._per_maker_rows(full), "",
              "**Winnaars na onze verkoop op 2x gevolgd** (24 uur, x t.o.v. onze instap):",
              *([f"- {m[:6]} (optie {r['opt']}): verkocht op {r['x_out']}x, piek daarna {r['high']}x, nu {r['nu']}x"
                 + (" (piek pas gemeten vanaf 19-12 avond)" if r.get("laat") else "")
@@ -1304,7 +1315,8 @@ class Live:
                 f"{sum(1 for k in ls if k.get('half'))} haalden 2x", ""]
 
     def j_lines(self):
-        js = [j for j in self.st.get("jtrades", []) if j["status"] in ("open", "dicht")]
+        js = [j for j in self.st.get("jtrades", []) if j["status"] in ("open", "dicht")
+              and j.get("t_signal", 0) >= self.reset_since()]
         if not self.st.get("jtrades"):
             return []
         tot = sum(self.i_value(j) for j in js)
