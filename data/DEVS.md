@@ -1,11 +1,12 @@
 # Devs die hun eigen bundel financieren
 
-Bijgewerkt: 2026-12-20 19:43 UTC · 318 stijgers bekeken
+Bijgewerkt: 2026-12-23 01:45 UTC · 343 stijgers bekeken
 
 Patroon: de maker van de coin stuurde SOL naar 3 of meer wallets die in de eerste 10 seconden kochten. Deze devs staan op de volglijst (makers-controle elke 5 minuten).
 
 | Dev | Coin | Eigen wallets bij launch | SOL naar die wallets | Dev kocht zelf (SOL) |
 | --- | --- | --- | --- | --- |
+| [C1BCbp…fqSq](https://solscan.io/account/C1BCbpmxMZsP2FD48zzX3t5uER4quXFYhGnC3mcjfqSq) | [cZ7ARP…pump](https://solscan.io/token/cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump) | 14 van 38 | 36.88 | 4.01 |
 | [44ac25…oGBu](https://solscan.io/account/44ac256YRWXRrQe6SphSxme39UByXNvb635aztPKoGBu) | [6NqyNJ…wSPX](https://solscan.io/token/6NqyNJg1ZayWbuxqa5S7qqbdG7uPoH2NEQv5fdLPwSPX) | 9 van 20 | 13.5 | 0 |
 | [8A9ucD…YzwH](https://solscan.io/account/8A9ucDCa8h3Kv8KcwtV33etWMGADLcaZmceDnBWBYzwH) | [EULoxp…sJy7](https://solscan.io/token/EULoxpEoofDawRCiTBvPadeHMmHtTTGG6QMHodvgsJy7) | 9 van 23 | 28.79 | 0 |
 | [78N177…Vkh2](https://solscan.io/account/78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2) | [painUj…r8Z1](https://solscan.io/token/painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1) | 8 van 33 | 51.36 | 8.15 |

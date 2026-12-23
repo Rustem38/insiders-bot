@@ -144,3 +144,10 @@ FDdLwDybDGjUY1XuGFm6Na4HRQKykG27u2WB18TYC1iz  # auto-groep 66: betaalde bundels 
 FcGDnpGRNcEFGTG4GnzmfGkbk2Kn5NCjeGFkyVRpSYse  # auto-groep 66: betaalde bundels in 2 coins
 3SiQo8MJMzXaZcJexMivmk5CRgrNxDUh4bDbgb3wFAmW  # auto-groep 66: betaalde bundels in 2 coins
 CWNAJ1ZTPxWpKH3CTGpZPAtFpTzsVuuXabCw16RbaVjp  # auto-groep 31: betaalde bundels in 6 coins
+C1BCbpmxMZsP2FD48zzX3t5uER4quXFYhGnC3mcjfqSq  # auto: dev die eigen bundel financierde (1 coins)
+1UuWqxxuNY26k9yNTqwFLDCnUMgoxuXsBkacg7mjjKt  # auto-groep 68: betaalde bundels in 2 coins
+5VCwKtCXgCJ6kit5FybXjvriW3xELsFDhYrPSqtJNmcD  # auto-groep 39: betaalde bundels in 5 coins
+BFP8Fws5vcQshqDeLyPknerrRzE28dRwMtoPpehnWGEu  # auto-groep 39: betaalde bundels in 5 coins
+H13ASe44mjrcjV4Yq7TMabuGmmEEp8c83iwa72nLjnV8  # auto-groep 54: betaalde bundels in 3 coins
+2h8nhgpoLxpDUNVzhodFmoYNEAAiCK3eapvubuaPXAq7  # auto-groep 70: betaalde bundels in 2 coins
+5wLkxVfAmZwpiLm5h9QHBPyD34SPtp9MZ2Ux3JPzvbDT  # auto-groep 73: betaalde bundels in 2 coins
