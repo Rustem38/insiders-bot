@@ -238,6 +238,7 @@ def dexscreener_price(mint):
 
 # ---------------------------------------------------------------- de bot
 
+J_STOP = 0.8                # optie J (nieuw): alles verkopen als de koers 20% onder onze instap zakt (vóór 2x)
 L_MAX_MC = 30000            # optie L: alleen instappen onder deze marktwaarde (dollars)
 BAD_PRICE_MINTS = {"DpJseKaR6C5yKyGr35E37X5koRKWL2opiTsCauJwjoWe"}   # 23-12: foute koers (1230x), niet meetellen
 MAX_HOLD_B = 24 * 3600      # optie B: wachten tot de groep de coin laat bonden (Rus 19-12)
@@ -628,6 +629,8 @@ class Live:
             # al eerder coins in de 5m-trend had (geleerd door de jacht); verkopen als optie I
             if self.trend_score(t["maker"]) >= K_MIN_TREND:
                 t["K"] = {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}
+                # optie J (nieuw, Rus 23-12): als K, maar met stop-loss (winnaars stijgen meteen na onze instap)
+                t["J"] = {"status": "open", "x": 1.0, "peak": 1.0}
             print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker")
             return
         if (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]) and s["side"] == "sell":
@@ -640,8 +643,9 @@ class Live:
         e = t.get("E") or {}
         i = t.get("I") or {}
         k = t.get("K") or {}
+        jj = t.get("J") or {}
         if not price or (t["status"] != "open" and b.get("status") != "open" and e.get("status") != "open"
-                         and i.get("status") != "open" and k.get("status") != "open"):
+                         and i.get("status") != "open" and k.get("status") != "open" and jj.get("status") != "open"):
             return
         if source != "dex" and not t.get("dex_checked"):
             return      # swap-prijzen pas vertrouwen als de instap op DexScreener is geijkt (fout H3efhQ 19-12)
@@ -653,7 +657,7 @@ class Live:
                 t["entry"] = price * (1 + SLIPPAGE)
                 t["geijkt"] = True
                 t["x"] = t["peak"] = round((1 - SLIPPAGE) / (1 + SLIPPAGE), 3)
-                for o in (b, e, i, k):
+                for o in (b, e, i, k, jj):
                     if o:
                         o["x"] = o["peak"] = t["x"]
                 return
@@ -670,8 +674,12 @@ class Live:
             e["low"] = min(e.get("low", 1.0), round(x, 3))
             if x >= TAKE_PROFIT:
                 self._close_opt(t, "E", f"{TAKE_PROFIT}x gehaald", now)
-        for key, o in (("I", i), ("K", k)):
+        for key, o in (("I", i), ("K", k), ("J", jj)):
             if o.get("status") != "open":
+                continue
+            if key == "J" and not o.get("half") and x <= J_STOP:
+                o["x"], o["low"] = round(x, 3), min(o.get("low", 1.0), round(x, 3))
+                self._close_i(t, f"stop-loss op {J_STOP}x", now, "J")
                 continue
             o["x"], o["peak"] = round(x, 3), max(o.get("peak", 1.0), round(x, 3))
             o["low"] = min(o.get("low", 1.0), round(x, 3))
@@ -715,7 +723,7 @@ class Live:
                 d["status"] = "dev verkocht niet"
             if (t.get("E") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_opt(t, "E", "24 uur voorbij", now)
-            for key in ("I", "K"):
+            for key in ("I", "K", "J"):
                 if (t.get(key) or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                     self._close_i(t, "24 uur voorbij", now, key)
             if (t.get("B") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
@@ -914,7 +922,7 @@ class Live:
                  [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
                   and t.get("t_signal", 0) >= I_SINCE]), "",
              *self.k_lines(full),
-             *self.j_lines(),
+             *self.jnew_lines(trades),
              *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
              *self.option_h_lines(full),
              "**Per bron, alleen trades vanaf 20-12 07:20 NL** (na het uitzetten van de drukke bronnen; beste bovenaan):",
@@ -1056,7 +1064,7 @@ class Live:
         keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "reden")}
-                      for o in ("D", "E", "G", "I", "K") if t.get(o)}}
+                      for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}
                   for t in self.st["trades"][-1500:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
@@ -1183,7 +1191,7 @@ class Live:
         ms = [j["mint"] for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]
         ms += list(self.st.get("narug", {})) + list(self.st.get("nawin", {}))
         ms += [t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")
-               or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIK")]
+               or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIKJ")]
         return ms
 
     async def _prices_round(self, n):
@@ -1234,13 +1242,14 @@ class Live:
                              x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener",
                              B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0},
                              I={"status": "open", "x": 1.0, "peak": 1.0},
-                             **({"K": {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}}
+                             **({"K": {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])},
+                                 "J": {"status": "open", "x": 1.0, "peak": 1.0}}
                                 if self.trend_score(t["maker"]) >= K_MIN_TREND else {}))
                     print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker (koers DexScreener)")
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("E") or {}).get("status") == "open" or (t.get("I") or {}).get("status") == "open"
-                      or (t.get("K") or {}).get("status") == "open"
+                      or (t.get("K") or {}).get("status") == "open" or (t.get("J") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
                 try:
                     price = await self.dex(t["mint"])
@@ -1313,6 +1322,14 @@ class Live:
         return [f"**Optie L, als K maar alleen instap onder ${L_MAX_MC // 1000}K marktwaarde** (echt vroeg): "
                 f"als je nu alles verkoopt **{sum(self.i_value(k) for k in ls):+.3f} SOL** · {len(ls)} trades · "
                 f"{sum(1 for k in ls if k.get('half'))} haalden 2x", ""]
+
+    def jnew_lines(self, trades):
+        js = [t["J"] for t in trades if t.get("J") and t["J"]["status"] in ("open", "dicht")]
+        stops = sum(1 for o in js if (o.get("reden") or "").startswith("stop-loss"))
+        return [f"**Optie J (nieuw 23-12), als K maar met stop-loss op {J_STOP}x** (vroeg kopen bij trend-bewezen groepen; "
+                f"onder {J_STOP}x alles verkopen, anders helft op 2x en rest tot 40% onder de top): als je nu alles verkoopt "
+                f"**{sum(self.i_value(o) for o in js):+.3f} SOL** · {len(js)} trades · "
+                f"{sum(1 for o in js if o.get('half'))} haalden 2x · {stops} keer stop-loss", ""]
 
     def j_lines(self):
         js = [j for j in self.st.get("jtrades", []) if j["status"] in ("open", "dicht")

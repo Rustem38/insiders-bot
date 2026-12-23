@@ -564,6 +564,17 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["K"]["status"], "dicht")
         self.assertIn("Optie K", self.bot.report())
 
+    def test_option_j_new_stop_loss(self):
+        t = {"mint": "J1", "maker": "M", "how": "x", "t_signal": 0, "first": 0, "status": "dicht", "pnl": 0,
+             "entry": 1.0, "t_in": 0, "x": 1.0, "peak": 1.0, "dex_checked": True,
+             "K": {"status": "open", "x": 1.0, "peak": 1.0}, "J": {"status": "open", "x": 1.0, "peak": 1.0}}
+        self.bot.st["trades"].append(t)
+        self.bot.update_price(t, 0.75, 1)
+        self.assertEqual(t["J"]["status"], "dicht")
+        self.assertLess(t["J"]["pnl"], 0)
+        self.assertEqual(t["K"]["status"], "open")        # K heeft geen stop-loss
+        self.assertIn("Optie J (nieuw", self.bot.report())
+
     def test_data_json(self):
         import json as _j
         self.bot.ws = None
