@@ -1067,5 +1067,16 @@ class TestCoinWatch(unittest.TestCase):
         self.assertIn("- O (", "\n".join(b.overview_lines([], 0)))
 
 
+class TestSideWallets(unittest.TestCase):
+    def test_tally_separates_side_wallet_from_bot(self):
+        from insiders_bot.sidewallets import tally
+        c = lambda *ws: {"voor": {w: [1, 1.0, 0.0, 2.0] for w in ws}}
+        data = {"T1": {f"a{i}": c("SIDE", "BOT", "T1") for i in range(4)}, "T2": {f"b{i}": c("BOT") for i in range(4)}}
+        rows = tally(data)["T1"]
+        self.assertEqual([r["w"] for r in rows], ["SIDE", "BOT"])
+        self.assertEqual((rows[0]["voor"], rows[0]["elders"], rows[0]["verkocht_na"]), (4, 0, 4))
+        self.assertEqual(rows[1]["aandeel_elders"], 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()

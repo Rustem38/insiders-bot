@@ -87,6 +87,8 @@ def main():
     vp.add_argument("mints", nargs="+")
     tw = sub.add_parser("topwallets", help="gerealiseerde winst van bekende topwallets narekenen")
     tw.add_argument("wallets", nargs="+")
+    sw = sub.add_parser("sidewallets", help="onderzoek: verborgen side wallets van traders zoeken")
+    sw.add_argument("wallets", nargs="+")
     cp = sub.add_parser("connecties", help="met welke wallets hoort deze wallet samen, en wie neemt het over")
     cp.add_argument("wallets", nargs="+")
     ap2 = sub.add_parser("activiteit", help="op welke uren zijn deze wallets actief")
@@ -177,6 +179,10 @@ def main():
     if a.cmd == "topwallets":
         from insiders_bot import topwallets
         topwallets.run(helius(), a.wallets, "data")
+        return
+    if a.cmd == "sidewallets":
+        from insiders_bot import sidewallets
+        sidewallets.run(helius(), a.wallets, "data")
         return
     if a.cmd == "connecties":
         from insiders_bot import connecties
