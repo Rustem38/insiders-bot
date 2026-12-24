@@ -4,7 +4,7 @@
 GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65  # Latuche
 DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt  # The Doc
 # UIT 24-12 11:00 (regel Rus: 2 van de 8): 8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC  # Dame
-BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB  # Limfork
+# UIT 24-12 16:46 (regel Rus: 2 van de 8, 1 van 14): BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB  # Limfork
 pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR  # nothing
 # UIT 24-12 (Rus akkoord, band met een coin-maker): H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU  # Megga
 # UIT 24-12 11:00 (regel Rus: 2 van de 8): ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT  # trunoest
