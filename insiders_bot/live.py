@@ -1141,11 +1141,12 @@ class Live:
     def overview_lines(self, trades, since):
         """Eén regel per optie, allemaal op dezelfde manier geteld, zodat ze eerlijk te vergelijken zijn."""
         good = self.good_sources()[0]
-        try:       # weggehaalde bronnen: trades van vóór het weghalen blijven meetellen
-            stop = json.load(open(f"{self.data_dir}/live_config.json")).get("bron_tot", {})
+        try:       # weggehaalde bronnen: trades van vóór het weghalen blijven meetellen; nieuwe tellen pas vanaf het aanwijzen
+            c = json.load(open(f"{self.data_dir}/live_config.json"))
         except Exception:
-            stop = {}
-        in_h = lambda t: any(t["maker"].startswith(g) for g in good) or \
+            c = {}
+        start, stop = c.get("bron_vanaf", {}), c.get("bron_tot", {})
+        in_h = lambda t: any(t["maker"].startswith(g) and t.get("t_signal", 0) >= start.get(g[:6], 0) for g in good) or \
             any(t["maker"].startswith(b) and t.get("t_signal", 0) < end for b, end in stop.items())
         early = [t for t in trades if (self.entry_mc(t) or 1e12) < L_MAX_MC]
         mid = [t for t in trades if t.get("t_signal", 0) >= M_SINCE and M_MC[0] <= (self.entry_mc(t) or 0) < M_MC[1]]

@@ -691,6 +691,13 @@ class LiveBot(unittest.TestCase):
         self.assertGreater(j["pnl"], 0.5)
         self.assertIn("Optie J", self.bot.report())
 
+    def test_h_telt_nieuwe_bron_pas_vanaf_aanwijzen(self):
+        import json as _j
+        _j.dump({"goede_bronnen": ["GOEDEBRON"], "bron_vanaf": {"GOEDEB": 100}}, open(self.bot.data_dir + "/live_config.json", "w"))
+        t = lambda ts: {"maker": "GOEDEBRON", "mint": "M", "status": "open", "t_signal": ts, "I": {"status": "open", "x": 1.0, "peak": 1.0}}
+        h = next(r for r in self.bot.overview_lines([t(50), t(150)], 0) if r.startswith("- H "))
+        self.assertIn("1 trades", h)
+
     def test_uit_bestand_schakelt_bron_uit(self):
         a, b = "A" * 40, "B" * 40
         d = self.bot.data_dir

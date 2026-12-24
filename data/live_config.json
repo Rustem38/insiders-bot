@@ -4,7 +4,11 @@
   "F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db",
   "J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1",
   "6YC4Bi",
-  "5MBY8E"
+  "5MBY8E",
+  "JVDmCGd8Wtxcft3nokD1ShB1iCpdp1a27j8bpY4VqZe",
+  "K9nnvPcbowjeEpx7qTAWv81soz6Qr1PguomoefrHVro",
+  "7oi1L8U9MRu5zDz5syFahsiLUric47LzvJBQX6r827ws",
+  "4ceLMc9qvvygWQEcQQiSdvjsKVKpk4TixCD5LsysptPW"
  ],
  "goede_bronnen_vanaf": 1798099200,
  "jacht_coins_per_uur": 25,
@@ -22,7 +26,11 @@
  },
  "bron_vanaf": {
   "CiueJw": 1798018200,
-  "D7ViDF": 1798032245
+  "D7ViDF": 1798032245,
+  "JVDmCG": 1798107000,
+  "K9nnvP": 1798107000,
+  "7oi1L8": 1798107000,
+  "4ceLMc": 1798107000
  },
  "opnieuw_vanaf_vorige": 1798026600,
  "h_vorige": {
