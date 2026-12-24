@@ -1,0 +1,6022 @@
+{
+"t": 1798093337,
+"groepen": {
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65": [
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65",
+"3T9ggLTET1Ly5uBRibQDcQjb64vaP4S6DEtVY1s5ZF3q",
+"GSa38wneWfyAVsnJo1hZzAeebcqXHMDTTcMGNjKr12dD"
+],
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU": [
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+"9eczFCiRmhWBDhViFdKLwodRrUPazBX3xsDtaqD2GSga",
+"9xoWzoYqctPo4wBQV8YBghqhUA9U62tamTJBneogA6Th"
+],
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": [
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+"2rp9979QGCvRXLaw3srN6v5uavnujHMx7PAK4yM1f2ua",
+"HtWsJXdnp3NQpaE2BoPt7inMkrMMFAkxYFPwDAnaduWJ",
+"6D14Xppf6m3kSGGXSJ45PPPDSSVAENtPLrCeoiHu6RjX"
+],
+"GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": [
+"GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN",
+"73qpRfXrjubTxhALJf2czmGVdadmk2PinmDM1aaHm5PV",
+"FKcAQRD2u2rhupTnjr5XFXrjVYxBMYd6QP8qdgPgySgr",
+"APnT3mbvTvvR9qeyayRy5zdoHwmjqow1CYaJEYL4wiP4"
+],
+"BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": [
+"BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+"Fyr3eVTySpfyczEzUFcJ3SPtEKRwWKhxsmAWLghwP3FL",
+"93kk52HkrH5pHEPyb2KM62mP4cWA1N5DaSgBgDzA2uT9"
+],
+"DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": [
+"DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt",
+"4EfrJy7JWdJUaRt1DPNcYrbx5bn1993WwbnyDRHTwr3g",
+"9TMnkkT1vfSWrV7dFxB9Z5u5P1QC71ThVF5JGsYTBfK"
+],
+"pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR": [
+"pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR"
+],
+"8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": [
+"8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC"
+],
+"4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9": [
+"4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9"
+],
+"ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": [
+"ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT"
+]
+},
+"aankopen": {
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65": 246,
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU": 319,
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": 458,
+"GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": 285,
+"BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": 306,
+"DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": 184,
+"pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR": 178,
+"8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": 125,
+"4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9": 217,
+"ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": 421
+},
+"makers": {
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65": [
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 9,
+"sec_na_launch": 99,
+"elders": {
+"H31vEB": 33,
+"3JD7zr": 45,
+"GDoG4t": 11,
+"BQVz7f": 19,
+"DYAn4X": 10,
+"pwZpq9": 8,
+"8274EU": 1,
+"4vw54B": 15,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "ADMNwg6TjZz6hs9F9rgH7PDLoTcJEVuCcXML6oQkJXU2",
+"coins": 6,
+"sec_na_launch": 28553,
+"elders": {
+"GDoG4t": 62,
+"DYAn4X": 1,
+"pwZpq9": 2,
+"ardinR": 3
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 66,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "BAGSB9TpGrZxQbEsrEznv5jXXdwyP6AXerN8aVRiAmcv",
+"coins": 4,
+"sec_na_launch": 815,
+"elders": {
+"GDoG4t": 21,
+"DYAn4X": 2,
+"8274EU": 1,
+"ardinR": 4
+},
+"financier": "B8ZDVrN6jzhJjRd6Jt3F5DjfMkCqFLMXtPUfe1Ed9ASj",
+"beurs": false,
+"totaal": 24,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU",
+"coins": 4,
+"sec_na_launch": 11,
+"elders": {
+"H31vEB": 3,
+"3JD7zr": 7,
+"pwZpq9": 3,
+"ardinR": 1
+},
+"financier": "AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 434,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn",
+"coins": 3,
+"sec_na_launch": 176,
+"elders": {
+"H31vEB": 4,
+"3JD7zr": 10,
+"BQVz7f": 6,
+"DYAn4X": 1,
+"pwZpq9": 5,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 29
+},
+"financier": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"beurs": false,
+"totaal": 54,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"7LzRoM7JJvUsH6QeQKhS7VppobmxzRmbD6exnfEah1Ce"
+]
+},
+{
+"maker": "gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx",
+"coins": 3,
+"sec_na_launch": 131,
+"elders": {
+"H31vEB": 3,
+"3JD7zr": 13,
+"GDoG4t": 5,
+"BQVz7f": 2,
+"DYAn4X": 5,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 5
+},
+"financier": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+"beurs": true,
+"totaal": 36,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+}
+],
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU": [
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 33,
+"sec_na_launch": 12,
+"elders": {
+"GJA1HE": 9,
+"3JD7zr": 45,
+"GDoG4t": 11,
+"BQVz7f": 19,
+"DYAn4X": 10,
+"pwZpq9": 8,
+"8274EU": 1,
+"4vw54B": 15,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "DWHEZ8JnfGtud25Gjhn3MndpTMshNEd12WMu2ciCa7ri",
+"coins": 30,
+"sec_na_launch": 2,
+"elders": {
+"3JD7zr": 1,
+"BQVz7f": 1,
+"4vw54B": 1
+},
+"financier": "5DvkepygZ2reBb36dDHFGcJgLKCq4sBJGGme5k5Zcv56",
+"beurs": false,
+"totaal": 30,
+"maker_tx": 594,
+"zelf": false,
+"direct": {
+"9xoWzo": [
+42.3,
+0.0,
+0,
+0
+]
+},
+"via_betaler": {
+"H31vEB": [
+20.08,
+0.0,
+3,
+4
+]
+},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "BoEVpctnMRtB7XhaJ99gNRGhP88HojtPvJ76BwX1gUwQ",
+"coins": 12,
+"sec_na_launch": 2,
+"elders": {
+"BQVz7f": 2,
+"DYAn4X": 1,
+"pwZpq9": 4,
+"4vw54B": 9,
+"ardinR": 6
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 31,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "2dE3XMa3y4um1XXstv1ZUdNk96NctLW1cP5ewnLBUsRV",
+"coins": 11,
+"sec_na_launch": 2,
+"elders": {
+"3JD7zr": 8,
+"BQVz7f": 2,
+"pwZpq9": 1
+},
+"financier": "4UTnHixGn99sHrySG1L1w3doGUt7wtb2KjL2uCLy9oRB",
+"beurs": false,
+"totaal": 19,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+"CPPi1o47Kyzyi96XJBDP41SoYC8Cn6JAfY8X1Y1bJNic",
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "GuAKE5EgK7Au7EARH81oHrWjJvvg2Axf9AVNMpt7yEzH",
+"coins": 6,
+"sec_na_launch": 3,
+"elders": {
+"3JD7zr": 3,
+"BQVz7f": 3,
+"pwZpq9": 1,
+"4vw54B": 1
+},
+"financier": "J5FuN11X3MYWpYDw12Zvafy4Szb5DrvphvctYAXMPCy2",
+"beurs": false,
+"totaal": 12,
+"maker_tx": 743,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"7dNx4kfvMuE1W2ByEtA9MMUerH9UhTxpDEXHskp34RuQ",
+"CPPi1o47Kyzyi96XJBDP41SoYC8Cn6JAfY8X1Y1bJNic",
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "29yFzeBZgxf5zqrAkKXwgZtQehRf4pL8WbV2nRJikbw8",
+"coins": 6,
+"sec_na_launch": 5,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 8,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 4,
+"ardinR": 9
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 27,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV",
+"coins": 6,
+"sec_na_launch": 10,
+"elders": {
+"GJA1HE": 2,
+"3JD7zr": 5,
+"BQVz7f": 5,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"ardinR": 3
+},
+"financier": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"beurs": false,
+"totaal": 19,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "4xY9T1Q7foJzJsJ6YZDSsfp9zkzeZsXnxd45SixduMmr",
+"coins": 5,
+"sec_na_launch": 11,
+"elders": {
+"GDoG4t": 2,
+"BQVz7f": 2,
+"pwZpq9": 2,
+"4vw54B": 1,
+"ardinR": 1
+},
+"financier": "niggaHaVDEwEfwepqrNZ3MgDTRrGLChyDDtYMDoRh3A",
+"beurs": false,
+"totaal": 11,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "DRY2uEb6niBnbyN9kUv3HMiDAZKZ4jhjbJDLJv5jna47",
+"coins": 5,
+"sec_na_launch": 5,
+"elders": {
+"3JD7zr": 6,
+"BQVz7f": 3,
+"pwZpq9": 1
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 12,
+"maker_tx": 1488,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "E1icorNRLQMDr1C8qWBtA9aadRK2uT2daRYQjtkWUQL1",
+"coins": 5,
+"sec_na_launch": 11,
+"elders": {
+"3JD7zr": 6,
+"BQVz7f": 2,
+"pwZpq9": 1,
+"ardinR": 7
+},
+"financier": "3pEkitbA3QcXhKEedyE4VkE9D2WACvwHStvYv6CLHv81",
+"beurs": false,
+"totaal": 21,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn",
+"coins": 4,
+"sec_na_launch": 3,
+"elders": {
+"GJA1HE": 3,
+"3JD7zr": 10,
+"BQVz7f": 6,
+"DYAn4X": 1,
+"pwZpq9": 5,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 29
+},
+"financier": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"beurs": false,
+"totaal": 54,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "DPNPVvoGdwNBY849ryx2JZzakWuWbDTfSUYr8aNfKLwA",
+"coins": 4,
+"sec_na_launch": 12,
+"elders": {
+"GJA1HE": 2,
+"3JD7zr": 5,
+"BQVz7f": 2,
+"pwZpq9": 2,
+"8274EU": 1
+},
+"financier": "3j9dTwcTikmguNiiaEt8NtRYbCs6EkfWaiVetmvSmhf8",
+"beurs": false,
+"totaal": 11,
+"maker_tx": 504,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "Gd7TodG8WZ1YqT3L34amqCQ5jdpW8Xit9ctBPWM6f8BM",
+"coins": 4,
+"sec_na_launch": 6,
+"elders": {
+"3JD7zr": 3,
+"BQVz7f": 1,
+"4vw54B": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "8ZN71XTdVo8yRovnGLmNgW3Tgniw6A4J3JGLvPD686FP",
+"coins": 4,
+"sec_na_launch": 12,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 2,
+"BQVz7f": 1,
+"DYAn4X": 2,
+"pwZpq9": 1,
+"4vw54B": 3,
+"ardinR": 1
+}
+},
+{
+"maker": "4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU",
+"coins": 3,
+"sec_na_launch": 9,
+"elders": {
+"GJA1HE": 4,
+"3JD7zr": 7,
+"pwZpq9": 3,
+"ardinR": 1
+}
+},
+{
+"maker": "5FqUo9aBjsp7QeeyN6Vi2ZmF2fjS4H5EU7wnAQwPy17z",
+"coins": 3,
+"sec_na_launch": 11,
+"elders": {
+"3JD7zr": 6,
+"GDoG4t": 4,
+"BQVz7f": 1,
+"pwZpq9": 3,
+"ardinR": 1
+}
+},
+{
+"maker": "6jvnxgLCBL35v39CRhPwed3Jvm6cMBRTn7WRLCEHPu5d",
+"coins": 3,
+"sec_na_launch": 11,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 1,
+"GDoG4t": 1,
+"BQVz7f": 2,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"4vw54B": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "8YcbyX92UHTU23HZv3ccP9o13qibErQkKaUjoxqxd7SJ",
+"coins": 3,
+"sec_na_launch": 7,
+"elders": {
+"3JD7zr": 4,
+"DYAn4X": 1,
+"pwZpq9": 2,
+"4vw54B": 2,
+"ardinR": 4
+}
+},
+{
+"maker": "dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy",
+"coins": 3,
+"sec_na_launch": 9,
+"elders": {
+"3JD7zr": 2,
+"BQVz7f": 2,
+"ardinR": 2
+}
+},
+{
+"maker": "gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx",
+"coins": 3,
+"sec_na_launch": 6,
+"elders": {
+"GJA1HE": 3,
+"3JD7zr": 13,
+"GDoG4t": 5,
+"BQVz7f": 2,
+"DYAn4X": 5,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 5
+}
+},
+{
+"maker": "whamNNP9tHoxLg92yHvJPdYhghEoCg1qYTsh5a2oLbx",
+"coins": 3,
+"sec_na_launch": 5,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 5,
+"GDoG4t": 2,
+"4vw54B": 3,
+"ardinR": 3
+}
+},
+{
+"maker": "2Bonf26MDnpJPwJkocnQLfHWjdeStLD5iCtV3yC7Q6z4",
+"coins": 3,
+"sec_na_launch": 9,
+"elders": {
+"3JD7zr": 6,
+"BQVz7f": 1,
+"pwZpq9": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "5SW7p56x22LKj8gYcE8DVVd1S59UJUGR9jKq2PFdKiKg",
+"coins": 3,
+"sec_na_launch": 5,
+"elders": {
+"GJA1HE": 2,
+"3JD7zr": 1,
+"DYAn4X": 1,
+"4vw54B": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "FFdBLYqL9rs5fUT38ArE8GV2L3BziEgG5LJUu6sshfkF",
+"coins": 3,
+"sec_na_launch": 12,
+"elders": {
+"GJA1HE": 1,
+"GDoG4t": 3,
+"BQVz7f": 3,
+"pwZpq9": 1,
+"4vw54B": 1,
+"ardinR": 3
+}
+},
+{
+"maker": "Aqje5DsN4u2PHmQxGF9PKfpsDGwQRCBhWeLKHCFhSMXk",
+"coins": 3,
+"sec_na_launch": 7,
+"elders": {
+"3JD7zr": 8,
+"GDoG4t": 1,
+"BQVz7f": 3,
+"4vw54B": 1,
+"ardinR": 1
+}
+}
+],
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": [
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 45,
+"sec_na_launch": 11,
+"elders": {
+"GJA1HE": 9,
+"H31vEB": 33,
+"GDoG4t": 11,
+"BQVz7f": 19,
+"DYAn4X": 10,
+"pwZpq9": 8,
+"8274EU": 1,
+"4vw54B": 15,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx",
+"coins": 13,
+"sec_na_launch": 7,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 3,
+"GDoG4t": 5,
+"BQVz7f": 2,
+"DYAn4X": 5,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 5
+},
+"financier": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+"beurs": true,
+"totaal": 36,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn",
+"coins": 10,
+"sec_na_launch": 21,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 4,
+"BQVz7f": 6,
+"DYAn4X": 1,
+"pwZpq9": 5,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 29
+},
+"financier": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"beurs": false,
+"totaal": 54,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "F34Pd6DgZKE6iRDe5CRLauHSaonkqxZHv9dSjsR7syJd",
+"coins": 10,
+"sec_na_launch": 4,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"BQVz7f": 1,
+"pwZpq9": 2,
+"4vw54B": 4,
+"ardinR": 2
+},
+"financier": "5TjSh51DeZfDF2mWTYPDWzJhYkNkMQk3ZHfq13JaKHkf",
+"beurs": false,
+"totaal": 20,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"5TjSh51DeZfDF2mWTYPDWzJhYkNkMQk3ZHfq13JaKHkf"
+]
+},
+{
+"maker": "DJQwtiowTJmAvAu4vhCaFgPiS3nnKD5r5agZgBQEdHK2",
+"coins": 9,
+"sec_na_launch": 1,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"GDoG4t": 1,
+"ardinR": 1
+},
+"financier": "BfKHhnkVSzPCdY8fyW4RayqDr7FZXRVLRUHtr3kvAhe1",
+"beurs": false,
+"totaal": 9,
+"maker_tx": 687,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "2XZycmQxaEBr2n6xZpkxtv5PMtapZKU9bpAZsTA72pJR",
+"coins": 9,
+"sec_na_launch": 4,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 2,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"4vw54B": 4
+},
+"financier": null,
+"beurs": false,
+"totaal": 15,
+"maker_tx": 1353,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "2dE3XMa3y4um1XXstv1ZUdNk96NctLW1cP5ewnLBUsRV",
+"coins": 8,
+"sec_na_launch": 2,
+"elders": {
+"H31vEB": 11,
+"BQVz7f": 2,
+"pwZpq9": 1
+},
+"financier": "4UTnHixGn99sHrySG1L1w3doGUt7wtb2KjL2uCLy9oRB",
+"beurs": false,
+"totaal": 19,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "29yFzeBZgxf5zqrAkKXwgZtQehRf4pL8WbV2nRJikbw8",
+"coins": 8,
+"sec_na_launch": 7,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 6,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 4,
+"ardinR": 9
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 27,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+"9k9wVx8Xkoj42Zx9BaFY9epc83G5RHwPtmGVhFpNvyTA"
+]
+},
+{
+"maker": "9UBDhqDn5655hCz2AJWP1QAxc1wHWYGztDTzJeLvGobm",
+"coins": 8,
+"sec_na_launch": 3,
+"elders": {},
+"financier": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+"beurs": false,
+"totaal": 8,
+"maker_tx": 220,
+"zelf": false,
+"direct": {
+"6D14Xp": [
+12.96,
+0.0,
+0,
+0
+],
+"3JD7zr": [
+11.13,
+20.0,
+0,
+0
+]
+},
+"via_betaler": {},
+"gedeeld": [
+"81B5mKgyd3ubBNAwDp6ud8PBce3MJEzqF8oAR9Gi4Xgd",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+"ANSgn5zdWdWf55qnEM4LjDsGqUrwXFbmZqVcT4FCg3RS",
+"BRu3kLu7PUT6Pwq6LwvPefcsvwzC1PFETuzmqkLFeECL",
+"BdABuK53gHSbc4rC2WMcSEwpsAsaA55sqQWx56kYM22P",
+"iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu"
+]
+},
+{
+"maker": "Aqje5DsN4u2PHmQxGF9PKfpsDGwQRCBhWeLKHCFhSMXk",
+"coins": 8,
+"sec_na_launch": 7,
+"elders": {
+"H31vEB": 3,
+"GDoG4t": 1,
+"BQVz7f": 3,
+"4vw54B": 1,
+"ardinR": 1
+},
+"financier": "7bjpuYSNXZVHUvzF8S3jHb7dEsQamS7F7upaaCzTrhRR",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 751,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "CXoUJHtBGnuNR6zJ3zm8nTnNzCwXxFViXh29d1kTJQmK",
+"coins": 7,
+"sec_na_launch": 4,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 2,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"pwZpq9": 1,
+"4vw54B": 1
+},
+"financier": "2Kr5MG6mkBXWUGXkYVJxmgSR5sLaFmkkHGEQDUujmNKS",
+"beurs": false,
+"totaal": 11,
+"maker_tx": 1207,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU",
+"coins": 7,
+"sec_na_launch": 3,
+"elders": {
+"GJA1HE": 4,
+"H31vEB": 3,
+"pwZpq9": 3,
+"ardinR": 1
+},
+"financier": "AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 434,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "D9gQ6RhKEpnobPBUdWY5bPQt2p3zGk3iVz6ChpUi2ArA",
+"coins": 6,
+"sec_na_launch": 29,
+"elders": {
+"H31vEB": 1,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"4vw54B": 1,
+"ardinR": 4
+}
+},
+{
+"maker": "5FqUo9aBjsp7QeeyN6Vi2ZmF2fjS4H5EU7wnAQwPy17z",
+"coins": 6,
+"sec_na_launch": 8,
+"elders": {
+"H31vEB": 3,
+"GDoG4t": 4,
+"BQVz7f": 1,
+"pwZpq9": 3,
+"ardinR": 1
+}
+},
+{
+"maker": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+"coins": 6,
+"sec_na_launch": 0,
+"elders": {}
+},
+{
+"maker": "DRY2uEb6niBnbyN9kUv3HMiDAZKZ4jhjbJDLJv5jna47",
+"coins": 6,
+"sec_na_launch": 3,
+"elders": {
+"H31vEB": 5,
+"BQVz7f": 3,
+"pwZpq9": 1
+}
+},
+{
+"maker": "E1icorNRLQMDr1C8qWBtA9aadRK2uT2daRYQjtkWUQL1",
+"coins": 6,
+"sec_na_launch": 4,
+"elders": {
+"H31vEB": 5,
+"BQVz7f": 2,
+"pwZpq9": 1,
+"ardinR": 7
+}
+},
+{
+"maker": "2Bonf26MDnpJPwJkocnQLfHWjdeStLD5iCtV3yC7Q6z4",
+"coins": 6,
+"sec_na_launch": 66,
+"elders": {
+"H31vEB": 3,
+"BQVz7f": 1,
+"pwZpq9": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "GeUnv1jmtviRbR7Gu1JnXSGkUMUgFVBHuEVQVpTaUX1W",
+"coins": 6,
+"sec_na_launch": 16,
+"elders": {
+"H31vEB": 1,
+"BQVz7f": 2,
+"pwZpq9": 1,
+"ardinR": 4
+}
+},
+{
+"maker": "7kGAXsa7n1qN2FuNoJAGmzebmN9KqqLAHcwj7gvoekKk",
+"coins": 5,
+"sec_na_launch": 7,
+"elders": {
+"H31vEB": 1,
+"BQVz7f": 1,
+"pwZpq9": 2,
+"ardinR": 1
+}
+},
+{
+"maker": "DPNPVvoGdwNBY849ryx2JZzakWuWbDTfSUYr8aNfKLwA",
+"coins": 5,
+"sec_na_launch": 6,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 4,
+"BQVz7f": 2,
+"pwZpq9": 2,
+"8274EU": 1
+}
+},
+{
+"maker": "5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV",
+"coins": 5,
+"sec_na_launch": 14,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 6,
+"BQVz7f": 5,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"ardinR": 3
+}
+},
+{
+"maker": "4n6XhGZV4itbUwg6yU7xWTqmtH3mzAuQBBD7KK8LFn5s",
+"coins": 5,
+"sec_na_launch": 11,
+"elders": {
+"H31vEB": 1,
+"GDoG4t": 1,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"4vw54B": 1,
+"ardinR": 3
+}
+},
+{
+"maker": "7moqFjvm2MwAiMtCZoqYoTAPzRBxxMRT2ddyHThQuWjr",
+"coins": 5,
+"sec_na_launch": 5,
+"elders": {
+"H31vEB": 1,
+"GDoG4t": 1,
+"4vw54B": 2,
+"ardinR": 2
+}
+},
+{
+"maker": "whamNNP9tHoxLg92yHvJPdYhghEoCg1qYTsh5a2oLbx",
+"coins": 5,
+"sec_na_launch": 21,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 3,
+"GDoG4t": 2,
+"4vw54B": 3,
+"ardinR": 3
+}
+},
+{
+"maker": "9pkJqJLtefuna3GLtKZyF5DBWwEGUdxZUSGCmf5jZhA9",
+"coins": 5,
+"sec_na_launch": 26,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"BQVz7f": 1,
+"DYAn4X": 4,
+"4vw54B": 1
+}
+},
+{
+"maker": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+"coins": 4,
+"sec_na_launch": 8,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 1,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"4vw54B": 3,
+"ardinR": 1
+}
+},
+{
+"maker": "8NJ7Ujpji8uMF2675mqaTSEm2DCbfJA7fiRKtiaqkaLN",
+"coins": 4,
+"sec_na_launch": 7,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 2,
+"BQVz7f": 4,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 1,
+"ardinR": 2
+}
+},
+{
+"maker": "D9Z4gmwaP8F4CxGq4XZWQtv4rDP9CxdztGeiWNLsAfk",
+"coins": 4,
+"sec_na_launch": 19,
+"elders": {
+"H31vEB": 1,
+"BQVz7f": 2,
+"DYAn4X": 1
+}
+},
+{
+"maker": "FaBGrHWjcJ8vKnbgUtsdpZjvF7YAAajtQTWmmEHiKtQr",
+"coins": 4,
+"sec_na_launch": 2,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 2,
+"BQVz7f": 3,
+"DYAn4X": 1,
+"4vw54B": 1,
+"ardinR": 2
+}
+},
+{
+"maker": "8YcbyX92UHTU23HZv3ccP9o13qibErQkKaUjoxqxd7SJ",
+"coins": 4,
+"sec_na_launch": 20,
+"elders": {
+"H31vEB": 3,
+"DYAn4X": 1,
+"pwZpq9": 2,
+"4vw54B": 2,
+"ardinR": 4
+}
+},
+{
+"maker": "JDBT5koS1f9qPVcujCmDxGpSn1U7qFYYbY1aae6vG2gS",
+"coins": 3,
+"sec_na_launch": 3,
+"elders": {
+"H31vEB": 1,
+"GDoG4t": 1,
+"BQVz7f": 3
+}
+},
+{
+"maker": "6sX1HMESuqLSGWto9CCmHALeiUzdCmbh9TWYwrMHeCHJ",
+"coins": 3,
+"sec_na_launch": 6,
+"elders": {
+"GDoG4t": 1,
+"BQVz7f": 1,
+"pwZpq9": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "AufH68UFBGSVVRL9D7u5W6NySCrukL4fWfSRTxDcJC6u",
+"coins": 3,
+"sec_na_launch": 4,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"GDoG4t": 3,
+"BQVz7f": 3,
+"ardinR": 1
+}
+},
+{
+"maker": "GuAKE5EgK7Au7EARH81oHrWjJvvg2Axf9AVNMpt7yEzH",
+"coins": 3,
+"sec_na_launch": 10,
+"elders": {
+"H31vEB": 6,
+"BQVz7f": 3,
+"pwZpq9": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "FTuqW6J148wdknkPvm2EVSJ1EFt4aDhjAYzv6rdjuCRi",
+"coins": 3,
+"sec_na_launch": 7,
+"elders": {
+"H31vEB": 1,
+"4vw54B": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "AtZ424xr2EskdYUN7y6zCb6ZMD3STkc8CPBYyaG6NvCq",
+"coins": 3,
+"sec_na_launch": 10,
+"elders": {
+"ardinR": 2
+}
+},
+{
+"maker": "Gd7TodG8WZ1YqT3L34amqCQ5jdpW8Xit9ctBPWM6f8BM",
+"coins": 3,
+"sec_na_launch": 2,
+"elders": {
+"H31vEB": 4,
+"BQVz7f": 1,
+"4vw54B": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "3z4vj1nAujLnciPgZaGz4VYecZa6gbYUg3Yr9MoyuiMG",
+"coins": 3,
+"sec_na_launch": 6,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"GDoG4t": 1,
+"DYAn4X": 1,
+"8274EU": 1,
+"4vw54B": 1,
+"ardinR": 2
+}
+},
+{
+"maker": "FcQHth9XH3QvdyGPCoKjGwfYyByZEt1bL8wWz1aPW8Am",
+"coins": 3,
+"sec_na_launch": 8,
+"elders": {
+"BQVz7f": 2,
+"pwZpq9": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "Dk1WDafV1NjHYH1tuiqjLddwGUtaPGY1ZHKVZrUf3LeH",
+"coins": 3,
+"sec_na_launch": 2,
+"elders": {
+"BQVz7f": 1,
+"DYAn4X": 1
+}
+},
+{
+"maker": "2k1524SiySuxQF2Y4Btmqp3ozTUaz27Vr71GEKNd18QH",
+"coins": 3,
+"sec_na_launch": 49,
+"elders": {
+"BQVz7f": 1,
+"DYAn4X": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "9SAGJEALTT1qonXRJ7ZHAZpm14RogVW1ZPmSd1fsEx22",
+"coins": 3,
+"sec_na_launch": 2,
+"elders": {}
+},
+{
+"maker": "8s927nFr7zjUGWk9Eok2pTckSAP2QLQUL5dzAeDhSJ98",
+"coins": 3,
+"sec_na_launch": 64,
+"elders": {
+"H31vEB": 1,
+"GDoG4t": 2,
+"BQVz7f": 2,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"4vw54B": 2,
+"ardinR": 2
+}
+}
+],
+"GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": [
+{
+"maker": "ADMNwg6TjZz6hs9F9rgH7PDLoTcJEVuCcXML6oQkJXU2",
+"coins": 62,
+"sec_na_launch": 393,
+"elders": {
+"GJA1HE": 6,
+"DYAn4X": 1,
+"pwZpq9": 2,
+"ardinR": 3
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 66,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "BAGSB9TpGrZxQbEsrEznv5jXXdwyP6AXerN8aVRiAmcv",
+"coins": 21,
+"sec_na_launch": 125,
+"elders": {
+"GJA1HE": 4,
+"DYAn4X": 2,
+"8274EU": 1,
+"ardinR": 4
+},
+"financier": "B8ZDVrN6jzhJjRd6Jt3F5DjfMkCqFLMXtPUfe1Ed9ASj",
+"beurs": false,
+"totaal": 24,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 11,
+"sec_na_launch": 8878,
+"elders": {
+"GJA1HE": 9,
+"H31vEB": 33,
+"3JD7zr": 45,
+"BQVz7f": 19,
+"DYAn4X": 10,
+"pwZpq9": 8,
+"8274EU": 1,
+"4vw54B": 15,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "DpPFjFD9VWWw647ZJFJsmDJJaL3wcq6HjSNeG5RXi3F1",
+"coins": 5,
+"sec_na_launch": 6,
+"elders": {},
+"financier": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"beurs": false,
+"totaal": 5,
+"maker_tx": 87,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s"
+]
+},
+{
+"maker": "gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx",
+"coins": 5,
+"sec_na_launch": 235,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 3,
+"3JD7zr": 13,
+"BQVz7f": 2,
+"DYAn4X": 5,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 5
+},
+"financier": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+"beurs": true,
+"totaal": 36,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3"
+]
+},
+{
+"maker": "j38avJgVQX11fiXCJDn1SRyrKzoQzUcchqzKbMVTrn5",
+"coins": 5,
+"sec_na_launch": 10,
+"elders": {},
+"financier": "4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3",
+"beurs": false,
+"totaal": 5,
+"maker_tx": 123,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3",
+"Bop75w7QQuDeJTcZa4UoXkfQYc52w72CoJf7sQvweKit"
+]
+},
+{
+"maker": "JBNmzfGzrocmYmxx8Yz5aS37iV869B1r6Qki4dUB7RYF",
+"coins": 5,
+"sec_na_launch": 7,
+"elders": {},
+"financier": "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+"beurs": false,
+"totaal": 5,
+"maker_tx": 59,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF"
+]
+},
+{
+"maker": "5FqUo9aBjsp7QeeyN6Vi2ZmF2fjS4H5EU7wnAQwPy17z",
+"coins": 4,
+"sec_na_launch": 2436592,
+"elders": {
+"H31vEB": 3,
+"3JD7zr": 6,
+"BQVz7f": 1,
+"pwZpq9": 3,
+"ardinR": 1
+},
+"financier": "BMTPXLDFpUCBbTm1iyLe7gWXxNMnG2Zc1xQFoha2dhPY",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "3fiVpsi1QghvGDNbo97HNMFRhqxneTb68FfAxVzXEox9",
+"coins": 4,
+"sec_na_launch": 7,
+"elders": {},
+"financier": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"beurs": false,
+"totaal": 4,
+"maker_tx": 98,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s"
+]
+},
+{
+"maker": "FFdBLYqL9rs5fUT38ArE8GV2L3BziEgG5LJUu6sshfkF",
+"coins": 3,
+"sec_na_launch": 117,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 3,
+"BQVz7f": 3,
+"pwZpq9": 1,
+"4vw54B": 1,
+"ardinR": 3
+},
+"financier": "HUgpmqL6r4Z4iEZiVuNZ6J6QnAsSZpsL8giVyVtz3QhT",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "DxQ1iNidsGap2kr14VdEzA8NheqXabfh6fRkvZQbnZVY",
+"coins": 3,
+"sec_na_launch": 1108,
+"elders": {
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"ardinR": 1
+},
+"financier": "6PLuAVU1AXbihxp4NSxSnMhrihzcyaeNKg9zo32K4LfV",
+"beurs": false,
+"totaal": 6,
+"maker_tx": 265,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18",
+"coins": 3,
+"sec_na_launch": 124333,
+"elders": {
+"GJA1HE": 2,
+"3JD7zr": 1,
+"BQVz7f": 5,
+"DYAn4X": 1,
+"ardinR": 15
+},
+"financier": "J69XgzMHsZMjaoDA9DHrVA6zzBdzoc8tCQk6LQfZWBsc",
+"beurs": false,
+"totaal": 25,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "DzJ1u6yvrD2CP4rLwWJsZEQqm7HEgrBWWgGDms59AJXr",
+"coins": 3,
+"sec_na_launch": 1698,
+"elders": {}
+},
+{
+"maker": "2JxPmU9UU5KhSQ7h5v8PfhgbxPQhHNyBqNrhPAjPiWCu",
+"coins": 3,
+"sec_na_launch": 24681,
+"elders": {
+"3JD7zr": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "AufH68UFBGSVVRL9D7u5W6NySCrukL4fWfSRTxDcJC6u",
+"coins": 3,
+"sec_na_launch": 109,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"3JD7zr": 3,
+"BQVz7f": 3,
+"ardinR": 1
+}
+},
+{
+"maker": "4uARS6WMVahAVa73VVMYdnyapMUHZ9EYUveoYi8BvaoX",
+"coins": 3,
+"sec_na_launch": 11,
+"elders": {}
+},
+{
+"maker": "HfqGpn8XX58kjp6HVFLVcH7x9MuxPFfF4nuVTLjEzBeD",
+"coins": 3,
+"sec_na_launch": 5,
+"elders": {}
+}
+],
+"BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": [
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 19,
+"sec_na_launch": 24,
+"elders": {
+"GJA1HE": 9,
+"H31vEB": 33,
+"3JD7zr": 45,
+"GDoG4t": 11,
+"DYAn4X": 10,
+"pwZpq9": 8,
+"8274EU": 1,
+"4vw54B": 15,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "EFcGBtCmQ7QvB34pYaonopWf5ZJqHYBB5rAiRYm59G3f",
+"coins": 9,
+"sec_na_launch": 18,
+"elders": {
+"ardinR": 1
+},
+"financier": "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t",
+"beurs": false,
+"totaal": 10,
+"maker_tx": 124,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn",
+"coins": 6,
+"sec_na_launch": 84,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 4,
+"3JD7zr": 10,
+"DYAn4X": 1,
+"pwZpq9": 5,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 29
+},
+"financier": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"beurs": false,
+"totaal": 54,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi",
+"coins": 6,
+"sec_na_launch": 8,
+"elders": {
+"H31vEB": 1,
+"3JD7zr": 2,
+"pwZpq9": 1
+},
+"financier": "FsH5oYaDZrXmQnMq8UrDe92k464T34bqiWHR7L2VnG2Z",
+"beurs": false,
+"totaal": 7,
+"maker_tx": 876,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "7gRgFE531zymDuzmK72zimTHz5yJ6sVyKMxEX29ok9Rj",
+"coins": 5,
+"sec_na_launch": 20,
+"elders": {
+"3JD7zr": 2,
+"GDoG4t": 1,
+"pwZpq9": 1
+},
+"financier": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+"beurs": false,
+"totaal": 9,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"3RaFLLpWqL9nT6BgqhNdRFRq2C7fdLy3kNjJX1Hc66XE"
+]
+},
+{
+"maker": "2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18",
+"coins": 5,
+"sec_na_launch": 39,
+"elders": {
+"GJA1HE": 2,
+"3JD7zr": 1,
+"GDoG4t": 3,
+"DYAn4X": 1,
+"ardinR": 15
+},
+"financier": "J69XgzMHsZMjaoDA9DHrVA6zzBdzoc8tCQk6LQfZWBsc",
+"beurs": false,
+"totaal": 25,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+"coins": 5,
+"sec_na_launch": 73,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 1,
+"GDoG4t": 1,
+"DYAn4X": 1,
+"pwZpq9": 8,
+"ardinR": 4
+},
+"financier": "GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE",
+"beurs": false,
+"totaal": 16,
+"maker_tx": 1202,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV",
+"coins": 5,
+"sec_na_launch": 14,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 6,
+"3JD7zr": 5,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"ardinR": 3
+},
+"financier": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"beurs": false,
+"totaal": 19,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "8NJ7Ujpji8uMF2675mqaTSEm2DCbfJA7fiRKtiaqkaLN",
+"coins": 4,
+"sec_na_launch": 105,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 2,
+"3JD7zr": 4,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 1,
+"ardinR": 2
+},
+"financier": "J2L495ZPcJ6Btuyd4YqXz5uw7hpKiQXGcLvALwumabED",
+"beurs": false,
+"totaal": 12,
+"maker_tx": 1360,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "ArkdCAPErAo6KdVDTFA32YKnqaD7jfXsESFoyxQzDgnu",
+"coins": 3,
+"sec_na_launch": 16,
+"elders": {
+"3JD7zr": 2
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 4,
+"maker_tx": 380,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "AufH68UFBGSVVRL9D7u5W6NySCrukL4fWfSRTxDcJC6u",
+"coins": 3,
+"sec_na_launch": 141,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"3JD7zr": 3,
+"GDoG4t": 3,
+"ardinR": 1
+},
+"financier": "Hw74HnDDgPYqCtcUjaouxyunHT12S9wZLUPA1fPRETbC",
+"beurs": false,
+"totaal": 11,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "FFdBLYqL9rs5fUT38ArE8GV2L3BziEgG5LJUu6sshfkF",
+"coins": 3,
+"sec_na_launch": 30,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 3,
+"GDoG4t": 3,
+"pwZpq9": 1,
+"4vw54B": 1,
+"ardinR": 3
+},
+"financier": "HUgpmqL6r4Z4iEZiVuNZ6J6QnAsSZpsL8giVyVtz3QhT",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "GuAKE5EgK7Au7EARH81oHrWjJvvg2Axf9AVNMpt7yEzH",
+"coins": 3,
+"sec_na_launch": 379,
+"elders": {
+"H31vEB": 6,
+"3JD7zr": 3,
+"pwZpq9": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "DRY2uEb6niBnbyN9kUv3HMiDAZKZ4jhjbJDLJv5jna47",
+"coins": 3,
+"sec_na_launch": 18,
+"elders": {
+"H31vEB": 5,
+"3JD7zr": 6,
+"pwZpq9": 1
+}
+},
+{
+"maker": "Aqje5DsN4u2PHmQxGF9PKfpsDGwQRCBhWeLKHCFhSMXk",
+"coins": 3,
+"sec_na_launch": 80,
+"elders": {
+"H31vEB": 3,
+"3JD7zr": 8,
+"GDoG4t": 1,
+"4vw54B": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "FaBGrHWjcJ8vKnbgUtsdpZjvF7YAAajtQTWmmEHiKtQr",
+"coins": 3,
+"sec_na_launch": 23,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 2,
+"3JD7zr": 4,
+"DYAn4X": 1,
+"4vw54B": 1,
+"ardinR": 2
+}
+},
+{
+"maker": "C2N2Ac5E9m128Tct2AepMpN4VdULpxWAX3gcigqup7rc",
+"coins": 3,
+"sec_na_launch": 242,
+"elders": {
+"GJA1HE": 2,
+"3JD7zr": 1,
+"4vw54B": 2,
+"ardinR": 1
+}
+},
+{
+"maker": "5htGpHK2oV9g2BcDqLdRBqjCLdy8mc3fsESfR5DU73eM",
+"coins": 3,
+"sec_na_launch": 29586,
+"elders": {
+"H31vEB": 1,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"ardinR": 5
+}
+},
+{
+"maker": "Bc11bRd8N1rTdLaPZo8myfg4FT7MjecQ7QQqbPevoK4p",
+"coins": 3,
+"sec_na_launch": 12,
+"elders": {
+"GJA1HE": 1
+}
+},
+{
+"maker": "JDBT5koS1f9qPVcujCmDxGpSn1U7qFYYbY1aae6vG2gS",
+"coins": 3,
+"sec_na_launch": 4,
+"elders": {
+"H31vEB": 1,
+"3JD7zr": 3,
+"GDoG4t": 1
+}
+}
+],
+"DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": [
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 10,
+"sec_na_launch": 87,
+"elders": {
+"GJA1HE": 9,
+"H31vEB": 33,
+"3JD7zr": 45,
+"GDoG4t": 11,
+"BQVz7f": 19,
+"pwZpq9": 8,
+"8274EU": 1,
+"4vw54B": 15,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "4QwJ4AXMtSjnCwgM9kiDpsGtXmjEd3hAVRkDg3o3bDQs",
+"coins": 9,
+"sec_na_launch": 19,
+"elders": {
+"GJA1HE": 1
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 9,
+"maker_tx": 98,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx",
+"coins": 5,
+"sec_na_launch": 24,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 3,
+"3JD7zr": 13,
+"GDoG4t": 5,
+"BQVz7f": 2,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 5
+},
+"financier": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+"beurs": true,
+"totaal": 36,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3"
+]
+},
+{
+"maker": "9pkJqJLtefuna3GLtKZyF5DBWwEGUdxZUSGCmf5jZhA9",
+"coins": 4,
+"sec_na_launch": 384,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"3JD7zr": 5,
+"BQVz7f": 1,
+"4vw54B": 1
+},
+"financier": "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t",
+"beurs": false,
+"totaal": 12,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "CUNTsD6SU82A66jjfUgKQTvJx47SFDEGcaoJPChity7F",
+"coins": 3,
+"sec_na_launch": 1013,
+"elders": {
+"8274EU": 2
+},
+"financier": "Ao9D9xuKxhHfTGCd3ZeBPJ3aBRUAicKKnXZ3feH6uuGC",
+"beurs": false,
+"totaal": 5,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3"
+]
+}
+],
+"pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR": [
+{
+"maker": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+"coins": 8,
+"sec_na_launch": 135,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 1,
+"GDoG4t": 1,
+"BQVz7f": 5,
+"DYAn4X": 1,
+"ardinR": 4
+},
+"financier": "GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE",
+"beurs": false,
+"totaal": 16,
+"maker_tx": 1202,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 8,
+"sec_na_launch": 18,
+"elders": {
+"GJA1HE": 9,
+"H31vEB": 33,
+"3JD7zr": 45,
+"GDoG4t": 11,
+"BQVz7f": 19,
+"DYAn4X": 10,
+"8274EU": 1,
+"4vw54B": 15,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn",
+"coins": 5,
+"sec_na_launch": 142,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 4,
+"3JD7zr": 10,
+"BQVz7f": 6,
+"DYAn4X": 1,
+"8274EU": 1,
+"4vw54B": 4,
+"ardinR": 29
+},
+"financier": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"beurs": false,
+"totaal": 54,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "29yFzeBZgxf5zqrAkKXwgZtQehRf4pL8WbV2nRJikbw8",
+"coins": 4,
+"sec_na_launch": 47,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 6,
+"3JD7zr": 8,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"ardinR": 9
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 27,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "BoEVpctnMRtB7XhaJ99gNRGhP88HojtPvJ76BwX1gUwQ",
+"coins": 4,
+"sec_na_launch": 72,
+"elders": {
+"H31vEB": 12,
+"BQVz7f": 2,
+"DYAn4X": 1,
+"4vw54B": 9,
+"ardinR": 6
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 31,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU",
+"coins": 3,
+"sec_na_launch": 177,
+"elders": {
+"GJA1HE": 4,
+"H31vEB": 3,
+"3JD7zr": 7,
+"ardinR": 1
+},
+"financier": "AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 434,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "Dqv8whmAjdC4EtQ22AEgaYymfaD4mCPvyz5Uy3ghE67c",
+"coins": 3,
+"sec_na_launch": 27,
+"elders": {
+"H31vEB": 1,
+"3JD7zr": 1
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 4,
+"maker_tx": 948,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+"GDQnERSchwsFseR2Gj723HThQFtyZZLX8LZ43Ugvbg1b",
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+},
+{
+"maker": "5FqUo9aBjsp7QeeyN6Vi2ZmF2fjS4H5EU7wnAQwPy17z",
+"coins": 3,
+"sec_na_launch": 182,
+"elders": {
+"H31vEB": 3,
+"3JD7zr": 6,
+"GDoG4t": 4,
+"BQVz7f": 1,
+"ardinR": 1
+},
+"financier": "BMTPXLDFpUCBbTm1iyLe7gWXxNMnG2Zc1xQFoha2dhPY",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ"
+]
+}
+],
+"8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": [],
+"4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9": [
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 15,
+"sec_na_launch": 25,
+"elders": {
+"GJA1HE": 9,
+"H31vEB": 33,
+"3JD7zr": 45,
+"GDoG4t": 11,
+"BQVz7f": 19,
+"DYAn4X": 10,
+"pwZpq9": 8,
+"8274EU": 1,
+"ardinR": 23
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "BoEVpctnMRtB7XhaJ99gNRGhP88HojtPvJ76BwX1gUwQ",
+"coins": 9,
+"sec_na_launch": 21,
+"elders": {
+"H31vEB": 12,
+"BQVz7f": 2,
+"DYAn4X": 1,
+"pwZpq9": 4,
+"ardinR": 6
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 31,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "HpKUzxQetUfbEMRRt96HfGZ5w1MjqYaQkhZaLyxDooDW",
+"coins": 7,
+"sec_na_launch": 9,
+"elders": {
+"BQVz7f": 2,
+"DYAn4X": 2,
+"pwZpq9": 1
+},
+"financier": "55msLm128tQdXLXCXLxd756H9SaCo7wPpdetEioe7D8d",
+"beurs": false,
+"totaal": 12,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn",
+"coins": 4,
+"sec_na_launch": 23,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 4,
+"3JD7zr": 10,
+"BQVz7f": 6,
+"DYAn4X": 1,
+"pwZpq9": 5,
+"8274EU": 1,
+"ardinR": 29
+},
+"financier": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"beurs": false,
+"totaal": 54,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx",
+"coins": 4,
+"sec_na_launch": 28,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 3,
+"3JD7zr": 13,
+"GDoG4t": 5,
+"BQVz7f": 2,
+"DYAn4X": 5,
+"pwZpq9": 1,
+"8274EU": 1,
+"ardinR": 5
+},
+"financier": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+"beurs": true,
+"totaal": 36,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "F34Pd6DgZKE6iRDe5CRLauHSaonkqxZHv9dSjsR7syJd",
+"coins": 4,
+"sec_na_launch": 45,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"3JD7zr": 10,
+"BQVz7f": 1,
+"pwZpq9": 2,
+"ardinR": 2
+},
+"financier": "5TjSh51DeZfDF2mWTYPDWzJhYkNkMQk3ZHfq13JaKHkf",
+"beurs": false,
+"totaal": 20,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "4Pu8QAnKnQjSKdEakKgz9ffVh9Ww9CmCZmjJTVBzdycZ",
+"coins": 4,
+"sec_na_launch": 218,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"ardinR": 9
+},
+"financier": "FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q",
+"beurs": false,
+"totaal": 15,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "2XZycmQxaEBr2n6xZpkxtv5PMtapZKU9bpAZsTA72pJR",
+"coins": 4,
+"sec_na_launch": 7,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 2,
+"3JD7zr": 9,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 1
+},
+"financier": null,
+"beurs": false,
+"totaal": 15,
+"maker_tx": 1353,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "whamNNP9tHoxLg92yHvJPdYhghEoCg1qYTsh5a2oLbx",
+"coins": 3,
+"sec_na_launch": 8,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 3,
+"3JD7zr": 5,
+"GDoG4t": 2,
+"ardinR": 3
+},
+"financier": null,
+"beurs": false,
+"totaal": 15,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "GQyqQaQ3PTF4wc1UDkyFM8Cd4NA28ygQVLrWGfczECLS",
+"coins": 3,
+"sec_na_launch": 2,
+"elders": {
+"3JD7zr": 1
+},
+"financier": "8JUEoHNMbWM4eegcMvx6ZQJt3V3fbo8JNjpWiCtJgxfF",
+"beurs": false,
+"totaal": 4,
+"maker_tx": 563,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"AxiomRM2kX8uUAw3R5ZqKvvgnkN8uwvTTZw5BvYNs5uY"
+]
+},
+{
+"maker": "866SrsMfwKsErATZDCLAPbxH3NuqjKn7zQ1xXMqixoz1",
+"coins": 3,
+"sec_na_launch": 4,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"3JD7zr": 1,
+"BQVz7f": 1,
+"pwZpq9": 1
+},
+"financier": "CYbcQLMFWGQkDtwp6Kuzj4nZMgmsPT4U7J5g9kAr922x",
+"beurs": false,
+"totaal": 6,
+"maker_tx": 1026,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz",
+"coins": 3,
+"sec_na_launch": 801,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 1,
+"3JD7zr": 4,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"ardinR": 1
+},
+"financier": null,
+"beurs": false,
+"totaal": 13,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "8ZN71XTdVo8yRovnGLmNgW3Tgniw6A4J3JGLvPD686FP",
+"coins": 3,
+"sec_na_launch": 23,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 4,
+"3JD7zr": 2,
+"BQVz7f": 1,
+"DYAn4X": 2,
+"pwZpq9": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "4W3fiTa3Rai2dh5USiXA71EymrPCeLxVmSeXeU8his5C",
+"coins": 3,
+"sec_na_launch": 9,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 1,
+"ardinR": 1
+}
+},
+{
+"maker": "14onpqnhGahiwPK3PDyr1vrVNNvk6Bdasps15DQxvYuC",
+"coins": 3,
+"sec_na_launch": 8,
+"elders": {
+"BQVz7f": 1,
+"ardinR": 2
+}
+}
+],
+"ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": [
+{
+"maker": "timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn",
+"coins": 29,
+"sec_na_launch": 25,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 4,
+"3JD7zr": 10,
+"BQVz7f": 6,
+"DYAn4X": 1,
+"pwZpq9": 5,
+"8274EU": 1,
+"4vw54B": 4
+},
+"financier": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"beurs": false,
+"totaal": 54,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+"coins": 23,
+"sec_na_launch": 19,
+"elders": {
+"GJA1HE": 9,
+"H31vEB": 33,
+"3JD7zr": 45,
+"GDoG4t": 11,
+"BQVz7f": 19,
+"DYAn4X": 10,
+"pwZpq9": 8,
+"8274EU": 1,
+"4vw54B": 15
+},
+"financier": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"beurs": false,
+"totaal": 154,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18",
+"coins": 15,
+"sec_na_launch": 11,
+"elders": {
+"GJA1HE": 2,
+"3JD7zr": 1,
+"GDoG4t": 3,
+"BQVz7f": 5,
+"DYAn4X": 1
+},
+"financier": "J69XgzMHsZMjaoDA9DHrVA6zzBdzoc8tCQk6LQfZWBsc",
+"beurs": false,
+"totaal": 25,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm",
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr",
+"coins": 10,
+"sec_na_launch": 26,
+"elders": {
+"3JD7zr": 1,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"DYAn4X": 1
+},
+"financier": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"beurs": false,
+"totaal": 14,
+"maker_tx": 1178,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "29yFzeBZgxf5zqrAkKXwgZtQehRf4pL8WbV2nRJikbw8",
+"coins": 9,
+"sec_na_launch": 15,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 6,
+"3JD7zr": 8,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"DYAn4X": 1,
+"pwZpq9": 4
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 27,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "4Pu8QAnKnQjSKdEakKgz9ffVh9Ww9CmCZmjJTVBzdycZ",
+"coins": 9,
+"sec_na_launch": 22,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 1,
+"4vw54B": 4
+},
+"financier": "FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q",
+"beurs": false,
+"totaal": 15,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "E1icorNRLQMDr1C8qWBtA9aadRK2uT2daRYQjtkWUQL1",
+"coins": 7,
+"sec_na_launch": 13,
+"elders": {
+"H31vEB": 5,
+"3JD7zr": 6,
+"BQVz7f": 2,
+"pwZpq9": 1
+},
+"financier": "3pEkitbA3QcXhKEedyE4VkE9D2WACvwHStvYv6CLHv81",
+"beurs": false,
+"totaal": 21,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "2griikJDBj2uJnjZ47s86tRn1XVTrLu2hMGS5UZto4sf",
+"coins": 6,
+"sec_na_launch": 11,
+"elders": {},
+"financier": "A2Czd323NPXBGPJBbBtUp4nZfeVUxsUTanmeDBBPE7R3",
+"beurs": false,
+"totaal": 6,
+"maker_tx": 464,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn"
+]
+},
+{
+"maker": "BoEVpctnMRtB7XhaJ99gNRGhP88HojtPvJ76BwX1gUwQ",
+"coins": 6,
+"sec_na_launch": 13,
+"elders": {
+"H31vEB": 12,
+"BQVz7f": 2,
+"DYAn4X": 1,
+"pwZpq9": 4,
+"4vw54B": 9
+},
+"financier": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"beurs": true,
+"totaal": 31,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx",
+"coins": 5,
+"sec_na_launch": 10,
+"elders": {
+"GJA1HE": 3,
+"H31vEB": 3,
+"3JD7zr": 13,
+"GDoG4t": 5,
+"BQVz7f": 2,
+"DYAn4X": 5,
+"pwZpq9": 1,
+"8274EU": 1,
+"4vw54B": 4
+},
+"financier": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+"beurs": true,
+"totaal": 36,
+"maker_tx": 1500,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": [
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR"
+]
+},
+{
+"maker": "2XwmK62bxyFkVrz2zSf7zfEdrKJ3tiGXzCqvPM6inkj3",
+"coins": 5,
+"sec_na_launch": 8,
+"elders": {
+"8274EU": 1
+},
+"financier": "79gCfdPxrNsoQizYHzLW8a1omaqr4m5fiMsXAeJkHAw8",
+"beurs": false,
+"totaal": 6,
+"maker_tx": 1239,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "J5367GMq5x5YHqkCh2zSwEJwS4gtvBCm1aSJhJ7iKEc3",
+"coins": 5,
+"sec_na_launch": 12,
+"elders": {
+"3JD7zr": 1,
+"BQVz7f": 1
+},
+"financier": "FYrk39D2SSNb4kCJQZfA2oLuFUFpVgoY2WxJwNVSEmiM",
+"beurs": false,
+"totaal": 6,
+"maker_tx": 494,
+"zelf": false,
+"direct": {},
+"via_betaler": {},
+"gedeeld": []
+},
+{
+"maker": "5htGpHK2oV9g2BcDqLdRBqjCLdy8mc3fsESfR5DU73eM",
+"coins": 5,
+"sec_na_launch": 21,
+"elders": {
+"H31vEB": 1,
+"BQVz7f": 3,
+"DYAn4X": 1,
+"pwZpq9": 1
+}
+},
+{
+"maker": "FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13",
+"coins": 4,
+"sec_na_launch": 12,
+"elders": {
+"H31vEB": 2,
+"3JD7zr": 1,
+"GDoG4t": 1,
+"BQVz7f": 2,
+"8274EU": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "J69XgzMHsZMjaoDA9DHrVA6zzBdzoc8tCQk6LQfZWBsc",
+"coins": 4,
+"sec_na_launch": 27,
+"elders": {}
+},
+{
+"maker": "D9gQ6RhKEpnobPBUdWY5bPQt2p3zGk3iVz6ChpUi2ArA",
+"coins": 4,
+"sec_na_launch": 10,
+"elders": {
+"H31vEB": 1,
+"3JD7zr": 6,
+"GDoG4t": 1,
+"BQVz7f": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "BAGSB9TpGrZxQbEsrEznv5jXXdwyP6AXerN8aVRiAmcv",
+"coins": 4,
+"sec_na_launch": 48,
+"elders": {
+"GJA1HE": 4,
+"GDoG4t": 21,
+"DYAn4X": 2,
+"8274EU": 1
+}
+},
+{
+"maker": "8YcbyX92UHTU23HZv3ccP9o13qibErQkKaUjoxqxd7SJ",
+"coins": 4,
+"sec_na_launch": 23,
+"elders": {
+"H31vEB": 3,
+"3JD7zr": 4,
+"DYAn4X": 1,
+"pwZpq9": 2,
+"4vw54B": 2
+}
+},
+{
+"maker": "GeUnv1jmtviRbR7Gu1JnXSGkUMUgFVBHuEVQVpTaUX1W",
+"coins": 4,
+"sec_na_launch": 47,
+"elders": {
+"H31vEB": 1,
+"3JD7zr": 6,
+"BQVz7f": 2,
+"pwZpq9": 1
+}
+},
+{
+"maker": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+"coins": 4,
+"sec_na_launch": 16,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 1,
+"GDoG4t": 1,
+"BQVz7f": 5,
+"DYAn4X": 1,
+"pwZpq9": 8
+}
+},
+{
+"maker": "whamNNP9tHoxLg92yHvJPdYhghEoCg1qYTsh5a2oLbx",
+"coins": 3,
+"sec_na_launch": 66,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 3,
+"3JD7zr": 5,
+"GDoG4t": 2,
+"4vw54B": 3
+}
+},
+{
+"maker": "5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV",
+"coins": 3,
+"sec_na_launch": 11,
+"elders": {
+"GJA1HE": 2,
+"H31vEB": 6,
+"3JD7zr": 5,
+"BQVz7f": 5,
+"DYAn4X": 1,
+"pwZpq9": 1
+}
+},
+{
+"maker": "6kkjU6JUUwP7v3wsZPvXbmEjvTTQvfAiUhWZTCQ8p1Qh",
+"coins": 3,
+"sec_na_launch": 7,
+"elders": {
+"H31vEB": 2,
+"3JD7zr": 2,
+"GDoG4t": 1,
+"BQVz7f": 2,
+"4vw54B": 1
+}
+},
+{
+"maker": "4n6XhGZV4itbUwg6yU7xWTqmtH3mzAuQBBD7KK8LFn5s",
+"coins": 3,
+"sec_na_launch": 21,
+"elders": {
+"H31vEB": 1,
+"3JD7zr": 5,
+"GDoG4t": 1,
+"DYAn4X": 1,
+"pwZpq9": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "2SssDAZBovyY7bnTYH2wFLDL2tpAvQBpAcEywUfbE8GN",
+"coins": 3,
+"sec_na_launch": 20,
+"elders": {
+"GDoG4t": 1
+}
+},
+{
+"maker": "7fWwfZnwsgkMs5byp9csHRnHivFZYAtuKeer7HnWeTGU",
+"coins": 3,
+"sec_na_launch": 7,
+"elders": {}
+},
+{
+"maker": "F5XvCe4233m6mHRbkkq2ZsFvqrPAnRrDBExeQy2fwagQ",
+"coins": 3,
+"sec_na_launch": 13,
+"elders": {
+"H31vEB": 2,
+"3JD7zr": 1,
+"GDoG4t": 1,
+"pwZpq9": 1
+}
+},
+{
+"maker": "ADMNwg6TjZz6hs9F9rgH7PDLoTcJEVuCcXML6oQkJXU2",
+"coins": 3,
+"sec_na_launch": 24,
+"elders": {
+"GJA1HE": 6,
+"GDoG4t": 62,
+"DYAn4X": 1,
+"pwZpq9": 2
+}
+},
+{
+"maker": "DbG7RyLFBWXpEWgfKUA8qByvBZEZ3chqGh9TLkpjpF3b",
+"coins": 3,
+"sec_na_launch": 40,
+"elders": {
+"GJA1HE": 1,
+"3JD7zr": 1
+}
+},
+{
+"maker": "6MAmqJ7aGtTReML2DezAzmRckQyFoGfKKf6gWVak7P2d",
+"coins": 3,
+"sec_na_launch": 1,
+"elders": {
+"3JD7zr": 1,
+"DYAn4X": 1
+}
+},
+{
+"maker": "FFdBLYqL9rs5fUT38ArE8GV2L3BziEgG5LJUu6sshfkF",
+"coins": 3,
+"sec_na_launch": 23,
+"elders": {
+"GJA1HE": 1,
+"H31vEB": 3,
+"GDoG4t": 3,
+"BQVz7f": 3,
+"pwZpq9": 1,
+"4vw54B": 1
+}
+},
+{
+"maker": "Dkdnygm5P41FVWonpxo3Y7uH2HGfVQn3xZGdkWVRUY6L",
+"coins": 3,
+"sec_na_launch": 15,
+"elders": {
+"GJA1HE": 1,
+"8274EU": 2
+}
+},
+{
+"maker": "HgAhL3V5dUqQkodbSPUBMna2THMgqSTav3trumEYgG2p",
+"coins": 3,
+"sec_na_launch": 196,
+"elders": {
+"DYAn4X": 1
+}
+},
+{
+"maker": "3TgwvGPoLsC8Art88MPFSgHtXyHD2Cec1ncqt2WsJvdw",
+"coins": 3,
+"sec_na_launch": 6,
+"elders": {}
+},
+{
+"maker": "Hnw3fGdHGkbVwB8qhXiP9VDSEbSN7uPzgEyT61f1zWQV",
+"coins": 3,
+"sec_na_launch": 21,
+"elders": {}
+}
+]
+},
+"geld": {
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65": [
+[
+"H5DchDdziEG5aqmdZrW5g8pzJBrBqbvgWe9RM7QFbcAZ",
+1315.0,
+220.0,
+0,
+0
+],
+[
+"3T9ggLTET1Ly5uBRibQDcQjb64vaP4S6DEtVY1s5ZF3q",
+57.5,
+30.0,
+0,
+6
+],
+[
+"GSa38wneWfyAVsnJo1hZzAeebcqXHMDTTcMGNjKr12dD",
+42.5,
+28.0,
+0,
+4
+],
+[
+"DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb",
+0.0,
+27.52,
+0,
+0
+],
+[
+"FURHdapKCxx15ThSeZTYcV322MmqaMcjdjEPBqgYCei7",
+2.0,
+0.0,
+0,
+0
+],
+[
+"DHCSi2BRyzYAzBo6z84sm4Xhasgyg1Myq65nafXz5ksz",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GsD38xM8AUiNrfhmdNftMNPJL9DfVxMrST5Bzd9HhxJ4",
+0.0,
+0.0,
+0,
+1
+],
+[
+"47zihbt8r9jhrFQiTbt3Qwf6f6DBBMRcpAwhpT8e1sKG",
+0.0,
+0.0,
+1,
+0
+],
+[
+"B4PP7D4Kag1XChFn3nPCEtwV4v3vcNtu8cCE2f1o9VJQ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4FLnF8GGSWJDUjWKwwZKR9q2nHoYasHos8SjrZt9ZZ6J",
+0.0,
+0.0,
+0,
+1
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"7LzRoM7JJvUsH6QeQKhS7VppobmxzRmbD6exnfEah1Ce",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BLcpEHKMPuMMqwmmDXZTWMUpVBeRVSYa3bj91zjNqeTg",
+0.0,
+0.0,
+0,
+2
+],
+[
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4YubhaZrxGFYcqvoSRKbZ8JFyNkF1rbzq9MjfoKCVfzA",
+0.0,
+0.0,
+1,
+0
+],
+[
+"DDU9MzJQaFiVcMVKrsW6KWmJ16uR2sjaY8e7tZWjsDRV",
+0.0,
+0.0,
+0,
+1
+],
+[
+"2zU68w4oiojbnqsvi1Pv1vMMQnKeizPMgPjpdKZoFRX5",
+0.0,
+0.0,
+0,
+1
+],
+[
+"82sZXasoBDuwVoj3Yy87udsryu43oUbLst9E7dBft4to",
+0.0,
+0.0,
+0,
+1
+],
+[
+"55jgLG7znkXAtRaKJPX58CJTTZNZtn1Wo9bjLf7jW6cb",
+0.0,
+0.0,
+0,
+1
+],
+[
+"7YmUw4tUEzmDf1G66W9gjdNRv33rmB4mEQgMZmsEEqaT",
+0.0,
+0.0,
+0,
+2
+],
+[
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DfeYSTkDg2LP3iZocLC4sxDyMiCr4nSKLkQ7cz1xEqdR",
+0.0,
+0.0,
+0,
+6
+],
+[
+"9k9wVx8Xkoj42Zx9BaFY9epc83G5RHwPtmGVhFpNvyTA",
+0.0,
+0.0,
+0,
+1
+],
+[
+"EH2kFEZP4hnMnHqTAP9xhqcZ1Rb7sV9fEyZVTY4ErMs",
+0.0,
+0.0,
+0,
+1
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5TtegbQJ3MkHoSRF1c5Sg177euqrE5c7jJ3opHPW86wK",
+0.0,
+0.0,
+0,
+2
+],
+[
+"ESgRp4ofUeaNXRuRtJjcUc8zuZ7jSiEnMQs6wJgvLqrf",
+0.0,
+0.0,
+0,
+2
+],
+[
+"rPwymhseJJYXP6wfgPFDFSiEumX7XiuwEWkbZnzvghg",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FKbcgsSVXtzHMjQ3gHk7Jt8DySeK2VQrJR2aKMt1JR2M",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FPgUSGymtb4Q2Um9Pp2xfXV5opsydRfxrH5J6YVBBg6c",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9RtypBRCJkQqb41EEvUM8g27qXHRGjoTfTX4saESuWrU",
+0.0,
+0.0,
+0,
+1
+]
+],
+"3T9ggLTET1Ly5uBRibQDcQjb64vaP4S6DEtVY1s5ZF3q": [
+[
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65",
+30.0,
+57.5,
+6,
+1
+],
+[
+"2QUeKDE6Zmusj6FcTzc6evX2T3TmL3Ry4MsmzumsuATV",
+0.0,
+0.0,
+1,
+0
+],
+[
+"CAeSisk695LXFp5aC5CVfP4YmEoMYF9jHoNCwMLTuVPo",
+0.0,
+0.0,
+0,
+1
+],
+[
+"82sZXasoBDuwVoj3Yy87udsryu43oUbLst9E7dBft4to",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DfeYSTkDg2LP3iZocLC4sxDyMiCr4nSKLkQ7cz1xEqdR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9k9wVx8Xkoj42Zx9BaFY9epc83G5RHwPtmGVhFpNvyTA",
+0.0,
+0.0,
+0,
+1
+],
+[
+"ESgRp4ofUeaNXRuRtJjcUc8zuZ7jSiEnMQs6wJgvLqrf",
+0.0,
+0.0,
+0,
+2
+]
+],
+"GSa38wneWfyAVsnJo1hZzAeebcqXHMDTTcMGNjKr12dD": [
+[
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65",
+28.0,
+42.5,
+4,
+1
+],
+[
+"82sZXasoBDuwVoj3Yy87udsryu43oUbLst9E7dBft4to",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DfeYSTkDg2LP3iZocLC4sxDyMiCr4nSKLkQ7cz1xEqdR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9k9wVx8Xkoj42Zx9BaFY9epc83G5RHwPtmGVhFpNvyTA",
+0.0,
+0.0,
+0,
+1
+],
+[
+"ESgRp4ofUeaNXRuRtJjcUc8zuZ7jSiEnMQs6wJgvLqrf",
+0.0,
+0.0,
+0,
+2
+]
+],
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU": [
+[
+"CPPi1o47Kyzyi96XJBDP41SoYC8Cn6JAfY8X1Y1bJNic",
+0.0,
+57.16,
+0,
+0
+],
+[
+"DQ5JWbJyWdJeyBxZuuyu36sUBud6L6wo3aN1QC1bRmsR",
+0.0,
+53.24,
+0,
+0
+],
+[
+"J1DBDfnVAAo5NpDEGuDZSiurWvLZKuWeYomdQK2aiJCc",
+0.0,
+42.69,
+0,
+1
+],
+[
+"2e8QnmnMqj4VzWEabnZWgMANgY5YHJ2UE4TC2VqDdr8s",
+0.0,
+10.0,
+0,
+0
+],
+[
+"82ZUmyPkL9qpS5iDfAWYoXMp2KMSDyEc1oVKPZJanKAH",
+3.43,
+0.0,
+0,
+0
+],
+[
+"Bi4rd5FH5bYEN8scZ7wevxNZyNmKHdaBcvewdPFxYdLt",
+1.8,
+0.0,
+0,
+0
+],
+[
+"iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+0.0,
+0.83,
+0,
+0
+],
+[
+"9xoWzoYqctPo4wBQV8YBghqhUA9U62tamTJBneogA6Th",
+0.0,
+0.0,
+0,
+13
+],
+[
+"9eczFCiRmhWBDhViFdKLwodRrUPazBX3xsDtaqD2GSga",
+0.0,
+0.0,
+0,
+15
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"9c3E6BXiBUwWwu1NWxAVYqzJEpQ43VvdN2DNcdR6TDey",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3vZ6kJt9E6B5GxvgSzzCkH9kY1HD3QDJQR1LoAiu5j32",
+0.0,
+0.0,
+0,
+1
+],
+[
+"ConBdZC7FhagKFsguMpw4RF5E47w5tTBGVbgdnN8TLJE",
+0.0,
+0.0,
+0,
+1
+],
+[
+"27PpGrfLqStVeQ29rEfkMojo42YxHX34eLUWgcr68G8o",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GeyKDSRV3RcG2Me2c6ZzYeSP3fRWNv9uUHxvSmf9FiaB",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FPgUSGymtb4Q2Um9Pp2xfXV5opsydRfxrH5J6YVBBg6c",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9RtypBRCJkQqb41EEvUM8g27qXHRGjoTfTX4saESuWrU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"7dNx4kfvMuE1W2ByEtA9MMUerH9UhTxpDEXHskp34RuQ",
+0.0,
+0.0,
+0,
+1
+]
+],
+"9eczFCiRmhWBDhViFdKLwodRrUPazBX3xsDtaqD2GSga": [
+[
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+0.0,
+0.0,
+15,
+1
+],
+[
+"GeyKDSRV3RcG2Me2c6ZzYeSP3fRWNv9uUHxvSmf9FiaB",
+0.0,
+0.0,
+5,
+0
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"NjYZEatC8QNMhMmnzSnzdvaAWru1o6UkeJPTgV4JAig",
+0.0,
+0.0,
+1,
+0
+],
+[
+"J1DBDfnVAAo5NpDEGuDZSiurWvLZKuWeYomdQK2aiJCc",
+0.0,
+0.0,
+1,
+0
+],
+[
+"7dNx4kfvMuE1W2ByEtA9MMUerH9UhTxpDEXHskp34RuQ",
+0.0,
+0.0,
+0,
+1
+]
+],
+"9xoWzoYqctPo4wBQV8YBghqhUA9U62tamTJBneogA6Th": [
+[
+"DWHEZ8JnfGtud25Gjhn3MndpTMshNEd12WMu2ciCa7ri",
+0.0,
+42.3,
+0,
+0
+],
+[
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+0.0,
+0.0,
+13,
+1
+],
+[
+"GeyKDSRV3RcG2Me2c6ZzYeSP3fRWNv9uUHxvSmf9FiaB",
+0.0,
+0.0,
+2,
+0
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"J1DBDfnVAAo5NpDEGuDZSiurWvLZKuWeYomdQK2aiJCc",
+0.0,
+0.0,
+2,
+0
+],
+[
+"7dNx4kfvMuE1W2ByEtA9MMUerH9UhTxpDEXHskp34RuQ",
+0.0,
+0.0,
+0,
+1
+]
+],
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": [
+[
+"BdABuK53gHSbc4rC2WMcSEwpsAsaA55sqQWx56kYM22P",
+310.05,
+30.36,
+0,
+0
+],
+[
+"2rp9979QGCvRXLaw3srN6v5uavnujHMx7PAK4yM1f2ua",
+32.6,
+99.11,
+9,
+244
+],
+[
+"6D14Xppf6m3kSGGXSJ45PPPDSSVAENtPLrCeoiHu6RjX",
+17.6,
+80.73,
+14,
+145
+],
+[
+"HtWsJXdnp3NQpaE2BoPt7inMkrMMFAkxYFPwDAnaduWJ",
+15.0,
+75.99,
+29,
+228
+],
+[
+"9UBDhqDn5655hCz2AJWP1QAxc1wHWYGztDTzJeLvGobm",
+20.0,
+11.13,
+0,
+0
+],
+[
+"BRu3kLu7PUT6Pwq6LwvPefcsvwzC1PFETuzmqkLFeECL",
+0.0,
+13.0,
+2,
+4
+],
+[
+"ANSgn5zdWdWf55qnEM4LjDsGqUrwXFbmZqVcT4FCg3RS",
+0.0,
+12.24,
+0,
+2
+],
+[
+"81B5mKgyd3ubBNAwDp6ud8PBce3MJEzqF8oAR9Gi4Xgd",
+0.0,
+11.47,
+0,
+3
+],
+[
+"51dk54bk5x92erbpUXyUdWxci5nxZtyW18kD7tuLZcfE",
+5.0,
+0.0,
+0,
+0
+],
+[
+"Fy5fripTuNTrA7KS5fufKWX9XEsmFGGrWAdCMDPB7GhC",
+5.0,
+0.0,
+0,
+0
+],
+[
+"CaPWBtRJwxWbsT31n635oEQyPAFv1qsU8oCymLY3iJp1",
+0.0,
+1.0,
+0,
+0
+],
+[
+"E1icorNRLQMDr1C8qWBtA9aadRK2uT2daRYQjtkWUQL1",
+0.0,
+0.36,
+0,
+0
+],
+[
+"AZCRqTEgEb3W1pXsXpU3VTjCfHGRzCCSVshqHkAyArzS",
+0.0,
+0.0,
+0,
+1
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"FqmpQKtp2TmYaktaGi4acByNAV5Xws9hfRXCahLFaNp2",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9k9wVx8Xkoj42Zx9BaFY9epc83G5RHwPtmGVhFpNvyTA",
+0.0,
+0.0,
+0,
+1
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FPgUSGymtb4Q2Um9Pp2xfXV5opsydRfxrH5J6YVBBg6c",
+0.0,
+0.0,
+0,
+1
+]
+],
+"2rp9979QGCvRXLaw3srN6v5uavnujHMx7PAK4yM1f2ua": [
+[
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+99.11,
+32.6,
+243,
+272
+],
+[
+"BdABuK53gHSbc4rC2WMcSEwpsAsaA55sqQWx56kYM22P",
+0.0,
+5.0,
+0,
+0
+],
+[
+"A8RPvAaAQcduZw59PiL2BZt9n2Jcg2TgFbjmTintdcFx",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BRu3kLu7PUT6Pwq6LwvPefcsvwzC1PFETuzmqkLFeECL",
+0.0,
+0.0,
+1,
+0
+],
+[
+"6D14Xppf6m3kSGGXSJ45PPPDSSVAENtPLrCeoiHu6RjX",
+0.0,
+0.0,
+5,
+2
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FqmpQKtp2TmYaktaGi4acByNAV5Xws9hfRXCahLFaNp2",
+0.0,
+0.0,
+0,
+1
+],
+[
+"HtWsJXdnp3NQpaE2BoPt7inMkrMMFAkxYFPwDAnaduWJ",
+0.0,
+0.0,
+3,
+1
+],
+[
+"HmymtquovYukPLJWTBEoF8i8Brf61BFmfFGN8CaiCGev",
+0.0,
+0.0,
+0,
+1
+]
+],
+"HtWsJXdnp3NQpaE2BoPt7inMkrMMFAkxYFPwDAnaduWJ": [
+[
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+75.99,
+15.0,
+227,
+249
+],
+[
+"BdABuK53gHSbc4rC2WMcSEwpsAsaA55sqQWx56kYM22P",
+0.0,
+5.0,
+0,
+0
+],
+[
+"A8RPvAaAQcduZw59PiL2BZt9n2Jcg2TgFbjmTintdcFx",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BRu3kLu7PUT6Pwq6LwvPefcsvwzC1PFETuzmqkLFeECL",
+0.0,
+0.0,
+1,
+0
+],
+[
+"6D14Xppf6m3kSGGXSJ45PPPDSSVAENtPLrCeoiHu6RjX",
+0.0,
+0.0,
+3,
+2
+],
+[
+"FqmpQKtp2TmYaktaGi4acByNAV5Xws9hfRXCahLFaNp2",
+0.0,
+0.0,
+0,
+1
+],
+[
+"2rp9979QGCvRXLaw3srN6v5uavnujHMx7PAK4yM1f2ua",
+0.0,
+0.0,
+1,
+4
+]
+],
+"6D14Xppf6m3kSGGXSJ45PPPDSSVAENtPLrCeoiHu6RjX": [
+[
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+80.73,
+17.6,
+145,
+164
+],
+[
+"9UBDhqDn5655hCz2AJWP1QAxc1wHWYGztDTzJeLvGobm",
+0.0,
+12.96,
+0,
+0
+],
+[
+"A8RPvAaAQcduZw59PiL2BZt9n2Jcg2TgFbjmTintdcFx",
+0.0,
+0.0,
+0,
+1
+],
+[
+"81B5mKgyd3ubBNAwDp6ud8PBce3MJEzqF8oAR9Gi4Xgd",
+0.0,
+0.0,
+1,
+0
+],
+[
+"HtWsJXdnp3NQpaE2BoPt7inMkrMMFAkxYFPwDAnaduWJ",
+0.0,
+0.0,
+2,
+5
+],
+[
+"2rp9979QGCvRXLaw3srN6v5uavnujHMx7PAK4yM1f2ua",
+0.0,
+0.0,
+2,
+6
+],
+[
+"HCvsqKmys9KwiYc37dwavBk2YTdECSJx7zEKbL2rpEq6",
+0.0,
+0.0,
+0,
+1
+],
+[
+"ANSgn5zdWdWf55qnEM4LjDsGqUrwXFbmZqVcT4FCg3RS",
+0.0,
+0.0,
+1,
+0
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FqmpQKtp2TmYaktaGi4acByNAV5Xws9hfRXCahLFaNp2",
+0.0,
+0.0,
+0,
+1
+],
+[
+"HmymtquovYukPLJWTBEoF8i8Brf61BFmfFGN8CaiCGev",
+0.0,
+0.0,
+0,
+1
+]
+],
+"GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": [
+[
+"GXgUHjxN4QodPdxLsSAHzrNh1RfKdUzEPi4PBxbPMTuf",
+22.0,
+0.0,
+0,
+0
+],
+[
+"AqBd1iiqRcwgoVgjbqabC9GGtWfcnoM1dNcgfpfMsZYr",
+16.0,
+0.0,
+0,
+0
+],
+[
+"62N1K57D37AUDGp68tnDYKPjGDsaAAtmo357nBtEtuR",
+3.5,
+2.7,
+0,
+0
+],
+[
+"GDQnERSchwsFseR2Gj723HThQFtyZZLX8LZ43Ugvbg1b",
+5.08,
+0.0,
+0,
+0
+],
+[
+"Booagefx5gz4oXcpGsQihJQoCWNp3R1ESKYYcTCS1EY9",
+1.0,
+0.0,
+0,
+0
+],
+[
+"AqF2HpX88ZBxdjCJtSMiL8Jog9VgXa8pc3k5ubAeSZRb",
+0.1,
+0.0,
+0,
+0
+],
+[
+"J9Aavs6AJToBrA8BCybF8TPdeUqeuF4CBCV4QYTqPVrj",
+0.0,
+0.0,
+0,
+62
+],
+[
+"3C6LEhYT5xfFQR6ed4wHHFhdBFkfHxWQbgwrXdHeDuhm",
+0.0,
+0.0,
+1,
+0
+],
+[
+"AytLhb7NWSXCb9pAuy1evdeVRjcsUMwQrg6LZiQTk4Ry",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GsD38xM8AUiNrfhmdNftMNPJL9DfVxMrST5Bzd9HhxJ4",
+0.0,
+0.0,
+0,
+1
+],
+[
+"CWD35gfcpBoF4ovd6xD9Hbho2pSFZ8kysjU9icgc8cUa",
+0.0,
+0.0,
+6,
+6
+],
+[
+"73qpRfXrjubTxhALJf2czmGVdadmk2PinmDM1aaHm5PV",
+0.0,
+0.0,
+8,
+9
+],
+[
+"CEwu7AaghVcSSs3XTWRmGggwRhxZhqLTuwXA6JhsAHAw",
+0.0,
+0.0,
+1,
+1
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"Hx1wb3zRcXFALJb6BE9GcguKvxdWvnMBcwyqeH1XzZvU",
+0.0,
+0.0,
+1,
+0
+],
+[
+"9Y6XYe6gmUnv2d3h3bKPK84YeSJecqWZ6WLBjt1NegK4",
+0.0,
+0.0,
+0,
+1
+],
+[
+"81WEWQ9JpUqFxctbTyRqmooGShmPaf9uW1KLtFdBPwxg",
+0.0,
+0.0,
+6,
+0
+],
+[
+"DhCA1N1TmxKz9WxVkT5v8wcFybGf75oyczEBP4nahqjM",
+0.0,
+0.0,
+1,
+0
+],
+[
+"EaFbD9spM79SEGNyM7pqYBmFtRhb5KYZqtiZidEXMVsD",
+0.0,
+0.0,
+0,
+1
+],
+[
+"7YmUw4tUEzmDf1G66W9gjdNRv33rmB4mEQgMZmsEEqaT",
+0.0,
+0.0,
+0,
+2
+],
+[
+"Bop75w7QQuDeJTcZa4UoXkfQYc52w72CoJf7sQvweKit",
+0.0,
+0.0,
+0,
+2
+],
+[
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"6j5dnJvW65gUShLyGGqxCAsVGbga6NJnc5VQaRCHMn5Y",
+0.0,
+0.0,
+0,
+1
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FKbcgsSVXtzHMjQ3gHk7Jt8DySeK2VQrJR2aKMt1JR2M",
+0.0,
+0.0,
+0,
+1
+],
+[
+"C3Dcd5hzQkPRBhz52KXWNZMy6dtDcvCRt5XUqyiHeGqi",
+0.0,
+0.0,
+0,
+3
+],
+[
+"77cYtvN6fAPx5r4yw5QtHUncrEAWjKsvdhSb4E9SJ9aB",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8BTf2ECNAViBScBMLYKWmztCAc6St6Pum1XnopVg6c7g",
+0.0,
+0.0,
+2,
+0
+],
+[
+"CXWrB2rFqa4TkFF4LsEM2zyrYk6GocibVDdWJxwUMV2t",
+0.0,
+0.0,
+1,
+0
+],
+[
+"9nXqypWRET9ghVMEBuxb8Tuv52bpvAdTpmM6dpsqwUur",
+0.0,
+0.0,
+3,
+0
+],
+[
+"A1paKZNid8TGhwp5eaHtDTyjQJ3zbY42Xs5iBHY6iSay",
+0.0,
+0.0,
+0,
+2
+],
+[
+"H2BWKcTW7vtNwuHWLfzmUCtTzdmatkCWFgfRqveEg5ri",
+0.0,
+0.0,
+0,
+1
+],
+[
+"7JP76tMFR9mTDXqR4RDeJNCRCBPaBBHvYV2aJaK2Q3Pz",
+0.0,
+0.0,
+1,
+0
+],
+[
+"HsYcwkxQsWcCzui9b58gfwH46AKxJgwVNEKw12yrTfS",
+0.0,
+0.0,
+0,
+1
+]
+],
+"73qpRfXrjubTxhALJf2czmGVdadmk2PinmDM1aaHm5PV": [
+[
+"2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+0.0,
+15.15,
+0,
+0
+],
+[
+"3n5tPi2aai7i6zBSDhwsBriLJrkbp8AYCSRT5mZGGXDb",
+5.34,
+0.0,
+0,
+0
+],
+[
+"9g29AHzRs869KaZTqbD8XJ9yNRtYnJf8cXQdqdkySLmk",
+3.35,
+0.0,
+0,
+0
+],
+[
+"6ajbmsBtbX4M1zvG2Cg2SafbhUNqHrpUBAZbwjEr6f14",
+3.12,
+0.0,
+0,
+0
+],
+[
+"6vWvJsSTDtcMyVJ4DKxqqWQdBk1UD2UDw6KoNon9KB5V",
+2.21,
+0.0,
+0,
+0
+],
+[
+"Gqxuc8zpDeJqkRWP46u3b2mdjWcmDG5ppbDPCNVM6G9m",
+1.77,
+0.0,
+0,
+0
+],
+[
+"3WkwWBWet1QEqx8VmFobABw4k8ytDHDe1cboZEaQZfit",
+1.77,
+0.0,
+0,
+0
+],
+[
+"FfMpe2K5qnzdHmymFoRowwBxki28Tg6LkGG463fTRZM5",
+1.77,
+0.0,
+0,
+0
+],
+[
+"7m93QgNz26NKs949Vpa3yq2WZk3dHPJoE6CFX7dGiiPs",
+1.67,
+0.0,
+0,
+0
+],
+[
+"Fkk5vKsZUnazAwpsECfGASsyMWS4jcP7ii5WPzAcZb7N",
+1.43,
+0.0,
+0,
+0
+],
+[
+"A6Lht7qvbRGZKx3KvpeehGo9F66zWBRFS3c1E6Jie7N1",
+1.4,
+0.0,
+0,
+0
+],
+[
+"6qnoqt1h3fgM9dsSJnxTtdskRXGbgfd5y8it4Wu2BrPV",
+1.11,
+0.0,
+0,
+0
+],
+[
+"5MFZ35d6zkxZZ2wWcc4xgBH8uYUcJvyQj7tQpXD8Y2yr",
+0.88,
+0.0,
+0,
+0
+],
+[
+"2tV4NMKKXH1CnvLavE6vGdZkM6qsg2CmZ1F6DdYU5AHR",
+0.8,
+0.0,
+0,
+0
+],
+[
+"CWD35gfcpBoF4ovd6xD9Hbho2pSFZ8kysjU9icgc8cUa",
+0.21,
+0.0,
+1,
+1
+],
+[
+"GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN",
+0.0,
+0.0,
+9,
+8
+],
+[
+"EaFbD9spM79SEGNyM7pqYBmFtRhb5KYZqtiZidEXMVsD",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FKbcgsSVXtzHMjQ3gHk7Jt8DySeK2VQrJR2aKMt1JR2M",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GDoGZAmrXgbL5Vrf5CeWq4E9ce3U2xJm53GMgAaLRSaN",
+0.0,
+0.0,
+0,
+1
+],
+[
+"HsYcwkxQsWcCzui9b58gfwH46AKxJgwVNEKw12yrTfS",
+0.0,
+0.0,
+0,
+1
+]
+],
+"FKcAQRD2u2rhupTnjr5XFXrjVYxBMYd6QP8qdgPgySgr": [
+[
+"F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
+0.0,
+1.31,
+0,
+0
+],
+[
+"2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+0.0,
+0.95,
+0,
+0
+],
+[
+"4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3",
+0.0,
+0.67,
+0,
+0
+],
+[
+"AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+0.0,
+0.42,
+0,
+0
+],
+[
+"9Y6XYe6gmUnv2d3h3bKPK84YeSJecqWZ6WLBjt1NegK4",
+0.0,
+0.0,
+0,
+1
+],
+[
+"EaFbD9spM79SEGNyM7pqYBmFtRhb5KYZqtiZidEXMVsD",
+0.0,
+0.0,
+0,
+1
+]
+],
+"APnT3mbvTvvR9qeyayRy5zdoHwmjqow1CYaJEYL4wiP4": [
+[
+"AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+0.0,
+2.25,
+0,
+0
+],
+[
+"2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+0.0,
+0.79,
+0,
+0
+],
+[
+"6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+0.0,
+0.72,
+0,
+0
+],
+[
+"ABNL41SwMLVRaCq6okEWsWyvLwm56nazUNwMrTHgmuyf",
+0.0,
+0.42,
+0,
+0
+],
+[
+"3BPU3iPA26aQaYcKiUKSJFKn5qHw6LohSeN1qcxGfVCy",
+0.29,
+0.0,
+0,
+0
+],
+[
+"GV6nfN9MToE8MWzGZUGqE7okMo4PSNhjY5fbAiyQ9v7N",
+0.0,
+0.24,
+0,
+0
+],
+[
+"3C6LEhYT5xfFQR6ed4wHHFhdBFkfHxWQbgwrXdHeDuhm",
+0.0,
+0.0,
+1,
+0
+],
+[
+"CEwu7AaghVcSSs3XTWRmGggwRhxZhqLTuwXA6JhsAHAw",
+0.0,
+0.0,
+1,
+1
+],
+[
+"9Y6XYe6gmUnv2d3h3bKPK84YeSJecqWZ6WLBjt1NegK4",
+0.0,
+0.0,
+0,
+1
+],
+[
+"EaFbD9spM79SEGNyM7pqYBmFtRhb5KYZqtiZidEXMVsD",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8BTf2ECNAViBScBMLYKWmztCAc6St6Pum1XnopVg6c7g",
+0.0,
+0.0,
+2,
+0
+]
+],
+"BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": [
+[
+"DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb",
+0.0,
+31.62,
+0,
+0
+],
+[
+"DHCSi2BRyzYAzBo6z84sm4Xhasgyg1Myq65nafXz5ksz",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8eMyz5sfRZoQBHrpxXAPdgwzCoqE8ncKg8uaz5aYoRfT",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3cvMztVRnFVhcKyo2TV8boPaKQqUfRyD1pYNGyg3FJk2",
+0.0,
+0.0,
+0,
+1
+],
+[
+"2m9BgN8D7qjDJ3koKYzz8rqhHQfntiEd1dopRTKDuUFb",
+0.0,
+0.0,
+0,
+15
+],
+[
+"EJRwPU6knth5ZxGdeq5JGVpHWnUhGzJWeWj6PLNLmWoT",
+0.0,
+0.0,
+0,
+1
+],
+[
+"H1HZqU1GpjCWQUHws83skp6bAKwtPQ1jgk5bh1gzEPkH",
+0.0,
+0.0,
+0,
+1
+],
+[
+"HNt3xMdpCM76QQfiEG6NEDkrdJ7N2rwc76aPbqxUSoa6",
+0.0,
+0.0,
+0,
+1
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"9ipqkJVPSHAM2ZGpMh6J9B1YsnJvveyjB1ezN9RSxV6J",
+0.0,
+0.0,
+0,
+1
+],
+[
+"1q8SAreLwZsxBx3cnLkfNYZ4smWYfHsvwZvcBX1DR2F",
+0.0,
+0.0,
+0,
+2
+],
+[
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FBVbdaZ2AFosx885mLcCL4Fs7XjBixifUp5ymwtcCgo8",
+0.0,
+0.0,
+0,
+1
+],
+[
+"2HtZBCrWQoYdLj7ipnMWQBy5cJh8tB2PoK8S16CPH5uU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BryZsQCVAuBeu5LqGn6QUYBa6rcBt1ScPiFrvAjGpw6H",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DtSVqj6U3CVrdJSy2yS5k74s4CD3Huzao6gaWNWwdeU1",
+0.0,
+0.0,
+0,
+1
+],
+[
+"CduVXgFBdA7Dd8itUHHojJTPaCdDmR5ht42buUDPqdPU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"CduVpV1dCDouEQsLhbTCd8FTrcpG51rcDY7tocuRqoPU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9yQjeWRxD5U7KHqbeqytfkaxGjqQ2axfVZsbLj2DQ75b",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3gHZ72DUKfhPQG6AW7f34MtFiUSsq885T4rZ1V8PH3aQ",
+0.0,
+0.0,
+0,
+2
+],
+[
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"APyAtotxy1eWUgeJ1xd4ohtww9V2ytD7KD33yGjMEu3w",
+0.0,
+0.0,
+0,
+2
+],
+[
+"Bpidss4z6KkTboztvQrYmy4AfEPKfAqXqLvTBFxxYuAf",
+0.0,
+0.0,
+0,
+1
+],
+[
+"6j5dnJvW65gUShLyGGqxCAsVGbga6NJnc5VQaRCHMn5Y",
+0.0,
+0.0,
+0,
+1
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5TtegbQJ3MkHoSRF1c5Sg177euqrE5c7jJ3opHPW86wK",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DrgpmnqM51aYk3gzjkgD7QjRSYj34zAnCZvydmMFyXRJ",
+0.0,
+0.0,
+7,
+0
+],
+[
+"FPgUSGymtb4Q2Um9Pp2xfXV5opsydRfxrH5J6YVBBg6c",
+0.0,
+0.0,
+0,
+1
+],
+[
+"zFvtUs5vEB4E7o1dzwRovw3Au739Fxdj1kdJnsGKMMP",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3RaFLLpWqL9nT6BgqhNdRFRq2C7fdLy3kNjJX1Hc66XE",
+0.0,
+0.0,
+0,
+2
+],
+[
+"EeAAqBumdMXuTFop6EKXXKFVivtdc7QRGJuRSB6Raorn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"Bbk4EVM4jDbL9wU1SXZsTxY1uk589aDykm6wzbcm5pBp",
+0.0,
+0.0,
+0,
+2
+],
+[
+"E6qD6W3ZvvHGnUnHqBFEMesfrGiBssULS48dVrkWPaFv",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9RtypBRCJkQqb41EEvUM8g27qXHRGjoTfTX4saESuWrU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8vxsLX4YLAwiFuwZMH49ypHgLqDLnaobqFtoTAzCDxNf",
+0.0,
+0.0,
+0,
+4
+],
+[
+"Cs86Pji2kcQ9nh42sLXmHJ4mfiXgno5bCkaRrQRmezGw",
+0.0,
+0.0,
+0,
+1
+]
+],
+"Fyr3eVTySpfyczEzUFcJ3SPtEKRwWKhxsmAWLghwP3FL": [
+[
+"2m9BgN8D7qjDJ3koKYzz8rqhHQfntiEd1dopRTKDuUFb",
+0.0,
+0.0,
+0,
+15
+],
+[
+"FBVbdaZ2AFosx885mLcCL4Fs7XjBixifUp5ymwtcCgo8",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BryZsQCVAuBeu5LqGn6QUYBa6rcBt1ScPiFrvAjGpw6H",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3RaFLLpWqL9nT6BgqhNdRFRq2C7fdLy3kNjJX1Hc66XE",
+0.0,
+0.0,
+0,
+2
+],
+[
+"EeAAqBumdMXuTFop6EKXXKFVivtdc7QRGJuRSB6Raorn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"Bbk4EVM4jDbL9wU1SXZsTxY1uk589aDykm6wzbcm5pBp",
+0.0,
+0.0,
+0,
+2
+]
+],
+"93kk52HkrH5pHEPyb2KM62mP4cWA1N5DaSgBgDzA2uT9": [
+[
+"2m9BgN8D7qjDJ3koKYzz8rqhHQfntiEd1dopRTKDuUFb",
+0.0,
+0.0,
+0,
+15
+],
+[
+"FBVbdaZ2AFosx885mLcCL4Fs7XjBixifUp5ymwtcCgo8",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BryZsQCVAuBeu5LqGn6QUYBa6rcBt1ScPiFrvAjGpw6H",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+]
+],
+"DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": [
+[
+"CAL6Hd4ugc6NNihXpSfr9iANFGwkKssVKSnpwhufiuck",
+237.15,
+0.0,
+0,
+0
+],
+[
+"3UpQKqVxZ2mbjQ2xAXorFC6FoNjQ5WCDie3cPyC8LhTe",
+0.0,
+14.98,
+5,
+0
+],
+[
+"4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3",
+0.0,
+13.72,
+0,
+0
+],
+[
+"B4PP7D4Kag1XChFn3nPCEtwV4v3vcNtu8cCE2f1o9VJQ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4FLnF8GGSWJDUjWKwwZKR9q2nHoYasHos8SjrZt9ZZ6J",
+0.0,
+0.0,
+0,
+1
+],
+[
+"C4sUt8DTQ8xgV1TC35xpQm6do6nyhhHTWQ9y6b6f2LEg",
+0.0,
+0.0,
+0,
+1
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"BLcpEHKMPuMMqwmmDXZTWMUpVBeRVSYa3bj91zjNqeTg",
+0.0,
+0.0,
+0,
+4
+],
+[
+"Ca4uWmTXijPFqbTtUaBXuvTkHfoFwsivuU3F9VAFW1ke",
+0.0,
+0.0,
+1,
+0
+],
+[
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DqHPneLFPs3dpNAq2iJ4pw5BZjCNhZMJwDwGBkqwenFe",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DqHPUXhPBTcMe2uf6YJh2rRNewJDBgDL9bxoXtqaHzFe",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GQfBaViQSSttJXVAF7MH8iUsA6QrBig6SLC32zxEbLE",
+0.0,
+0.0,
+0,
+1
+],
+[
+"DDU9MzJQaFiVcMVKrsW6KWmJ16uR2sjaY8e7tZWjsDRV",
+0.0,
+0.0,
+0,
+1
+],
+[
+"HuBMeYW3aDn8BH65fo8xxbP4oiexyup8udzKyccgi8Ga",
+0.0,
+0.0,
+0,
+1
+],
+[
+"14VV9kDdKAqAKmB4ybAKdRdxcAsVFQaA78omiXaV7yJi",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"CBn9mENTL7duHygpaiDXqcnDsVzmNqKvxykVW7PnwVK8",
+0.0,
+0.0,
+0,
+2
+],
+[
+"Bpidss4z6KkTboztvQrYmy4AfEPKfAqXqLvTBFxxYuAf",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FX8ekKgiFH27G2oGPzTZMo9W9Uwx3g4DqF7jkPchkAa",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BHmQL25aX2HhY2o6zrdJAVomzfkPGH9TAzpYSW1hoWVo",
+0.0,
+0.0,
+0,
+2
+],
+[
+"EH2kFEZP4hnMnHqTAP9xhqcZ1Rb7sV9fEyZVTY4ErMs",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4PjzX3RF8hbJ97ZPTG89A4KBN6bPFYu2smyySCCEDr9W",
+0.0,
+0.0,
+0,
+2
+],
+[
+"CsxVU8ZbHbCFdKhUCKp2L9aiMYAKZaQ6C52WC85LKTiF",
+0.0,
+0.0,
+0,
+2
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5TtegbQJ3MkHoSRF1c5Sg177euqrE5c7jJ3opHPW86wK",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FPgUSGymtb4Q2Um9Pp2xfXV5opsydRfxrH5J6YVBBg6c",
+0.0,
+0.0,
+0,
+2
+],
+[
+"GBZvDqiJQ48HvU7c3j4gA1dTtw9W5ptJJQZsd983MPDx",
+0.0,
+0.0,
+2,
+0
+],
+[
+"9RtypBRCJkQqb41EEvUM8g27qXHRGjoTfTX4saESuWrU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"F35bie2TR5kZKpDXskBC44VvbPCuMtLgeGY8esyAX1wd",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8vxsLX4YLAwiFuwZMH49ypHgLqDLnaobqFtoTAzCDxNf",
+0.0,
+0.0,
+0,
+3
+],
+[
+"9TwjChcEhyiQNAQgoMSRUDSUZL5iHFF2aXyCCFi5Goxb",
+0.0,
+0.0,
+0,
+1
+]
+],
+"4EfrJy7JWdJUaRt1DPNcYrbx5bn1993WwbnyDRHTwr3g": [
+[
+"ExWnvVsgJ6yscNjAEc2xuupimjwdgMsEx57vmv8ehhZi",
+69.1,
+0.0,
+0,
+0
+],
+[
+"DutnX7fQDSAkXnfeGQuV9CurbLVg1iLJEvfPMZbxTgg1",
+0.55,
+25.9,
+8,
+0
+],
+[
+"G7e1H1Y8NkguUXxtEwTnAnVtd2xcjV2UoXCEC5XUS2R3",
+0.55,
+17.65,
+8,
+0
+],
+[
+"55QcgmeCypdTJgta47uj3GSk4MVWvbTwYYD9Dj2A3LmM",
+0.55,
+4.25,
+6,
+0
+],
+[
+"3fjJs2ydMus6cAAGgDLs7koRMA8skyH1UE372LNbCp3q",
+0.55,
+1.06,
+3,
+0
+],
+[
+"GaG5qMhaJZU5BXhVWGppKTJac4jjn2j9dFGc6pmSnWMC",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GQfBaViQSSttJXVAF7MH8iUsA6QrBig6SLC32zxEbLE",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"BHmQL25aX2HhY2o6zrdJAVomzfkPGH9TAzpYSW1hoWVo",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4PjzX3RF8hbJ97ZPTG89A4KBN6bPFYu2smyySCCEDr9W",
+0.0,
+0.0,
+0,
+2
+]
+],
+"9TMnkkT1vfSWrV7dFxB9Z5u5P1QC71ThVF5JGsYTBfK": [
+[
+"848fLf1YYj1DLFBRGn1kDZNft1syjDveqGsENuxB7bDN",
+84.34,
+0.0,
+0,
+0
+],
+[
+"A8qAUskkwhRzLvYtAbApzu742BUQPKuo5VRjx4owqAec",
+0.0,
+63.44,
+36,
+0
+],
+[
+"95qwHthpbmDFgUKoitj5kVkqrzDuqkLW7zbbtqfpYD4P",
+0.0,
+55.26,
+36,
+0
+],
+[
+"GQfBaViQSSttJXVAF7MH8iUsA6QrBig6SLC32zxEbLE",
+0.0,
+0.0,
+0,
+1
+],
+[
+"E3JFMdFVxZ2PjKVxVods4WP26eTiy6q2kkjP5sDgT1bd",
+0.0,
+0.0,
+1,
+0
+],
+[
+"4PjzX3RF8hbJ97ZPTG89A4KBN6bPFYu2smyySCCEDr9W",
+0.0,
+0.0,
+0,
+2
+]
+],
+"pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR": [
+[
+"4r11um8cbew9JkPSzA2py2ocFXgHAsF6ermLSvafMcKx",
+0.0,
+160.0,
+0,
+0
+],
+[
+"CfkmEM6YErMwH5b4pwrUAzPAhKU7rpwv161qZoLcSLn9",
+99.89,
+0.0,
+0,
+0
+],
+[
+"GDQnERSchwsFseR2Gj723HThQFtyZZLX8LZ43Ugvbg1b",
+76.87,
+0.0,
+0,
+0
+],
+[
+"5pA4LtCEnHoYgeZt5KdBZCbAULyZzQ8iYSGjWo4QnTxi",
+0.0,
+68.84,
+0,
+0
+],
+[
+"HZaV3NRDupVoVvPnpBj8CA4tPmB1DHqqerPWN6fZYnVL",
+55.45,
+0.0,
+0,
+0
+],
+[
+"A84pJEbZ38bRCJyWreZY6fNuq8dZrmwkTFGKwQfWU14g",
+34.61,
+0.0,
+0,
+0
+],
+[
+"Df3hxMwuAYm7bRJe8oWC4QkYyAQ3QYmBBJyHStGZD9wx",
+22.6,
+0.0,
+0,
+0
+],
+[
+"Ai7FERn5UmesrrTUJCvK7RozgZpRz72bhfYPqqySBLsX",
+20.33,
+0.0,
+0,
+0
+],
+[
+"RXgVv6dAfQF39WWhfaiq6Rpax8JQNYiJc8WkyDoBA9d",
+16.36,
+0.0,
+0,
+0
+],
+[
+"8s5pM6MWEp1GEqseTTRRa3DNqXR5VV4hn94cthZDoX1W",
+14.4,
+0.0,
+0,
+0
+],
+[
+"BaXse8R1QRC4UayTX42wz8wRg1tUmXnsxJmNbNvJ6haQ",
+10.79,
+0.0,
+0,
+0
+],
+[
+"rmCtixHe2SocUGqfHJoeqR6WCfsmdVPH6kgoxyF6R2J",
+10.15,
+0.0,
+0,
+0
+],
+[
+"69WrUyQVCukRPiUAG8AzNgVv748b1R4puddDeGcLQX1p",
+0.0,
+6.84,
+0,
+0
+],
+[
+"DFaDqM38eWbTp4LeUdAvSUk5zdBAC9fCcCm8FvkVvyeb",
+0.0,
+4.75,
+0,
+0
+],
+[
+"Fx1suRC8fub6RKNQ6hVvbxj1Cfi26MVA73158dxGQbnH",
+0.0,
+1.52,
+0,
+0
+],
+[
+"AzKytDqeywDFpcq5J9oGyQBx1dcccmfeNLYfZqvi4nBU",
+0.0,
+1.35,
+0,
+0
+],
+[
+"rtw3hXfxc7JSf75ATVQrjVtjtSLbxEgZ6TFq3tojWwx",
+0.0,
+0.0,
+0,
+1
+],
+[
+"B4PP7D4Kag1XChFn3nPCEtwV4v3vcNtu8cCE2f1o9VJQ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4FLnF8GGSWJDUjWKwwZKR9q2nHoYasHos8SjrZt9ZZ6J",
+0.0,
+0.0,
+0,
+1
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+0.0,
+0.0,
+0,
+1
+],
+[
+"2zU68w4oiojbnqsvi1Pv1vMMQnKeizPMgPjpdKZoFRX5",
+0.0,
+0.0,
+0,
+1
+],
+[
+"82sZXasoBDuwVoj3Yy87udsryu43oUbLst9E7dBft4to",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3y2m1QC7Rtyc1KRFWLBnkRLJYAwHJXUDt6PoKQ5MKXsb",
+0.0,
+0.0,
+1,
+0
+],
+[
+"7YmUw4tUEzmDf1G66W9gjdNRv33rmB4mEQgMZmsEEqaT",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GHoSZyQqpF6SXjayXpFTLm1iwrU4kGjwBX5BMBeCU4zZ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5ZNGmaJAcSrcr4udUUA6PTnqvJRADH9vL2Hbkzp4CFPN",
+0.0,
+0.0,
+0,
+1
+],
+[
+"6j5dnJvW65gUShLyGGqxCAsVGbga6NJnc5VQaRCHMn5Y",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5TtegbQJ3MkHoSRF1c5Sg177euqrE5c7jJ3opHPW86wK",
+0.0,
+0.0,
+0,
+2
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5XH9ZtMfKWfKQ5Lg3zbJk2H7DmhpigX4CodwwFC3KnFa",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FPgUSGymtb4Q2Um9Pp2xfXV5opsydRfxrH5J6YVBBg6c",
+0.0,
+0.0,
+0,
+2
+],
+[
+"GGugDeAx51C48ZLL1AfEMNLKwyeBqBr6C8UscjooY6SA",
+0.0,
+0.0,
+0,
+7
+]
+],
+"8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": [
+[
+"8SR6igAvmMkQjETGTSNuDesgLcF1A3nhVyszp5fFthMq",
+251.74,
+0.0,
+0,
+0
+],
+[
+"AhAyxVV8dJgya31paKUJmeUa5mviYRsXWqyChb2foTBm",
+20.0,
+0.0,
+0,
+0
+],
+[
+"BEghQAFupUxhsfZKzLG56G1AQRomyVrU4ThuCbfTJuU",
+13.05,
+0.0,
+0,
+0
+],
+[
+"6cBQqivFQNuuFopz9hotDTAUVv15X8LGmzaH6KC1nW1V",
+0.0,
+1.7,
+0,
+0
+],
+[
+"8sgLM7CFLVPLBSP2vRofHLEmatzZVmkp8LB1imqZEnhs",
+0.0,
+0.6,
+0,
+0
+],
+[
+"DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb",
+0.0,
+0.46,
+0,
+0
+],
+[
+"48d7qFvUp6KLphDMbi7t7snvoJNUpy36drBsZEUGxNT6",
+0.0,
+0.0,
+0,
+7
+],
+[
+"ANxpXyiQ5b4ao9bZE1MfXYkLsKgtweFiFAM6dPnriD3e",
+0.0,
+0.0,
+0,
+5
+],
+[
+"E4MckP8XCga2s5EMe7Lr4ourmtGnscLpuq77zysx2YRv",
+0.0,
+0.0,
+0,
+7
+],
+[
+"CjbmWzA2bkMVD2sGwDik99oyfxKe6tQbaQhgThVyXXHu",
+0.0,
+0.0,
+0,
+17
+],
+[
+"F8Rd6eqy1WU7LzCJ1AA8DzyXPiN43qEmqsArhrqWZCVa",
+0.0,
+0.0,
+0,
+27
+],
+[
+"4tbJfMVjVcDGZLEQrkjpDj9gNCWoxJnNCFgJzGmUD3Te",
+0.0,
+0.0,
+0,
+9
+],
+[
+"ECf2LTx6sdpgQiYgto7tJWid58qnH9kBUwARg77HodBM",
+0.0,
+0.0,
+0,
+7
+],
+[
+"CUg84tojH4V9SntUqZJdqxtJRfUB7MKvf5wM8aa2KZLF",
+0.0,
+0.0,
+0,
+6
+],
+[
+"8ivDQvETb1nKzQX3BsrK2mHtJWYTTsU1iaemHemdF21b",
+0.0,
+0.0,
+0,
+14
+],
+[
+"HsGFVEbBoPeYGra5rFS1VQDxQUxCrywzTYkXENSgak7D",
+0.0,
+0.0,
+0,
+22
+],
+[
+"9nbfsheGPLUp3nU9pUgZjMkL2dJ9iCFjDKoJLo1SuVA9",
+0.0,
+0.0,
+0,
+5
+],
+[
+"GxL9CjC8MuFfntXo8qizh9qSPGxHu1dwyd8BtbfzhQWY",
+0.0,
+0.0,
+0,
+8
+],
+[
+"ASudfCCsyyeY4KaZKEm3o3uGy4eLNtbSPiSAfpEZZRpV",
+0.0,
+0.0,
+0,
+3
+],
+[
+"2b4TNcCdbcmjzQYTrtzYfyC5Hmcyqs1gKbXoK14jsNAv",
+0.0,
+0.0,
+0,
+2
+],
+[
+"GsD38xM8AUiNrfhmdNftMNPJL9DfVxMrST5Bzd9HhxJ4",
+0.0,
+0.0,
+0,
+1
+],
+[
+"7GJjF7nupeQTqQDD7x46C5vWzsS2KYb36CCdYx3rqJQa",
+0.0,
+0.0,
+0,
+14
+],
+[
+"DvcEyCDuvABnCpvnqRR7xpVe4vsjWtF6zPiPpTc3STxH",
+0.0,
+0.0,
+0,
+3
+],
+[
+"CfBT6EWvboV3ihzHebfMst1SReFFoumtxpiEWbtRUX5G",
+0.0,
+0.0,
+0,
+6
+],
+[
+"Frt3ipS5rUSp3qNWvXomcqJdDBWDkiEmBnP5uDhEoGPc",
+0.0,
+0.0,
+0,
+2
+],
+[
+"52WSK4Sq8UJygwfPWqtfRjZtcnTyYR7WczAwDXPFguV6",
+0.0,
+0.0,
+0,
+7
+],
+[
+"3J4J29kStzogWqFgnyir6Uc5AUBDDWkb6zNFVSyuqbVw",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4XdBC61nEAiMWd6zD3oSx6Ndv9NSXgyo5x8QPBuq34sK",
+0.0,
+0.0,
+0,
+2
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"9tQ1AVjVLjXe4CjndohG47tmySWU6ZTYpsSeEG741ne3",
+0.0,
+0.0,
+1,
+0
+],
+[
+"E5KeTcPJbz51PG2TFbWxUX3fesyKRiA1KGUs7t9G6u6v",
+0.0,
+0.0,
+1,
+0
+],
+[
+"861BdFP2L2ZBQaqLeWCmyF2H8HCXBrokX8FJVAbksraV",
+0.0,
+0.0,
+1,
+0
+],
+[
+"BuHF2EaRTwxF95exExcB3Pik2ZhkuxzxtJrQgREdv45N",
+0.0,
+0.0,
+1,
+0
+],
+[
+"F7UHfE1KGcC7fBgP57dPYSaLJhoC5TjfG2w95u2FvEqu",
+0.0,
+0.0,
+1,
+0
+],
+[
+"8bjFLCLD3WMewERLk3W7JHKiu44ponzHUSUdbobC6UG2",
+0.0,
+0.0,
+1,
+0
+],
+[
+"CgX7n4ggmYGKVXWM9Lozv5T8JrBeQxrqZhWDiXnhMvc8",
+0.0,
+0.0,
+1,
+0
+],
+[
+"6ypc4iZMgG4dPs8PKn46zBovnHz9jBgHsZYqyCPMHc33",
+0.0,
+0.0,
+1,
+0
+],
+[
+"5a7WAXuz6WwLTiZgCrddago2urTJJGzZrnLkN9zKUx9A",
+0.0,
+0.0,
+1,
+0
+],
+[
+"6nXArwcGVZ3tVGjhFSP8ePC39XqRmE6dDr1MSdfSHkce",
+0.0,
+0.0,
+1,
+0
+],
+[
+"7EMYqbLy2dxHwhE2Ut2DD7HkWcs2PB8W3VspRRSPa7bi",
+0.0,
+0.0,
+1,
+0
+]
+],
+"4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9": [
+[
+"AxiomRM2kX8uUAw3R5ZqKvvgnkN8uwvTTZw5BvYNs5uY",
+0.0,
+6.45,
+0,
+0
+],
+[
+"HaFuaBpY2YS226wx7KeWFvLPWEtMkk23xmfM1mS3b4ng",
+0.0,
+0.4,
+0,
+0
+],
+[
+"4hQZ1GtLTvAzetszCcWrb8zxiuVvEt85Bb7y6VNzA2ve",
+0.0,
+0.0,
+101,
+1
+],
+[
+"5FV2uV9AH6RUexywoXLqZz41tjqEcgkdRqKmKWGsZ9jW",
+0.0,
+0.0,
+1,
+0
+],
+[
+"4hQZckZXTkXDScbBUCoEyGzn5QtMW6Fm696SRd3BT1ve",
+0.0,
+0.0,
+0,
+7
+],
+[
+"9k4k693txXZZnxBC62TAMQyTp35V1WHsmYMvtb7Yk6r5",
+0.0,
+0.0,
+0,
+1
+],
+[
+"6qLAGPrA99nfbR2Sj343Q1u4H92B9JrFub6jgZJPrWfP",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8eMyz5sfRZoQBHrpxXAPdgwzCoqE8ncKg8uaz5aYoRfT",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9k4kV6mHCcnTbqLrudMH8kQyKeMYJye62WaraHaGAqr5",
+0.0,
+0.0,
+5,
+0
+],
+[
+"3cvMztVRnFVhcKyo2TV8boPaKQqUfRyD1pYNGyg3FJk2",
+0.0,
+0.0,
+0,
+1
+],
+[
+"EJRwPU6knth5ZxGdeq5JGVpHWnUhGzJWeWj6PLNLmWoT",
+0.0,
+0.0,
+0,
+2
+],
+[
+"GqMgL5fjA65G37gVFg4xMxhANmJDgdVTXFtgv4hBcZzv",
+0.0,
+0.0,
+0,
+1
+],
+[
+"H1HZqU1GpjCWQUHws83skp6bAKwtPQ1jgk5bh1gzEPkH",
+0.0,
+0.0,
+0,
+1
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"7qTD1mVDfKnCkZrhCpNdPjNEYMEn94p47LGzY3hcdQ4M",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5wUtL8yVVnAw2tguTtRceGxys2Qeu7Vz9fshRJQTHfSU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"1q8SAreLwZsxBx3cnLkfNYZ4smWYfHsvwZvcBX1DR2F",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+0.0,
+0.0,
+0,
+1
+],
+[
+"ED1JZckoJgqEgb1WqRP9kPP2oYvcHuWmovESQzdhZLXg",
+0.0,
+0.0,
+0,
+1
+],
+[
+"HuBMeYW3aDn8BH65fo8xxbP4oiexyup8udzKyccgi8Ga",
+0.0,
+0.0,
+0,
+1
+],
+[
+"9xMABbCZbcEe8ny1hb3u5AFTDrutLzoTVGeUv5XwgxkX",
+0.0,
+0.0,
+0,
+2
+],
+[
+"J3syybRnr9V6256G1ANJuq5qS8y2im5ZCzgHShuwY5xw",
+0.0,
+0.0,
+0,
+1
+],
+[
+"AteqxkaZQJtZavRBGCbj85z4ioeXTj3iTFBNqvzPoefZ",
+0.0,
+0.0,
+0,
+1
+]
+],
+"ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": [
+[
+"5oXzzQHk9pMzB2hSarqBsXWsiMazuR93hmfXjivb7wsG",
+0.0,
+0.0,
+43,
+1
+],
+[
+"5oXzTaDFDUSWwKdVY82XxLCd8GM6uNjmQH3s9CUM7msG",
+0.0,
+0.0,
+0,
+2
+],
+[
+"AZCRqTEgEb3W1pXsXpU3VTjCfHGRzCCSVshqHkAyArzS",
+0.0,
+0.0,
+0,
+2
+],
+[
+"2TQ9DSgVaf67YTWwQrpLqhS643DvupyiuJpvHdwUFmFL",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8eMyz5sfRZoQBHrpxXAPdgwzCoqE8ncKg8uaz5aYoRfT",
+0.0,
+0.0,
+0,
+3
+],
+[
+"C73fULLnBoJnQkabwh2HFJ5LMKRoKCyNKm16GZfVqyqd",
+0.0,
+0.0,
+0,
+1
+],
+[
+"E4q95nopvJdw58DGH9pHWV4kTAYohqDnaW7WRuZ24E4W",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3cvMztVRnFVhcKyo2TV8boPaKQqUfRyD1pYNGyg3FJk2",
+0.0,
+0.0,
+0,
+1
+],
+[
+"EJRwPU6knth5ZxGdeq5JGVpHWnUhGzJWeWj6PLNLmWoT",
+0.0,
+0.0,
+0,
+2
+],
+[
+"AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU",
+0.0,
+0.0,
+0,
+2
+],
+[
+"7qTD1mVDfKnCkZrhCpNdPjNEYMEn94p47LGzY3hcdQ4M",
+0.0,
+0.0,
+0,
+1
+],
+[
+"1q8SAreLwZsxBx3cnLkfNYZ4smWYfHsvwZvcBX1DR2F",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8S9qt4tbK1FkE8VyCsDkPTyKKBiZb1XkXPFDVrNWdM8p",
+0.0,
+0.0,
+0,
+1
+],
+[
+"6HYbFnURkCk2151Kvfy69d2mswXHDSznwAtHwxVXtTww",
+0.0,
+0.0,
+0,
+1
+],
+[
+"Gbqii7ZWDnhob9t3fUp8japMpKZnJjma49ZxMLv39usU",
+0.0,
+0.0,
+0,
+1
+],
+[
+"4XNazMep8LfR849yyrLL4SdB5kPpr3xZFbbSsfTGfC8S",
+0.0,
+0.0,
+0,
+1
+],
+[
+"GbEJSMUHuq1UGUou4j3pnTs48ipTJmaCoVuf3RcKSdkg",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3YGXtTCWn9D1Vw6ZGczVcS7ixZDT3bXqfs3o7KZaYJ5z",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3gHZ72DUKfhPQG6AW7f34MtFiUSsq885T4rZ1V8PH3aQ",
+0.0,
+0.0,
+0,
+1
+],
+[
+"3HRnysG3T3ayKRj56Z9Q9uxAqYZvjM6FMx1WohpSrwWR",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FafV4zmP2rYZAnobesNEJnsURCri1DK9ivwNVXNh8Xkq",
+0.0,
+0.0,
+0,
+1
+],
+[
+"ECh2WPwEFUu8z9CU35yRCZ6NqFGdv5RWZHgvkH6hJj6Q",
+0.0,
+0.0,
+10,
+0
+],
+[
+"95Z8pmBfoeWAKvFjqkGcJWPV1BLwmv4tVbXephawqNYn",
+0.0,
+0.0,
+0,
+1
+],
+[
+"5TtegbQJ3MkHoSRF1c5Sg177euqrE5c7jJ3opHPW86wK",
+0.0,
+0.0,
+0,
+1
+],
+[
+"FPgUSGymtb4Q2Um9Pp2xfXV5opsydRfxrH5J6YVBBg6c",
+0.0,
+0.0,
+0,
+2
+],
+[
+"4LMCymegKTRT9tfh6ZjniibhWJfHxdfDHvR7M5G9D5jY",
+0.0,
+0.0,
+0,
+1
+],
+[
+"zFvtUs5vEB4E7o1dzwRovw3Au739Fxdj1kdJnsGKMMP",
+0.0,
+0.0,
+0,
+1
+],
+[
+"8Q3dJnLF2Vd4BT7GQvAj8spq7opwArZo2WvohrHAUPgr",
+0.0,
+0.0,
+41,
+0
+],
+[
+"9RtypBRCJkQqb41EEvUM8g27qXHRGjoTfTX4saESuWrU",
+0.0,
+0.0,
+0,
+1
+]
+]
+},
+"financier": {
+"29yFzeBZgxf5zqrAkKXwgZtQehRf4pL8WbV2nRJikbw8": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18": "J69XgzMHsZMjaoDA9DHrVA6zzBdzoc8tCQk6LQfZWBsc",
+"2XZycmQxaEBr2n6xZpkxtv5PMtapZKU9bpAZsTA72pJR": null,
+"2XwmK62bxyFkVrz2zSf7zfEdrKJ3tiGXzCqvPM6inkj3": "79gCfdPxrNsoQizYHzLW8a1omaqr4m5fiMsXAeJkHAw8",
+"2dE3XMa3y4um1XXstv1ZUdNk96NctLW1cP5ewnLBUsRV": "4UTnHixGn99sHrySG1L1w3doGUt7wtb2KjL2uCLy9oRB",
+"2griikJDBj2uJnjZ47s86tRn1XVTrLu2hMGS5UZto4sf": "A2Czd323NPXBGPJBbBtUp4nZfeVUxsUTanmeDBBPE7R3",
+"2rp9979QGCvRXLaw3srN6v5uavnujHMx7PAK4yM1f2ua": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+"3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": "AxiomRXZAq1Jgjj9pHmNqVP7Lhu67wLXZJZbaK87TTSk",
+"3T9ggLTET1Ly5uBRibQDcQjb64vaP4S6DEtVY1s5ZF3q": "8rSEDTY4FBM4BCvAN3VQbE4bKdLu6HxD68F4BhffA2Q2",
+"3fiVpsi1QghvGDNbo97HNMFRhqxneTb68FfAxVzXEox9": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"4EfrJy7JWdJUaRt1DPNcYrbx5bn1993WwbnyDRHTwr3g": null,
+"4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU": "AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+"4Pu8QAnKnQjSKdEakKgz9ffVh9Ww9CmCZmjJTVBzdycZ": "FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q",
+"4QwJ4AXMtSjnCwgM9kiDpsGtXmjEd3hAVRkDg3o3bDQs": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9": "2a7uAn7EvxZcn4cq5FrmQwPyCxmuur5DkbRuiFwFv2Za",
+"4xY9T1Q7foJzJsJ6YZDSsfp9zkzeZsXnxd45SixduMmr": "niggaHaVDEwEfwepqrNZ3MgDTRrGLChyDDtYMDoRh3A",
+"5FqUo9aBjsp7QeeyN6Vi2ZmF2fjS4H5EU7wnAQwPy17z": "BMTPXLDFpUCBbTm1iyLe7gWXxNMnG2Zc1xQFoha2dhPY",
+"5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"6D14Xppf6m3kSGGXSJ45PPPDSSVAENtPLrCeoiHu6RjX": "5TjSh51DeZfDF2mWTYPDWzJhYkNkMQk3ZHfq13JaKHkf",
+"73qpRfXrjubTxhALJf2czmGVdadmk2PinmDM1aaHm5PV": null,
+"7gRgFE531zymDuzmK72zimTHz5yJ6sVyKMxEX29ok9Rj": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+"7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL": "GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE",
+"8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": "EtyHwLDfAi9E24Qw41xFUW8WtQ3NxajxJA2yaaUASR5a",
+"866SrsMfwKsErATZDCLAPbxH3NuqjKn7zQ1xXMqixoz1": "CYbcQLMFWGQkDtwp6Kuzj4nZMgmsPT4U7J5g9kAr922x",
+"8NJ7Ujpji8uMF2675mqaTSEm2DCbfJA7fiRKtiaqkaLN": "J2L495ZPcJ6Btuyd4YqXz5uw7hpKiQXGcLvALwumabED",
+"93kk52HkrH5pHEPyb2KM62mP4cWA1N5DaSgBgDzA2uT9": "DQ5JWbJyWdJeyBxZuuyu36sUBud6L6wo3aN1QC1bRmsR",
+"9TMnkkT1vfSWrV7dFxB9Z5u5P1QC71ThVF5JGsYTBfK": "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+"9UBDhqDn5655hCz2AJWP1QAxc1wHWYGztDTzJeLvGobm": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+"9eczFCiRmhWBDhViFdKLwodRrUPazBX3xsDtaqD2GSga": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"9pkJqJLtefuna3GLtKZyF5DBWwEGUdxZUSGCmf5jZhA9": "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t",
+"9xoWzoYqctPo4wBQV8YBghqhUA9U62tamTJBneogA6Th": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"ADMNwg6TjZz6hs9F9rgH7PDLoTcJEVuCcXML6oQkJXU2": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"APnT3mbvTvvR9qeyayRy5zdoHwmjqow1CYaJEYL4wiP4": "AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+"AV7PjXHL5JXZ1YoYRoN9Dsstg1x2UciBupMCXcJP8gUz": null,
+"Aqje5DsN4u2PHmQxGF9PKfpsDGwQRCBhWeLKHCFhSMXk": "7bjpuYSNXZVHUvzF8S3jHb7dEsQamS7F7upaaCzTrhRR",
+"ArkdCAPErAo6KdVDTFA32YKnqaD7jfXsESFoyxQzDgnu": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"AufH68UFBGSVVRL9D7u5W6NySCrukL4fWfSRTxDcJC6u": "Hw74HnDDgPYqCtcUjaouxyunHT12S9wZLUPA1fPRETbC",
+"BAGSB9TpGrZxQbEsrEznv5jXXdwyP6AXerN8aVRiAmcv": "B8ZDVrN6jzhJjRd6Jt3F5DjfMkCqFLMXtPUfe1Ed9ASj",
+"BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": "4bMSs7a1LaXQ3NXcLzHVivRyN8y2N3TMCK8nw2JG2K2R",
+"BoEVpctnMRtB7XhaJ99gNRGhP88HojtPvJ76BwX1gUwQ": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"CUNTsD6SU82A66jjfUgKQTvJx47SFDEGcaoJPChity7F": "Ao9D9xuKxhHfTGCd3ZeBPJ3aBRUAicKKnXZ3feH6uuGC",
+"CXoUJHtBGnuNR6zJ3zm8nTnNzCwXxFViXh29d1kTJQmK": "2Kr5MG6mkBXWUGXkYVJxmgSR5sLaFmkkHGEQDUujmNKS",
+"DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"DJQwtiowTJmAvAu4vhCaFgPiS3nnKD5r5agZgBQEdHK2": "BfKHhnkVSzPCdY8fyW4RayqDr7FZXRVLRUHtr3kvAhe1",
+"DPNPVvoGdwNBY849ryx2JZzakWuWbDTfSUYr8aNfKLwA": "3j9dTwcTikmguNiiaEt8NtRYbCs6EkfWaiVetmvSmhf8",
+"DRY2uEb6niBnbyN9kUv3HMiDAZKZ4jhjbJDLJv5jna47": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"DWHEZ8JnfGtud25Gjhn3MndpTMshNEd12WMu2ciCa7ri": "5DvkepygZ2reBb36dDHFGcJgLKCq4sBJGGme5k5Zcv56",
+"DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": "AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
+"DpPFjFD9VWWw647ZJFJsmDJJaL3wcq6HjSNeG5RXi3F1": "2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s",
+"Dqv8whmAjdC4EtQ22AEgaYymfaD4mCPvyz5Uy3ghE67c": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+"DxQ1iNidsGap2kr14VdEzA8NheqXabfh6fRkvZQbnZVY": "6PLuAVU1AXbihxp4NSxSnMhrihzcyaeNKg9zo32K4LfV",
+"E1icorNRLQMDr1C8qWBtA9aadRK2uT2daRYQjtkWUQL1": "3pEkitbA3QcXhKEedyE4VkE9D2WACvwHStvYv6CLHv81",
+"EFcGBtCmQ7QvB34pYaonopWf5ZJqHYBB5rAiRYm59G3f": "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t",
+"F34Pd6DgZKE6iRDe5CRLauHSaonkqxZHv9dSjsR7syJd": "5TjSh51DeZfDF2mWTYPDWzJhYkNkMQk3ZHfq13JaKHkf",
+"FFdBLYqL9rs5fUT38ArE8GV2L3BziEgG5LJUu6sshfkF": "HUgpmqL6r4Z4iEZiVuNZ6J6QnAsSZpsL8giVyVtz3QhT",
+"FKcAQRD2u2rhupTnjr5XFXrjVYxBMYd6QP8qdgPgySgr": "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
+"FvcsG5uYHsGszUsmoWeEumiMXpB7jJ9EEUAGB72XktSi": "FsH5oYaDZrXmQnMq8UrDe92k464T34bqiWHR7L2VnG2Z",
+"Fyr3eVTySpfyczEzUFcJ3SPtEKRwWKhxsmAWLghwP3FL": "2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS",
+"GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": "98XAr9ri6wiAig5hbjqk7uP53VpZfGDZgne5sjuqo9q9",
+"GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65": null,
+"GQyqQaQ3PTF4wc1UDkyFM8Cd4NA28ygQVLrWGfczECLS": "8JUEoHNMbWM4eegcMvx6ZQJt3V3fbo8JNjpWiCtJgxfF",
+"GSa38wneWfyAVsnJo1hZzAeebcqXHMDTTcMGNjKr12dD": "DzemBc8nTaFvTAL3tvBC6AUa5rVgNtbpg4EaQPJYbBJ2",
+"GuAKE5EgK7Au7EARH81oHrWjJvvg2Axf9AVNMpt7yEzH": "J5FuN11X3MYWpYDw12Zvafy4Szb5DrvphvctYAXMPCy2",
+"H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU": "AKS98rbZY8WD7W1ZPZqsbrWBLQKE68Go6aDnUznRJHEo",
+"HpKUzxQetUfbEMRRt96HfGZ5w1MjqYaQkhZaLyxDooDW": "55msLm128tQdXLXCXLxd756H9SaCo7wPpdetEioe7D8d",
+"HtWsJXdnp3NQpaE2BoPt7inMkrMMFAkxYFPwDAnaduWJ": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+"J5367GMq5x5YHqkCh2zSwEJwS4gtvBCm1aSJhJ7iKEc3": "FYrk39D2SSNb4kCJQZfA2oLuFUFpVgoY2WxJwNVSEmiM",
+"JBNmzfGzrocmYmxx8Yz5aS37iV869B1r6Qki4dUB7RYF": "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+"ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": "2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm",
+"bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa": "BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu",
+"gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+"j38avJgVQX11fiXCJDn1SRyrKzoQzUcchqzKbMVTrn5": "4KdsvcEJ2JakGhbZtMFyFZdWbt9unisT5LeCm8FmSJY3",
+"pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR": "CRc13tBuVVxcRyxARLv3sQ6W4t3Yck4orWXKPiAEGBZY",
+"timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+"whamNNP9tHoxLg92yHvJPdYhghEoCg1qYTsh5a2oLbx": null
+},
+"fouten": []
+}
