@@ -410,6 +410,8 @@ class LiveBot(unittest.TestCase):
         self.now[0] += 5
         self.bot.on_tx("B", self.sell("B", "COINpump", 1.5, 1e6))
         self.assertEqual((t["status"], t["reden"]), ("dicht", "maker-groep verkoopt"))
+        self.assertGreater(t["maker_px"], 0)                      # eigen koop- en verkoopprijs van de maker
+        self.assertAlmostEqual(t["maker_uit"], 1.5e-6, places=8)
 
     def test_log_filter(self):
         L = self.live

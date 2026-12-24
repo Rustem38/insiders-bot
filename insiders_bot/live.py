@@ -724,10 +724,13 @@ class Live:
                     if f.get("bought"):
                         return            # alleen de EERSTE koop van een verse wallet is de launch
                     f["bought"] = s["mint"]
-                self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts)
+                if self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts):
+                    self.st["trades"][-1]["maker_px"] = s["price"]     # wat betaalde hij zelf? (kosten van onze vertraging)
             else:
                 for t in self.st["trades"]:
                     if t["mint"] == s["mint"] and t["maker"] == maker:
+                        if "maker_uit" not in t:       # zijn eerste verkoop, alleen om te meten
+                            t["maker_uit"], t["maker_uit_t"] = s["price"], round(now)
                         if (t.get("G") or {}).get("status") == "open":
                             self._close_g(t, "bundel/groep verkoopt", now)
                         if t["status"] in ("wacht", "open"):
@@ -829,6 +832,8 @@ class Live:
         s = swap_of(tx, mint=t["mint"])
         if not s:
             return
+        if s["side"] == "sell" and "maker_uit" not in t and (s["wallet"] in self.makers or s["wallet"] in self.st["follow"]):
+            t["maker_uit"], t["maker_uit_t"] = s["price"], round(now)     # zijn eerste verkoop, alleen om te meten
         if t["status"] == "wacht":
             if now < t["t_signal"] + EXEC_DELAY:
                 return                       # deze swap was er eerder dan wij konden zijn
@@ -1365,11 +1370,12 @@ class Live:
         """Alles wat Claude nodig heeft om mee te zoeken (geen geheimen: alleen publieke adressen en papertrades)."""
         h = getattr(self, "hunter", None)
         hs = h.st if h else {}
-        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt", "dex_checked", "px_t")
+        keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt", "dex_checked", "px_t",
+                "maker_px", "maker_uit", "maker_uit_t")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "t_half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}
-                  for t in self.st["trades"][-2500:]]
+                  for t in self.st["trades"][-3500:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
