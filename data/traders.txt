@@ -3,10 +3,10 @@
 4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9  # decu
 GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65  # Latuche
 DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt  # The Doc
-8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC  # Dame
+# UIT 24-12 11:00 (regel Rus: 2 van de 8): 8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC  # Dame
 BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB  # Limfork
 pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR  # nothing
 # UIT 24-12 (Rus akkoord, band met een coin-maker): H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU  # Megga
-ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT  # trunoest
+# UIT 24-12 11:00 (regel Rus: 2 van de 8): ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT  # trunoest
 # UIT 24-12 (Rus akkoord, band met een coin-maker): 3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY  # Prop
 GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN  # crayohla
