@@ -95,6 +95,7 @@ def main():
     ma.add_argument("wallets", nargs="+")
     cp = sub.add_parser("connecties", help="met welke wallets hoort deze wallet samen, en wie neemt het over")
     cp.add_argument("wallets", nargs="+")
+    sub.add_parser("top10", help="proef: de top 10 van de 24-uurs-trend en wie erachter zit")
     ap2 = sub.add_parser("activiteit", help="op welke uren zijn deze wallets actief")
     ap2.add_argument("wallets", nargs="*")
     sub.add_parser("herbereken", help="live-trades opnieuw naspelen met volledige koersgrafiek (GeckoTerminal)")
@@ -201,6 +202,14 @@ def main():
         from insiders_bot import connecties
         for w in a.wallets:
             connecties.run(helius(), w, "data")
+        return
+    if a.cmd == "top10":
+        from insiders_bot.hunt import Hunter
+        from insiders_bot.top10 import Top10
+        h = helius()
+        os.makedirs("data/top10proef", exist_ok=True)       # eigen map: de server bewaart zijn stand in data/top10_state.json
+        t = Top10(h, data_dir="data/top10proef")
+        t.step(Hunter(h, data_dir="data").outflows_cheap)
         return
     if a.cmd == "activiteit":
         from insiders_bot import activiteit
