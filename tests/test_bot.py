@@ -1188,6 +1188,40 @@ class TestTop10(unittest.TestCase):
             live.swap_of, live.created_mints, live.sol_transfers_from = oud
 
 
+class TestOptieQ(unittest.TestCase):
+    def test_75_procent_op_3x_rest_op_4x(self):
+        from insiders_bot import live
+        d = tempfile.mkdtemp()
+        with open(f"{d}/live_config.json", "w") as f:
+            json.dump({"optie_q": {"wallets": ["W"], "vanaf": 100}}, f)
+        b = live.Live("k", data_dir=d, clock=lambda: 1000.0)
+        net = lambda x: 1e-7 * x / (1 - live.SLIPPAGE)     # noqa: E731
+
+        def trade(maker="W", ts=200):
+            t = {"mint": "M", "maker": maker, "t_signal": ts, "t_in": 300, "status": "dicht", "entry": 1e-7, "dex_checked": True,
+                 "I": {"status": "open", "x": 1.0, "peak": 1.0}}
+            b.st["trades"].append(t)
+            return t
+        t = trade()
+        for x in (2.5, 1.2, 3.1):
+            b.update_price(t, net(x), 1000, source="dex")
+        self.assertEqual(t["I"]["status"], "dicht")          # optie I stapte al uit, Q wacht door
+        self.assertEqual((t["Q"]["status"], t["Q"]["half"]), ("open", 3.1))
+        b.update_price(t, net(4.2), 1000, source="dex")
+        self.assertEqual(t["Q"]["status"], "dicht")
+        self.assertAlmostEqual(t["Q"]["pnl"], 0.75 * live.TRADE_SOL * 2.1 + 0.25 * live.TRADE_SOL * 3.2 - 2 * live.FEE_SOL, 3)
+        for ander in (trade("ANDER"), trade(ts=50)):
+            b.update_price(ander, net(3.5), 1000, source="dex")
+            self.assertNotIn("Q", ander)
+        rug = trade()
+        b.update_price(rug, net(3.5), 1000, source="dex")
+        b.clock = lambda: 300 + live.MAX_HOLD_B
+        rug["Q"]["x"] = 0.0
+        b.tick()
+        self.assertEqual(rug["Q"]["status"], "dicht")
+        self.assertTrue(any(r.startswith("- Q ") and "2 trades" in r for r in b.q_lines(b.st["trades"])))
+
+
 class TestSideWallets(unittest.TestCase):
     def test_tally_separates_side_wallet_from_bot(self):
         from insiders_bot.sidewallets import tally

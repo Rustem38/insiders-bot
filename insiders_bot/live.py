@@ -234,7 +234,7 @@ def void_bad_prices(t):
     if impossible_price(t["mint"], t.get("entry")):
         if t.get("status") in ("open", "dicht"):
             t["status"], t["reden"] = "ongeldig", "onmogelijke instapkoers"
-        for k in "BEIKJ":
+        for k in "BEIKJQ":
             if isinstance(t.get(k), dict):
                 t[k]["status"] = "ongeldig"
     for k in "DG":
@@ -299,6 +299,7 @@ def dexscreener_prices(mints, rpc_url=None):
 
 # nagekeken met taak=verkoopcheck: pool leeg en geen handel meer, terwijl de getoonde koers torenhoog bleef
 LEEGGEHAALD = {"BJSZG8Hq1gwsLhULMjrvkjbwuEBiQAQkxHRcJ7g4s9AL"}
+Q_X, Q_DEEL = (3.0, 4.0), 0.75    # optie Q (Rus 24-12): 75% op 3x, de rest op 4x
 MIN_MC_USD = 500                 # een launch begint op een paar duizend dollar; lager = koers van een lege of verkeerde pool
 MAX_MC_USD = 300e6                # boven $300M marktwaarde (bij 1 mld tokens) is een koers vrijwel zeker fout
 JUP_PAUSE = {"until": 0.0}
@@ -326,7 +327,7 @@ def fix_entry(t):
     print(f"[{t['mint'][:8]}: {why}, bot {t['entry']:.3g} tegen Jupiter {real:.3g} SOL]")
     if why != "instapprijs klopte niet" and t["status"] in ("open", "dicht"):
         t["status"], t["reden"] = "ongeldig", why
-    for k in "BDEGIKJ":
+    for k in "BDEGIKJQ":
         o = t.get(k)
         if not isinstance(o, dict):
             continue
@@ -350,7 +351,7 @@ def check_sale(t):
         return
     x = r["helft"] / (0.5 * TRADE_SOL)
     print(f"[{t['mint'][:8]}: bot zag {o['half']}x, Jupiter gaf {x:.2f}x; echte prijs geboekt]")
-    for k in "BEIKJ":
+    for k in "BEIKJQ":
         if isinstance(t.get(k), dict) and (t[k].get("half") or t[k].get("status") == "dicht" and (t[k].get("x") or 0) >= 2):
             t[k].update(status="dicht", x=round(x, 3), peak=round(x, 3), half=None,
                         pnl=round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4), reden="echte Jupiter-prijs, koers van de site klopte niet")
@@ -369,7 +370,7 @@ def void_if_no_launch(t):
         return False
     if t["status"] in ("open", "dicht"):
         t["status"], t["reden"] = "ongeldig", "onmogelijk lage instapkoers" if laag else "geen launch (bestaand token)"
-    for k in "BDEGIKJ":
+    for k in "BDEGIKJQ":
         if isinstance(t.get(k), dict):
             t[k]["status"] = "ongeldig"
     print(f"[{t['mint'][:8]} telt niet mee: " + ("instapkoers onmogelijk laag]" if laag else "geen launch maar een bestaand token]"))
@@ -902,8 +903,10 @@ class Live:
         i = t.get("I") or {}
         k = t.get("K") or {}
         jj = t.get("J") or {}
+        q = self.open_q(t)
         if not price or (t["status"] != "open" and b.get("status") != "open" and e.get("status") != "open"
-                         and i.get("status") != "open" and k.get("status") != "open" and jj.get("status") != "open"):
+                         and i.get("status") != "open" and k.get("status") != "open" and jj.get("status") != "open"
+                         and q.get("status") != "open"):
             return
         if source != "dex" and not t.get("dex_checked"):
             return      # swap-prijzen pas vertrouwen als de instap op DexScreener is geijkt (fout H3efhQ 19-12)
@@ -920,7 +923,7 @@ class Live:
                 # onze instap is al bevestigd door Jupiter: dan klopt de koers van de site niet
                 print(f"[{t['mint'][:8]}: koers van de site {ratio:.1f}x boven de echte instap, telt niet mee]")
                 t["status"], t["reden"] = "ongeldig", "koersbron klopt niet"
-                for o in (b, e, i, k, jj):
+                for o in (b, e, i, k, jj, q):
                     if o:
                         o["status"] = "ongeldig"
                 return
@@ -929,7 +932,7 @@ class Live:
                 t["entry"] = price * (1 + SLIPPAGE)
                 t["geijkt"] = True
                 t["x"] = t["peak"] = round((1 - SLIPPAGE) / (1 + SLIPPAGE), 3)
-                for o in (b, e, i, k, jj):
+                for o in (b, e, i, k, jj, q):
                     if o:
                         o["x"] = o["peak"] = t["x"]
                 return
@@ -946,6 +949,7 @@ class Live:
             e["low"] = min(e.get("low", 1.0), round(x, 3))
             if x >= TAKE_PROFIT:
                 self._close_opt(t, "E", f"{TAKE_PROFIT}x gehaald", now)
+        self.q_price(t, q, x, now)
         for key, o in (("I", i), ("K", k), ("J", jj)):
             if o.get("status") != "open":
                 continue
@@ -999,6 +1003,8 @@ class Live:
                 d["status"] = "dev verkocht niet"
             if (t.get("E") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                 self._close_opt(t, "E", "24 uur voorbij", now)
+            if (t.get("Q") or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
+                self._close_q(t, "24 uur voorbij")
             for key in ("I", "K", "J"):
                 if (t.get(key) or {}).get("status") == "open" and now - t["t_in"] >= MAX_HOLD_B:
                     self._close_i(t, "24 uur voorbij", now, key)
@@ -1065,6 +1071,58 @@ class Live:
         else:
             o["pnl"] = round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
         print(f"OPTIE {key} {t['mint'][:8]} {x}x: {why} ({o['pnl']:+} SOL)")
+
+    # -- optie Q (Rus 24-12): bij wallets waarvan de pool na de stijging meestal wordt leeggehaald 75% verkopen op 3x en
+    # de rest op 4x. Instap als I; alleen de wallets uit live_config "optie_q", alleen trades vanaf "vanaf".
+    def q_conf(self):
+        try:
+            c = json.load(open(f"{self.data_dir}/live_config.json")).get("optie_q") or {}
+        except Exception:
+            c = {}
+        return c.get("wallets", []), float(c.get("vanaf", 0))
+
+    def open_q(self, t):
+        if "Q" not in t and (t.get("I") or {}).get("status") == "open":
+            wallets, vanaf = self.q_conf()
+            if t["maker"] in wallets and t["t_signal"] >= vanaf:
+                t["Q"] = {"status": "open", "x": 1.0, "peak": 1.0}
+        return t.get("Q") or {}
+
+    def q_price(self, t, q, x, now):
+        if q.get("status") != "open":
+            return
+        q["x"], q["peak"] = round(x, 3), max(q.get("peak", 1.0), round(x, 3))
+        if not q.get("half") and x >= Q_X[0]:
+            q["half"], q["t_half"] = round(x, 3), round(now)
+            q["pnl_half"] = round(Q_DEEL * TRADE_SOL * (x - 1), 4)
+            print(f"OPTIE Q {t['mint'][:8]}: 75% verkocht op {x:.2f}x, rest wacht op {Q_X[1]:g}x")
+        if q.get("half") and x >= Q_X[1]:
+            self._close_q(t, f"rest verkocht op {x:.2f}x")
+
+    @staticmethod
+    def q_value(q):
+        if q.get("status") == "dicht":
+            return q.get("pnl", 0)
+        rest = (1 - Q_DEEL if q.get("half") else 1) * TRADE_SOL
+        return q.get("pnl_half", 0) + rest * ((q.get("x") or 0) - 1) - 2 * FEE_SOL
+
+    def _close_q(self, t, why):
+        q = t["Q"]
+        q["pnl"] = round(self.q_value(q), 4)
+        q["status"], q["reden"] = "dicht", why
+        print(f"OPTIE Q {t['mint'][:8]} {q['x']}x: {why} ({q['pnl']:+} SOL)")
+
+    def q_lines(self, trades):
+        wallets, _ = self.q_conf()
+        if not wallets:
+            return []
+        qs = [(t["maker"], t["Q"]) for t in trades if (t.get("Q") or {}).get("status") in ("open", "dicht")]
+        vals = [self.q_value(q) for _, q in qs]
+        out = [f"- Q (75% verkopen op 3x, rest op 4x): {sum(vals):+.2f} SOL · {len(qs)} trades · "
+               f"{sum(1 for _, q in qs if q.get('half'))} haalden 3x · {sum(1 for _, q in qs if q['peak'] >= Q_X[1])} haalden 4x · "
+               f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}"]
+        per = {w: [v for (m, _), v in zip(qs, vals) if m == w] for w in wallets}
+        return out + ["  - Q per wallet: " + " · ".join(f"{w[:6]} {sum(v):+.2f} ({len(v)})" for w, v in per.items())]
 
     def _close_g(self, t, why, now):
         g = t["G"]
@@ -1175,7 +1233,7 @@ class Live:
             out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
                        f"{sum(1 for o in os_ if (o.get('peak') or 0) >= TAKE_PROFIT)} haalden 2x · "
                        f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}")
-        out += self.n_lines() + self.o_lines() + self.p_lines()
+        out += self.n_lines() + self.o_lines() + self.p_lines() + self.q_lines(trades)
         now = self.clock() if trades else 0
         blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open"
                     and now - max(t.get("px_t") or 0, t.get("t_in") or 0) > BLIND_AFTER)
@@ -1409,7 +1467,7 @@ class Live:
                 "maker_px", "maker_uit", "maker_uit_t")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "t_half", "reden")}
-                      for o in ("D", "E", "G", "I", "K", "J") if t.get(o)}}
+                      for o in ("D", "E", "G", "I", "K", "J", "Q") if t.get(o)}}
                   for t in self.st["trades"][-3500:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
@@ -1516,7 +1574,7 @@ class Live:
             if t["mint"] == mint:
                 if t["status"] in ("wacht", "open", "dicht"):
                     t["status"], t["reden"] = "ongeldig", "koers ontspoord of geen launch"
-                for k in "BDEGIKJ":
+                for k in "BDEGIKJQ":
                     if isinstance(t.get(k), dict):
                         t[k]["status"] = "ongeldig"
         for j in self.st.get("jtrades", []):
@@ -1566,7 +1624,7 @@ class Live:
         ms += [j["mint"] for j in self.extra_trades() if j["status"] in ("wacht", "open")]
         ms += list(self.st.get("narug", {})) + list(self.st.get("nawin", {}))
         ms += [t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")
-               or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIKJ")]
+               or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIKJQ")]
         return ms
 
     def jup_queue(self):
@@ -1711,6 +1769,7 @@ class Live:
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
                       or (t.get("E") or {}).get("status") == "open" or (t.get("I") or {}).get("status") == "open"
+                      or (t.get("Q") or {}).get("status") == "open"
                       or (t.get("K") or {}).get("status") == "open" or (t.get("J") or {}).get("status") == "open"
                       or (t.get("D") or {}).get("status") in ("koop", "open") or (t.get("G") or {}).get("status") == "open"]:
                 try:

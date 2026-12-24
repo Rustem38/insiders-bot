@@ -36,5 +36,15 @@
  "h_vorige": {
   "goede_bronnen_vanaf": 1797991200,
   "goede_bronnen_vanaf2": 1798013100
+ },
+ "optie_q": {
+  "wallets": [
+   "ARPo4R2jZUyv2eRa4GfJry9qkekG1KUn5w9d267HUcJG",
+   "JVDmCGd8Wtxcft3nokD1ShB1iCpdp1a27j8bpY4VqZe",
+   "7Yh35Mdy6AjnPAmwZbxSU36i15RXtsBsw76HMBntsGXf",
+   "EmpH77KoP9hbem8onDpTyB9EM5mYCqsPJ3Fd3WfwzdxK",
+   "6RKnyf2veYYJypzA919VWQ97r6kQJEi6ymPGBqidtVoz"
+  ],
+  "vanaf": 1798144769
  }
 }
