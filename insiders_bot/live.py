@@ -667,6 +667,13 @@ class Live:
                                     "dienst" if "bundel-dienst" in note else "groep" if "groep" in note else "dev" if "dev" in note or "maker" in note
                                     else "overig")
         self.makers = ms
+        self.traders = {}        # optie N: adres -> naam
+        tp = f"{self.data_dir}/traders.txt"
+        if os.path.exists(tp):
+            for line in open(tp):
+                a, _, naam = line.partition("#")
+                if a.strip():
+                    self.traders[a.strip()] = naam.strip() or a.strip()[:6]
         return ms
 
     def wanted(self):
@@ -683,7 +690,7 @@ class Live:
                 if (t.get("D") or {}).get("status") == "volgt" and t["D"].get("dev")}
         fresh = {w for w, v in self.st["follow"].items() if v["maker"] not in muted
                  and (not v.get("bought") or v["bought"] in live)}
-        return (self.makers - set(muted)) | fresh | open_mints | devs
+        return (self.makers - set(muted)) | fresh | open_mints | devs | set(getattr(self, "traders", {}))
 
     # -- gebeurtenissen (puur, zonder netwerk: getest)
     def on_tx(self, addr, tx):
@@ -693,6 +700,8 @@ class Live:
         trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
         if trade:
             return self._on_coin_tx(trade, tx, now)
+        if addr in getattr(self, "traders", {}):
+            self.on_trader(addr, swap_of(tx, wallet=addr), ts, now)
         for t in self.st["trades"]:          # optie D: verkoopt de dev van een coin die we volgen?
             d = t.get("D") or {}
             if d.get("dev") == addr and d.get("status") == "volgt":
@@ -1143,6 +1152,7 @@ class Live:
             out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
                        f"{sum(1 for o in os_ if (o.get('peak') or 0) >= TAKE_PROFIT)} haalden 2x · "
                        f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}")
+        out += self.n_lines()
         now = self.clock() if trades else 0
         blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open"
                     and now - max(t.get("px_t") or 0, t.get("t_in") or 0) > BLIND_AFTER)
@@ -1379,6 +1389,7 @@ class Live:
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
+               "ntrades": self.st.get("ntrades", [])[-3500:],
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
         for sec in _SECRETS:
@@ -1485,6 +1496,9 @@ class Live:
         for j in self.st.get("jtrades", []):
             if j["mint"] == mint:
                 j["status"] = "ongeldig"
+        for j in self.st.get("ntrades", []):
+            if j["mint"] == mint:
+                j["status"] = "ongeldig"
         for lijst in ("narug", "nawin"):
             self.st.get(lijst, {}).pop(mint, None)
 
@@ -1523,6 +1537,7 @@ class Live:
 
     def _round_mints(self):
         ms = [j["mint"] for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]
+        ms += [j["mint"] for j in self.st.get("ntrades", []) if j["status"] in ("wacht", "open")]
         ms += list(self.st.get("narug", {})) + list(self.st.get("nawin", {}))
         ms += [t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")
                or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIKJ")]
@@ -1598,6 +1613,12 @@ class Live:
                 self.j_price(j, p, self.clock())
             except Exception as e:
                 print(f"[optie J {j['mint'][:8]}: {e}]")
+            await asyncio.sleep(0)
+        for j in [j for j in self.st.get("ntrades", []) if j["status"] in ("wacht", "open")]:
+            try:
+                self.n_price(j, await self.dex(j["mint"]), self.clock())
+            except Exception as e:
+                print(f"[optie N {j['mint'][:8]}: {type(e).__name__}: {e}]")
             await asyncio.sleep(0)
         if True:
             if n % 6 == 0:            # elke minuut: coins die na een rug gevolgd worden
@@ -1694,6 +1715,81 @@ class Live:
         j["status"], j["reden"] = "dicht", why
         j["pnl"] = round(self.i_value({**j, "status": "open"}), 4)
         print(f"OPTIE J {j['mint'][:8]} {j['x']}x: {why} ({j['pnl']:+} SOL)")
+
+    # -- optie N (24-12): meekopen met bekende winstgevende traders uit data/traders.txt. Eigen lijst (st["ntrades"]),
+    # zodat de cijfers van de andere opties er niet door veranderen. Verkoop als optie I.
+    def on_trader(self, addr, s, ts, now):
+        if not s:
+            return
+        ns = self.st.setdefault("ntrades", [])
+        if s["side"] == "sell":
+            for j in ns:
+                if j["mint"] == s["mint"] and j["maker"] == addr and "maker_uit" not in j:
+                    j["maker_uit"], j["maker_uit_t"] = s["price"], round(now)
+            return
+        if (s["mint"] in SKIP_MINTS or s["mint"].endswith("BAGS") or now - ts > MAX_LAG
+                or any(j["mint"] == s["mint"] for j in ns)):
+            return            # elke coin één keer: de eerste trader telt
+        ns.append({"mint": s["mint"], "maker": addr, "maker_px": s["price"], "first": ts, "t_signal": now,
+                   "status": "wacht", "x": None, "peak": None})
+        print(f"OPTIE N: {self.traders[addr]} kocht {s['mint'][:8]}, meekopen")
+
+    def n_price(self, j, price, now):
+        if j["status"] == "wacht":
+            if now - j["first"] > MAX_LAG:
+                j["status"], j["reden"] = "gemist", "geen koers binnen de tijd"
+            elif price and j["mint"] not in LOW_LIQ and now >= j["t_signal"] + EXEC_DELAY:
+                # de prijs van de trader staat op de blockchain: wijkt de site meer dan 3x af, dan klopt de koers niet
+                if j.get("maker_px") and not 1 / 3 <= price / j["maker_px"] <= 3:
+                    j["status"], j["reden"] = "ongeldig", "koersbron klopt niet"
+                    return
+                j.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, lag_s=round(now - j["first"], 1),
+                         x=1.0, peak=1.0)
+                void_if_no_launch(j)
+            return
+        if j["status"] != "open":
+            return
+        if price and not (j["mint"] in LOW_LIQ and price > j["entry"]):      # winst in een lege pool is niet te verkopen
+            x = price * (1 - SLIPPAGE) / j["entry"]
+            j["px_t"] = round(now)
+            j["x"], j["peak"] = round(x, 3), max(j["peak"], round(x, 3))
+            if "maker_uit" in j and "x_uit" not in j:
+                j["x_uit"] = round(x, 3)          # alleen meten: wat had tegelijk verkopen met de trader gegeven?
+            if not j.get("half") and x >= TAKE_PROFIT:
+                if x > 10:
+                    j["status"], j["reden"] = "ongeldig", "sprong boven 10x"
+                    return
+                j["half"], j["pnl_half"], j["t_half"] = round(x, 3), round(0.5 * TRADE_SOL * (x - 1), 4), round(now)
+                print(f"OPTIE N {j['mint'][:8]}: helft verkocht op {x:.2f}x, rest loopt door")
+            elif j.get("half") and x <= TRAIL_I * j["peak"]:
+                return self._close_n(j, f"rest verkocht {int((1 - TRAIL_I) * 100)}% onder de top ({j['peak']}x)")
+        if now - j["t_in"] >= MAX_HOLD_B:
+            self._close_n(j, "24 uur voorbij")
+
+    def _close_n(self, j, why):
+        j["pnl"] = round(self.i_value(j), 4)
+        j["status"], j["reden"] = "dicht", why
+        print(f"OPTIE N VERKOOP {j['mint'][:8]} {j['x']}x: {why} ({j['pnl']:+} SOL)")
+
+    def n_lines(self):
+        namen = getattr(self, "traders", {})
+        ns = [j for j in self.st.get("ntrades", []) if j["status"] in ("open", "dicht")]
+        if not namen and not ns:
+            return []
+        vals = [self.i_value(j) for j in ns]
+        out = [f"- N (meekopen met top-traders, sinds 24-12): {sum(vals):+.2f} SOL · {len(ns)} trades · "
+               f"{sum(1 for j in ns if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
+               f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}"]
+        per = {}
+        for j, v in zip(ns, vals):
+            per.setdefault(j["maker"], []).append(v)
+        if per:
+            out.append("  - N per trader: " + " · ".join(
+                f"{namen.get(m, m[:6])} {sum(v):+.2f} ({len(v)})" for m, v in sorted(per.items(), key=lambda z: -sum(z[1]))))
+        uit = [TRADE_SOL * (j["x_uit"] - 1) - 2 * FEE_SOL for j in ns if "x_uit" in j]
+        if uit:
+            out.append(f"  - N, als we tegelijk met de trader hadden verkocht: {sum(uit):+.2f} SOL over {len(uit)} trades")
+        return out
 
     def trend_score(self, maker):
         """In hoeveel 5m-trend-coins zat deze groep (bundel betaald, geld ontvangen of in de bundel)?"""

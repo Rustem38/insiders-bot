@@ -951,5 +951,34 @@ class TestRecurringBuyers(unittest.TestCase):
         self.assertEqual(h.recurring_buyers(set()), 0)
 
 
+class TestTraders(unittest.TestCase):
+    def test_option_n_stands_apart(self):
+        import tempfile
+        from insiders_bot import live
+        d = tempfile.mkdtemp()
+        open(f"{d}/traders.txt", "w").write("# uitleg\nTRADER1  # The Doc\n")
+        nu = [1000.0]
+        b = live.Live("k", data_dir=d, clock=lambda: nu[0])
+        b.load_makers()
+        self.assertEqual(b.traders, {"TRADER1": "The Doc"})
+        self.assertNotIn("TRADER1", b.makers)
+        self.assertIn("TRADER1", b.wanted())
+        koop = lambda m: b.on_trader("TRADER1", {"side": "buy", "mint": m, "price": 1e-7}, nu[0], nu[0])
+        koop("A"); koop("A"); koop("B")
+        a, fout = b.st["ntrades"]
+        self.assertEqual(b.st["trades"], [])                 # andere opties merken er niets van
+        nu[0] += 10
+        b.n_price(a, 1e-7, nu[0]); b.n_price(fout, 1e-5, nu[0])
+        self.assertEqual((a["status"], fout["status"]), ("open", "ongeldig"))
+        b.on_trader("TRADER1", {"side": "sell", "mint": "A", "price": 1.5e-7}, nu[0], nu[0])
+        b.n_price(a, 1.5e-7, nu[0]); b.n_price(a, 2.5e-7, nu[0])
+        self.assertGreater(a["half"], 2)
+        self.assertLess(a["x_uit"], 1.5)
+        b.n_price(a, 1.2e-7, nu[0])
+        self.assertEqual(a["status"], "dicht")
+        self.assertGreater(a["pnl"], 0)
+        self.assertIn("The Doc", "\n".join(b.overview_lines([], 0)))
+
+
 if __name__ == "__main__":
     unittest.main()
