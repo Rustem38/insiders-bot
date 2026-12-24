@@ -1085,6 +1085,94 @@ class TestCoinWatch(unittest.TestCase):
         self.assertIn("- O (", "\n".join(b.overview_lines([], 0)))
 
 
+class TestTop10(unittest.TestCase):
+    def maak(self, uit=()):
+        from insiders_bot.models import Swap
+        from insiders_bot.top10 import Top10
+
+        class H:
+            def oldest_signatures(self, a, n=1):
+                return ["sig-" + a]
+
+            def _rpc(self, m, p):
+                if m == "getTransaction":
+                    return {"transaction": {"message": {"accountKeys": [{"pubkey": "DEV"}]}}}
+                return []
+
+            def earliest_swaps(self, mint, n=100):
+                return [Swap("s", w, mint, "buy", 1.0, 1.0, 100) for w in ("DEV", "B1", "B2")]
+
+            def funder(self, w):
+                return {"DEV": "BAAS", "B1": "BAAS", "B2": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9"}.get(w)
+        self.nu = [1_000_000.0]
+        pool = lambda m: {"relationships": {"base_token": {"data": {"id": "solana_" + m}}},     # noqa: E731
+                          "attributes": {"name": m, "fdv_usd": "460000", "pool_created_at": "1970-01-12T00:00:00Z"}}
+        self.lijst = ["C1"] + [f"X{i}" for i in range(11)]
+        d = tempfile.mkdtemp()
+        t = Top10(H(), gecko=lambda p: {"data": [pool(m) for m in self.lijst]}, data_dir=d, log=lambda *a: None,
+                  clock=lambda: self.nu[0])
+        t.st["uit"].update({u: "0 van 8" for u in uit})
+        return t, d
+
+    def test_legt_vast_wie_erachter_zit(self):
+        t, _ = self.maak(uit=("B2",))
+        t.step(lambda w: {"KAS": 3.0} if w == "DEV" else {"LOS": 1.0} if w == "B1" else {})
+        self.assertEqual(len(t.st["coins"]), 10)             # plek 11 en 12 doen niet mee
+        self.assertEqual({a: b["soort"] for a, b in t.st["bron"].items()},
+                         {"DEV": "maker", "B1": "bundel", "BAAS": "betaler", "KAS": "geld"})     # B2 viel eerder af
+
+    def test_een_van_de_acht(self):
+        t, _ = self.maak()
+        t.step(lambda w: {})
+        tr = [{"mint": f"m{i}", "maker": "DEV", "status": "dicht", "x": 0.1, "peak": 1.0, "t_signal": self.nu[0]} for i in range(7)]
+        self.assertTrue(t.mag_kopen("DEV", tr))
+        tr.append({"mint": "m8", "maker": "DEV", "status": "open", "x": 1.5, "peak": 1.5, "t_signal": self.nu[0]})
+        self.assertFalse(t.mag_kopen("DEV", tr))
+        self.assertEqual(t.opruimen(tr), [])                 # de laatste kan nog stijgen
+        tr[-1]["peak"] = 12.0
+        self.assertTrue(t.mag_kopen("DEV", tr))              # gelukt: weer 8 erbij
+        tr[-1].update(peak=1.5, status="dicht")
+        self.assertEqual(t.opruimen(tr), ["DEV"])
+        self.lijst = ["C2"]
+        t.step(lambda w: {})
+        self.assertNotIn("DEV", t.st["bron"])                # onthouden: komt niet terug
+
+    def test_live_koopt_volgende_launch(self):
+        from insiders_bot import live
+        t, d = self.maak()
+        t.step(lambda w: {})
+        b = live.Live("k", data_dir=d, clock=lambda: self.nu[0])
+        b.load_makers()
+        b.top10 = t
+        self.assertIn("DEV", b.wanted())
+        self.assertEqual(b.role_of("DEV"), "maker")
+        oud = live.swap_of, live.created_mints, live.sol_transfers_from
+        wat = {}
+        live.swap_of = lambda tx, mint=None, wallet=None: wat.get("s")
+        live.created_mints = lambda tx: wat.get("m", [])
+        live.sol_transfers_from = lambda tx, a: wat.get("geld", [])
+        try:
+            tx = {"blockTime": self.nu[0]}
+            wat.update(geld=[("NIEUW", 5.0), ("KLEIN", 0.01)])
+            b.on_tx("DEV", tx)
+            self.assertIn("NIEUW", b.wanted())
+            self.assertNotIn("KLEIN", b.wanted())
+            wat.clear()
+            wat.update(s={"side": "buy", "mint": "LAUNCH", "price": 3e-8, "tokens": 1, "wallet": "NIEUW"}, m=["LAUNCH"])
+            b.on_tx("NIEUW", tx)
+            j, = b.st["ptrades"]
+            self.assertEqual((j["maker"], j["mint"]), ("DEV", "LAUNCH"))
+            self.nu[0] += 2
+            b.n_price(j, 3.1e-8, self.nu[0])
+            self.assertEqual(j["status"], "open")
+            self.assertEqual(b.st["trades"], [])             # andere opties merken er niets van
+            self.assertTrue(any(r.startswith("- P ") and "1 trades" in r for r in b.p_lines()))
+            b.ws = None
+            b.data_json()
+        finally:
+            live.swap_of, live.created_mints, live.sol_transfers_from = oud
+
+
 class TestSideWallets(unittest.TestCase):
     def test_tally_separates_side_wallet_from_bot(self):
         from insiders_bot.sidewallets import tally

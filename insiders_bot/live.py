@@ -34,6 +34,7 @@ from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import chainprice
+from .groups import KNOWN_EXCHANGES
 from . import coinwatch
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
                      find_fresh_groups)
@@ -460,6 +461,9 @@ D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
 MAX_FOLLOW_DIENST = 50      # bundel-diensten: tot 50 verse wallets tegelijk (Rus 19-12: werkend gaat voor zuinig)
 DIENST_SHARE = 0.9          # alleen bij bijna volle uurlimiet diensten overslaan
+P_MAX_MC = 150_000          # optie P: boven deze marktwaarde is het geen vroege instap in een launch meer
+P_MIN_SOL = 0.5             # optie P: kreeg een wallet minstens zoveel van een bron, dan volgen we die ook even
+P_FOLLOW = 15               # optie P: hooguit zoveel van zulke wallets per bron, de nieuwste eerst
 QUICK_LAG = 45              # optie N/O: traders verkopen vaak binnen een minuut, later instappen zegt niets
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
@@ -701,7 +705,7 @@ class Live:
                 if (t.get("D") or {}).get("status") == "volgt" and t["D"].get("dev")}
         fresh = {w for w, v in self.st["follow"].items() if v["maker"] not in muted
                  and (not v.get("bought") or v["bought"] in live)}
-        return (self.makers - set(muted)) | fresh | open_mints | devs | set(getattr(self, "traders", {}))
+        return (self.makers - set(muted)) | fresh | open_mints | devs | set(getattr(self, "traders", {})) | self.p_wanted(now)
 
     # -- gebeurtenissen (puur, zonder netwerk: getest)
     def on_tx(self, addr, tx):
@@ -713,6 +717,7 @@ class Live:
             return self._on_coin_tx(trade, tx, now)
         if addr in getattr(self, "traders", {}):
             self.on_trader(addr, swap_of(tx, wallet=addr), ts, now)
+        self.on_top10(addr, tx, ts, now)
         for t in self.st["trades"]:          # optie D: verkoopt de dev van een coin die we volgen?
             d = t.get("D") or {}
             if d.get("dev") == addr and d.get("status") == "volgt":
@@ -1164,7 +1169,7 @@ class Live:
             out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
                        f"{sum(1 for o in os_ if (o.get('peak') or 0) >= TAKE_PROFIT)} haalden 2x · "
                        f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}")
-        out += self.n_lines() + self.o_lines()
+        out += self.n_lines() + self.o_lines() + self.p_lines()
         now = self.clock() if trades else 0
         blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open"
                     and now - max(t.get("px_t") or 0, t.get("t_in") or 0) > BLIND_AFTER)
@@ -1352,7 +1357,7 @@ class Live:
         trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
         if trade:
             return trade["status"]
-        if addr in self.makers:
+        if addr in self.makers or addr in self.p_bronnen():
             return "maker"
         return "follow"
 
@@ -1404,6 +1409,7 @@ class Live:
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
                "ntrades": self.st.get("ntrades", [])[-3500:], "otrades": self.st.get("otrades", [])[-3500:],
+               "ptrades": self.st.get("ptrades", [])[-3500:], "top10": self.top10.st if getattr(self, "top10", None) else {},
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
         for sec in _SECRETS:
@@ -1510,7 +1516,7 @@ class Live:
         for j in self.st.get("jtrades", []):
             if j["mint"] == mint:
                 j["status"] = "ongeldig"
-        for j in self.st.get("ntrades", []) + self.st.get("otrades", []):
+        for j in self.extra_trades():
             if j["mint"] == mint:
                 j["status"] = "ongeldig"
         for lijst in ("narug", "nawin"):
@@ -1551,7 +1557,7 @@ class Live:
 
     def _round_mints(self):
         ms = [j["mint"] for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]
-        ms += [j["mint"] for j in self.st.get("ntrades", []) + self.st.get("otrades", []) if j["status"] in ("wacht", "open")]
+        ms += [j["mint"] for j in self.extra_trades() if j["status"] in ("wacht", "open")]
         ms += list(self.st.get("narug", {})) + list(self.st.get("nawin", {}))
         ms += [t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")
                or any((t.get(k) or {}).get("status") in ("open", "koop") for k in "BDEGIKJ")]
@@ -1645,7 +1651,7 @@ class Live:
             except Exception as e:
                 print(f"[optie J {j['mint'][:8]}: {e}]")
             await asyncio.sleep(0)
-        for j in [j for j in self.st.get("ntrades", []) + self.st.get("otrades", []) if j["status"] in ("wacht", "open")]:
+        for j in [j for j in self.extra_trades() if j["status"] in ("wacht", "open")]:
             try:
                 self.n_price(j, await self.dex(j["mint"]), self.clock())
             except Exception as e:
@@ -1851,6 +1857,98 @@ class Live:
                 f"{sum(1 for j in os_ if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
                 f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)} · {kijkt} coins in de gaten"]
 
+    # -- optie P (idee Rus 24-12): de groepen achter de top 10 van de 24-uurs-trend, zie top10.py. Eigen lijst st["ptrades"].
+    def extra_trades(self):
+        return self.st.get("ntrades", []) + self.st.get("otrades", []) + self.st.get("ptrades", [])
+
+    def p_bronnen(self):
+        t = getattr(self, "top10", None)
+        return t.st["bron"] if t else {}
+
+    def p_wanted(self, now):
+        """Bronnen die nog mogen kopen, plus de wallets die zij net geld gaven."""
+        t = getattr(self, "top10", None)
+        if not t:
+            return set()
+        ps = self.st.get("ptrades", [])
+        koopt = {a for a in list(t.st["bron"]) if t.mag_kopen(a, ps)}
+        f = self.st["pfollow"] = {w: v for w, v in self.st.get("pfollow", {}).items()
+                                  if now - v["since"] <= FOLLOW_FOR and v["maker"] in koopt}
+        return koopt | set(f)
+
+    def on_top10(self, addr, tx, ts, now):
+        f = self.st.setdefault("pfollow", {})
+        bron = addr if addr in self.p_bronnen() else (f.get(addr) or {}).get("maker")
+        if not bron:
+            return
+        s = swap_of(tx, wallet=addr)
+        gemaakt = created_mints(tx)
+        for m in gemaakt:
+            self.open_p(bron, m, "maakte de coin", s["price"] if s and s["mint"] == m else None, ts, now)
+        if s and s["side"] == "buy" and s["mint"] not in gemaakt:
+            self.open_p(bron, s["mint"], "kocht" if addr == bron else "nieuwe wallet kocht", s["price"], ts, now)
+        if addr != bron:
+            f[addr]["n"] = f[addr].get("n", 0) + 1
+            if (s and s["side"] == "buy") or gemaakt or f[addr]["n"] >= 10:
+                del f[addr]              # signaal gegeven, of te druk voor een verse launch-wallet
+            return
+        for dest, sol in sol_transfers_from(tx, addr):
+            if sol >= P_MIN_SOL and dest not in f and dest not in KNOWN_EXCHANGES and dest not in self.p_bronnen() \
+                    and dest not in self.top10.st["uit"] and not self.top10.st["dienst"].get(dest):
+                f[dest] = {"maker": bron, "since": now}
+                for _, w in sorted((v["since"], w) for w, v in f.items() if v["maker"] == bron)[:-P_FOLLOW]:
+                    del f[w]
+
+    def open_p(self, bron, mint, how, prijs, ts, now):
+        ps = self.st.setdefault("ptrades", [])
+        mc = (prijs or 0) * 1e9 * (SOL_USD_EST.get("v") or 0)
+        if (mint in SKIP_MINTS or mint.endswith("BAGS") or now - ts > QUICK_LAG or mc > P_MAX_MC
+                or any(j["mint"] == mint for j in ps) or not self.top10.mag_kopen(bron, ps)):
+            return False
+        ps.append({"mint": mint, "maker": bron, "opt": "P", "how": how, "maker_px": prijs, "first": ts, "t_signal": now,
+                   "status": "wacht", "x": None, "peak": None})
+        self.__dict__.setdefault("_quick", []).append(ps[-1])
+        print(f"OPTIE P: bron {bron[:6]} {how} {mint[:8]}, meekopen")
+        return True
+
+    def p_lines(self):
+        t = getattr(self, "top10", None)
+        ps = [j for j in self.st.get("ptrades", []) if j["status"] in ("open", "dicht") and j.get("t_signal", 0) >= self.reset_since()]
+        if not t and not ps:
+            return []
+        vals = [self.i_value(j) for j in ps]
+        out = [f"- P (groepen achter de top 10 van de 24-uurs-trend): {sum(vals):+.2f} SOL · {len(ps)} trades · "
+               f"{sum(1 for j in ps if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
+               f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}"]
+        if t:
+            out.append(f"  - P: {sum(1 for c in list(t.st['coins'].values()) if c['wie'])} top 10-coins nagetrokken · "
+                       f"{len(t.st['bron'])} wallets gevolgd · "
+                       f"{sum(1 for b in list(t.st['bron'].values()) if len(b['coins']) > 1)} zaten achter 2 of meer top 10-coins · "
+                       f"{len(t.st['uit'])} afgevallen (1 van de 8 niet gehaald, onthouden)")
+        per = {}
+        for j, v in zip(ps, vals):
+            per.setdefault(j["maker"], []).append(v)
+        if per:
+            out.append("  - P per bron (beste eerst): " + " · ".join(
+                f"{m[:6]} {sum(v):+.2f} ({len(v)})" for m, v in sorted(per.items(), key=lambda z: -sum(z[1]))[:8]))
+        return out
+
+    async def _top10(self):
+        from .hunt import Hunter
+        from .sources import HeliusSource
+        from .top10 import Top10
+        h = HeliusSource(self.key)
+        self.top10 = Top10(h, data_dir=self.data_dir)
+        uitstroom = Hunter(h, data_dir=self.data_dir).outflows_cheap
+        await asyncio.sleep(30)
+        while True:
+            try:
+                await asyncio.to_thread(self.top10.step, uitstroom)
+                self.top10.opruimen(self.st.get("ptrades", []))
+            except Exception as e:
+                print(f"FOUT in top 10 (gaat door): {type(e).__name__}: {e}")
+            await asyncio.sleep(120)
+
     async def _watch_coins(self):
         from .hunt import GT
         from .sources import _get
@@ -1954,6 +2052,7 @@ class Live:
         asyncio.create_task(self._prices())
         asyncio.create_task(self._hunt())
         asyncio.create_task(self._watch_coins())
+        asyncio.create_task(self._top10())
         while True:
             try:
                 async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
