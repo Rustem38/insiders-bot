@@ -1,20 +1,23 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-23 19:47 UTC · test loopt 5.5 dagen
+Bijgewerkt: 2026-12-24 01:54 UTC · test loopt 5.7 dagen
 
 | | |
 | --- | --- |
-| Afgesloten trades | 8 (winst 0, verlies 8) |
-| Open trades | 6 |
-| Winst/verlies | -0.940 SOL bij 0.25 SOL per trade |
-| Gem. onze x | 0.53x |
+| Afgesloten trades | 11 (winst 1, verlies 10) |
+| Open trades | 7 |
+| Winst/verlies | +0.032 SOL bij 0.25 SOL per trade |
+| Gem. onze x | 1.01x |
 | Gem. insider x | 0.62x |
-| Test geslaagd? | NEE / nog niet (doel: winst na kosten, min. 50 trades) |
+| Test geslaagd? | JA (doel: winst na kosten, min. 50 trades) |
 
 ## Laatste trades
 
 | Token | Insider | Reden | Onze x | Insider x | Winst SOL |
 | --- | --- | --- | --- | --- | --- |
+| [AeJxgG…](https://dexscreener.com/solana/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.38x | 0.359x | ?x | -0.1614 |
+| [GA8v1o…](https://dexscreener.com/solana/GA8v1o5FMpfBmxReMVN9X4suiE99YGkSbTwqCwiZCASH) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.59x | 0.559x | ?x | -0.1112 |
+| [12hJoh…](https://dexscreener.com/solana/12hJohhAUoM3MYienA6N3GZURugN6BKuvdyi9i8Qpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | take profit 6.2x | 5.938x | ?x | +1.2444 |
 | [66hcJm…](https://dexscreener.com/solana/66hcJmXm9mPuYsJtTD27bWobtR9sz6iLowrZRQ8gpump) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.40x | 0.38x | 0.619x | -0.1563 |
 | [FqevpL…](https://dexscreener.com/solana/FqevpLv14RRbRQrfnwjmkoAgbjQiscRwEvUimooQavvi) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.60x | 0.565x | ?x | -0.1097 |
 | [4P8pUU…](https://dexscreener.com/solana/4P8pUUFD3s1VePqGPagAkBgUX6Wy2LmT5UX5HedMpump) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.28x | 0.259x | ?x | -0.1868 |
