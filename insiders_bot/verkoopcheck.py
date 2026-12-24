@@ -63,6 +63,13 @@ def run(helius, mints, data_dir="data", pages=15):
     lines = ["# Verkoopcheck", "", f"Gemaakt {time.strftime('%d-%m %H:%M', time.gmtime())} UTC, laatste {pages * 100} "
              "transacties per coin.", ""]
     for m in mints:
+        if len(mints) > 20:                # veel coins: alleen de pools, anders duurt het te lang
+            try:
+                lines += [f"## {m}", *[f"- paar: {p}" for p in pairs(m)], ""]
+            except Exception as e:
+                lines += [f"- fout: {type(e).__name__}", ""]
+            time.sleep(0.25)
+            continue
         try:
             i = mint_info(helius, m)
             sw = all_swaps(helius, m, pages)
