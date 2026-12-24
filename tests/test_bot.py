@@ -922,6 +922,10 @@ class TestNoLaunch(unittest.TestCase):
             self.assertTrue(live.void_if_no_launch(big))
             self.assertEqual((big["status"], big["K"]["status"]), ("ongeldig", "ongeldig"))
             self.assertFalse(live.void_if_no_launch(coin))
+            leeg = {"mint": "LEEG", "status": "open", "entry": 1.4e-10, "K": {"status": "open", "x": 1450.0}}
+            self.assertTrue(live.void_if_no_launch(leeg))
+            self.assertEqual(leeg["K"]["status"], "ongeldig")
+            self.assertFalse(live.void_if_no_launch({**leeg, "status": "open", "instap_ok": True}))
             self.assertEqual(coin["K"]["status"], "open")
         finally:
             live.SOL_USD_EST["v"] = old

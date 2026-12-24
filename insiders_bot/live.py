@@ -292,6 +292,7 @@ def dexscreener_prices(mints, rpc_url=None):
     return out
 
 
+MIN_MC_USD = 500                 # een launch begint op een paar duizend dollar; lager = koers van een lege of verkeerde pool
 MAX_MC_USD = 300e6                # boven $300M marktwaarde (bij 1 mld tokens) is een koers vrijwel zeker fout
 JUP_PAUSE = {"until": 0.0}
 JUP_MAX_WAIT = 30                 # een offerte die later komt telt niet mee
@@ -353,14 +354,18 @@ def void_if_no_launch(t):
     """Bestaande tokens met weinig stuks (instap al boven MAX_MC_USD bij 1 mld stuks) zijn geen memecoin-launch.
     Kijkt alleen naar de instapprijs, nooit naar winst of verlies, zodat dit de cijfers niet mooier maakt."""
     sol = SOL_USD_EST.get("v") or 0
-    if not sol or not t.get("entry") or t["entry"] * 1e9 * sol <= MAX_MC_USD:
+    if not sol or not t.get("entry"):
+        return False
+    mc = t["entry"] * 1e9 * sol
+    laag = mc < MIN_MC_USD and not t.get("instap_ok")      # instap van een lege pool (572YL5 24-12: $8, daarna '1450x')
+    if mc <= MAX_MC_USD and not laag:
         return False
     if t["status"] in ("open", "dicht"):
-        t["status"], t["reden"] = "ongeldig", "geen launch (bestaand token)"
+        t["status"], t["reden"] = "ongeldig", "onmogelijk lage instapkoers" if laag else "geen launch (bestaand token)"
     for k in "BDEGIKJ":
         if isinstance(t.get(k), dict):
             t[k]["status"] = "ongeldig"
-    print(f"[{t['mint'][:8]} telt niet mee: geen launch maar een bestaand token]")
+    print(f"[{t['mint'][:8]} telt niet mee: " + ("instapkoers onmogelijk laag]" if laag else "geen launch maar een bestaand token]"))
     return True
 
 
