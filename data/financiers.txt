@@ -243,3 +243,5 @@ JCt7RH13tnoiJqwSe6kDzd1UttcxGxpGFQWD6zXFgpKv  # groep F5EhA1 (23-12): handelt me
 8h5eizMgJ14dpEht6YfcMwYhZwiD2q88BFM4FNPdSbsx  # auto-groep 4: betaalde bundels in 48 coins
 A7CxJ8v856tFYpQBQgC6SCvv57avokaKnGAwWpZMbybC  # auto-groep 59: betaalde bundels in 2 coins
 8JkVMoJx95X8Z5zLTmVJMgVzRVvW28BFNTpnNv3LA8UZ  # auto-groep 59: betaalde bundels in 2 coins
+GLoDsH1Tussa6wgd3ATnuk5XdriVkz7V2tPDsrDayfNH  # auto-groep 77: betaalde bundels in 2 coins
+2icH8oKy1B5xtCBWT8vJXrLfSuUSExqHDpJ4UgZUeafT  # auto-groep 77: betaalde bundels in 2 coins
