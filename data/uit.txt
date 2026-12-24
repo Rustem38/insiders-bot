@@ -138,3 +138,8 @@
 # UIT 24-12 16:46 (1 van 8 op 2x, -0.14 SOL) AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2
 # UIT 24-12 16:46 (0 van 12 op 2x, -0.05 SOL) Bx6cvJ1zEurodnxAZi38HkRMb5jeR1CdsX9tGx8LiMt
 # UIT 24-12 16:46 (1 van 8 op 2x, +0.52 SOL) 51oZQ4dsKkwRHuS9pto7ixH4X3nHhdFMWx89LMRkyFg1
+# UIT 24-12 18:46 (0 van 9 op 2x, -2.27 SOL) Ex3C9XgWoxT5VVvndBEq438qmnGxFSxahSjih94UnsCG
+# UIT 24-12 18:46 (0 van 8 op 2x, -1.68 SOL) 5aj1jkgCHnyoVcqqEM2gbvocLxZhD9WSwsFWde9KMVZ8
+# UIT 24-12 18:46 (2 van 11 op 2x, -1.43 SOL) LamboxsEKMi6F8xqZjnNN4csiwJCFn71cvo3bxBWVMk
+# UIT 24-12 18:46 (2 van 14 op 2x, -0.80 SOL) 5ZG2GAM5Ybzx6RnpTdjyEwc2c8mubrttjCujwxMwUa6D
+# UIT 24-12 18:46 (0 van 8 op 2x, -0.80 SOL) BvYHRWHFccMkf9BCgmHEqrmZzrH8hfYZEbSVNTMtnNKa

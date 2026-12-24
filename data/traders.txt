@@ -1,6 +1,6 @@
 # Optie N (extra, testgeld): bekende winstgevende traders, 7-daagse top 10 van 24-12 (zie data/TOPWALLETS.md).
 # Staan los van financiers.txt, zodat de andere opties hier niets van merken. Regel weg of "#" ervoor = niet meer volgen.
-4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9  # decu
+# UIT 24-12 18:46 (regel Rus: 2 van de 8, 5 van 22): 4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9  # decu
 GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65  # Latuche
 DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt  # The Doc
 # UIT 24-12 11:00 (regel Rus: 2 van de 8): 8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC  # Dame
