@@ -1086,5 +1086,15 @@ class TestMakerOnderzoek(unittest.TestCase):
         self.assertEqual(created(txs, "W"), {"A": 7})
 
 
+class TestMakersAchter(unittest.TestCase):
+    def test_recurring_maker_per_trader(self):
+        from insiders_bot.makersachter import recurring
+        buys = {"TRADER": {"a": 12, "b": 22, "c": 35, "d": 9}, "ANDER": {"a": 50, "z": 5}}
+        makers = {"a": ["M", 10], "b": ["M", 20], "c": ["M", 30], "d": ["X", 1], "z": ["X", 1]}
+        r = recurring(buys, makers)
+        self.assertEqual(r["ANDER"], [])
+        self.assertEqual(r["TRADER"], [{"maker": "M", "coins": 3, "sec_na_launch": 2, "elders": {"ANDER": 1}}])
+
+
 if __name__ == "__main__":
     unittest.main()

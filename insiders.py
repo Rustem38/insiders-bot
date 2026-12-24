@@ -91,6 +91,8 @@ def main():
     sw.add_argument("wallets", nargs="+")
     mo = sub.add_parser("makeronderzoek", help="onderzoek: een coin-maker uitpluizen")
     mo.add_argument("wallets", nargs="+")
+    ma = sub.add_parser("makersachter", help="onderzoek: zit er een vaste coin-maker achter een trader")
+    ma.add_argument("wallets", nargs="+")
     cp = sub.add_parser("connecties", help="met welke wallets hoort deze wallet samen, en wie neemt het over")
     cp.add_argument("wallets", nargs="+")
     ap2 = sub.add_parser("activiteit", help="op welke uren zijn deze wallets actief")
@@ -190,6 +192,10 @@ def main():
         from insiders_bot import makeronderzoek
         for w in a.wallets:
             makeronderzoek.run(helius(), w, "data")
+        return
+    if a.cmd == "makersachter":
+        from insiders_bot import makersachter
+        makersachter.run(helius(), a.wallets, "data")
         return
     if a.cmd == "connecties":
         from insiders_bot import connecties
