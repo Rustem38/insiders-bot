@@ -103,7 +103,7 @@ def run(h, groups, data_dir="data", now=None):
                      zelf=a in group,
                      direct={w[:6]: [round(z, 2) for z in mine[w]] for w in group if w in mine},
                      via_betaler={w[:6]: [round(z, 2) for z in fgeld[f][w]] for w in group if f in fgeld and w in fgeld[f]},
-                     gedeeld=sorted((set(mine) | {f}) & near - group - {None} - KNOWN_EXCHANGES)[:8])
+                     gedeeld=sorted((set(mine) | {f}) & near - group - {None} - set(KNOWN_EXCHANGES))[:8])
     json.dump({"t": int(now), "groepen": gr, "aankopen": {g: len(b) for g, b in buys.items()}, "makers": rec,
                "geld": {w: sorted(([x, *(round(z, 2) for z in v)] for x, v in g.items()), key=lambda r: -(r[1] + r[2]))[:40] for w, g in geld.items()},
                "financier": fin, "fouten": fout[:5]}, open(f"{data_dir}/makersachter.json", "w"), indent=0)
