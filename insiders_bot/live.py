@@ -1147,7 +1147,7 @@ class Live:
         mid = [t for t in trades if t.get("t_signal", 0) >= M_SINCE and M_MC[0] <= (self.entry_mc(t) or 0) < M_MC[1]]
         rows = [("H", "alleen gekozen bronnen", "I", [t for t in trades if in_h(t)]),
                 ("K", "groepen uit de trend", "K", trades), ("L", "K, instap onder $30K", "K", early),
-                ("M", "I, instap $8K-$80K, vanaf 20:00", "I", mid),
+                ("M", "I, instap $8K-$80K", "I", mid),
                 ("J", "K met stop-loss", "J", trades), ("I", "alle bronnen, helft op 2x", "I", trades),
                 ("E", "alle bronnen, alles op 2x", "E", trades), ("D", "kopen na dev-verkoop", "D", trades),
                 ("G", "D, verkopen met de groep", "G", trades)]
@@ -1802,11 +1802,12 @@ class Live:
 
     def n_lines(self):
         namen = getattr(self, "traders", {})
-        ns = [j for j in self.st.get("ntrades", []) if j["status"] in ("open", "dicht") and j.get("lag_s", 0) <= QUICK_LAG]
+        ns = [j for j in self.st.get("ntrades", []) if j["status"] in ("open", "dicht") and j.get("lag_s", 0) <= QUICK_LAG
+              and j.get("t_signal", 0) >= self.reset_since()]
         if not namen and not ns:
             return []
         vals = [self.i_value(j) for j in ns]
-        out = [f"- N (meekopen met top-traders, sinds 24-12): {sum(vals):+.2f} SOL · {len(ns)} trades · "
+        out = [f"- N (meekopen met top-traders): {sum(vals):+.2f} SOL · {len(ns)} trades · "
                f"{sum(1 for j in ns if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
                f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}"]
         per = {}
@@ -1838,10 +1839,10 @@ class Live:
         return True
 
     def o_lines(self):
-        os_ = [j for j in self.st.get("otrades", []) if j["status"] in ("open", "dicht")]
+        os_ = [j for j in self.st.get("otrades", []) if j["status"] in ("open", "dicht") and j.get("t_signal", 0) >= self.reset_since()]
         vals = [self.i_value(j) for j in os_]
         kijkt = sum(1 for w in self.st.get("owatch", {}).values() if not w.get("af"))
-        return [f"- O (coin leeft na 10-30 min, dev verkocht, sinds 24-12): {sum(vals):+.2f} SOL · {len(os_)} trades · "
+        return [f"- O (coin leeft na 10-30 min, dev verkocht): {sum(vals):+.2f} SOL · {len(os_)} trades · "
                 f"{sum(1 for j in os_ if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
                 f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)} · {kijkt} coins in de gaten"]
 
