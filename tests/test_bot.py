@@ -980,5 +980,58 @@ class TestTraders(unittest.TestCase):
         self.assertIn("The Doc", "\n".join(b.overview_lines([], 0)))
 
 
+class TestCoinWatch(unittest.TestCase):
+    def run_rounds(self, buys2=30, mc2=21000, buyers=20, sold=True):
+        from insiders_bot import coinwatch as c
+        t0, watch, bought = 1_000_000, {}, []
+        born = "1970-01-12T13:46:40Z"            # = t0
+
+        def gecko(path):
+            if path.startswith("/new_pools"):
+                return {"data": [{"attributes": {"pool_created_at": born},
+                                  "relationships": {"base_token": {"data": {"id": "solana_COIN"}}}}]}
+            return {"data": {"attributes": {"transactions": {"m5": {"buyers": buyers}}}}}
+        old, c.new_mints = c.new_mints, lambda g: old(g, pages=1, pause=0)
+        try:
+            for dt, buys, mc in ((300, 99, 20000), (660, 30, 20000), (780, buys2, mc2), (960, buys2, mc2), (1100, buys2, mc2)):
+                pair = {"chainId": "solana", "dexId": "pumpswap", "baseToken": {"address": "COIN"}, "pairAddress": "P",
+                        "marketCap": mc, "liquidity": {"usd": 9000}, "pairCreatedAt": t0 * 1000,
+                        "txns": {"m5": {"buys": buys, "sells": 10}}}
+                got = c.step(watch, {}, gecko, lambda m: sold, t0 + dt, log=lambda *a: None, pairs=lambda ms: [pair])
+                bought += [(dt, x["mint"]) for x in got]
+        finally:
+            c.new_mints = old
+        return bought
+
+    def test_buys_once_when_everything_holds(self):
+        self.assertEqual(self.run_rounds(), [(960, "COIN")])
+
+    def test_each_condition_blocks(self):
+        for kw in ({"buys2": 5}, {"mc2": 12000}, {"buyers": 3}, {"sold": False}):
+            self.assertEqual(self.run_rounds(**kw), [], kw)
+
+    def test_age_counts_from_oldest_pair(self):
+        from insiders_bot import coinwatch as c
+        p = lambda born, buys: {"chainId": "solana", "baseToken": {"address": "A"}, "pairCreatedAt": born * 1000,
+                                "txns": {"m5": {"buys": buys, "sells": 0}}}
+        self.assertEqual(c.summary([p(500, 3), p(100, 1)])["A"]["born"], 100)
+        self.assertEqual(c.summary([p(100, 1), p(500, 3)])["A"]["born"], 100)
+
+    def test_paper_trade_and_overview(self):
+        import tempfile
+        from insiders_bot import live
+        nu = [1000.0]
+        b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: nu[0])
+        b.load_makers()
+        c = {"mint": "COIN", "mc": 20000, "kopers": 20, "leeftijd": 900}
+        b.open_o(c); b.open_o(c)
+        self.assertEqual(len(b.st["otrades"]), 1)
+        nu[0] += 10
+        b.n_price(b.st["otrades"][0], 1e-7, nu[0])
+        self.assertEqual(b.st["otrades"][0]["status"], "open")
+        self.assertIn("COIN", b._round_mints())
+        self.assertIn("- O (", "\n".join(b.overview_lines([], 0)))
+
+
 if __name__ == "__main__":
     unittest.main()
