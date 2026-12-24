@@ -204,7 +204,11 @@ def _best_prices(pairs, wanted):
             continue
         liq = float((p.get("liquidity") or {}).get("usd") or 0)
         if not liq and p.get("dexId") in ("pumpfun", "pumpswap", "moonshot", "launchlab"):
-            liq = 600   # bonding curve: DexScreener geeft daar vaak geen liquiditeit
+            # bonding curve: DexScreener geeft daar vaak geen liquiditeit. Een pumpswap-pool zonder liquiditeit en
+            # zonder handel in het laatste uur is leeggehaald (BJSZG8 24-12: leek 131x, niemand kon verkopen)
+            h1 = (p.get("txns") or {}).get("h1")
+            leeg = p.get("dexId") == "pumpswap" and h1 is not None and not (h1.get("buys") or h1.get("sells"))
+            liq = 0 if leeg else 600
         if mint not in best or liq > best[mint][0]:
             best[mint] = (liq, price)
     for m, (liq, _) in best.items():
@@ -293,6 +297,8 @@ def dexscreener_prices(mints, rpc_url=None):
     return out
 
 
+# nagekeken met taak=verkoopcheck: pool leeg en geen handel meer, terwijl de getoonde koers torenhoog bleef
+LEEGGEHAALD = {"BJSZG8Hq1gwsLhULMjrvkjbwuEBiQAQkxHRcJ7g4s9AL"}
 MIN_MC_USD = 500                 # een launch begint op een paar duizend dollar; lager = koers van een lege of verkeerde pool
 MAX_MC_USD = 300e6                # boven $300M marktwaarde (bij 1 mld tokens) is een koers vrijwel zeker fout
 JUP_PAUSE = {"until": 0.0}
@@ -1789,6 +1795,9 @@ class Live:
             return
         if j["status"] != "open":
             return
+        if j["mint"] in LEEGGEHAALD:      # rest onverkoopbaar: verlies boeken, de nep-top telt niet mee
+            j["x"], j["peak"], j["px_t"] = 0.0, j.get("half") or 1.0, round(now)
+            return self._close_n(j, "pool leeggehaald, rest niets waard")
         if price and not (j["mint"] in LOW_LIQ and price > j["entry"]):      # winst in een lege pool is niet te verkopen
             x = price * (1 - SLIPPAGE) / j["entry"]
             j["px_t"] = round(now)

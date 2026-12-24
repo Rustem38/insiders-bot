@@ -919,6 +919,11 @@ class TestBestPrices(unittest.TestCase):
             self.assertAlmostEqual(out["U"], 0.03)
             self.assertEqual((out["RUG"], out["OK"]), (0.001, 0.02))
             self.assertIn("RUG", live.LOW_LIQ)
+            leeg = {**pair("PS", live.WSOL, "9", "900", 0), "dexId": "pumpswap"}
+            live._best_prices([{**leeg, "txns": {"h1": {"buys": 0, "sells": 0}}}], {"PS"})
+            self.assertIn("PS", live.LOW_LIQ)          # leeggehaald: winst telt niet
+            live._best_prices([{**leeg, "txns": {"h1": {"buys": 5, "sells": 1}}}], {"PS"})
+            self.assertNotIn("PS", live.LOW_LIQ)       # er wordt nog gehandeld
             self.assertNotIn("OK", live.LOW_LIQ)
         finally:
             live.SOL_USD_EST["v"] = old
