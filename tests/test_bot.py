@@ -1134,7 +1134,7 @@ class TestTop10(unittest.TestCase):
         tr.append({"mint": "m8", "maker": "DEV", "status": "open", "x": 1.5, "peak": 1.5, "t_signal": self.nu[0]})
         self.assertFalse(t.mag_kopen("DEV", tr))
         self.assertEqual(t.opruimen(tr), [])                 # de laatste kan nog stijgen
-        tr[-1]["peak"] = 12.0
+        tr[-1]["peak"] = 2.1
         self.assertTrue(t.mag_kopen("DEV", tr))              # gelukt: weer 8 erbij
         tr[-1].update(peak=1.5, status="dicht")
         self.assertEqual(t.opruimen(tr), ["DEV"])

@@ -4,7 +4,7 @@
    Ook een coin die maar even op plek 10 staat telt mee.
 2. Van elke nieuwe coin vastleggen: de maker, de bundel, wie hen betaalde en waar hun SOL heen ging.
 3. Die wallets volgen. Bij hun volgende launch zo vroeg mogelijk meekopen (testgeld, eigen lijst st["ptrades"]).
-4. Minstens 1 van de 8 trades moet lukken (zelf in de top 10 of 10x), anders gaat de bron eraf. Hij blijft
+4. Minstens 1 van de 8 trades moet lukken (zelf in de top 10 of 2x), anders gaat de bron eraf. Hij blijft
    onthouden en komt nooit terug.
 """
 import json
@@ -18,7 +18,7 @@ TOP = 10
 MAX_AGE = 30 * 86400        # coins ouder dan 30 dagen zijn gevestigde tokens, geen launch
 BUNDLE_LOOKUP = 8           # de grootste bundel-kopers per coin
 MAX_BRONNEN = 400           # grens voor het aantal abonnementen op de websocket
-GOED_X = 10.0
+GOED_X = 2.0                  # gelukt = 2x, net als bij de andere opties (met 10x vielen ook winnende bronnen stil)
 PROEF = 8                   # 1 van de 8
 
 
