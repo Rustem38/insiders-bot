@@ -691,6 +691,13 @@ class LiveBot(unittest.TestCase):
         self.assertGreater(j["pnl"], 0.5)
         self.assertIn("Optie J", self.bot.report())
 
+    def test_uit_bestand_schakelt_bron_uit(self):
+        a, b = "A" * 40, "B" * 40
+        d = self.bot.data_dir
+        open(f"{d}/financiers.txt", "w").write(f"{a}  # groep\n{b}  # groep\n")
+        open(f"{d}/uit.txt", "w").write(f"# UIT 24-12 (0 van 8 op 2x) {b}\n")
+        self.assertEqual(self.bot.load_makers(), {a})
+
     def test_option_h_only_good_sources_after_since(self):
         import json as _j
         _j.dump({"goede_bronnen": ["GOOD"], "goede_bronnen_vanaf": 100}, open(self.bot.data_dir + "/live_config.json", "w"))

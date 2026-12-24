@@ -656,6 +656,10 @@ class Live:
         ms, self.kind = set(), {}
         # bronnen die we bewust uitzetten ("# UIT ..." in financiers.txt) mag de jacht niet terugzetten
         off = set()
+        # uit.txt wordt alleen met de hand gewijzigd: de geplande scan schrijft financiers.txt en wiste daar 24-12 22 regels
+        up = f"{self.data_dir}/uit.txt"
+        if os.path.exists(up):
+            off.update(re.findall(r"\b[1-9A-HJ-NP-Za-km-z]{32,44}\b", open(up).read()))
         fp = f"{self.data_dir}/financiers.txt"
         if os.path.exists(fp):
             for line in open(fp):
