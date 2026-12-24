@@ -1,20 +1,23 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-24 07:58 UTC · test loopt 6.0 dagen
+Bijgewerkt: 2026-12-24 13:41 UTC · test loopt 6.2 dagen
 
 | | |
 | --- | --- |
-| Afgesloten trades | 13 (winst 1, verlies 12) |
-| Open trades | 8 |
-| Winst/verlies | -0.290 SOL bij 0.25 SOL per trade |
-| Gem. onze x | 0.91x |
+| Afgesloten trades | 16 (winst 2, verlies 14) |
+| Open trades | 7 |
+| Winst/verlies | +5805917.199 SOL bij 0.25 SOL per trade |
+| Gem. onze x | 1439960.62x |
 | Gem. insider x | 0.62x |
-| Test geslaagd? | NEE / nog niet (doel: winst na kosten, min. 50 trades) |
+| Test geslaagd? | JA (doel: winst na kosten, min. 50 trades) |
 
 ## Laatste trades
 
 | Token | Insider | Reden | Onze x | Insider x | Winst SOL |
 | --- | --- | --- | --- | --- | --- |
+| [HHZxGT…](https://dexscreener.com/solana/HHZxGTbMEzFsPrYZVmA7yqx6mBvPLghmCR2tXUwopump) | [HACSEK…](https://solscan.io/account/HACSEKgf5YrREBoo871XYTFL6dfGsa4hxspeYajj6FA1) | maximale looptijd (geen swaps meer) | 0.962x | ?x | -0.0096 |
+| [PreweJ…](https://dexscreener.com/solana/PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | take profit 23941929.3x | 23039356.588x | ?x | +5805917.6081 |
+| [GQScxW…](https://dexscreener.com/solana/GQScxWxrC9EobvCLADQBn869Sd47cz8wAXBzpaCEpump) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.60x | 0.567x | ?x | -0.1090 |
 | [GPRR2u…](https://dexscreener.com/solana/GPRR2u6NS5yBQHWGauoJ9HXgjrTH8dDsrBfTV5zAYvDH) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.00x | -0.008x | ?x | -0.2539 |
 | [ERmkuQ…](https://dexscreener.com/solana/ERmkuQqZCpt68WshVVyBGVomzMSWDC2vHKMoRVrfpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd | 0.73x | ?x | -0.0681 |
 | [AeJxgG…](https://dexscreener.com/solana/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.38x | 0.359x | ?x | -0.1614 |
