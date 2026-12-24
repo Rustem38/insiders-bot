@@ -240,25 +240,6 @@ JCt7RH13tnoiJqwSe6kDzd1UttcxGxpGFQWD6zXFgpKv  # groep F5EhA1 (23-12): handelt me
 # UIT 24-12 ochtend (0 van 17 op 2x, -0.15 SOL) 4HaeqKxCWWSGpqUFXHnzzNKxQWM4f7oaebxFtPKmmPfn
 # UIT 24-12 ochtend (5 van 32 op 2x, -0.05 SOL) GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE
 # UIT 24-12 ochtend (4 van 18 op 2x, -0.04 SOL) C79kEyuNWSsoSeP7BADWGjwdy24XQfVQkeZUs9uMP6J9
-# UIT 24-12 08:46 (0 van 6 op 2x, -1.51 SOL) 3W4oMM2FHA7kUQZBNBkvSucfgo4zMhboH9QDxFg7GAi7
-# UIT 24-12 08:46 (0 van 9 op 2x, -1.36 SOL) E5gpFehgXKNwafaGnrJHWUQz6gYpTQSbUgHBWM9ZiQNq
-# UIT 24-12 08:46 (0 van 5 op 2x, -1.26 SOL) RRGG2K6AvjwJqiAKp3y9BsbiJcicR77n4EEaBETLtxy
-# UIT 24-12 08:46 (0 van 5 op 2x, -1.24 SOL) ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p
-# UIT 24-12 08:46 (0 van 8 op 2x, -1.09 SOL) FvysZGzSHGQnfrcsangfq3m7v1a9DsntKmoHqPo7ZgDF
-# UIT 24-12 08:46 (0 van 5 op 2x, -0.95 SOL) 7foCpovGMimUbFnQMinMbLVRYpAqhsvTPtrgsDVDFKGE
-# UIT 24-12 08:46 (2 van 9 op 2x, -0.83 SOL) A7xvXEVMoH6eJrc6ZmNxgwdmDHwCsKu2NSmyFBqkq6cT
-# UIT 24-12 08:46 (0 van 6 op 2x, -0.82 SOL) 7moqFjvm2MwAiMtCZoqYoTAPzRBxxMRT2ddyHThQuWjr
-# UIT 24-12 08:46 (0 van 5 op 2x, -0.73 SOL) 2CDJRnG4hca5zAfcqEuAyKmViLULBgbH3jkWSbtJoYLi
-# UIT 24-12 08:46 (0 van 5 op 2x, -0.68 SOL) Hq5fhafKc563YpdcQyXEJfXgLAHgzXiJTgvUwDHiqC9Y
-# UIT 24-12 08:46 (1 van 6 op 2x, -0.65 SOL) 3qvuM3U5UZPVagL1spxmgVgUvzT3h49gyJZyagxRtqKr
-# UIT 24-12 08:46 (0 van 6 op 2x, -0.54 SOL) 8rXworZC8zaps98bmWs9adSEz2R125NbS1HaKGGLh1Vq
-# UIT 24-12 08:46 (0 van 5 op 2x, -0.50 SOL) 8UBsR4xKDz8FCh3efXrNPMEjnCogTzrpKkC9Pax5ETgN
-# UIT 24-12 08:46 (0 van 9 op 2x, -0.45 SOL) 8QvkXm4V7wSg9CTfqdM5sLu2aji3qZTV5AXwJDoZL7ec
-# UIT 24-12 08:46 (2 van 7 op 2x, -0.39 SOL) Du4Q7QH3A4BELLFrGmN7VUUEh4uGa4uL2gaVHA9Sgos1
-# UIT 24-12 08:46 (2 van 9 op 2x, -0.38 SOL) FsBGaxR5CpHCgTq8RdzPYz7DF3oZLJWSkRZNnsBDhzn6
-# UIT 24-12 08:46 (1 van 6 op 2x, -0.31 SOL) BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6
-# UIT 24-12 08:46 (1 van 7 op 2x, -0.25 SOL) 8Czzjeh2igeE7gSsbuuXVZUmZZ42yZTCNUZoZcCGRKdr
-# UIT 24-12 08:46 (0 van 5 op 2x, -0.18 SOL) FF2S6z48GRbPb2NbqzNsYQZghFFSntPUh6ARgy9xamX
-# UIT 24-12 08:46 (2 van 5 op 2x, -0.13 SOL) 4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe
-# UIT 24-12 08:46 (0 van 6 op 2x, -0.06 SOL) 84XgQHzhjUJ3uQ96tMyz6WLLYhr3ntwufqym7fhSwqJP
-# UIT 24-12 08:46 (1 van 7 op 2x, -0.02 SOL) DQ5JWbJyWdJeyBxZuuyu36sUBud6L6wo3aN1QC1bRmsR
+8h5eizMgJ14dpEht6YfcMwYhZwiD2q88BFM4FNPdSbsx  # auto-groep 4: betaalde bundels in 48 coins
+A7CxJ8v856tFYpQBQgC6SCvv57avokaKnGAwWpZMbybC  # auto-groep 59: betaalde bundels in 2 coins
+8JkVMoJx95X8Z5zLTmVJMgVzRVvW28BFNTpnNv3LA8UZ  # auto-groep 59: betaalde bundels in 2 coins
