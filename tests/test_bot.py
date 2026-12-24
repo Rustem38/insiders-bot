@@ -586,6 +586,12 @@ class LiveBot(unittest.TestCase):
         # A: halve positie, winst 2 - 0,5; B: verlies 0,5; C en D niet zelf gekocht
         self.assertEqual((r["winst"], r["raak"], r["verkocht"], r["x2"], r["gratis"]), (1.0, 1, 2, 1, 12.0))
         self.assertEqual((r["houdt_sec"], r["open_inleg"]), (20, 0.5))
+        r = score([S("A", "buy", 100, 1, 0), S("A", "sell", 100, 0, 30)])      # weggestuurd is geen verlies
+        self.assertEqual((r["winst"], r["weggestuurd"]), (0, 1))
+        from insiders_bot.topwallets import clean
+        tt = lambda m, a, i: {"mint": m, "tokenAmount": a, "toUserAccount": "W" if i else "P", "fromUserAccount": "P" if i else "W"}
+        c = clean({"tokenTransfers": [tt("U", 178, True), tt("U", 178, False), tt("COIN", 9, False)]}, "W")
+        self.assertEqual([(x["mint"], x["fromUserAccount"]) for x in c["tokenTransfers"]], [("COIN", "W")])
 
     def test_impossible_pump_price(self):
         import insiders_bot.live as L
