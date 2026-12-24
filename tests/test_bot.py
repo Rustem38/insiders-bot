@@ -577,6 +577,16 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["K"]["status"], "open")        # K heeft geen stop-loss
         self.assertIn("Optie J (nieuw", self.bot.report())
 
+    def test_topwallets_score(self):
+        from insiders_bot.models import Swap
+        from insiders_bot.topwallets import score
+        S = lambda m, side, tok, sol, t: Swap("", "W", m, side, tok, sol, t)
+        r = score([S("A", "buy", 100, 1, 0), S("A", "sell", 50, 2, 30), S("B", "buy", 10, 1, 5), S("B", "sell", 10, 0.5, 15),
+                   S("C", "sell", 10, 9, 20), S("D", "buy", 5, 0, 1), S("D", "sell", 5, 3, 9)])
+        # A: halve positie, winst 2 - 0,5; B: verlies 0,5; C en D niet zelf gekocht
+        self.assertEqual((r["winst"], r["raak"], r["verkocht"], r["x2"], r["gratis"]), (1.0, 1, 2, 1, 12.0))
+        self.assertEqual((r["houdt_sec"], r["open_inleg"]), (20, 0.5))
+
     def test_impossible_pump_price(self):
         import insiders_bot.live as L
         self.assertEqual(L.drop_impossible({"Apump": 1e-10, "Bpump": 5e-8, "C": 1e-10}), {"Bpump": 5e-8, "C": 1e-10})
