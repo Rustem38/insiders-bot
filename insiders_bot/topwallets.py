@@ -52,7 +52,7 @@ def score(swaps):
             c["in"] += s.sol_amount
             c["t0"] = c["t0"] or s.timestamp
         elif s.sol_amount <= 0.001:            # weggestuurd, niet verkocht: geen winst en geen verlies
-            f = min(1.0, s.token_amount / c["tok"]) if c["tok"] else 0
+            f = min(1.0, s.token_amount / c["tok"]) if c["tok"] > 0 else 0
             weg += c["cost"] * f
             c["cost"] *= 1 - f
             c["tok"] *= 1 - f
@@ -65,16 +65,18 @@ def score(swaps):
             cost = c["cost"] * part
             c["pnl"] += s.sol_amount * share - cost
             c["sold_cost"] += cost
-            c["tok"] -= s.token_amount * share
-            c["cost"] -= cost
+            c["tok"] = max(0.0, c["tok"] - s.token_amount * share)
+            c["cost"] = max(0.0, c["cost"] - cost)
             c["t_uit"] = c["t_uit"] or s.timestamp
+    detail = sorted(((m, round(c["pnl"], 2), round(c["in"], 2), c["n"]) for m, c in coins.items()), key=lambda z: -abs(z[1]))[:60]
     done = {m: c for m, c in coins.items() if c["t_uit"] and c["sold_cost"] > 0}
     p = sorted((c["pnl"] for c in done.values()), reverse=True)
     hold = [c["t_uit"] - c["t0"] for c in done.values()]
     best = sorted(done.items(), key=lambda kv: -kv[1]["pnl"])[:3]
-    return {"coins": len(coins), "verkocht": len(done), "winst": round(sum(p), 1), "zonder_top3": round(sum(p[3:]), 1),
+    return {"detail": detail, "coins": len(coins), "verkocht": len(done), "winst": round(sum(p), 1), "zonder_top3": round(sum(p[3:]), 1),
             "inleg": round(sum(c["sold_cost"] for c in done.values()), 1), "raak": sum(x > 0 for x in p),
             "x2": sum(c["pnl"] >= c["sold_cost"] for c in done.values()),
+            "kas": round(sum(s.sol_amount * (1 if s.side == "sell" else -1) for s in swaps if s.mint not in NO_MEME), 1),
             "gratis": round(free, 1), "weggestuurd": round(weg, 1), "open_inleg": round(sum(c["cost"] for c in coins.values()), 1),
             "houdt_sec": median(hold) if hold else None,
             "per_koop": round(median([c["in"] for c in done.values()]), 2) if done else None,
