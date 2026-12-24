@@ -1078,5 +1078,13 @@ class TestSideWallets(unittest.TestCase):
         self.assertEqual(rows[1]["aandeel_elders"], 1.0)
 
 
+class TestMakerOnderzoek(unittest.TestCase):
+    def test_created_only_own_launches(self):
+        from insiders_bot.makeronderzoek import created
+        t = lambda ty, payer, mint, ts: {"type": ty, "feePayer": payer, "timestamp": ts, "tokenTransfers": [{"mint": mint}]}
+        txs = [t("CREATE", "W", "A", 9), t("SWAP", "W", "B", 5), t("CREATE", "X", "C", 6), t("CREATE", "W", "A", 7)]
+        self.assertEqual(created(txs, "W"), {"A": 7})
+
+
 if __name__ == "__main__":
     unittest.main()
