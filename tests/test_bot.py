@@ -1126,6 +1126,16 @@ class TestTop10(unittest.TestCase):
         self.assertEqual({a: b["soort"] for a, b in t.st["bron"].items()},
                          {"DEV": "maker", "B1": "bundel", "BAAS": "betaler", "KAS": "geld"})     # B2 viel eerder af
 
+    def test_hele_bundel_ook_bij_eerdere_coins(self):
+        from insiders_bot.models import Swap
+        t, _ = self.maak()
+        t.step(lambda w: {})
+        for c in t.st["coins"].values():
+            c.pop("heel")                                    # zoals opgeslagen door de vorige versie
+        t.h.earliest_swaps = lambda mint, n=100: [Swap("s", f"W{i}", mint, "buy", 1.0, 1.0, 100) for i in range(60)]
+        t.step(lambda w: {})
+        self.assertEqual(sum(1 for b in t.st["bron"] if b.startswith("W")), 60)
+
     def test_een_van_de_acht(self):
         t, _ = self.maak()
         t.step(lambda w: {})

@@ -16,7 +16,6 @@ from .groups import KNOWN_EXCHANGES, bundle_of, is_service
 
 TOP = 10
 MAX_AGE = 30 * 86400        # coins ouder dan 30 dagen zijn gevestigde tokens, geen launch
-BUNDLE_LOOKUP = 8           # de grootste bundel-kopers per coin
 MAX_BRONNEN = 400           # grens voor het aantal abonnementen op de websocket
 GOED_X = 2.0                  # gelukt = 2x, net als bij de andere opties (met 10x vielen ook winnende bronnen stil)
 PROEF = 8                   # 1 van de 8
@@ -75,12 +74,8 @@ class Top10:
     def onderzoek(self, mint, uitstroom):
         """{adres: soort} van iedereen achter deze coin. Beurzen, diensten en afgevallen bronnen doen niet mee."""
         dev = self.maker(mint)
-        swaps = [asdict(s) if not isinstance(s, dict) else s for s in self.h.earliest_swaps(mint, n=100)]
-        size = {}
-        for x in swaps:
-            if x["side"] == "buy":
-                size[x["wallet"]] = size.get(x["wallet"], 0) + x["sol_amount"]
-        bundel = sorted(bundle_of(swaps), key=lambda w: -size.get(w, 0))[:BUNDLE_LOOKUP]
+        swaps = [asdict(s) if not isinstance(s, dict) else s for s in self.h.earliest_swaps(mint, n=300)]
+        bundel = bundle_of(swaps, limit=len(swaps) or None)      # de hele bundel (Rus 24-12: zoveel mogelijk)
         found = {}
         if self._bruikbaar(dev):
             found[dev] = "maker"
@@ -111,11 +106,13 @@ class Top10:
             if c:
                 c["hoogste"] = min(c["hoogste"], plek)
                 c["mc_top"] = max(c["mc_top"], round(mc))
+                if c["wie"] and not c.get("heel"):       # eerder maar 8 bundel-wallets bekeken: opnieuw, nu allemaal
+                    c.update(klaar=False, pogingen=0, heel=True)
                 if c["klaar"] or c["pogingen"] >= 3:
                     continue
             else:
                 c = self.st["coins"][mint] = {"t": int(self.clock()), "naam": naam, "hoogste": plek, "mc_top": round(mc),
-                                              "klaar": age > MAX_AGE, "pogingen": 0, "wie": {}}
+                                              "klaar": age > MAX_AGE, "pogingen": 0, "wie": {}, "heel": True}
                 if c["klaar"]:
                     self.log(f"TOP 10: {naam} is ouder dan 30 dagen, overgeslagen")
                     continue

@@ -30,7 +30,7 @@ KNOWN_EXCHANGES = {
 }
 
 
-def bundle_of(swaps):
+def bundle_of(swaps, limit=None):
     swaps = sorted(swaps, key=lambda s: s["timestamp"])
     if not swaps:
         return []
@@ -40,7 +40,7 @@ def bundle_of(swaps):
             break
         if s["side"] == "buy" and s["sol_amount"] >= MIN_BUY and s["wallet"] not in out:
             out.append(s["wallet"])
-    return out[:MAX_BUNDLE]
+    return out[:limit or MAX_BUNDLE]
 
 
 def _load(path, default):
