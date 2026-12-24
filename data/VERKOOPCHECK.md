@@ -1,6 +1,6 @@
 # Verkoopcheck
 
-Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
+Gemaakt 24-12 23:52 UTC, laatste 1500 transacties per coin.
 
 ## 8aSkDRtPEKiF22nszQ4UvCwPtjBKxmfTpCEMTuvfqKeY
 
@@ -10,17 +10,10 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 
 ## JaxrT5E2rtPu2YiDpa6rK3tcpciWCtbtR1CkAH8BnLp
 
-## 3PZbaLFHrWvu4w5ccKPE265sDxPcYbSKTKHrh4fmEiEr
-- paar: meteora/SOL AYLfFv7X mc $2151661 liq $153.16 24u {'buys': 3548, 'sells': 2482} 1u {'buys': 0, 'sells': 0}
-
 ## 9hctCGSFLGkgukBTBtFk9aQqQZzmVpF6eAh4aHfCaqsp
-- paar: meteora/SOL 2DUjcXzN mc $112412 liq $7.07 24u {'buys': 1904, 'sells': 931} 1u {'buys': 0, 'sells': 0}
-
-## 21dsjBi5vYRYNiJDAvVHf82j7JGK8QmuppvdqCqWpump
-- paar: pumpfun/SOL 2u2XMYxg mc $24283.02 liq $None 24u {'buys': 623, 'sells': 391} 1u {'buys': 0, 'sells': 0}
 
 ## MnefKqJUN7sp7hnWDVcMLwXjxCdrSvF79RJfbtspump
-- paar: pumpswap/SOL CyFSDajo mc $2845867 liq $108877.19 24u {'buys': 1373, 'sells': 686} 1u {'buys': 116, 'sells': 59}
+- paar: pumpswap/SOL CyFSDajo mc $3027911 liq $113335.51 24u {'buys': 1620, 'sells': 813} 1u {'buys': 116, 'sells': 59}
 
 ## GGmFpBTt5VRnZH8RZcJntJ996Sv1vooWe7C6c6oLtPZT
 - paar: orca/SOL 4cHHwvaS mc $879 liq $1598.26 24u {'buys': 70, 'sells': 1} 1u {'buys': 0, 'sells': 0}
@@ -40,6 +33,9 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 ## 9VfuLeefqnX8DCxeeYksQJwkXhdGVWDmfwMGSu98dkFV
 - paar: meteora/SOL AQLeJxJn mc $30003 liq $9.12 24u {'buys': 1813, 'sells': 1048} 1u {'buys': 0, 'sells': 0}
 
+## FeLqiGuEe4sFdyTeTd4Y2yMmuNHwjLE69vvcdfaSpepe
+- paar: raydium/SOL 5Q6p8ocU mc $78749 liq $18596.52 24u {'buys': 232, 'sells': 205} 1u {'buys': 31, 'sells': 20}
+
 ## 8k3Zpjv8RBVa11kywJnF1Zwjn2EpQ3vxvonvMBMfR1c8
 - paar: meteora/SOL BchUH1bY mc $21397 liq $2.65 24u {'buys': 639, 'sells': 394} 1u {'buys': 0, 'sells': 0}
 
@@ -50,7 +46,7 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 - paar: meteora/SOL 9pGRuY4q mc $23688 liq $6.87 24u {'buys': 1649, 'sells': 1013} 1u {'buys': 0, 'sells': 0}
 
 ## aZKU5wopt3ro8CCBuqkLrsFo7J7ikiGEqhf7ze7pump
-- paar: pumpswap/SOL DbCAKaRG mc $9551002 liq $200294 24u {'buys': 3625, 'sells': 927} 1u {'buys': 176, 'sells': 119}
+- paar: pumpswap/SOL DbCAKaRG mc $9966187 liq $206445.41 24u {'buys': 3995, 'sells': 1174} 1u {'buys': 177, 'sells': 119}
 
 ## 6mKcBEcYxTjiYyif6RaNZejbzCXfSmBkPwkZsBUEor6e
 - paar: meteora/SOL EtrcA8ao mc $23075 liq $6.35 24u {'buys': 1574, 'sells': 963} 1u {'buys': 0, 'sells': 0}
@@ -59,7 +55,7 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 - paar: pumpswap/SOL 9dSCNx2S mc $75327 liq $0 24u {'buys': 5235, 'sells': 2401} 1u {'buys': 0, 'sells': 0}
 
 ## GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump
-- paar: raydium/SOL HzLxx6So mc $360772 liq $178752.28 24u {'buys': 81, 'sells': 201} 1u {'buys': 4, 'sells': 0}
+- paar: raydium/SOL HzLxx6So mc $366074 liq $181446.3 24u {'buys': 82, 'sells': 205} 1u {'buys': 1, 'sells': 0}
 
 ## 3VqMQmY7opgaWNwwrTxDDbfzobURTRQfiDydcgTMtcpX
 - paar: meteora/SOL 7X2LzZPp mc $22253 liq $2.83 24u {'buys': 685, 'sells': 422} 1u {'buys': 0, 'sells': 0}
@@ -113,7 +109,7 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 - paar: pumpfun/SOL 9AiPofHN mc $7.27 liq $None 24u {'buys': 166, 'sells': 132} 1u {'buys': 0, 'sells': 0}
 
 ## 9bGr55DDdAfE6SdUNQqsmoiLwNUiqw1Khv3dTC1Gpump
-- paar: pumpswap/SOL 9zda6StL mc $60596 liq $14998.19 24u {'buys': 17855, 'sells': 13512} 1u {'buys': 2047, 'sells': 1837}
+- paar: pumpswap/SOL 9zda6StL mc $72911 liq $16698.37 24u {'buys': 22048, 'sells': 17453} 1u {'buys': 2000, 'sells': 1903}
 
 ## ASyQSPCV4vVpksJ8rYGPNg5xDdXgkV4ANhhm6MLWpump
 - paar: pumpswap/SOL BwB2tozk mc $403616 liq $0 24u {'buys': 5767, 'sells': 1581} 1u {'buys': 0, 'sells': 0}
@@ -123,6 +119,9 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 
 ## 3mobNUcB2ByLeVrQDVXxjfjH6t497VBkZmEeigV89pkG
 - paar: meteora/SOL BAcX2Djy mc $684990 liq $27.28 24u {'buys': 3657, 'sells': 2715} 1u {'buys': 0, 'sells': 0}
+
+## GfoPowRkBdzX6BvW6KKyJy3fdYcZGv5EuWNihr3Epump
+- paar: pumpswap/SOL 8Y5YXzUG mc $61032 liq $15172.06 24u {'buys': 20378, 'sells': 15938} 1u {'buys': 1968, 'sells': 1899}
 
 ## 8VJzm1py4xXDpjx9Lq47Ts3WxWr7E9QztB3shR7W3XgR
 - paar: meteora/SOL CXyoso6F mc $24644 liq $12.16 24u {'buys': 1715, 'sells': 927} 1u {'buys': 0, 'sells': 0}
@@ -136,17 +135,11 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 ## 92d87i9tJP7CzgfbyTgTHgVqKq9VR4NM4fFrQAv6rxH1
 - paar: meteora/SOL 4tYYuWN5 mc $670586 liq $31.19 24u {'buys': 4317, 'sells': 3132} 1u {'buys': 0, 'sells': 0}
 
-## Ctc4DvhCuRnTPX3LtxQArGXusQb5bsoKJHVmkMwtpump
-- paar: pumpswap/SOL AfRDQfyA mc $282 liq $0 24u {'buys': 5837, 'sells': 3104} 1u {'buys': 0, 'sells': 0}
-
 ## BVWRZ952BXgt1g6Z6V1NfXPHdv8vcbmPHPT9qo3TMbkx
 - paar: meteora/SOL 3QdffgX2 mc $342515 liq $11.72 24u {'buys': 1767, 'sells': 1280} 1u {'buys': 0, 'sells': 0}
 
 ## DKpjjhdLJN7jJGWRAyiaX9n7AHfxwKH7ZakK44QMmVqj
 - paar: meteora/SOL EmuvRCWA mc $471785 liq $19.05 24u {'buys': 2469, 'sells': 1645} 1u {'buys': 0, 'sells': 0}
-
-## uHMWNFjUNxbPy1q43WrdbzygmJwdeh6AiQm1NKdxPAY
-- paar: pumpswap/SOL 9rQAUw4u mc $181741 liq $36569.45 24u {'buys': 1363, 'sells': 1525} 1u {'buys': 65, 'sells': 80}
 
 ## Ft9BKS8zminWBJF1ZtvPZHgw8p3CeaSQfA7vieyKkUjv
 - paar: pumpswap/SOL 2pn47hQR mc $470959 liq $0 24u {'buys': 3822, 'sells': 1080} 1u {'buys': 0, 'sells': 0}
@@ -158,37 +151,43 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 - paar: pumpswap/SOL Cf1BAmVq mc $25013 liq $0 24u {'buys': 1793, 'sells': 687} 1u {'buys': 0, 'sells': 0}
 
 ## nN4pUnyNf2CxTr2miGtbSddGx4xUtQVHvWZD5y7WC4D
-- paar: pumpswap/SOL 2Yt3gpio mc $201134 liq $0 24u {'buys': 4794, 'sells': 1519} 1u {'buys': 455, 'sells': 195}
+- paar: pumpswap/SOL 2Yt3gpio mc $201134 liq $0 24u {'buys': 4794, 'sells': 1519} 1u {'buys': 0, 'sells': 0}
 
 ## 5wg4TzopHojpv6yZKYMYk4hkVkgR2GmnNvpxqaxcTUSi
-- paar: pumpswap/SOL 5s9jh28p mc $37495 liq $0 24u {'buys': 3661, 'sells': 1593} 1u {'buys': 325, 'sells': 308}
+- paar: pumpswap/SOL 5s9jh28p mc $37495 liq $0 24u {'buys': 3661, 'sells': 1593} 1u {'buys': 0, 'sells': 0}
 
 ## AyCnZU5wU2PU2taofoPNSMBMUwQhb3N45poP7JnfTBzw
-- paar: meteora/SOL AdAire3M mc $7278 liq $0.29 24u {'buys': 741, 'sells': 169} 1u {'buys': 736, 'sells': 169}
-
-## CoiLKcsTLDdseiwqq636UCZEEQJGRcpKc7ioiHdPyepx
-- paar: pumpswap/SOL 96yXXR5N mc $30358 liq $38749.25 24u {'buys': 3052, 'sells': 982} 1u {'buys': 3052, 'sells': 982}
-
-## Fr6CqWt4HqAdCgEf3eR1Q7MAq3dzeua3Gr7PTCtppump
-- paar: pumpswap/SOL 7AV1VaBu mc $876796 liq $62643.88 24u {'buys': 11819, 'sells': 5514} 1u {'buys': 11819, 'sells': 5514}
+- paar: meteora/SOL AdAire3M mc $7278 liq $0.29 24u {'buys': 741, 'sells': 169} 1u {'buys': 0, 'sells': 0}
 
 ## 5xGo7NwSf1SjphinfBkr9whRdvoLaLsuL5TRVWT5HijF
-- paar: meteora/SOL GJpVGWx7 mc $8066 liq $5.06 24u {'buys': 1362, 'sells': 447} 1u {'buys': 1362, 'sells': 447}
+- paar: meteora/SOL GJpVGWx7 mc $8066 liq $5.06 24u {'buys': 1362, 'sells': 447} 1u {'buys': 0, 'sells': 0}
 
 ## ER1JL7mpH7XbPSgEE8LMa6bDZwBrTojSSHmPNqPe6ucc
-- paar: meteora/SOL 9b6kfG3c mc $7702 liq $4.64 24u {'buys': 1360, 'sells': 443} 1u {'buys': 1360, 'sells': 443}
-
-## 5vvjoMtd6erXYfUh3mopaGygHNQ3aW9gmfCf9Fqcpump
-- paar: pumpswap/SOL 8KWquZLF mc $46312 liq $13120.76 24u {'buys': 1330, 'sells': 995} 1u {'buys': 1330, 'sells': 995}
-
-## 9FTLDMj44zBWmKFLDpSsvnTGrFjmADXirXaiSQPnpump
-- paar: pumpswap/SOL 7MKFdcFt mc $35573 liq $11248.59 24u {'buys': 93, 'sells': 68} 1u {'buys': 93, 'sells': 68}
+- paar: meteora/SOL 9b6kfG3c mc $7702 liq $4.64 24u {'buys': 1360, 'sells': 443} 1u {'buys': 0, 'sells': 0}
 
 ## C2LMXbVTDzeJsdghUQTZe8Khj5o668deYNTBgBVXsLyY
-- paar: meteora/SOL 67juUWLe mc $8770 liq $4.59 24u {'buys': 1290, 'sells': 383} 1u {'buys': 1290, 'sells': 383}
+- paar: meteora/SOL 67juUWLe mc $8770 liq $4.59 24u {'buys': 1290, 'sells': 383} 1u {'buys': 0, 'sells': 0}
 
-## 3gfnL7empYxRm8G9R8cGttB3GPKecECMCU1caXAupump
-- paar: pumpswap/SOL 7JPqhDo2 mc $27732 liq $9828.03 24u {'buys': 289, 'sells': 189} 1u {'buys': 289, 'sells': 189}
+## 3Fa8FxQcbeVXYtTEkrmuYmjJTpX3X19rWS4FVYNjV61a
+- paar: meteora/SOL 9rsBUQvy mc $261350 liq $14.43 24u {'buys': 2903, 'sells': 2098} 1u {'buys': 0, 'sells': 0}
+
+## AsZ9eszX6RfiKeMLUxUtrJpdQdZfdWroyGXGYcU5pump
+- paar: pumpswap/SOL DFxKdhJS mc $26242 liq $9679.54 24u {'buys': 1475, 'sells': 1264} 1u {'buys': 343, 'sells': 289}
+
+## 7vXiL1urABatsQKtEmwzSkkoFgCwgUuzX8uUt5TiYBA
+- paar: pumpswap/SOL 6Uy44V3Z mc $24825 liq $0 24u {'buys': 3973, 'sells': 1858} 1u {'buys': 923, 'sells': 882}
+
+## 2rM46oENiy8wy245bqiHjcVSYbHkdKkhNwg7UZEWBH7X
+- paar: meteora/SOL AEtug3J5 mc $112735 liq $6.07 24u {'buys': 1521, 'sells': 1093} 1u {'buys': 0, 'sells': 0}
+
+## DikrJk25PFuVWUjUj3iS3KA4USLZ3nCD9DdXvv4ppump
+- paar: pumpswap/SOL EEM9Wt4T mc $32910 liq $10849.93 24u {'buys': 5239, 'sells': 1599} 1u {'buys': 3318, 'sells': 506}
+
+## 4rkQN4BLr2foXxDfBmbDwcrzTJDhwNbH7oRFbEqnpump
+- paar: pumpswap/SOL 2HneGdw9 mc $32866 liq $10835.66 24u {'buys': 5029, 'sells': 1532} 1u {'buys': 3259, 'sells': 474}
+
+## FGAoiCcchuiGdNP1YcahvyVB7FYEwGNqnxyup3rXqpyA
+- paar: pumpswap/SOL 5XgZzgjz mc $17882 liq $28853.84 24u {'buys': 1315, 'sells': 265} 1u {'buys': 1315, 'sells': 265}
 
 ## 8NBHsLDAsskSnmsFhsTmrmM6qZyGkNrmVQKD76VSQ67W
 - paar: pumpswap/SOL EbGPELRD mc $56784 liq $0 24u {'buys': 3500, 'sells': 1400} 1u {'buys': 0, 'sells': 0}
@@ -256,17 +255,11 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 ## CBAKs6Mak6vHbZ3G3ZfZDAGTs3sxLtDEvyg6NV3S6LtA
 - paar: pumpswap/SOL GchGh26L mc $50813 liq $0 24u {'buys': 2262, 'sells': 1110} 1u {'buys': 0, 'sells': 0}
 
-## 9Mvog8jXXSDsBCs4XQbMhQdT4mcsm8oDDLm79xLmGuNv
-- paar: pumpswap/SOL 7idKhuq9 mc $188054 liq $0 24u {'buys': 3834, 'sells': 1731} 1u {'buys': 0, 'sells': 0}
-
 ## GJGhXCbqAswTHDcR1zeVGz3KKeX5sbCd2Kn8xruzuPQq
 - paar: pumpswap/SOL 3TFbohw5 mc $64717 liq $0 24u {'buys': 4205, 'sells': 2113} 1u {'buys': 0, 'sells': 0}
 
 ## 922WWXg9vVBG3RXheW4uNegqzT42V1REXZ1AUnvGY2T
 - paar: pumpswap/SOL DXPPgBzv mc $42546 liq $0 24u {'buys': 2935, 'sells': 818} 1u {'buys': 0, 'sells': 0}
-
-## CZaCnt1hdHiQFteW8FfxRdJqYY7UA9TQqExiNwMNVf9c
-- paar: pumpswap/SOL 3XL5uSrL mc $827893 liq $0 24u {'buys': 3342, 'sells': 1160} 1u {'buys': 0, 'sells': 0}
 
 ## 9Y7jgLBi1aMLtymLtGjhxNoy7Qk7aYrrNhGVc1dCJGtH
 - paar: pumpswap/SOL 6KTo6j4d mc $419529 liq $0 24u {'buys': 5073, 'sells': 3213} 1u {'buys': 0, 'sells': 0}
@@ -284,28 +277,37 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 - paar: pumpswap/SOL Bg36GthW mc $23066 liq $0 24u {'buys': 2173, 'sells': 1113} 1u {'buys': 0, 'sells': 0}
 
 ## Bowgdgro2bTJZcVQspZ78EKujQKkLsUpSRSyAK8cmNPn
-- paar: pumpswap/SOL cfX1cBDw mc $457373 liq $0 24u {'buys': 3475, 'sells': 1267} 1u {'buys': 348, 'sells': 293}
+- paar: pumpswap/SOL cfX1cBDw mc $457373 liq $0 24u {'buys': 3475, 'sells': 1267} 1u {'buys': 0, 'sells': 0}
+
+## EYMEBanG5dUkCLvnv5sQRS9CN1Md53MfjMgP4p59sfKD
+- paar: pumpswap/SOL 6hAo7A17 mc $4779326 liq $0.06 24u {'buys': 10124, 'sells': 6036} 1u {'buys': 869, 'sells': 646}
 
 ## Bg8u9SBCZgXoM9TgyT1sbp3EkzGfPT48741y5YcbgHio
-- paar: pumpswap/SOL BKX66Z7D mc $52027 liq $0 24u {'buys': 2281, 'sells': 1190} 1u {'buys': 375, 'sells': 327}
-
-## BqUVH2kLBRbszuDaKDgkXFZfaKJtgkGMyXVR7KrF3oiK
-- paar: pumpswap/SOL DCyBCBkv mc $33265 liq $26432.56 24u {'buys': 2756, 'sells': 711} 1u {'buys': 2337, 'sells': 636}
+- paar: pumpswap/SOL BKX66Z7D mc $52027 liq $0 24u {'buys': 2281, 'sells': 1190} 1u {'buys': 0, 'sells': 0}
 
 ## 8GrfXf5g96YroEXbNDGsKE3dYSooVonVnetCm7fA7zNC
-- paar: pumpswap/SOL 7ofUXAfX mc $973696 liq $0 24u {'buys': 2931, 'sells': 730} 1u {'buys': 2931, 'sells': 730}
+- paar: pumpswap/SOL 7ofUXAfX mc $973696 liq $0 24u {'buys': 2931, 'sells': 730} 1u {'buys': 0, 'sells': 0}
 
 ## 8bJxZPyN7B6nLoNX5uVeCubR7dJDtCjQ5MauhxZkRTJ8
-- paar: pumpswap/SOL 5E16qJkM mc $33420 liq $40624.21 24u {'buys': 3144, 'sells': 1123} 1u {'buys': 3144, 'sells': 1123}
-
-## 34vBNZqdFhEuZwqQEiBhgGmm1fD9awxaJacVs4Gnpump
-- paar: pumpswap/SOL 9FpapnaW mc $59191 liq $15013.99 24u {'buys': 8854, 'sells': 7974} 1u {'buys': 8854, 'sells': 7974}
+- paar: pumpswap/SOL 5E16qJkM mc $42181 liq $0 24u {'buys': 3711, 'sells': 1683} 1u {'buys': 0, 'sells': 0}
 
 ## 6jtZVWXZaUmnUWFGywS4D91nQr2guFc6txsUEbMNuk2n
-- paar: pumpswap/SOL CqCC9oU5 mc $81492 liq $41812.13 24u {'buys': 2407, 'sells': 405} 1u {'buys': 2407, 'sells': 405}
+- paar: pumpswap/SOL CqCC9oU5 mc $167404 liq $0 24u {'buys': 3407, 'sells': 1182} 1u {'buys': 0, 'sells': 0}
 
-## J2y323FBSeQ1njgESHzeVt8kFGQiPNjDRCHYRtyJ2Ti6
-- paar: pumpswap/SOL 98L4kJbd mc $21414 liq $21036.08 24u {'buys': 301, 'sells': 223} 1u {'buys': 301, 'sells': 223}
+## ChJwmftqCrHmgEik8ikbedtUxackmJ3pJo2qxFZdnWcB
+- paar: pumpswap/SOL ErnQsqN4 mc $56936 liq $0 24u {'buys': 3202, 'sells': 1061} 1u {'buys': 140, 'sells': 128}
+
+## 8BR2qxKKDW9Ag6vMX7Fu4CcBpHvcWZmRBE5MUSAUBZa3
+- paar: pumpswap/SOL 97yNTCr7 mc $48781 liq $26018.7 24u {'buys': 1874, 'sells': 739} 1u {'buys': 1394, 'sells': 650}
+
+## MULHYv1xx3F9doJzX795LVMbrKmFFhJkaeDWbMZd76b
+- paar: pumpswap/SOL ADVDjaBJ mc $61743 liq $106721.14 24u {'buys': 8744, 'sells': 5986} 1u {'buys': 8744, 'sells': 5986}
+
+## EbggRFkrNnWZfZYRXyjCVnuqKvmotzZCyYS39kioGC6j
+- paar: pumpswap/SOL 8Z8TpNhQ mc $30657 liq $31316.94 24u {'buys': 3631, 'sells': 1214} 1u {'buys': 3631, 'sells': 1214}
+
+## 2oArcFZXo1wh5vvepNdCCFJKk4iKCR33PBQGtkejhH1g
+- paar: pumpswap/SOL AqXsnbDB mc $29802 liq $0 24u {'buys': 1315, 'sells': 231} 1u {'buys': 1315, 'sells': 231}
 
 ## 92JsjM1goNjHvjbZGc38in5DcCo4pPs1vxW1RMu2pump
 - paar: pumpfun/SOL 7GUzhBNC mc $4216.32 liq $None 24u {'buys': 33, 'sells': 9} 1u {'buys': 0, 'sells': 0}
@@ -314,8 +316,8 @@ Gemaakt 24-12 21:46 UTC, laatste 1500 transacties per coin.
 - paar: pumpfun/SOL 9eS6iQdP mc $24574.74 liq $None 24u {'buys': 604, 'sells': 344} 1u {'buys': 0, 'sells': 0}
 
 ## ESAyrPQFWDjhePsCXaTG2GXLYHquHdvPhyzM3jdWVgMZ
-- paar: pumpfun/SOL 65coqaBc mc $7428.63 liq $None 24u {'buys': 26, 'sells': 12} 1u {'buys': 11, 'sells': 2}
+- paar: pumpfun/SOL 65coqaBc mc $7428.63 liq $None 24u {'buys': 26, 'sells': 12} 1u {'buys': 0, 'sells': 0}
 
-## GQAthKNHV9coigwCivcALtMy7vHigLsPypeWEnBKpump
-- paar: pumpfun/SOL H5XeN8RR mc $20492.24 liq $None 24u {'buys': 1506, 'sells': 921} 1u {'buys': 1506, 'sells': 921}
+## 14eNmtLzEPeePJNxDzAT7gAdbm88PBJWzBjXe5vipump
+- paar: pumpfun/SOL A7FSpeux mc $7758.33 liq $None 24u {'buys': 384, 'sells': 315} 1u {'buys': 384, 'sells': 315}
 
