@@ -196,3 +196,47 @@ JCt7RH13tnoiJqwSe6kDzd1UttcxGxpGFQWD6zXFgpKv  # groep F5EhA1 (23-12): handelt me
 # UIT 23-12 avond (0 van 15 op 2x) Q2PMEjrJ92FRXobznWpYWUdrb7t1sSqKU48awAHAbfr
 83LxbK3GXgKJFCvNC1HE6KdCnscD1i3h3bCspRSTgtcj  # auto: dev die eigen bundel financierde (1 coins)
 79xd1zT47nNnivCyA5dVqvmwFJgTTByZyZVmzc7hVgFP  # auto-groep 77: betaalde bundels in 2 coins
+# UIT 24-12 ochtend (2 van 28 op 2x, -3.29 SOL) BThY85WeRSHgwuuj2SPFN4MAzBdc3Mcs5VDwQPe2EtSJ
+# UIT 24-12 ochtend (1 van 14 op 2x, -2.96 SOL) CMMfY48MHZNqeqSLJcVhApNqtwch1ymAri2TmT8F1Qrb
+# UIT 24-12 ochtend (4 van 29 op 2x, -2.81 SOL) H4iaoGbGtVnV9YMteb7fGJNxMv3DUdoh9A2FhZc9XqJV
+# UIT 24-12 ochtend (2 van 28 op 2x, -2.45 SOL) 6Kj5ChEZnyNjgATjjSvp8AveJRa9Nerjir2c4Nh2RVRp
+# UIT 24-12 ochtend (7 van 35 op 2x, -2.43 SOL) EBiqxzFRMVFD2hwDSdT1ugSmpDoZTJWnXBd59LUoG6YJ
+# UIT 24-12 ochtend (2 van 23 op 2x, -2.15 SOL) 95ipm63sgxs1oHtn9rHfuvPKRRA6ZGeL7yBni8aynDW5
+# UIT 24-12 ochtend (2 van 22 op 2x, -2.14 SOL) FnytdAZ1JrKpv1woyn1Mx8bvm8ZheEDpQPivbHF9jWMP
+# UIT 24-12 ochtend (21 van 60 op 2x, -2.02 SOL) D7ViDF8o1sWpEae6cuDK9vr2iYkm9kdf2c4r4u5puYcb
+# UIT 24-12 ochtend (5 van 26 op 2x, -1.99 SOL) 59S5KPwGhdH868MWvPrnqPh8RVR5WuVrSxTWUq1XhgGV
+# UIT 24-12 ochtend (9 van 51 op 2x, -1.98 SOL) CiueJwuBw1cZVz4YzY4TpPtyaEQJEpmYZmxkLAuXurDC
+# UIT 24-12 ochtend (5 van 28 op 2x, -1.97 SOL) Biw4eeaiYYYq6xSqEd7GzdwsrrndxA8mqdxfAtG3PTUU
+# UIT 24-12 ochtend (3 van 19 op 2x, -1.94 SOL) 2EVyhhtAw8np76UPMPsTAScqazp1X5nvBePSqcpRoJV5
+# UIT 24-12 ochtend (4 van 35 op 2x, -1.85 SOL) 8JUEoHNMbWM4eegcMvx6ZQJt3V3fbo8JNjpWiCtJgxfF
+# UIT 24-12 ochtend (1 van 18 op 2x, -1.78 SOL) 4NyK1AdJBNbgaJ9EsKz3J4rfeHsuYdjkTPg3JaNdLeFw
+# UIT 24-12 ochtend (0 van 49 op 2x, -1.76 SOL) FretyXFhKYuJ2ZKRBZ7QSsfFrpYB5mjqv613za79bCJE
+# UIT 24-12 ochtend (3 van 21 op 2x, -1.65 SOL) EeGFq4g4xK2fEJMNMKSL33EZ6eybgmSB7CfzY1qo9KCP
+# UIT 24-12 ochtend (3 van 29 op 2x, -1.63 SOL) G43JmSYJM7aYgPRwGe4RkRPa9XSFZU8bBA7PoDrWXQvu
+# UIT 24-12 ochtend (0 van 11 op 2x, -1.63 SOL) 9cphLZzaRLNPwZyHVPkdT3Xp3FE4eXFCh2uNxj7ZvtRf
+# UIT 24-12 ochtend (2 van 19 op 2x, -1.59 SOL) BeXfD8z2FCZB2Qqu5DHqpmhmVz25fsaLqP6ZbdCk1w7W
+# UIT 24-12 ochtend (1 van 29 op 2x, -1.37 SOL) DsGJkPzFEQZuwy7JjZzPcJEyEfdC6StV7rarXG4ftRSA
+# UIT 24-12 ochtend (1 van 17 op 2x, -1.36 SOL) 7Nk2KGX2sibAaJFepfyzmaiQPtKzmugVQvFiWgKWb98
+# UIT 24-12 ochtend (2 van 18 op 2x, -1.31 SOL) 6i6ZNvyY4HQTs5xdGsi1jQSwfs91FB7K3yTLPEMBeacE
+# UIT 24-12 ochtend (2 van 14 op 2x, -1.22 SOL) FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13
+# UIT 24-12 ochtend (1 van 11 op 2x, -1.16 SOL) 5UipEgoiVht6jydSVbtBhDHgCWbtZMYPiif8LvwJZnvH
+# UIT 24-12 ochtend (2 van 16 op 2x, -1.12 SOL) peaknXPJy7CmU6V48KwCAb6SvR8QTSiC3U6d6LvBHRo
+# UIT 24-12 ochtend (5 van 30 op 2x, -0.95 SOL) 8hU3anp4NRXYsxrzAFFEWEmYUutw694X1Fncv58qkNc3
+# UIT 24-12 ochtend (4 van 19 op 2x, -0.93 SOL) 12rqzDBuzVjK2UgvswGRVSqdnFM985H9Ta8nDPDukTjX
+# UIT 24-12 ochtend (3 van 21 op 2x, -0.83 SOL) ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ
+# UIT 24-12 ochtend (0 van 14 op 2x, -0.79 SOL) EvDTDvN9SUzgfR1LzsAevrXKLcDW2rQ3GPS7TDY18dzr
+# UIT 24-12 ochtend (3 van 16 op 2x, -0.79 SOL) Eh4Vq9N1eK9E2fDZ4dup1WzfRChevckN2BscVmLVNL6Z
+# UIT 24-12 ochtend (1 van 18 op 2x, -0.73 SOL) AafGzY9eiC5Ud3YFZQwkaKApp48cVBAT2kksGvEjhUvH
+# UIT 24-12 ochtend (3 van 13 op 2x, -0.66 SOL) Anva6JEutaUxW9JDp2WZ9yq8yHFUpaBrV2BXshQHVJMf
+# UIT 24-12 ochtend (4 van 17 op 2x, -0.66 SOL) GeniusR2TGzzYPNaM3N3cg4QosE3QjUMxmwCmw27R3T3
+# UIT 24-12 ochtend (2 van 11 op 2x, -0.65 SOL) 6fLQdZq6ckLQJXk2LUsvTZZKrUpxT3Tam4wzSwtQkuL4
+# UIT 24-12 ochtend (1 van 14 op 2x, -0.63 SOL) EmAvjuW9Va1q3Ez75rW1smhaBsnh6nQfo3S8dxKDrPBy
+# UIT 24-12 ochtend (1 van 19 op 2x, -0.62 SOL) bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa
+# UIT 24-12 ochtend (4 van 19 op 2x, -0.61 SOL) 7HXLZBRkMMJQEVUpNYmghAFwDeFAnZGeCzfBuGeYXtoB
+# UIT 24-12 ochtend (1 van 11 op 2x, -0.54 SOL) 4nptUNXrLg2C5h2f4xSwvJLSLpgvc5tNLKkPc5M5eHjf
+# UIT 24-12 ochtend (6 van 40 op 2x, -0.53 SOL) 5g7yNHyGLJ7fiQ9SN9mf47opDnMjc585kqXWt6d7aBWs
+# UIT 24-12 ochtend (4 van 19 op 2x, -0.37 SOL) D89hHJT5Aqyx1trP6EnGY9jJUB3whgnq3aUvvCqedvzf
+# UIT 24-12 ochtend (16 van 55 op 2x, -0.29 SOL) HbJcuAJ1yf6Xtghx7yXjHYK9rSJUTNNwwaxwRP67gnQb
+# UIT 24-12 ochtend (0 van 17 op 2x, -0.15 SOL) 4HaeqKxCWWSGpqUFXHnzzNKxQWM4f7oaebxFtPKmmPfn
+# UIT 24-12 ochtend (5 van 32 op 2x, -0.05 SOL) GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE
+# UIT 24-12 ochtend (4 van 18 op 2x, -0.04 SOL) C79kEyuNWSsoSeP7BADWGjwdy24XQfVQkeZUs9uMP6J9
