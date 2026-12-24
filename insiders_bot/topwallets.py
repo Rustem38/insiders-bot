@@ -73,7 +73,9 @@ def score(swaps):
     p = sorted((c["pnl"] for c in done.values()), reverse=True)
     hold = [c["t_uit"] - c["t0"] for c in done.values()]
     best = sorted(done.items(), key=lambda kv: -kv[1]["pnl"])[:3]
-    return {"detail": detail, "coins": len(coins), "verkocht": len(done), "winst": round(sum(p), 1), "zonder_top3": round(sum(p[3:]), 1),
+    # eerste koop per coin [tijd, SOL], om twee wallets naast elkaar te leggen
+    eerste = {m: [c["t0"], round(c["in"], 2)] for m, c in coins.items() if c["t0"]}
+    return {"eerste": eerste, "detail": detail, "coins": len(coins), "verkocht": len(done), "winst": round(sum(p), 1), "zonder_top3": round(sum(p[3:]), 1),
             "inleg": round(sum(c["sold_cost"] for c in done.values()), 1), "raak": sum(x > 0 for x in p),
             "x2": sum(c["pnl"] >= c["sold_cost"] for c in done.values()),
             "kas": round(sum(s.sol_amount * (1 if s.side == "sell" else -1) for s in swaps if s.mint not in NO_MEME), 1),
