@@ -1,11 +1,1100 @@
 {
- "6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2": {
-  "tx": 795,
-  "swaps": 27,
-  "van": 1797484980,
-  "tot": 1798088597,
-  "laatste_swap": 1798075781,
-  "coins": 20,
+ "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9": {
+  "tx": 12000,
+  "swaps": 1370,
+  "maakt": 0,
+  "van": 1797887085,
+  "tot": 1798089149,
+  "laatste_swap": 1798089001,
+  "coins": 264,
+  "verkocht": 243,
+  "winst": 226.6,
+  "zonder_top3": 137.2,
+  "inleg": 1053.9,
+  "raak": 131,
+  "x2": 20,
+  "gratis": 339.7,
+  "weggestuurd": 223.3,
+  "open_inleg": 0.6,
+  "houdt_sec": 63,
+  "per_koop": 3.68,
+  "beste": [
+   [
+    "GLqByiGLWL5LvYwFjYR792M6NjkBAnBEm5JQE1iLpump",
+    37.4
+   ],
+   [
+    "FrvNquLvFL8P4qd7G9noi16FcGxZ4igwqyVqWyaFYwmL",
+    26.2
+   ],
+   [
+    "97MfaqMUWF6f2eajryrwrQKrPY4beZfUTTazX29Upump",
+    25.8
+   ]
+  ]
+ },
+ "95TWoKkvv2z85EXBzd2z6NwbxH2f54AvwuCA9x3NoKep": {
+  "tx": 1831,
+  "swaps": 144,
+  "maakt": 0,
+  "van": 1797492015,
+  "tot": 1798089253,
+  "laatste_swap": 1798089253,
+  "coins": 24,
+  "verkocht": 3,
+  "winst": 32.0,
+  "zonder_top3": 0,
+  "inleg": 33.8,
+  "raak": 2,
+  "x2": 1,
+  "gratis": 0.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 86.4,
+  "houdt_sec": 3201,
+  "per_koop": 8.45,
+  "beste": [
+   [
+    "2W7mzxUnYwUqdi5fFVArAi5WpwKPVqTc956xQnkgnWq3",
+    37.9
+   ],
+   [
+    "J1RHZ9KjGFfsPoBJsXDTpkJDn4Nq2PPWbXRutQbApump",
+    5.8
+   ],
+   [
+    "4Ak8cuu1xw6gbukgX75dTMuovsVkyW9onCRpBJPwUY8U",
+    -11.7
+   ]
+  ]
+ },
+ "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2": {
+  "tx": 1811,
+  "swaps": 1038,
+  "maakt": 55,
+  "van": 1797485824,
+  "tot": 1798085048,
+  "laatste_swap": 1798083145,
+  "coins": 119,
+  "verkocht": 76,
+  "winst": 193.3,
+  "zonder_top3": 141.9,
+  "inleg": 286.5,
+  "raak": 61,
+  "x2": 12,
+  "gratis": 39.8,
+  "weggestuurd": 92.1,
+  "open_inleg": 56.4,
+  "houdt_sec": 3.5,
+  "per_koop": 4.08,
+  "beste": [
+   [
+    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
+    25.9
+   ],
+   [
+    "painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1",
+    12.9
+   ],
+   [
+    "FEVHnWvjDEZiBsutjf7MxmGL18bxrJKQZ4xNCdn2pump",
+    12.5
+   ]
+  ]
+ },
+ "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2": {
+  "tx": 82,
+  "swaps": 49,
+  "maakt": 5,
+  "van": 1797485831,
+  "tot": 1798041868,
+  "laatste_swap": 1798037543,
+  "coins": 10,
+  "verkocht": 5,
+  "winst": 84.4,
+  "zonder_top3": 27.4,
+  "inleg": 75.7,
+  "raak": 5,
+  "x2": 3,
+  "gratis": 0.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": 2,
+  "per_koop": 15.14,
+  "beste": [
+   [
+    "Fz1ejq4dUs2nZhicrYN1C4FiVNTduY2dvN6EjZHppump",
+    20.9
+   ],
+   [
+    "4Ab3kSQNpTHEcT4TtVxphqPPq4ZnbQ2qEEKzkTKRpump",
+    18.4
+   ],
+   [
+    "DNAfzK7nLxGT7fXbHb9xWZzFrbF3Hc96buTtdN7Bpump",
+    17.7
+   ]
+  ]
+ },
+ "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": {
+  "tx": 9557,
+  "swaps": 1940,
+  "maakt": 0,
+  "van": 1797485095,
+  "tot": 1798089338,
+  "laatste_swap": 1798089338,
+  "coins": 446,
+  "verkocht": 414,
+  "winst": 247.1,
+  "zonder_top3": 189.2,
+  "inleg": 1290.9,
+  "raak": 180,
+  "x2": 23,
+  "gratis": 89.8,
+  "weggestuurd": 63.2,
+  "open_inleg": 2.3,
+  "houdt_sec": 29.0,
+  "per_koop": 2.51,
+  "beste": [
+   [
+    "BcH58UQD6JJpJ75iitrurMMUSd3WGSiwqtWo6rUUpump",
+    21.7
+   ],
+   [
+    "TcNKeSNSt1iJuKTeL2EBsKSotFCeLS7Vr3jKpo3pump",
+    18.3
+   ],
+   [
+    "Bhy2Uhc8kvepfprRaitzgoG3bHDuhayJQcmtAyPipump",
+    17.9
+   ]
+  ]
+ },
+ "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": {
+  "tx": 6111,
+  "swaps": 1746,
+  "maakt": 0,
+  "van": 1797485275,
+  "tot": 1798089334,
+  "laatste_swap": 1798072298,
+  "coins": 340,
+  "verkocht": 295,
+  "winst": 466.7,
+  "zonder_top3": 205.7,
+  "inleg": 2913.4,
+  "raak": 164,
+  "x2": 25,
+  "gratis": 197.1,
+  "weggestuurd": 0.0,
+  "open_inleg": 323.7,
+  "houdt_sec": 74,
+  "per_koop": 3.91,
+  "beste": [
+   [
+    "5T9YnDW64hib7tHBagDSZzW1EALswEX2qpG2d9GHpump",
+    113.6
+   ],
+   [
+    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
+    79.7
+   ],
+   [
+    "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv",
+    67.7
+   ]
+  ]
+ },
+ "DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": {
+  "tx": 2131,
+  "swaps": 935,
+  "maakt": 0,
+  "van": 1797484997,
+  "tot": 1798089029,
+  "laatste_swap": 1798088271,
+  "coins": 211,
+  "verkocht": 178,
+  "winst": 645.5,
+  "zonder_top3": 423.6,
+  "inleg": 2267.6,
+  "raak": 116,
+  "x2": 29,
+  "gratis": 42.6,
+  "weggestuurd": 35.8,
+  "open_inleg": 61.8,
+  "houdt_sec": 275.0,
+  "per_koop": 7.45,
+  "beste": [
+   [
+    "DUZ1mbz7Z3bofEjmwkjAvj7prEsDwmZTcLzFabq2pump",
+    99.5
+   ],
+   [
+    "8q6YXf92iCDoq55dj58zhsPxiLvY3cfi9wfzFn1Ypump",
+    61.5
+   ],
+   [
+    "Cubs37keTQZ5yPi8ojBXBg9V3reX2rvxLYYU6as7gMHN",
+    60.9
+   ]
+  ]
+ },
+ "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o": {
+  "tx": 12000,
+  "swaps": 2100,
+  "maakt": 0,
+  "van": 1797881998,
+  "tot": 1798089029,
+  "laatste_swap": 1798072173,
+  "coins": 236,
+  "verkocht": 212,
+  "winst": 86.0,
+  "zonder_top3": -91.0,
+  "inleg": 2083.5,
+  "raak": 97,
+  "x2": 13,
+  "gratis": 1180.1,
+  "weggestuurd": 1012.8,
+  "open_inleg": 14.8,
+  "houdt_sec": 50.5,
+  "per_koop": 9.95,
+  "beste": [
+   [
+    "EGTfWVvBoQ7Dqh5JDkwoK5hS2SFbVw7koNkRQNYgpump",
+    76.6
+   ],
+   [
+    "24vweWG3BBY1Bn8EyVRF34q9vKdaHP5eSuvFV18dyixu",
+    53.2
+   ],
+   [
+    "ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun",
+    47.2
+   ]
+  ]
+ },
+ "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": {
+  "tx": 2948,
+  "swaps": 2358,
+  "maakt": 6,
+  "van": 1797485918,
+  "tot": 1798087437,
+  "laatste_swap": 1798079581,
+  "coins": 476,
+  "verkocht": 445,
+  "winst": 246.6,
+  "zonder_top3": 150.6,
+  "inleg": 1596.6,
+  "raak": 179,
+  "x2": 39,
+  "gratis": 958.8,
+  "weggestuurd": 1015.9,
+  "open_inleg": 2.6,
+  "houdt_sec": 28,
+  "per_koop": 4.0,
+  "beste": [
+   [
+    "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump",
+    44.0
+   ],
+   [
+    "9CWNf5QhmBWb5PWX4gn2pXtJMpKvXhkYQuVBtnWpump",
+    28.1
+   ],
+   [
+    "2FF6q3Ji7HxzvpRqmzDZf7boGzb5FnBK5J2KpxAgkDQP",
+    23.9
+   ]
+  ]
+ },
+ "GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65": {
+  "tx": 2080,
+  "swaps": 1160,
+  "maakt": 0,
+  "van": 1797485170,
+  "tot": 1798086444,
+  "laatste_swap": 1798072151,
+  "coins": 283,
+  "verkocht": 248,
+  "winst": 761.6,
+  "zonder_top3": 200.9,
+  "inleg": 4301.3,
+  "raak": 122,
+  "x2": 28,
+  "gratis": 299.2,
+  "weggestuurd": 3.0,
+  "open_inleg": 46.3,
+  "houdt_sec": 116.5,
+  "per_koop": 8.31,
+  "beste": [
+   [
+    "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump",
+    364.2
+   ],
+   [
+    "Cubs37keTQZ5yPi8ojBXBg9V3reX2rvxLYYU6as7gMHN",
+    100.5
+   ],
+   [
+    "5daYhGE25BxjSxWqHhvhUWDLKKEzLJbWht8mxndETCH",
+    96.0
+   ]
+  ]
+ },
+ "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH": {
+  "tx": 2372,
+  "swaps": 1224,
+  "maakt": 0,
+  "van": 1797484640,
+  "tot": 1798089267,
+  "laatste_swap": 1798089267,
+  "coins": 385,
+  "verkocht": 357,
+  "winst": 49.1,
+  "zonder_top3": 36.8,
+  "inleg": 534.3,
+  "raak": 167,
+  "x2": 14,
+  "gratis": 14.8,
+  "weggestuurd": 19.5,
+  "open_inleg": 0.0,
+  "houdt_sec": 48,
+  "per_koop": 1.35,
+  "beste": [
+   [
+    "2PNr993vUgAS81kK8SNbfUu4T4QXobsfhyq5kje6pump",
+    4.5
+   ],
+   [
+    "D7D9tFvRRGzCCmi6z4VdxPBHEnH6TKDtJJ4MaJFipump",
+    4.5
+   ],
+   [
+    "EvHtdJYSjw1xa8RnSzFckDtqmZZ6W2EC5buiDQqwpump",
+    3.3
+   ]
+  ]
+ },
+ "8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": {
+  "tx": 9482,
+  "swaps": 1369,
+  "maakt": 0,
+  "van": 1797484572,
+  "tot": 1798089364,
+  "laatste_swap": 1798088483,
+  "coins": 169,
+  "verkocht": 118,
+  "winst": 426.9,
+  "zonder_top3": 102.8,
+  "inleg": 461.9,
+  "raak": 72,
+  "x2": 10,
+  "gratis": 0.0,
+  "weggestuurd": 14.2,
+  "open_inleg": 0.0,
+  "houdt_sec": 105.0,
+  "per_koop": 3.05,
+  "beste": [
+   [
+    "GBrutL3SuQDybAhd8qgJjw3csKuYnkUh81hmENVcpump",
+    211.3
+   ],
+   [
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
+    59.2
+   ],
+   [
+    "3NA5LpiR1GVsDtSh2NZHTZhW2iNR41BXsJJ3f4NTpump",
+    53.5
+   ]
+  ]
+ },
+ "2X4H5Y9C4Fy6Pf3wpq8Q4gMvLcWvfrrwDv2bdR8AAwQv": {
+  "tx": 382,
+  "swaps": 60,
+  "maakt": 0,
+  "van": 1797485833,
+  "tot": 1798088536,
+  "laatste_swap": 1798027456,
+  "coins": 28,
+  "verkocht": 13,
+  "winst": -13.7,
+  "zonder_top3": -71.6,
+  "inleg": 172.3,
+  "raak": 3,
+  "x2": 2,
+  "gratis": 15.4,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": 130,
+  "per_koop": 8.02,
+  "beste": [
+   [
+    "AZBKAUGLiWRCt5obp8GEmjLkJAGyWCkdz69RYA1Qpump",
+    42.7
+   ],
+   [
+    "4dZiccXcNN3NJ9kCMb9vdccntHQYDPibGYCowXvKpump",
+    15.2
+   ],
+   [
+    "32xwe7CZNfewoeu2ci7Kkpa7uCux5Qgj3poLiJUKpump",
+    0.1
+   ]
+  ]
+ },
+ "pwZpq97vcUqG5r79PMYJ2rPdJeVfuqdTaxmNvj5KYMR": {
+  "tx": 1011,
+  "swaps": 750,
+  "maakt": 0,
+  "van": 1797485831,
+  "tot": 1798082498,
+  "laatste_swap": 1798082498,
+  "coins": 203,
+  "verkocht": 178,
+  "winst": 558.9,
+  "zonder_top3": 341.5,
+  "inleg": 2403.3,
+  "raak": 99,
+  "x2": 18,
+  "gratis": 19.2,
+  "weggestuurd": 0.0,
+  "open_inleg": 5.2,
+  "houdt_sec": 126.0,
+  "per_koop": 6.75,
+  "beste": [
+   [
+    "H3wbaX1bs6Djv5waLCpjVWn8Q1oPnvTBdfzZfk8npump",
+    89.1
+   ],
+   [
+    "CUHZfDRXQBF6udTRg7TxtFrS7CFaSbEsSWtVSDVNpump",
+    64.6
+   ],
+   [
+    "s46BBVokktdnsXfEpNQcCJ4S4UGeZG5xtuEJTAzcash",
+    63.8
+   ]
+  ]
+ },
+ "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM": {
+  "tx": 12000,
+  "swaps": 547,
+  "maakt": 0,
+  "van": 1797791813,
+  "tot": 1798089029,
+  "laatste_swap": 1798088668,
+  "coins": 152,
+  "verkocht": 118,
+  "winst": 319.3,
+  "zonder_top3": 1.7,
+  "inleg": 1154.4,
+  "raak": 64,
+  "x2": 12,
+  "gratis": 228.2,
+  "weggestuurd": 10.5,
+  "open_inleg": 236.6,
+  "houdt_sec": 77.5,
+  "per_koop": 5.98,
+  "beste": [
+   [
+    "6dC6bNpqqxgsdNPofHme2cCdfAsyu2P95x3pdHtApump",
+    228.2
+   ],
+   [
+    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump",
+    62.3
+   ],
+   [
+    "5uWKn6wA5tZrB2fSsiZFeC3mHw9iJtJuGJY6W2dtpump",
+    27.1
+   ]
+  ]
+ },
+ "4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe": {
+  "tx": 6556,
+  "swaps": 3749,
+  "maakt": 64,
+  "van": 1797585029,
+  "tot": 1798089247,
+  "laatste_swap": 1798088889,
+  "coins": 66,
+  "verkocht": 63,
+  "winst": 81585.5,
+  "zonder_top3": 64744.8,
+  "inleg": 3570.3,
+  "raak": 52,
+  "x2": 41,
+  "gratis": 0.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 171.7,
+  "houdt_sec": 23,
+  "per_koop": 86.07,
+  "beste": [
+   [
+    "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
+    7599.8
+   ],
+   [
+    "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump",
+    5527.8
+   ],
+   [
+    "7U1x6vRB67XJvXefLygFpURJHQph3L1MDRttHaXpump",
+    3713.0
+   ]
+  ]
+ },
+ "FcSCwPNo9jEi6T2hpJyS6Qyf7gnbCQBMRp9j4EQq4G58": {
+  "tx": 1903,
+  "swaps": 1008,
+  "maakt": 40,
+  "van": 1797487212,
+  "tot": 1797785911,
+  "laatste_swap": 1797785911,
+  "coins": 41,
+  "verkocht": 40,
+  "winst": 16705.0,
+  "zonder_top3": 7085.5,
+  "inleg": 1396.3,
+  "raak": 34,
+  "x2": 13,
+  "gratis": 15.1,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": 19.5,
+  "per_koop": 20.05,
+  "beste": [
+   [
+    "6RmDL8XbpvLvG8sraFDD4ugnRNPVkbyUtW5QNN5ipump",
+    5370.2
+   ],
+   [
+    "HtQi8mJHJrMVo7tGenkDf9Hu9DbxmqCWP2h7FT2fpump",
+    2458.3
+   ],
+   [
+    "DtdhEpRovHNNQd5DoiEzm7Pefz8n5APuT2n5hLXDpump",
+    1791.0
+   ]
+  ]
+ },
+ "DcmLCWx82t67rzCXwH98JiB6AMgweLbNUwQiqusFkQn1": {
+  "tx": 4163,
+  "swaps": 3082,
+  "maakt": 0,
+  "van": 1797485458,
+  "tot": 1797631864,
+  "laatste_swap": 1797631766,
+  "coins": 55,
+  "verkocht": 55,
+  "winst": 7786.9,
+  "zonder_top3": 5642.6,
+  "inleg": 4947.6,
+  "raak": 55,
+  "x2": 30,
+  "gratis": 0.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 1751.5,
+  "houdt_sec": 5,
+  "per_koop": 79.46,
+  "beste": [
+   [
+    "4vU1CWeA8yG4UfeFCqGcg1oSvw1VsP6oXhi4tDQ4ezR4",
+    918.5
+   ],
+   [
+    "J6Q5JMxPXYEYE7KzehdJUzTpkaS8Uq5XXy3VjBfwMv3A",
+    808.1
+   ],
+   [
+    "DdSV3kgNs3JY6n9ctm6ysinrDb9jEafayjuRsQi4WQ9Z",
+    417.6
+   ]
+  ]
+ },
+ "Bi4rd5FH5bYEN8scZ7wevxNZyNmKHdaBcvewdPFxYdLt": {
+  "tx": 12000,
+  "swaps": 1363,
+  "maakt": 0,
+  "van": 1797874519,
+  "tot": 1798089384,
+  "laatste_swap": 1798089379,
+  "coins": 235,
+  "verkocht": 170,
+  "winst": 112.4,
+  "zonder_top3": 28.3,
+  "inleg": 538.6,
+  "raak": 57,
+  "x2": 13,
+  "gratis": 834.4,
+  "weggestuurd": 589.6,
+  "open_inleg": 1.3,
+  "houdt_sec": 47.0,
+  "per_koop": 5.38,
+  "beste": [
+   [
+    "ESkDZ93ZHVzHthJMuosNYZny1rDhUNVZ9VGaCrsEpump",
+    41.6
+   ],
+   [
+    "DmSwihRFWVyy6g8NJVzsXwsgxeBJuJ2WJC24NmFNpump",
+    28.3
+   ],
+   [
+    "3KHHP43q4iHuQPe52tSLnywZeyEmqpqjpk1v9DxHpump",
+    14.2
+   ]
+  ]
+ },
+ "BTf4A2exGK9BCVDNzy65b9dUzXgMqB4weVkvTMFQsadd": {
+  "tx": 1519,
+  "swaps": 1250,
+  "maakt": 5,
+  "van": 1797493726,
+  "tot": 1798087824,
+  "laatste_swap": 1798087824,
+  "coins": 340,
+  "verkocht": 325,
+  "winst": 17.7,
+  "zonder_top3": -23.7,
+  "inleg": 981.2,
+  "raak": 110,
+  "x2": 8,
+  "gratis": 49.5,
+  "weggestuurd": 195.4,
+  "open_inleg": 1.3,
+  "houdt_sec": 15,
+  "per_koop": 2.47,
+  "beste": [
+   [
+    "Dm7nYqnxwSMK2GEUoR6zjbejwRFiL75cx7iKjpA7tqn3",
+    15.6
+   ],
+   [
+    "3TJdHNhVViW4Wg4Y1ggx4Ykr6jCHA6nF3NNUabA5pump",
+    15.6
+   ],
+   [
+    "9WoLGfvFZAov4rShMahHDRQm4Y1ebEVqjM1nPtJapump",
+    10.2
+   ]
+  ]
+ },
+ "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU": {
+  "tx": 6211,
+  "swaps": 1141,
+  "maakt": 0,
+  "van": 1797485100,
+  "tot": 1798087675,
+  "laatste_swap": 1798067076,
+  "coins": 327,
+  "verkocht": 318,
+  "winst": 359.6,
+  "zonder_top3": 68.4,
+  "inleg": 1053.7,
+  "raak": 130,
+  "x2": 28,
+  "gratis": 160.8,
+  "weggestuurd": 2.8,
+  "open_inleg": 0.0,
+  "houdt_sec": 20.5,
+  "per_koop": 2.54,
+  "beste": [
+   [
+    "24vweWG3BBY1Bn8EyVRF34q9vKdaHP5eSuvFV18dyixu",
+    213.6
+   ],
+   [
+    "CG1oGRNJfMbCbR2AgeVW2AA6h2yeB9kZERJw7f3tpump",
+    48.6
+   ],
+   [
+    "GLnfJEEC87jUSTpZMVrPkQFsmeQLiHYGkeTAguoAutM3",
+    28.9
+   ]
+  ]
+ },
+ "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi": {
+  "tx": 5292,
+  "swaps": 4868,
+  "maakt": 0,
+  "van": 1797484656,
+  "tot": 1798089422,
+  "laatste_swap": 1798089422,
+  "coins": 710,
+  "verkocht": 493,
+  "winst": 1143.9,
+  "zonder_top3": 1025.8,
+  "inleg": 1606.4,
+  "raak": 293,
+  "x2": 170,
+  "gratis": 498.0,
+  "weggestuurd": 112.0,
+  "open_inleg": -1.9,
+  "houdt_sec": 71,
+  "per_koop": 1.66,
+  "beste": [
+   [
+    "9Wvga3aKu3nqGunNbCPku3VzSjNG3AvVs2cZFusgBAGS",
+    47.5
+   ],
+   [
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
+    46.8
+   ],
+   [
+    "BzK8x5y33E9JpUL5wU7MrpiejFLBwYgbaouMLoobpump",
+    23.9
+   ]
+  ]
+ },
+ "9iaawVBEsFG35PSwd4PahwT8fYNQe9XYuRdWm872dUqY": {
+  "tx": 777,
+  "swaps": 489,
+  "maakt": 26,
+  "van": 1797522572,
+  "tot": 1798074171,
+  "laatste_swap": 1798052093,
+  "coins": 97,
+  "verkocht": 83,
+  "winst": 118.5,
+  "zonder_top3": 68.4,
+  "inleg": 309.8,
+  "raak": 38,
+  "x2": 9,
+  "gratis": 52.8,
+  "weggestuurd": 29.7,
+  "open_inleg": 22.9,
+  "houdt_sec": 34,
+  "per_koop": 2.0,
+  "beste": [
+   [
+    "usdcgF6dvw7PkarmLAQqqDBR5fCSty7yFBLQ8WFXm6t",
+    17.8
+   ],
+   [
+    "2SZPyW5mcqfZcrMVYQHq3MttB9grnNymJnbZZZFPpump",
+    17.6
+   ],
+   [
+    "4qsLb8tiuk5PekfUXBqg9myDtoNottuxA8HsYuFTpump",
+    14.7
+   ]
+  ]
+ },
+ "G6fUXjMKPJzCY1rveAE6Qm7wy5U3vZgKDJmN1VPAdiZC": {
+  "tx": 478,
+  "swaps": 361,
+  "maakt": 0,
+  "van": 1797484567,
+  "tot": 1798085803,
+  "laatste_swap": 1798085803,
+  "coins": 104,
+  "verkocht": 69,
+  "winst": 212.1,
+  "zonder_top3": -9.0,
+  "inleg": 799.3,
+  "raak": 26,
+  "x2": 4,
+  "gratis": 31.3,
+  "weggestuurd": 60.6,
+  "open_inleg": 33.3,
+  "houdt_sec": 17,
+  "per_koop": 6.82,
+  "beste": [
+   [
+    "6dC6bNpqqxgsdNPofHme2cCdfAsyu2P95x3pdHtApump",
+    96.3
+   ],
+   [
+    "FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42",
+    82.0
+   ],
+   [
+    "CG1oGRNJfMbCbR2AgeVW2AA6h2yeB9kZERJw7f3tpump",
+    42.8
+   ]
+  ]
+ },
+ "7Js5gmq57y9jG2sseKrAeJt3vbncSWSFFHDEsyJDnyVm": {
+  "tx": 4068,
+  "swaps": 3479,
+  "maakt": 0,
+  "van": 1797488709,
+  "tot": 1798089046,
+  "laatste_swap": 1798089046,
+  "coins": 402,
+  "verkocht": 390,
+  "winst": 9.2,
+  "zonder_top3": -9.9,
+  "inleg": 3092.2,
+  "raak": 167,
+  "x2": 2,
+  "gratis": 0.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 2.5,
+  "houdt_sec": 109.5,
+  "per_koop": 3.23,
+  "beste": [
+   [
+    "76rQ9eDLHyB2rfTnER9AcmNzQPna9toVXNLLXFwMpump",
+    8.0
+   ],
+   [
+    "DVQMnYGWBA4VXFcf8Eswv5dmNvNPo39o4LF1akLLpump",
+    5.9
+   ],
+   [
+    "5cFa6gLj1ah8h1b5eQVNnt8be6fJiBcgJMuV6foU3Z9K",
+    5.2
+   ]
+  ]
+ },
+ "BnfiHRDpHQ5yQevvwnzTmxtaB1Ek276fV5oTY9bi71EA": {
+  "tx": 1247,
+  "swaps": 874,
+  "maakt": 0,
+  "van": 1797484559,
+  "tot": 1798087437,
+  "laatste_swap": 1798081488,
+  "coins": 192,
+  "verkocht": 162,
+  "winst": 222.8,
+  "zonder_top3": 81.6,
+  "inleg": 1272.6,
+  "raak": 47,
+  "x2": 11,
+  "gratis": 270.9,
+  "weggestuurd": 117.6,
+  "open_inleg": 102.4,
+  "houdt_sec": 38.5,
+  "per_koop": 5.98,
+  "beste": [
+   [
+    "Aon8cZqmf1uamYswqCM5mxc3MYYn2gVqhxrTCvxtLVWk",
+    56.3
+   ],
+   [
+    "H3wbaX1bs6Djv5waLCpjVWn8Q1oPnvTBdfzZfk8npump",
+    44.8
+   ],
+   [
+    "8Xow5hspHSHM6nugjbpN89zMyoVWzMaxYwzHKVvBpump",
+    40.1
+   ]
+  ]
+ },
+ "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN": {
+  "tx": 976,
+  "swaps": 616,
+  "maakt": 46,
+  "van": 1797485668,
+  "tot": 1798082561,
+  "laatste_swap": 1798082557,
+  "coins": 86,
+  "verkocht": 72,
+  "winst": -57.1,
+  "zonder_top3": -133.9,
+  "inleg": 622.4,
+  "raak": 24,
+  "x2": 4,
+  "gratis": 11.3,
+  "weggestuurd": 0.0,
+  "open_inleg": 6.1,
+  "houdt_sec": 24.5,
+  "per_koop": 4.55,
+  "beste": [
+   [
+    "H9yaab4xL3FEm2ftiG3vBt7LLE8KpRtUU9ZX5LxauFKZ",
+    55.9
+   ],
+   [
+    "7J48NQr5Ery3CX8Gf11yTRa9tsBzcrEhhyCMSESdpump",
+    11.9
+   ],
+   [
+    "3irZRwaMFxcU5cqdELLkxSfd37CXvVKjD2bc3Nbsbonk",
+    9.0
+   ]
+  ]
+ },
+ "3PwXa9BRA2sUdjtcGxs4bVLBau2dHTuZwtb6CbpTpdvA": {
+  "tx": 956,
+  "swaps": 735,
+  "maakt": 0,
+  "van": 1797485847,
+  "tot": 1798059276,
+  "laatste_swap": 1798048988,
+  "coins": 215,
+  "verkocht": 199,
+  "winst": 88.0,
+  "zonder_top3": 53.3,
+  "inleg": 510.2,
+  "raak": 112,
+  "x2": 8,
+  "gratis": 0.1,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": 19,
+  "per_koop": 2.02,
+  "beste": [
+   [
+    "3keZZF8saAmZGijh18n45kzTxk8BhhsoG2dV3wn6wNFT",
+    18.7
+   ],
+   [
+    "Fn7nSyEVQsSjsBBTKRGB5FtZHte9XoKWcckwTLnMpump",
+    9.9
+   ],
+   [
+    "3zugrFUEsnWWvXUizKvkPEPTXzNsnBQ1DwksTRwmpump",
+    6.1
+   ]
+  ]
+ },
+ "GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": {
+  "tx": 2433,
+  "swaps": 1905,
+  "maakt": 0,
+  "van": 1797484608,
+  "tot": 1798089412,
+  "laatste_swap": 1798089412,
+  "coins": 310,
+  "verkocht": 283,
+  "winst": 185.9,
+  "zonder_top3": 100.7,
+  "inleg": 932.1,
+  "raak": 119,
+  "x2": 19,
+  "gratis": 47.2,
+  "weggestuurd": 16.5,
+  "open_inleg": 26.3,
+  "houdt_sec": 335,
+  "per_koop": 2.53,
+  "beste": [
+   [
+    "HS99vo6emdKS2kizWdSA7KHLrvhHx2j1tDa9PsESBAGS",
+    31.3
+   ],
+   [
+    "7JedUDoEZJ2qxU8RhB3kxb4aTBfmPW1giCuWXxfVBAGS",
+    27.9
+   ],
+   [
+    "2J9mWPXtGiLSrHRCCHrPCQ3FgCc7MqVr31JXjRu5BAGS",
+    26.0
+   ]
+  ]
+ },
+ "ApRnQN2HkbCn7W2WWiT2FEKvuKJp9LugRyAE1a9Hdz1": {
+  "tx": 2777,
+  "swaps": 1402,
+  "maakt": 0,
+  "van": 1797486651,
+  "tot": 1798088894,
+  "laatste_swap": 1798088894,
+  "coins": 214,
+  "verkocht": 177,
+  "winst": -274.4,
+  "zonder_top3": -387.0,
+  "inleg": 2620.0,
+  "raak": 92,
+  "x2": 13,
+  "gratis": 135.6,
+  "weggestuurd": 77.9,
+  "open_inleg": 123.7,
+  "houdt_sec": 80,
+  "per_koop": 6.76,
+  "beste": [
+   [
+    "E5akQaeWm197CUMohPpnN2P3TkU7Sc7WKd6qVeuVpump",
+    52.8
+   ],
+   [
+    "2bmzJWpUjxER84EFn1cCy56ZvUhjhvNVmppJnVZPpump",
+    33.1
+   ],
+   [
+    "2FJMuXQnmRZYmQeEc11n63wEqYozPRMMmLPdPAtqpump",
+    26.7
+   ]
+  ]
+ },
+ "6nhskL8RVpXzWXC7mcC1UXpe3ze2p6P6og1jXVGUW88s": {
+  "tx": 797,
+  "swaps": 407,
+  "maakt": 0,
+  "van": 1797523737,
+  "tot": 1798089368,
+  "laatste_swap": 1798088724,
+  "coins": 155,
+  "verkocht": 145,
+  "winst": 290.3,
+  "zonder_top3": -0.1,
+  "inleg": 449.5,
+  "raak": 60,
+  "x2": 8,
+  "gratis": 1.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 3.9,
+  "houdt_sec": 98,
+  "per_koop": 2.04,
+  "beste": [
+   [
+    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump",
+    250.1
+   ],
+   [
+    "3kPG1iyicruoVHJMBSXtA18oPsJABzgkBvrgToLupump",
+    32.4
+   ],
+   [
+    "24bkuEAwYSRTTetHw1sYP4zpxby3UjjzoZ2JWUympump",
+    7.9
+   ]
+  ]
+ },
+ "4yo9CUuTBbds9NFhZd4MzPiZZkUvveXdTnAH8qMsE8ku": {
+  "tx": 1712,
+  "swaps": 233,
+  "maakt": 0,
+  "van": 1797485750,
+  "tot": 1798089310,
+  "laatste_swap": 1798085013,
+  "coins": 65,
+  "verkocht": 60,
+  "winst": 0.2,
+  "zonder_top3": -24.2,
+  "inleg": 139.4,
+  "raak": 21,
+  "x2": 3,
+  "gratis": 3.4,
+  "weggestuurd": 5.7,
+  "open_inleg": 0.0,
+  "houdt_sec": 151.5,
+  "per_koop": 2.0,
+  "beste": [
+   [
+    "Ap6AzKqaUjxF1wUAfTpj7b6ypGbZ3zAHoz7Ye3JApump",
+    18.9
+   ],
+   [
+    "7HKqrbB4iSDR1tNfwikdJkKcMhXMMsiJkRrFFN7spump",
+    3.4
+   ],
+   [
+    "AsLRivTXabYgPnr7BJ4Qf91ds3cmYP5NfeM21Urmpump",
+    2.1
+   ]
+  ]
+ },
+ "4BdKaxN8G6ka4GYtQQWk4G4dZRUTX2vQH9GcXdBREFUk": {
+  "tx": 12000,
+  "swaps": 4,
+  "maakt": 0,
+  "van": 1797781555,
+  "tot": 1798088779,
+  "laatste_swap": 1798021217,
+  "coins": 3,
   "verkocht": 0,
   "winst": 0,
   "zonder_top3": 0,
@@ -13,9 +1102,214 @@
   "raak": 0,
   "x2": 0,
   "gratis": 0.0,
+  "weggestuurd": 0.0,
   "open_inleg": 0.0,
   "houdt_sec": null,
   "per_koop": null,
   "beste": []
+ },
+ "FqojC24nUn3x6oMQC2ypBHmtH7rFAnKS6DvwsJoCMaiv": {
+  "tx": 1411,
+  "swaps": 280,
+  "maakt": 0,
+  "van": 1797484664,
+  "tot": 1798088483,
+  "laatste_swap": 1798083931,
+  "coins": 75,
+  "verkocht": 58,
+  "winst": 13.8,
+  "zonder_top3": -67.1,
+  "inleg": 479.8,
+  "raak": 12,
+  "x2": 3,
+  "gratis": 33.1,
+  "weggestuurd": 0.5,
+  "open_inleg": 68.2,
+  "houdt_sec": 83.0,
+  "per_koop": 5.08,
+  "beste": [
+   [
+    "8sWe4GzK1YqG3vyzKHf8ZyB1WB5asofw2o6TqgFePtPo",
+    51.9
+   ],
+   [
+    "BZFYNPeQAEW3HWQ4DNsTVahC1n4ZjTgn6jB2nnBbB96W",
+    25.9
+   ],
+   [
+    "DiDtW4qmsxgGpsKRniBhCwa5z7zTrNbKojzpTH9yNgeW",
+    3.1
+   ]
+  ]
+ },
+ "2T5NgDDidkvhJQg8AHDi74uCFwgp25pYFMRZXBaCUNBH": {
+  "tx": 425,
+  "swaps": 320,
+  "maakt": 0,
+  "van": 1797484632,
+  "tot": 1798087484,
+  "laatste_swap": 1798087484,
+  "coins": 74,
+  "verkocht": 57,
+  "winst": 15.8,
+  "zonder_top3": -9.3,
+  "inleg": 195.4,
+  "raak": 34,
+  "x2": 1,
+  "gratis": 7.8,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": 85,
+  "per_koop": 2.56,
+  "beste": [
+   [
+    "56GLyLm9Aix4b55PxoYM6uhY51WPjUYLmjXkNPLepump",
+    14.3
+   ],
+   [
+    "R5cJa46bYHMYrX1uCapJoHths1Y5Pd1uDtxbYZSyrUp",
+    8.6
+   ],
+   [
+    "Fjf732cWZqnqkcwiKjoCEDrAWqqTWhEC6YVgaWBwpump",
+    2.2
+   ]
+  ]
+ },
+ "sAdNbe1cKNMDqDsa4npB3TfL62T14uAo2MsUQfLvzLT": {
+  "tx": 12000,
+  "swaps": 576,
+  "maakt": 0,
+  "van": 1797738343,
+  "tot": 1798089432,
+  "laatste_swap": 1798021267,
+  "coins": 137,
+  "verkocht": 123,
+  "winst": 389.5,
+  "zonder_top3": 207.3,
+  "inleg": 924.7,
+  "raak": 68,
+  "x2": 13,
+  "gratis": 251.2,
+  "weggestuurd": 73.8,
+  "open_inleg": 7.1,
+  "houdt_sec": 77,
+  "per_koop": 5.28,
+  "beste": [
+   [
+    "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump",
+    101.2
+   ],
+   [
+    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump",
+    46.2
+   ],
+   [
+    "J9VqxuY877Tem53xKYWpBB3k5UyFe9eFPXLiuTFxpump",
+    34.8
+   ]
+  ]
+ },
+ "6FWhUybWmnjsQ933v2r6o7bhEG5yH9g9XsV7NVWKj5EW": {
+  "tx": 3921,
+  "swaps": 2556,
+  "maakt": 12,
+  "van": 1797484842,
+  "tot": 1798089468,
+  "laatste_swap": 1798089468,
+  "coins": 286,
+  "verkocht": 273,
+  "winst": 154.9,
+  "zonder_top3": 65.8,
+  "inleg": 554.6,
+  "raak": 131,
+  "x2": 14,
+  "gratis": 4.8,
+  "weggestuurd": 15.0,
+  "open_inleg": 9.8,
+  "houdt_sec": 92,
+  "per_koop": 1.53,
+  "beste": [
+   [
+    "DmSwihRFWVyy6g8NJVzsXwsgxeBJuJ2WJC24NmFNpump",
+    32.6
+   ],
+   [
+    "4ueMBub6VjhsFYPofKjA7HpPHVkGWee1NuCH4YFDpump",
+    32.1
+   ],
+   [
+    "AJrzaZhWvG9ctD9EjkMGJJNWk6r3pQnGc5w3dSropump",
+    24.4
+   ]
+  ]
+ },
+ "HoXVLSy7ZKXrftW6pCniu8ErSRRm9AM3qEFW5QPFxhHf": {
+  "tx": 913,
+  "swaps": 768,
+  "maakt": 0,
+  "van": 1797511228,
+  "tot": 1798089218,
+  "laatste_swap": 1798089218,
+  "coins": 151,
+  "verkocht": 145,
+  "winst": 40.8,
+  "zonder_top3": 2.4,
+  "inleg": 271.4,
+  "raak": 58,
+  "x2": 9,
+  "gratis": 3.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": 144,
+  "per_koop": 1.31,
+  "beste": [
+   [
+    "295MQCjcBqjF9PjBa7tb8JQxRFWz5h2eiarKRjnKpump",
+    25.6
+   ],
+   [
+    "BateFy849eF3hgKUVrep6cFga7Gk69xTnPD6rnJzpump",
+    9.7
+   ],
+   [
+    "AtVSWHZKEYJPd4yZxHm6t1WSDiximS88yyGQVkN2pump",
+    3.1
+   ]
+  ]
+ },
+ "F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db": {
+  "tx": 805,
+  "swaps": 522,
+  "maakt": 0,
+  "van": 1797485841,
+  "tot": 1798074873,
+  "laatste_swap": 1798065685,
+  "coins": 56,
+  "verkocht": 47,
+  "winst": 54.3,
+  "zonder_top3": -189.9,
+  "inleg": 884.8,
+  "raak": 18,
+  "x2": 7,
+  "gratis": 24.4,
+  "weggestuurd": 1.7,
+  "open_inleg": 0.0,
+  "houdt_sec": 62,
+  "per_koop": 3.99,
+  "beste": [
+   [
+    "5kgQQTnQpfTKL1u4dEquQqTosUDMz7wqpKGrjmKWpump",
+    143.6
+   ],
+   [
+    "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
+    68.5
+   ],
+   [
+    "8fLtG6bFVb8bdEENJQHyBKfMGsrbciEabXnwLeBDpump",
+    32.0
+   ]
+  ]
  }
 }
