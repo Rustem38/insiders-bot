@@ -455,6 +455,7 @@ D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
 MAX_FOLLOW_DIENST = 50      # bundel-diensten: tot 50 verse wallets tegelijk (Rus 19-12: werkend gaat voor zuinig)
 DIENST_SHARE = 0.9          # alleen bij bijna volle uurlimiet diensten overslaan
+QUICK_LAG = 45              # optie N/O: traders verkopen vaak binnen een minuut, later instappen zegt niets
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
 
@@ -1356,6 +1357,8 @@ class Live:
         tx = await asyncio.to_thread(self.get_tx, sig)
         if tx:
             self.on_tx(addr, tx)
+            for j in self.__dict__.pop("_quick", []):
+                asyncio.create_task(self.quick(j))
             await self._sync_subs()
 
     def status_page(self):
@@ -1601,12 +1604,29 @@ class Live:
                 f"gemiddelde koersimpact bij instap {100 * sum(imp) / len(imp):.1f}%" if imp else
                 f"**Optie K met echte prijzen (Jupiter-offertes)**: nog geen offertes binnen", ""]
 
+    async def _jup_bg(self):
+        try:
+            await asyncio.to_thread(self._jup_process)
+        except Exception as e:
+            print(f"[Jupiter: {type(e).__name__}: {e}]")
+
+    async def quick(self, j):
+        """Optie N/O: koers meteen ophalen, niet wachten op de koersronde (die duurt lang met ~1000 open trades)."""
+        for wait in (EXEC_DELAY + 0.1, 3, 5, 8):
+            await asyncio.sleep(wait)
+            try:
+                got = await asyncio.to_thread(dexscreener_prices, [j["mint"]], self.rpc_url)
+                self.n_price(j, self.sane_price(j["mint"], got.get(j["mint"])), self.clock())
+            except Exception as e:
+                print(f"[optie {j.get('opt', 'N')} {j['mint'][:8]}: {type(e).__name__}: {e}]")
+            if j["status"] not in ("wacht", "open") or (j["status"] == "open" and ("maker_uit" not in j or "x_uit" in j)):
+                return
+
     async def _prices_round(self, n):
         if self.jup_queue() or any(t.get("jup_wacht") for t in self.st["trades"][-50:]):
-            try:
-                await asyncio.to_thread(self._jup_process)
-            except Exception as e:
-                print(f"[Jupiter: {type(e).__name__}: {e}]")
+            # apart, want 40 offertes duren ~45 s en zolang stonden alle koersen stil (24-12: optie N kocht 49-95 s te laat)
+            if not getattr(self, "_jup_task", None) or self._jup_task.done():
+                self._jup_task = asyncio.create_task(self._jup_bg())
         self._batch = await asyncio.to_thread(dexscreener_prices, self._round_mints(), self.rpc_url)
         for j in [j for j in self.st.get("jtrades", []) if j["status"] in ("wacht", "open")]:
             try:
@@ -1727,17 +1747,20 @@ class Live:
             for j in ns:
                 if j["mint"] == s["mint"] and j["maker"] == addr and "maker_uit" not in j:
                     j["maker_uit"], j["maker_uit_t"] = s["price"], round(now)
+                    if j["status"] == "open":
+                        self.__dict__.setdefault("_quick", []).append(j)
             return
-        if (s["mint"] in SKIP_MINTS or s["mint"].endswith("BAGS") or now - ts > MAX_LAG
+        if (s["mint"] in SKIP_MINTS or s["mint"].endswith("BAGS") or now - ts > QUICK_LAG
                 or any(j["mint"] == s["mint"] for j in ns)):
             return            # elke coin één keer: de eerste trader telt
         ns.append({"mint": s["mint"], "maker": addr, "maker_px": s["price"], "first": ts, "t_signal": now,
                    "status": "wacht", "x": None, "peak": None})
+        self.__dict__.setdefault("_quick", []).append(ns[-1])
         print(f"OPTIE N: {self.traders[addr]} kocht {s['mint'][:8]}, meekopen")
 
     def n_price(self, j, price, now):
         if j["status"] == "wacht":
-            if now - j["first"] > MAX_LAG:
+            if now - j["first"] > QUICK_LAG:
                 j["status"], j["reden"] = "gemist", "geen koers binnen de tijd"
             elif price and j["mint"] not in LOW_LIQ and now >= j["t_signal"] + EXEC_DELAY:
                 # de prijs van de trader staat op de blockchain: wijkt de site meer dan 3x af, dan klopt de koers niet
@@ -1774,7 +1797,7 @@ class Live:
 
     def n_lines(self):
         namen = getattr(self, "traders", {})
-        ns = [j for j in self.st.get("ntrades", []) if j["status"] in ("open", "dicht")]
+        ns = [j for j in self.st.get("ntrades", []) if j["status"] in ("open", "dicht") and j.get("lag_s", 0) <= QUICK_LAG]
         if not namen and not ns:
             return []
         vals = [self.i_value(j) for j in ns]
@@ -1807,6 +1830,7 @@ class Live:
         os_.append({**c, "opt": "O", "first": now, "t_signal": now, "status": "wacht", "x": None, "peak": None})
         print(f"OPTIE O: {c['mint'][:8]} leeft na {c['leeftijd'] // 60} min nog (${c['mc']:,}, {c['kopers']} kopers in 5 min, "
               "dev verkocht), kopen")
+        return True
 
     def o_lines(self):
         os_ = [j for j in self.st.get("otrades", []) if j["status"] in ("open", "dicht")]
@@ -1830,7 +1854,8 @@ class Live:
                                                 lambda path: _get(GT + path), self.dev_sold, now)
                 self.st["owatch"] = watch
                 for c in found:
-                    self.open_o(c)
+                    if self.open_o(c):
+                        asyncio.create_task(self.quick(self.st["otrades"][-1]))
             except Exception as e:
                 print(f"FOUT in optie O (gaat door): {type(e).__name__}: {e}")
             await asyncio.sleep(100)

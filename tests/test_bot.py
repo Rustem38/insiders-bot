@@ -980,6 +980,40 @@ class TestTraders(unittest.TestCase):
         self.assertIn("The Doc", "\n".join(b.overview_lines([], 0)))
 
 
+class TestQuickEntry(unittest.TestCase):
+    def test_trader_buy_and_sell_use_fresh_price(self):
+        import asyncio
+        import tempfile
+        from insiders_bot import live
+        d = tempfile.mkdtemp()
+        with open(f"{d}/traders.txt", "w") as f:
+            f.write("T1 # The Doc\n")
+        nu = [1000.0]
+        b = live.Live("k", data_dir=d, clock=lambda: nu[0])
+        b.load_makers()
+        px = {"M": 1e-7}
+        old = live.dexscreener_prices, live.asyncio.sleep
+
+        async def sleep(s, _s=old[1]):
+            nu[0] += s
+            await _s(0)
+        live.dexscreener_prices, live.asyncio.sleep = (lambda ms, rpc=None: {m: px[m] for m in ms}), sleep
+        try:
+            b.on_trader("T1", {"side": "buy", "mint": "M", "price": 1e-7}, nu[0], nu[0])
+            j, = b._quick
+            asyncio.run(b.quick(b._quick.pop()))
+            self.assertEqual(j["status"], "open")
+            self.assertLess(j["lag_s"], 3)
+            b.on_trader("T1", {"side": "sell", "mint": "M", "price": 1.4e-7}, nu[0], nu[0])
+            px["M"] = 1.4e-7
+            asyncio.run(b.quick(b._quick.pop()))
+            self.assertAlmostEqual(j["x_uit"], 1.318, 2)
+            b.on_trader("T1", {"side": "buy", "mint": "LAAT", "price": 1e-7}, nu[0] - 60, nu[0])
+            self.assertEqual(len(b.st["ntrades"]), 1)
+        finally:
+            live.dexscreener_prices, live.asyncio.sleep = old
+
+
 class TestCoinWatch(unittest.TestCase):
     def run_rounds(self, buys2=30, mc2=21000, buyers=20, sold=True):
         from insiders_bot import coinwatch as c
