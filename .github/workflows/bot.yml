@@ -81,6 +81,9 @@ jobs:
       - name: Topwallets
         if: inputs.taak == 'topwallets'
         run: python insiders.py topwallets ${{ inputs.mint }}
+      - name: Swapcheck
+        if: inputs.taak == 'topwallets'
+        run: python -m insiders_bot.swapcheck CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o 4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9 5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij 4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt
       - name: Actieve uren
         if: inputs.taak == 'activiteit'
         run: python insiders.py activiteit ${{ inputs.mint }}
