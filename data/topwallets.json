@@ -1,306 +1,397 @@
 {
- "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9": {
-  "tx": 12000,
-  "swaps": 1370,
+ "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi": {
+  "tx": 5291,
+  "swaps": 4867,
   "maakt": 0,
-  "van": 1797887085,
-  "tot": 1798089149,
-  "laatste_swap": 1798089001,
-  "coins": 264,
-  "verkocht": 243,
-  "winst": 226.6,
-  "zonder_top3": 137.2,
-  "inleg": 1053.9,
-  "raak": 131,
-  "x2": 20,
-  "gratis": 339.7,
-  "weggestuurd": 223.3,
-  "open_inleg": 0.6,
-  "houdt_sec": 63,
-  "per_koop": 3.68,
-  "beste": [
+  "van": 1797485078,
+  "tot": 1798089642,
+  "laatste_swap": 1798089642,
+  "detail": [
    [
-    "GLqByiGLWL5LvYwFjYR792M6NjkBAnBEm5JQE1iLpump",
-    37.4
+    "9Wvga3aKu3nqGunNbCPku3VzSjNG3AvVs2cZFusgBAGS",
+    47.51,
+    13.05,
+    30
    ],
    [
-    "FrvNquLvFL8P4qd7G9noi16FcGxZ4igwqyVqWyaFYwmL",
-    26.2
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
+    46.81,
+    19.58,
+    40
    ],
    [
-    "97MfaqMUWF6f2eajryrwrQKrPY4beZfUTTazX29Upump",
-    25.8
-   ]
-  ]
- },
- "95TWoKkvv2z85EXBzd2z6NwbxH2f54AvwuCA9x3NoKep": {
-  "tx": 1831,
-  "swaps": 144,
-  "maakt": 0,
-  "van": 1797492015,
-  "tot": 1798089253,
-  "laatste_swap": 1798089253,
-  "coins": 24,
-  "verkocht": 3,
-  "winst": 32.0,
-  "zonder_top3": 0,
-  "inleg": 33.8,
-  "raak": 2,
-  "x2": 1,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 86.4,
-  "houdt_sec": 3201,
-  "per_koop": 8.45,
-  "beste": [
-   [
-    "2W7mzxUnYwUqdi5fFVArAi5WpwKPVqTc956xQnkgnWq3",
-    37.9
+    "BzK8x5y33E9JpUL5wU7MrpiejFLBwYgbaouMLoobpump",
+    23.87,
+    5.22,
+    20
    ],
    [
-    "J1RHZ9KjGFfsPoBJsXDTpkJDn4Nq2PPWbXRutQbApump",
-    5.8
+    "E5CrvrKDBLDREPVbPsLNgykkATSMVza4iyYQxM9Jpump",
+    23.46,
+    21.53,
+    81
    ],
    [
-    "4Ak8cuu1xw6gbukgX75dTMuovsVkyW9onCRpBJPwUY8U",
-    -11.7
-   ]
-  ]
- },
- "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2": {
-  "tx": 1811,
-  "swaps": 1038,
-  "maakt": 55,
-  "van": 1797485824,
-  "tot": 1798085048,
-  "laatste_swap": 1798083145,
-  "coins": 119,
-  "verkocht": 76,
-  "winst": 193.3,
-  "zonder_top3": 141.9,
-  "inleg": 286.5,
-  "raak": 61,
-  "x2": 12,
-  "gratis": 39.8,
-  "weggestuurd": 92.1,
-  "open_inleg": 56.4,
-  "houdt_sec": 3.5,
-  "per_koop": 4.08,
-  "beste": [
-   [
-    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
-    25.9
+    "BQ73megkiVyncsbfvkUG6ajerzUtsi63LZGQ3XEYpump",
+    22.9,
+    3.26,
+    17
    ],
    [
-    "painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1",
-    12.9
+    "FCzY6mAoxPcyXh5e92KBDVRoBzWoQGvoxpWj3tTgpump",
+    22.52,
+    25.6,
+    52
    ],
    [
-    "FEVHnWvjDEZiBsutjf7MxmGL18bxrJKQZ4xNCdn2pump",
-    12.5
-   ]
-  ]
- },
- "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2": {
-  "tx": 82,
-  "swaps": 49,
-  "maakt": 5,
-  "van": 1797485831,
-  "tot": 1798041868,
-  "laatste_swap": 1798037543,
-  "coins": 10,
-  "verkocht": 5,
-  "winst": 84.4,
-  "zonder_top3": 27.4,
-  "inleg": 75.7,
-  "raak": 5,
-  "x2": 3,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0.0,
-  "houdt_sec": 2,
-  "per_koop": 15.14,
-  "beste": [
-   [
-    "Fz1ejq4dUs2nZhicrYN1C4FiVNTduY2dvN6EjZHppump",
-    20.9
+    "GNLJSf6MVpwWovTUxiC8noBTFJCio537Wm4QaGuspump",
+    17.39,
+    17.72,
+    64
    ],
    [
-    "4Ab3kSQNpTHEcT4TtVxphqPPq4ZnbQ2qEEKzkTKRpump",
-    18.4
+    "G6yN1NrVy2GWyCjnF39rB6DHSMWQMLKd1jgteujPpump",
+    17.14,
+    1.52,
+    13
    ],
    [
-    "DNAfzK7nLxGT7fXbHb9xWZzFrbF3Hc96buTtdN7Bpump",
-    17.7
-   ]
-  ]
- },
- "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": {
-  "tx": 9557,
-  "swaps": 1940,
-  "maakt": 0,
-  "van": 1797485095,
-  "tot": 1798089338,
-  "laatste_swap": 1798089338,
-  "coins": 446,
-  "verkocht": 414,
-  "winst": 247.1,
-  "zonder_top3": 189.2,
-  "inleg": 1290.9,
-  "raak": 180,
-  "x2": 23,
-  "gratis": 89.8,
-  "weggestuurd": 63.2,
-  "open_inleg": 2.3,
-  "houdt_sec": 29.0,
-  "per_koop": 2.51,
-  "beste": [
+    "H4f92rQSDZzEL5sGFudeHrcGmXHKKrw95ctWYAo6pump",
+    15.94,
+    4.21,
+    17
+   ],
    [
-    "BcH58UQD6JJpJ75iitrurMMUSd3WGSiwqtWo6rUUpump",
-    21.7
+    "8wbxHYCKbGimALpDvNkxcvzGm1tAG4GN69Jzfejtpump",
+    14.56,
+    28.28,
+    5
+   ],
+   [
+    "7zfznA1pK9PgfnTKVwLWcDHepUCJxstzGuEWHkCtpump",
+    14.47,
+    0.02,
+    3
+   ],
+   [
+    "8dScMGizUqUt8jvNPFa4mNqHpKywfZVpVg2YvmZdpump",
+    -13.48,
+    47.53,
+    88
+   ],
+   [
+    "Cek7J1DcQHE5DYy1Q8VH8yVinoqS8BG3Tz2eL2mCNoCT",
+    12.85,
+    11.66,
+    18
+   ],
+   [
+    "HFT66zAPmnnNigAb2AYts14qd73hqUcVn5sKuxv4pump",
+    12.63,
+    17.51,
+    34
+   ],
+   [
+    "6MxmQFbTkwZGvX1cTVNzfoUAjgbfSeyF4vHvjYqZpump",
+    12.52,
+    0.8,
+    7
+   ],
+   [
+    "9viBtcN8p3pU9qs6HMLWJtwZEy4nSwoccpqgptffpump",
+    12.26,
+    30.88,
+    62
+   ],
+   [
+    "CwxMHzCtcb2jfXNVur8ZWYUcGdW2MMxS8BZr6Zpipump",
+    12.09,
+    9.88,
+    19
+   ],
+   [
+    "hashxE5wHGZmB716aBPp3mZPiohviBMWuY4w3A9EV41",
+    11.6,
+    20.68,
+    49
+   ],
+   [
+    "4YBEpG3sJWSR1KxyLFGpD3Cu8oSYM9s9X9h5cKbcpump",
+    11.4,
+    3.21,
+    14
+   ],
+   [
+    "8qgd92gfgcKhb74BPdHgDEGYV7LaQGNAR1mbQwK6pump",
+    11.08,
+    10.85,
+    8
+   ],
+   [
+    "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump",
+    10.86,
+    49.24,
+    74
+   ],
+   [
+    "2yjrAC2FQcCV5rvuh7esV2yRrP3vqU8yBfN8nv5qpump",
+    10.24,
+    13.85,
+    58
+   ],
+   [
+    "3C9burECRvZprqia2m9WzpxY9dFwTXir6o3jEsTkArhW",
+    9.92,
+    14.7,
+    10
+   ],
+   [
+    "3eUaeJcUx7uZaStgyRNvdJqB8DvN8AusBVdTdUjmpump",
+    9.52,
+    2.3,
+    20
+   ],
+   [
+    "49Q1m53PPtL7YfVT3Y6Ed2As5VERWNuWXmiS4f18pump",
+    9.27,
+    3.54,
+    26
+   ],
+   [
+    "BuBCt27MhC4LjF5Xdzp3juvfu6Qa3tVAxpSz8vEYCoiL",
+    9.26,
+    6.15,
+    11
+   ],
+   [
+    "5dhLxRiqvZGxzgHq7iizEkACHwuhUHV7pdAbK3yPpump",
+    9.24,
+    9.9,
+    27
+   ],
+   [
+    "4AAZxBDv1cs5Eo6srhu73ZhW4kiYU5B98KLeagm4pump",
+    8.76,
+    5.02,
+    18
+   ],
+   [
+    "6pj6EU8aDFUgXJdnFdSyb6yiHsN1qR3xYqwKY4ZMpump",
+    8.27,
+    7.55,
+    17
    ],
    [
     "TcNKeSNSt1iJuKTeL2EBsKSotFCeLS7Vr3jKpo3pump",
-    18.3
+    8.22,
+    7.35,
+    19
    ],
    [
-    "Bhy2Uhc8kvepfprRaitzgoG3bHDuhayJQcmtAyPipump",
-    17.9
+    "HeiL4v2dNwUDmRoAy6zY2QLLhV2xSfXpZQJnLgfBLESS",
+    8.04,
+    5.63,
+    14
+   ],
+   [
+    "9ijsynjDFywEx9cuVMxgpkzvpuZdf8b5bVZDmf2Epump",
+    7.86,
+    5.6,
+    10
+   ],
+   [
+    "2fTWjWvpNTK5L81VLFcPEh9oZkyZFT5dtrciomBbpump",
+    7.57,
+    12.43,
+    15
+   ],
+   [
+    "AtYt2KXT69FmsKvWcuQyzLHJ6RHXkXtfwRF1sxbJpump",
+    7.43,
+    29.22,
+    78
+   ],
+   [
+    "FiQoTnXF5WzLiWfCxNoawQpzSW6cmpiKDq5ASTndBsDi",
+    7.23,
+    1.66,
+    11
+   ],
+   [
+    "A8XmquF1wsbUvp9oY8ub3JvEKvByCsGLAXU8vPgFEcoe",
+    7.14,
+    6.35,
+    15
+   ],
+   [
+    "2YA69U9kmZi311x85MpAFTCgNHypWFAbJRvHiRy4pump",
+    7.06,
+    3.64,
+    26
+   ],
+   [
+    "D2v1269noCctLJ6bFV5ziyDd6aN7ZhtdUZqLS8qjpump",
+    6.96,
+    15.49,
+    37
+   ],
+   [
+    "APvHQQcMDANLjrW1mUii9WRXQ9N8FtUYuPqmZN86pump",
+    6.57,
+    4.55,
+    8
+   ],
+   [
+    "21sVMGfuharr3EBWV4Z3SdDYBg4Jdyh44mMJ5NGjpump",
+    6.57,
+    11.33,
+    5
+   ],
+   [
+    "7fVDHjNXYR3pi2vcbvxyc9Bgb9A3s2maT5adDiNBpump",
+    6.52,
+    4.95,
+    9
+   ],
+   [
+    "5CHnBZQAc9UnhQFv7F6ABTjeFsZNv82wSqsngQhFpump",
+    6.48,
+    3.95,
+    7
+   ],
+   [
+    "DSeqfhQnxKrdox1eriAxGQS9MQtTgpq6YUweGUFepump",
+    6.36,
+    6.31,
+    5
+   ],
+   [
+    "1KDL5h3MoWYNLwMCtPvLfTzKCHR9XG6d8TxvAxkpump",
+    6.31,
+    4.95,
+    8
+   ],
+   [
+    "9fHMr4pUiXxZPuzz75UX2QwUzxbKeDUKkDLZTzvopump",
+    6.29,
+    5.75,
+    11
+   ],
+   [
+    "Hgdd1nxsy4QxG1awUgtfjGAuqxJdJNuv3FWf75jzfMBC",
+    6.16,
+    5.86,
+    6
+   ],
+   [
+    "3Lqp6HGA4aUaCTKNgzMDxfhS9v27cWPvKXMsZxTEpump",
+    6.08,
+    2.22,
+    15
+   ],
+   [
+    "639SyUjnVwN9dShrreWwDrScVvqhWJe44baisnopETCH",
+    6.02,
+    9.74,
+    21
+   ],
+   [
+    "HrwZGuZWSEePFA56ogWB2tE4y9LPbxMP3R9mzerNpump",
+    5.94,
+    2.42,
+    17
+   ],
+   [
+    "5YraExmpPxoei1jcQRjdNU4NQqXDJ9JXesaXGTbWJCLL",
+    5.86,
+    4.15,
+    7
+   ],
+   [
+    "HXfU1DUNqhMDeYTtCV6EB9FFBqW47ok47ouwi1MHpump",
+    5.85,
+    1.44,
+    12
+   ],
+   [
+    "Gpgv51UfipeHC2oeU8DKbiDbkXGi1PvdH1jsqygCETCH",
+    5.84,
+    9.24,
+    4
+   ],
+   [
+    "CP8etGPtQSkSbsfBpQCZq9pcoa6Z569DHSR9k41opump",
+    5.82,
+    6.26,
+    5
+   ],
+   [
+    "3fDMj57M3jZw5xF2eRdWU6fuFcBLxatE7kCD9zFYpump",
+    5.82,
+    0.99,
+    11
+   ],
+   [
+    "6pNXmQHLoZA5E64dqb3fkHpr6J8WvCAZmUwENydSqu6h",
+    5.77,
+    3.75,
+    4
+   ],
+   [
+    "Bko3KKq7UqMt31axr69zaG5PBpk984tHnDFzfrKQpump",
+    5.69,
+    5.69,
+    18
+   ],
+   [
+    "sky6p8FdqkAP1MxMaUfdXxoNwKUXUtBQXeP7JtZLD8U",
+    5.69,
+    0.63,
+    6
+   ],
+   [
+    "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+    5.67,
+    10.23,
+    48
+   ],
+   [
+    "6eh6LNQYxgsQUzussoiiFRchHuLScfvT2PRX6dd6pump",
+    5.55,
+    0.43,
+    7
+   ],
+   [
+    "38d94hSbvpnytSZnehnZmyNyYZ9kGAvqcn5mgLpLpump",
+    5.47,
+    2.47,
+    17
    ]
-  ]
- },
- "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": {
-  "tx": 6111,
-  "swaps": 1746,
-  "maakt": 0,
-  "van": 1797485275,
-  "tot": 1798089334,
-  "laatste_swap": 1798072298,
-  "coins": 340,
-  "verkocht": 295,
-  "winst": 466.7,
-  "zonder_top3": 205.7,
-  "inleg": 2913.4,
-  "raak": 164,
-  "x2": 25,
-  "gratis": 197.1,
-  "weggestuurd": 0.0,
-  "open_inleg": 323.7,
-  "houdt_sec": 74,
-  "per_koop": 3.91,
+  ],
+  "coins": 710,
+  "verkocht": 491,
+  "winst": 1116.6,
+  "zonder_top3": 998.4,
+  "inleg": 1608.1,
+  "raak": 287,
+  "x2": 162,
+  "kas": 1534.5,
+  "gratis": 527.3,
+  "weggestuurd": 104.8,
+  "open_inleg": 4.6,
+  "houdt_sec": 69,
+  "per_koop": 1.7,
   "beste": [
    [
-    "5T9YnDW64hib7tHBagDSZzW1EALswEX2qpG2d9GHpump",
-    113.6
+    "9Wvga3aKu3nqGunNbCPku3VzSjNG3AvVs2cZFusgBAGS",
+    47.5
    ],
    [
-    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
-    79.7
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
+    46.8
    ],
    [
-    "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv",
-    67.7
-   ]
-  ]
- },
- "DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": {
-  "tx": 2131,
-  "swaps": 935,
-  "maakt": 0,
-  "van": 1797484997,
-  "tot": 1798089029,
-  "laatste_swap": 1798088271,
-  "coins": 211,
-  "verkocht": 178,
-  "winst": 645.5,
-  "zonder_top3": 423.6,
-  "inleg": 2267.6,
-  "raak": 116,
-  "x2": 29,
-  "gratis": 42.6,
-  "weggestuurd": 35.8,
-  "open_inleg": 61.8,
-  "houdt_sec": 275.0,
-  "per_koop": 7.45,
-  "beste": [
-   [
-    "DUZ1mbz7Z3bofEjmwkjAvj7prEsDwmZTcLzFabq2pump",
-    99.5
-   ],
-   [
-    "8q6YXf92iCDoq55dj58zhsPxiLvY3cfi9wfzFn1Ypump",
-    61.5
-   ],
-   [
-    "Cubs37keTQZ5yPi8ojBXBg9V3reX2rvxLYYU6as7gMHN",
-    60.9
-   ]
-  ]
- },
- "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o": {
-  "tx": 12000,
-  "swaps": 2100,
-  "maakt": 0,
-  "van": 1797881998,
-  "tot": 1798089029,
-  "laatste_swap": 1798072173,
-  "coins": 236,
-  "verkocht": 212,
-  "winst": 86.0,
-  "zonder_top3": -91.0,
-  "inleg": 2083.5,
-  "raak": 97,
-  "x2": 13,
-  "gratis": 1180.1,
-  "weggestuurd": 1012.8,
-  "open_inleg": 14.8,
-  "houdt_sec": 50.5,
-  "per_koop": 9.95,
-  "beste": [
-   [
-    "EGTfWVvBoQ7Dqh5JDkwoK5hS2SFbVw7koNkRQNYgpump",
-    76.6
-   ],
-   [
-    "24vweWG3BBY1Bn8EyVRF34q9vKdaHP5eSuvFV18dyixu",
-    53.2
-   ],
-   [
-    "ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun",
-    47.2
-   ]
-  ]
- },
- "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": {
-  "tx": 2948,
-  "swaps": 2358,
-  "maakt": 6,
-  "van": 1797485918,
-  "tot": 1798087437,
-  "laatste_swap": 1798079581,
-  "coins": 476,
-  "verkocht": 445,
-  "winst": 246.6,
-  "zonder_top3": 150.6,
-  "inleg": 1596.6,
-  "raak": 179,
-  "x2": 39,
-  "gratis": 958.8,
-  "weggestuurd": 1015.9,
-  "open_inleg": 2.6,
-  "houdt_sec": 28,
-  "per_koop": 4.0,
-  "beste": [
-   [
-    "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump",
-    44.0
-   ],
-   [
-    "9CWNf5QhmBWb5PWX4gn2pXtJMpKvXhkYQuVBtnWpump",
-    28.1
-   ],
-   [
-    "2FF6q3Ji7HxzvpRqmzDZf7boGzb5FnBK5J2KpxAgkDQP",
+    "BzK8x5y33E9JpUL5wU7MrpiejFLBwYgbaouMLoobpump",
     23.9
    ]
   ]
@@ -312,6 +403,368 @@
   "van": 1797485170,
   "tot": 1798086444,
   "laatste_swap": 1798072151,
+  "detail": [
+   [
+    "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump",
+    364.25,
+    173.21,
+    39
+   ],
+   [
+    "Cubs37keTQZ5yPi8ojBXBg9V3reX2rvxLYYU6as7gMHN",
+    100.48,
+    10.3,
+    9
+   ],
+   [
+    "5daYhGE25BxjSxWqHhvhUWDLKKEzLJbWht8mxndETCH",
+    96.01,
+    24.04,
+    15
+   ],
+   [
+    "5XyKkFaJpAmsH4Tf2EFj3S61W3hC5cJhxNZQQ5h1pump",
+    -95.5,
+    207.54,
+    10
+   ],
+   [
+    "E4Lf9JNFuDi4kXwsQHvjbBpwWETWw3PAHuEwmU1Jpump",
+    86.79,
+    4.82,
+    10
+   ],
+   [
+    "Dyv6cKX4ZDhRxWBc8oYCFBXt11oc9mjn8SGLHygypump",
+    69.3,
+    20.31,
+    8
+   ],
+   [
+    "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump",
+    63.03,
+    75.33,
+    19
+   ],
+   [
+    "Gw4Np728nu3buz8PUyDXVGawCiC6A5XoZvKQDsKzYb1M",
+    -48.33,
+    134.22,
+    11
+   ],
+   [
+    "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+    -38.54,
+    119.42,
+    7
+   ],
+   [
+    "HAy5TShCdDhyqaapBDNBBS6Tq3caQfCRJseGZgxsBAGS",
+    38.3,
+    9.39,
+    13
+   ],
+   [
+    "DraXHqB1oAr6WySp1WZQG625STobAPsQhRK1Bjxnpump",
+    -32.89,
+    55.16,
+    8
+   ],
+   [
+    "AJrzaZhWvG9ctD9EjkMGJJNWk6r3pQnGc5w3dSropump",
+    32.38,
+    27.91,
+    6
+   ],
+   [
+    "3Ytvf1w1XHV4MPRs41FcLHj93KSeXeiwguvZ1DQ2pump",
+    30.32,
+    23.91,
+    7
+   ],
+   [
+    "92FSz9rWSxiZxRxSsjATo9DyJPRYQDpuWHVX8tqypump",
+    -29.57,
+    31.85,
+    3
+   ],
+   [
+    "3BbPZqomcZHaqTH1Kg9GHh9Dssn4aLbzhBQJTKtDpump",
+    28.58,
+    45.6,
+    9
+   ],
+   [
+    "DaEYWLtdw6sW9X3FLug9tvPsRLhGTneXkWxrEqCDpump",
+    -28.38,
+    39.81,
+    3
+   ],
+   [
+    "B5oAjYPNThvwAt1igYfpRt2ojTGBgUvfKEX777fQpump",
+    27.83,
+    59.72,
+    8
+   ],
+   [
+    "FUmffFpjjqh2KcPit2ijAPBDBn242ndkhtURAM3cBAGS",
+    27.62,
+    11.95,
+    4
+   ],
+   [
+    "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump",
+    -26.47,
+    358.99,
+    18
+   ],
+   [
+    "Aon8cZqmf1uamYswqCM5mxc3MYYn2gVqhxrTCvxtLVWk",
+    26.39,
+    15.15,
+    9
+   ],
+   [
+    "2P1ntXai14yBemeUBoRoLxnS9w74z4iR5qTNCJyLpump",
+    25.09,
+    39.81,
+    4
+   ],
+   [
+    "6y2874QbJDsaM63UJzy97TmNZxTqHMUEE9ntVnNFpump",
+    25.09,
+    6.32,
+    6
+   ],
+   [
+    "B9PKkJ887Pv76npmQohaJu9XcEkL2ZRCDKkTsTzipump",
+    23.18,
+    4.15,
+    6
+   ],
+   [
+    "2oCtsHsGwehVFkzA3MUQXiW3qetnytPXJ2evxqHbfT1B",
+    -22.98,
+    48.82,
+    12
+   ],
+   [
+    "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv",
+    21.36,
+    9.33,
+    6
+   ],
+   [
+    "3rdYN2FsDShPhZ68Dv2ig4mgM27FBn5JUXFeerynZyvu",
+    20.6,
+    9.59,
+    10
+   ],
+   [
+    "FTm1bfhjFwbecFL5EeFXb5hU6Rj6jnV72szmAMWFpump",
+    20.06,
+    10.36,
+    13
+   ],
+   [
+    "Fqk1HUjchkWv3xUNZZLj8yoLS8KkN4LHWhFUoywZpump",
+    -20.05,
+    53.75,
+    6
+   ],
+   [
+    "9YKVmSrkAPejpK1kLyTEe8scKYsAonjTbNWsoidMmfun",
+    -20.04,
+    21.9,
+    3
+   ],
+   [
+    "EBYNbkWiQTADh4cMS56SNy9FUN98Kfnd6NLJKdUtpump",
+    18.48,
+    2.4,
+    17
+   ],
+   [
+    "9Zqa322LDSYgcN77P9rESBxujXH12LivGUGoyp7Rkvf5",
+    18.42,
+    14.38,
+    4
+   ],
+   [
+    "3fgsLfzg2MnkNmoC5FmhkhgCo1wmg8iETDAU9V1Lpump",
+    18.04,
+    10.48,
+    6
+   ],
+   [
+    "D3LovQJh6rwsxtSUvRs4Y1cUpVnQM3ujvyA4NmAdBAGS",
+    -17.57,
+    23.89,
+    2
+   ],
+   [
+    "4U4U8oXwDyVXGeTffMXds4NAgBgLFwq3wNvTCRTSpump",
+    16.81,
+    53.15,
+    3
+   ],
+   [
+    "9QnLDoEHLfLGhYnwFGzTzgfAXTFBDyhewM6bieMipump",
+    -16.5,
+    32.77,
+    6
+   ],
+   [
+    "ESkDZ93ZHVzHthJMuosNYZny1rDhUNVZ9VGaCrsEpump",
+    -16.03,
+    54.36,
+    7
+   ],
+   [
+    "6EPwAh9r9KqfThzurjHwgeZS5QmFKb3XhuqrzVbvpump",
+    -15.5,
+    49.77,
+    5
+   ],
+   [
+    "RENTB9sgnbxgtnK3V27jYcQej8ao9N6AZiSHsTbQfKm",
+    -15.0,
+    35.83,
+    4
+   ],
+   [
+    "7YjM5AEDTirPupecSY83aABPom3tZFUo7RhtSnyrmAwx",
+    14.73,
+    16.42,
+    6
+   ],
+   [
+    "2VH7Ux2LZaUDNb4HVbxhjeHSVvDNxrrb8ks4jXhDpump",
+    13.92,
+    8.83,
+    6
+   ],
+   [
+    "8g5DXfj3Y33S3pszsujEjg187MpPZjv4AYKd6qhWpump",
+    13.89,
+    15.93,
+    3
+   ],
+   [
+    "ECTJQQNApJ4Q4t11PUmRSkcw2urmQapcWLtxHApGpump",
+    13.67,
+    5.41,
+    3
+   ],
+   [
+    "FsEhPWDe7RXpbSDVJzd8igTmvXJo63ZnCcRUWsAneyFQ",
+    -13.65,
+    50.58,
+    6
+   ],
+   [
+    "8unpWEC5XTY3fbiPhCdcBUeg341BZjHQn33eme9qhego",
+    -13.54,
+    61.34,
+    9
+   ],
+   [
+    "H3wbaX1bs6Djv5waLCpjVWn8Q1oPnvTBdfzZfk8npump",
+    13.38,
+    24.69,
+    4
+   ],
+   [
+    "G4GfEaAMwGcmbfeaYxTGQCJLCy4WxFfLTMdXh6ieZUNE",
+    12.88,
+    14.65,
+    9
+   ],
+   [
+    "A6au1HSs3LSjmd8bZ6orC5jbz9s9pv3cM6GLhB4Gpump",
+    12.64,
+    4.98,
+    10
+   ],
+   [
+    "Eimudi6LPvZisJSiehwLeZcRGse25vWmWnjH75rCpump",
+    12.63,
+    9.96,
+    2
+   ],
+   [
+    "J3oGBqq8gBUfQ2eSp1PAhNV87Gi1qLBtk5psYs2npump",
+    11.86,
+    39.87,
+    10
+   ],
+   [
+    "2J9mWPXtGiLSrHRCCHrPCQ3FgCc7MqVr31JXjRu5BAGS",
+    -10.99,
+    49.77,
+    5
+   ],
+   [
+    "ECdfZPaQMWqzfnt7aGTCwMxApCfT4TvhEXV1N8Vfpump",
+    10.89,
+    26.49,
+    6
+   ],
+   [
+    "3U6okMiCnXP4YjFNLyjzsPMd4D3AMEUaNg93Xh2aBAGS",
+    -10.78,
+    34.24,
+    3
+   ],
+   [
+    "6NGiwfVeJegaWn7zjRT7hJsG5REPDEPuEJFzWcFipump",
+    -9.63,
+    19.91,
+    2
+   ],
+   [
+    "EwkPf4TK4WYKsbnUE16jarJefQ9o2WY7ord4pnwbpump",
+    9.59,
+    23.89,
+    2
+   ],
+   [
+    "DBDSsNJLxP6eUY1fVnRVrGwhtMiroyXEQh2FaW8bhide",
+    -9.39,
+    19.91,
+    2
+   ],
+   [
+    "7MyYrzgZQcQuSoPuNdQA3nQgKxBrR8zqfj9k51GpBAGS",
+    -9.28,
+    11.95,
+    2
+   ],
+   [
+    "kjAxFyhtxXBGta23GEpsccgjo5rKSpytrPMXLEwpump",
+    -9.26,
+    16.0,
+    2
+   ],
+   [
+    "5VBWKVvxDBqnxphYa28a5UiRi4FYtmGRrbFqzJqXpump",
+    -9.1,
+    43.2,
+    4
+   ],
+   [
+    "27pM1wjAMHqBD3EANhiqFj9Wxyw5C2jnhyDBgRLqpump",
+    -9.04,
+    20.31,
+    3
+   ],
+   [
+    "DEyeDEgzCL5Qfz9F58NKySrCgHGd1i2FC6qkSXQnXB6r",
+    8.53,
+    16.14,
+    5
+   ]
+  ],
   "coins": 283,
   "verkocht": 248,
   "winst": 761.6,
@@ -319,6 +772,7 @@
   "inleg": 4301.3,
   "raak": 122,
   "x2": 28,
+  "kas": 1011.5,
   "gratis": 299.2,
   "weggestuurd": 3.0,
   "open_inleg": 46.3,
@@ -339,105 +793,400 @@
    ]
   ]
  },
- "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH": {
-  "tx": 2372,
-  "swaps": 1224,
+ "DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt": {
+  "tx": 2133,
+  "swaps": 935,
   "maakt": 0,
-  "van": 1797484640,
-  "tot": 1798089267,
-  "laatste_swap": 1798089267,
-  "coins": 385,
-  "verkocht": 357,
-  "winst": 49.1,
-  "zonder_top3": 36.8,
-  "inleg": 534.3,
-  "raak": 167,
-  "x2": 14,
-  "gratis": 14.8,
-  "weggestuurd": 19.5,
-  "open_inleg": 0.0,
-  "houdt_sec": 48,
-  "per_koop": 1.35,
-  "beste": [
+  "van": 1797484997,
+  "tot": 1798089513,
+  "laatste_swap": 1798088271,
+  "detail": [
    [
-    "2PNr993vUgAS81kK8SNbfUu4T4QXobsfhyq5kje6pump",
-    4.5
+    "DUZ1mbz7Z3bofEjmwkjAvj7prEsDwmZTcLzFabq2pump",
+    99.5,
+    43.15,
+    12
    ],
    [
-    "D7D9tFvRRGzCCmi6z4VdxPBHEnH6TKDtJJ4MaJFipump",
-    4.5
+    "8q6YXf92iCDoq55dj58zhsPxiLvY3cfi9wfzFn1Ypump",
+    61.48,
+    5.15,
+    18
    ],
    [
-    "EvHtdJYSjw1xa8RnSzFckDtqmZZ6W2EC5buiDQqwpump",
-    3.3
+    "Cubs37keTQZ5yPi8ojBXBg9V3reX2rvxLYYU6as7gMHN",
+    60.92,
+    9.84,
+    8
+   ],
+   [
+    "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump",
+    58.07,
+    15.92,
+    5
+   ],
+   [
+    "c5FpNBRc5sXeg9Sfnh1qGGW61dRjkS1AM4WTwgTpump",
+    54.61,
+    22.99,
+    13
+   ],
+   [
+    "3kPG1iyicruoVHJMBSXtA18oPsJABzgkBvrgToLupump",
+    49.55,
+    16.32,
+    8
+   ],
+   [
+    "BK9AJo2XniS2av4Q8FppDcYce8cHcaBxmMCk1m4Gpump",
+    46.22,
+    6.31,
+    13
+   ],
+   [
+    "D4tECuhQv2GVaNLVnwUNvUPphwtNHoHGJDHa1iCVi7aU",
+    -45.6,
+    115.3,
+    17
+   ],
+   [
+    "6dC6bNpqqxgsdNPofHme2cCdfAsyu2P95x3pdHtApump",
+    -37.53,
+    159.21,
+    9
+   ],
+   [
+    "DA7V75AWpjKqNqwNJLsxncx7U7asDfWhAhrriQiYpump",
+    29.17,
+    18.69,
+    16
+   ],
+   [
+    "3Vg9auz3GbPoXSdUsW4eSnYEHT9MvWgUZ6j5Mxx1pump",
+    24.58,
+    6.2,
+    4
+   ],
+   [
+    "7E5vQ6Dz1Mm1LnGwhyUPd7TYbpfGJgBxAYdjcVM8pump",
+    22.16,
+    3.21,
+    4
+   ],
+   [
+    "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump",
+    21.43,
+    30.28,
+    5
+   ],
+   [
+    "ERNjroUijM8GBfJThTzxX9Fqhe9j62EuHJXhZRiGpz3i",
+    19.8,
+    17.48,
+    16
+   ],
+   [
+    "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump",
+    19.76,
+    26.28,
+    6
+   ],
+   [
+    "3Lqp6HGA4aUaCTKNgzMDxfhS9v27cWPvKXMsZxTEpump",
+    19.37,
+    9.1,
+    4
+   ],
+   [
+    "5SUiFApALi55LsZJ8BA1qiUFjuB7JzvEF4HtbL8sigiL",
+    18.05,
+    14.14,
+    3
+   ],
+   [
+    "9viBtcN8p3pU9qs6HMLWJtwZEy4nSwoccpqgptffpump",
+    15.87,
+    5.88,
+    11
+   ],
+   [
+    "HiV1NcAfzTeEJRukThATABwvowvSe2q28ZPYJQZXpump",
+    15.13,
+    4.63,
+    6
+   ],
+   [
+    "HRifYQ19224juysyQoMmAGVzu7aeFP7T1wEoXgfvpump",
+    -14.31,
+    66.31,
+    11
+   ],
+   [
+    "8fp4huKrYvZ4q7SSRXteKBSLoxrUcU4dBLrrouWjpump",
+    -12.93,
+    23.88,
+    2
+   ],
+   [
+    "AVG9ki1G8PuEPXCerLUAfLoikxEH2k1vu2zAyVKjpump",
+    12.89,
+    6.74,
+    11
+   ],
+   [
+    "A6au1HSs3LSjmd8bZ6orC5jbz9s9pv3cM6GLhB4Gpump",
+    12.66,
+    17.52,
+    14
+   ],
+   [
+    "H9yaab4xL3FEm2ftiG3vBt7LLE8KpRtUU9ZX5LxauFKZ",
+    12.31,
+    33.51,
+    7
+   ],
+   [
+    "AJrzaZhWvG9ctD9EjkMGJJNWk6r3pQnGc5w3dSropump",
+    -11.84,
+    28.34,
+    5
+   ],
+   [
+    "GC6dS7jM55cD4sPoYJ6y5p6mWWaoKJ8nZfWm3ohykGN",
+    -11.15,
+    26.29,
+    5
+   ],
+   [
+    "7zC7z9F7GcBpZ8DaVvDLCrKKFQHsssPtpwvJysuhpump",
+    10.6,
+    5.71,
+    18
+   ],
+   [
+    "8unpWEC5XTY3fbiPhCdcBUeg341BZjHQn33eme9qhego",
+    9.95,
+    20.94,
+    7
+   ],
+   [
+    "7JuGdjFxwfdUXD38F4DR21jT3HxNA2JpVT73LePrETCH",
+    8.99,
+    32.9,
+    11
+   ],
+   [
+    "4qwV3U6NcPQGDz13zbTmoBr4Hk5xYUk7aq7rPfScpump",
+    -8.75,
+    18.97,
+    8
+   ],
+   [
+    "CovwksFCGwyaUpnsQbJ52zVShrD7QFF5YCNG7Vnbpump",
+    8.03,
+    7.32,
+    9
+   ],
+   [
+    "GjFJPmzxmkG93hhwus7Z66rqWKQcccqvRzExHamgYE39",
+    -7.78,
+    14.94,
+    7
+   ],
+   [
+    "98VQ6RRJpqBQkeq7hap5W51HKXNQFLT7WoqUbJMSpump",
+    7.48,
+    8.0,
+    2
+   ],
+   [
+    "2k8vHoj9Es3mGPbQPGo6PScupuLQ5B8mPQoLxxbApump",
+    7.46,
+    7.65,
+    7
+   ],
+   [
+    "Hhaa2v793tr5kkzoSe9LwMX6V7XA7PHDwYDoW4Nypump",
+    7.38,
+    5.18,
+    8
+   ],
+   [
+    "CwxMHzCtcb2jfXNVur8ZWYUcGdW2MMxS8BZr6Zpipump",
+    7.25,
+    4.15,
+    15
+   ],
+   [
+    "3RXqzvM6uZJ8esV4tzorjGDokgnD8BxHDdBTQAPvpump",
+    7.13,
+    9.34,
+    7
+   ],
+   [
+    "9FfrEi3qVHNPMHmwHfLbuyvyYTFUMK7HVv2yiAYgBAGS",
+    -6.92,
+    20.11,
+    3
+   ],
+   [
+    "GpqDZLcN8pCjgCScvXUBgg1RxpSe2nbfsrQgZKMLpump",
+    6.88,
+    5.0,
+    2
+   ],
+   [
+    "Ctt9CgPYwGcwgtkSRFEq6ezHwjU42JE8ZM8FDm6dsend",
+    -6.49,
+    16.0,
+    2
+   ],
+   [
+    "75na7a7JFngGw4q2zThgVvpfgjiKkpLrtn36zEDJpump",
+    -6.37,
+    23.88,
+    2
+   ],
+   [
+    "FhGHZixq2fGzd3XZjf8rvM3bjKmezZK38mcaDkvgwuay",
+    -6.24,
+    17.92,
+    2
+   ],
+   [
+    "3PDVLNDHMxUTBRZidbf3X9DiRJ8PNqpWfvXwWQmEpump",
+    6.2,
+    8.21,
+    3
+   ],
+   [
+    "23Hgu9qrgp9F7RVEmedgZvd43RApjWMKjEP3wEG5pump",
+    6.19,
+    43.4,
+    9
+   ],
+   [
+    "2wUNc8KQc7x2JhPwz7hdcuZ6atXKmgsmJeG2WnJypump",
+    5.72,
+    6.53,
+    6
+   ],
+   [
+    "T9P5KPHPgg27pMrSQ1Vy4GmhqmKRJhgPmYoR2U6pump",
+    -5.62,
+    36.22,
+    4
+   ],
+   [
+    "2bmzJWpUjxER84EFn1cCy56ZvUhjhvNVmppJnVZPpump",
+    -5.58,
+    23.89,
+    2
+   ],
+   [
+    "CRfusAGWhYPRExJNoKMJW2abCGPFZ2kYLU9AqGYXpump",
+    5.54,
+    4.62,
+    10
+   ],
+   [
+    "gwBsw8adumY9RytXDSvGwSDsdahdGfBokzLunwQVCjf",
+    5.27,
+    8.36,
+    4
+   ],
+   [
+    "13Ae1nfBh5HxohiwzcVrqy42RKqr4zpEXEieNwUCpump",
+    5.22,
+    8.41,
+    5
+   ],
+   [
+    "5kgQQTnQpfTKL1u4dEquQqTosUDMz7wqpKGrjmKWpump",
+    -5.03,
+    39.8,
+    2
+   ],
+   [
+    "2fyhBjsD2JyvDGWXGz79aT8a66Yaj6P55aojihkspump",
+    -4.95,
+    46.94,
+    19
+   ],
+   [
+    "6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS",
+    -4.95,
+    16.0,
+    2
+   ],
+   [
+    "3RTBhs6nKaGKG5DfCY4uvppMMG5iM8PGcG7hqTNormie",
+    4.94,
+    8.2,
+    3
+   ],
+   [
+    "AujwfxnazLstzgm5e3gtPs6umqmxeqGmS3mwcVAEpump",
+    4.91,
+    8.01,
+    3
+   ],
+   [
+    "Cz6HGt7BNhRDBifCZ66PCUTKYGTvPmf6THt1eJQdpump",
+    4.87,
+    7.27,
+    11
+   ],
+   [
+    "28rfufLNmYWJXXcacHk43WvqBA6McKTDBKP1hahxpump",
+    -4.78,
+    12.98,
+    3
+   ],
+   [
+    "2W82ryeAtjp5y7pSFfGwD2gKs6uHgc6RGiFwS5PSpump",
+    -4.78,
+    12.69,
+    15
+   ],
+   [
+    "2pspqEk8M6MpP3w3JPaYeQ6UfYfoWCGz5AkKyK4tpump",
+    4.58,
+    4.2,
+    3
+   ],
+   [
+    "GEAbHbMMnttvxdBusZ3bZELCguHdbiFCyPJE8M7SWARM",
+    -4.39,
+    26.09,
+    3
    ]
-  ]
- },
- "8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": {
-  "tx": 9482,
-  "swaps": 1369,
-  "maakt": 0,
-  "van": 1797484572,
-  "tot": 1798089364,
-  "laatste_swap": 1798088483,
-  "coins": 169,
-  "verkocht": 118,
-  "winst": 426.9,
-  "zonder_top3": 102.8,
-  "inleg": 461.9,
-  "raak": 72,
-  "x2": 10,
-  "gratis": 0.0,
-  "weggestuurd": 14.2,
-  "open_inleg": 0.0,
-  "houdt_sec": 105.0,
-  "per_koop": 3.05,
+  ],
+  "coins": 211,
+  "verkocht": 178,
+  "winst": 645.5,
+  "zonder_top3": 423.6,
+  "inleg": 2267.6,
+  "raak": 116,
+  "x2": 29,
+  "kas": 590.6,
+  "gratis": 42.6,
+  "weggestuurd": 35.8,
+  "open_inleg": 61.8,
+  "houdt_sec": 275.0,
+  "per_koop": 7.45,
   "beste": [
    [
-    "GBrutL3SuQDybAhd8qgJjw3csKuYnkUh81hmENVcpump",
-    211.3
+    "DUZ1mbz7Z3bofEjmwkjAvj7prEsDwmZTcLzFabq2pump",
+    99.5
    ],
    [
-    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
-    59.2
+    "8q6YXf92iCDoq55dj58zhsPxiLvY3cfi9wfzFn1Ypump",
+    61.5
    ],
    [
-    "3NA5LpiR1GVsDtSh2NZHTZhW2iNR41BXsJJ3f4NTpump",
-    53.5
-   ]
-  ]
- },
- "2X4H5Y9C4Fy6Pf3wpq8Q4gMvLcWvfrrwDv2bdR8AAwQv": {
-  "tx": 382,
-  "swaps": 60,
-  "maakt": 0,
-  "van": 1797485833,
-  "tot": 1798088536,
-  "laatste_swap": 1798027456,
-  "coins": 28,
-  "verkocht": 13,
-  "winst": -13.7,
-  "zonder_top3": -71.6,
-  "inleg": 172.3,
-  "raak": 3,
-  "x2": 2,
-  "gratis": 15.4,
-  "weggestuurd": 0.0,
-  "open_inleg": 0.0,
-  "houdt_sec": 130,
-  "per_koop": 8.02,
-  "beste": [
-   [
-    "AZBKAUGLiWRCt5obp8GEmjLkJAGyWCkdz69RYA1Qpump",
-    42.7
-   ],
-   [
-    "4dZiccXcNN3NJ9kCMb9vdccntHQYDPibGYCowXvKpump",
-    15.2
-   ],
-   [
-    "32xwe7CZNfewoeu2ci7Kkpa7uCux5Qgj3poLiJUKpump",
-    0.1
+    "Cubs37keTQZ5yPi8ojBXBg9V3reX2rvxLYYU6as7gMHN",
+    60.9
    ]
   ]
  },
@@ -448,6 +1197,368 @@
   "van": 1797485831,
   "tot": 1798082498,
   "laatste_swap": 1798082498,
+  "detail": [
+   [
+    "H3wbaX1bs6Djv5waLCpjVWn8Q1oPnvTBdfzZfk8npump",
+    89.09,
+    5.05,
+    6
+   ],
+   [
+    "CUHZfDRXQBF6udTRg7TxtFrS7CFaSbEsSWtVSDVNpump",
+    64.56,
+    20.9,
+    9
+   ],
+   [
+    "s46BBVokktdnsXfEpNQcCJ4S4UGeZG5xtuEJTAzcash",
+    63.82,
+    44.78,
+    13
+   ],
+   [
+    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump",
+    61.14,
+    69.66,
+    13
+   ],
+   [
+    "AEmwmyXdUCwqqLzrAzg2aYmd6xCcBXaYGfX6RtD6bypg",
+    44.75,
+    8.0,
+    6
+   ],
+   [
+    "E4Lf9JNFuDi4kXwsQHvjbBpwWETWw3PAHuEwmU1Jpump",
+    40.83,
+    39.8,
+    9
+   ],
+   [
+    "GXD7JcqKMyy87ec1owTekM16wik4eXrPKAUZRYn8pump",
+    40.47,
+    72.58,
+    15
+   ],
+   [
+    "HKYLKLmt7GEHGjCZh2y1EWbEmvxYdDK5cibVBXfLpump",
+    -38.03,
+    155.04,
+    21
+   ],
+   [
+    "21dsjBi5vYRYNiJDAvVHf82j7JGK8QmuppvdqCqWpump",
+    34.86,
+    34.94,
+    12
+   ],
+   [
+    "H3GCCB2XyjsHAYELxtoYuJEqxXqDQvXUEDtwdFT3pump",
+    32.75,
+    76.65,
+    10
+   ],
+   [
+    "9DHDa352gxsKVkEXLRspWJnSjX3dQE2DLqVcZfcTA8wQ",
+    32.31,
+    41.8,
+    9
+   ],
+   [
+    "GoFsC3KfQ3AfsJeSfA2u2q52WktJJeQVNX3FMApXpump",
+    26.46,
+    6.0,
+    8
+   ],
+   [
+    "2oZVmNfHHegjvZQMmcnRkwrmnXASbebPPD2EmFBi9zec",
+    24.57,
+    21.89,
+    6
+   ],
+   [
+    "AviiujzwAzEMibbM8awnkXtLNVi2VSEM75aDVDRipump",
+    -23.96,
+    177.32,
+    25
+   ],
+   [
+    "G95tVtDYpuaNJtxT7PqT2Lcp36jHFzS68twGUJjnpump",
+    21.55,
+    10.0,
+    6
+   ],
+   [
+    "G5TjFipsAw8PZCv9j2ud7hPzuugDcXdxXEXXwnxNpump",
+    19.92,
+    15.92,
+    4
+   ],
+   [
+    "3L7qLV2tHBQ67JRdUCGg9gyzjbqV4S8DnBYtNuQApump",
+    19.49,
+    16.94,
+    6
+   ],
+   [
+    "GKC7GxWLqPaHuU1vg1fKaph3PbQVz5XyfCeXFmqHpump",
+    19.01,
+    8.0,
+    3
+   ],
+   [
+    "14hPpXudRLAiMRirrJCQGwdvYceYJ3M4cQWN1CDriP8h",
+    17.78,
+    3.0,
+    6
+   ],
+   [
+    "5UUmkQam9q7pkKPCS1fm8YRqrcxvt2kV2daoNAUepump",
+    16.81,
+    8.0,
+    3
+   ],
+   [
+    "9853ZEzH8mRSusxQ5gQLwFt9eNJN1rzwQhFKZyM5EFM3",
+    -15.79,
+    25.87,
+    5
+   ],
+   [
+    "C7pN2cWNzcTYWZmbrq6fytfyaATwhvLCTBeYvhHzcash",
+    15.52,
+    49.76,
+    7
+   ],
+   [
+    "FZd79bVBGVyHJfxuWytxwKpmmwNkYcUnLAF2bsQepump",
+    -13.47,
+    19.9,
+    3
+   ],
+   [
+    "5aLvBdMYLRNHdLJVBrtFgLZdDPmmKSXJ2L4qQwMEvYY1",
+    13.47,
+    13.93,
+    5
+   ],
+   [
+    "3BbPZqomcZHaqTH1Kg9GHh9Dssn4aLbzhBQJTKtDpump",
+    13.16,
+    8.0,
+    3
+   ],
+   [
+    "4P9gGvK8YvvDwAvGynkUfXv748iuPdA99i3aHZ4pBAGS",
+    10.64,
+    10.95,
+    3
+   ],
+   [
+    "GEdEF2T6ELiQn6hvMpvh1AuizhqnhGiJN5josaU4pump",
+    -10.33,
+    20.36,
+    5
+   ],
+   [
+    "F3ada67PgcMUBLpzpemrkRSDtfeV6x7tyZV6pb6FmXht",
+    10.24,
+    35.83,
+    6
+   ],
+   [
+    "4JotNeguSoQWKNnygSHUDFnw9VNywRfTon8PqLGb97cx",
+    -10.18,
+    12.54,
+    4
+   ],
+   [
+    "7GH57YY3ebhXh7HUPLMxzr9xfQPVDc3QYEGaWCEEBYo7",
+    -10.18,
+    13.93,
+    2
+   ],
+   [
+    "gwBsw8adumY9RytXDSvGwSDsdahdGfBokzLunwQVCjf",
+    -10.02,
+    12.94,
+    5
+   ],
+   [
+    "Gx8EcbxsR9j7xFQ4sBTd1bSVo3qoYoHswgD3NaEuBAGS",
+    -9.68,
+    24.68,
+    4
+   ],
+   [
+    "9QKSDXGbfz4eHMjLuohGwrZXjmCj5uPZUE7Guuazcash",
+    -8.91,
+    15.92,
+    3
+   ],
+   [
+    "Bojm636PprEXB5TCTLTMX15XsWnng1kwNH7Y9jBbaeuu",
+    -7.84,
+    20.9,
+    5
+   ],
+   [
+    "ApxTDBus4Qz7avZaLnJXJCYyqJMKLiaHsaajgS9MB1yp",
+    7.45,
+    35.83,
+    10
+   ],
+   [
+    "9f2VeFoKGZtDEA3uSpTNAqDgjHq7AQSvFc25TG6HTniT",
+    -6.98,
+    15.92,
+    3
+   ],
+   [
+    "D9ZkSxnh9jKVFeXjSGoiZxPtQFmQAWVFxyofvqDwpump",
+    6.78,
+    5.0,
+    2
+   ],
+   [
+    "BdddDUoKioHkktoHMYByUkBv62ogs62Mrb7RAh7ipump",
+    -6.11,
+    16.04,
+    5
+   ],
+   [
+    "CpSYTM7JKS3DbwxdeRWJiEW5oTTBkQCoJN1xKzFMpump",
+    -6.09,
+    8.0,
+    3
+   ],
+   [
+    "B1xp3Ymh1HuHNwHB7R5p6k8tH7an5fMLbgVQKZrjmPsU",
+    6.02,
+    7.96,
+    4
+   ],
+   [
+    "EMyRs7pxz98znYnbzYYqko7eENUa8M8fi3B9MDatL8Sj",
+    5.96,
+    9.95,
+    2
+   ],
+   [
+    "CWSGVusvzEgjWYzcKwZdMzohG2yXxxXXM7eXdSfJQmPw",
+    -5.83,
+    10.35,
+    3
+   ],
+   [
+    "7JLhxzRpRNCYVDFWwsrToGxVjKjzQv4nHQfZutyZpump",
+    -5.83,
+    12.0,
+    5
+   ],
+   [
+    "HAnJiLxJhbBHLmk481Eiei8CQYHb1nToNZhjM4pUiSyS",
+    -5.78,
+    20.9,
+    6
+   ],
+   [
+    "81uwzSbLqBHxd7oADmhz6Rf3THaoysDQUtchnMGSk8s4",
+    5.76,
+    3.0,
+    2
+   ],
+   [
+    "3JwBswuqVDqkHSyietUGjTNQdwacamXZqd8TGdDbpump",
+    -5.74,
+    9.95,
+    2
+   ],
+   [
+    "B4ogi7H4u7jaRkmyZQgH8u3zdqFbKjh5hxzxvhc3pump",
+    -5.73,
+    12.89,
+    4
+   ],
+   [
+    "7gYRrzuLgvCjWaLniuAEbNp4Z3RwQijrVLJ4gqCcpump",
+    5.54,
+    10.0,
+    4
+   ],
+   [
+    "J3oGBqq8gBUfQ2eSp1PAhNV87Gi1qLBtk5psYs2npump",
+    5.43,
+    19.9,
+    4
+   ],
+   [
+    "3Zy5rpqptrMeNvxe6nJTYnqHLZpzgcTuiB1hqAoqJZrG",
+    -5.29,
+    9.95,
+    2
+   ],
+   [
+    "HyLX3aSFD8dUvAoEzvoaYB7ChXVBU3zVf3vMePZpump",
+    -5.22,
+    15.92,
+    4
+   ],
+   [
+    "DYyD2wTxg79BKvPBiAxvHnbnZCTyE4eEmZEF1dpqXodS",
+    4.93,
+    60.05,
+    18
+   ],
+   [
+    "9j8PR3JrFEwWMq6Cjrd53X4KdX1pGULCVfEfHkjaNdRF",
+    -4.7,
+    21.89,
+    5
+   ],
+   [
+    "BdZFjhnQpkN2WCkrt4A9w5GLsTXa2ejdVGQ3uS8eesxF",
+    -4.65,
+    7.5,
+    4
+   ],
+   [
+    "H1PY53egnk2WkGD6qbnQ54SX3Sx5GKxkrsxsjGAwpump",
+    4.13,
+    5.0,
+    2
+   ],
+   [
+    "97MfaqMUWF6f2eajryrwrQKrPY4beZfUTTazX29Upump",
+    3.92,
+    5.7,
+    5
+   ],
+   [
+    "4dZiccXcNN3NJ9kCMb9vdccntHQYDPibGYCowXvKpump",
+    -3.85,
+    19.9,
+    4
+   ],
+   [
+    "5ZZUUpoSyuQFXmiEJKzYqXNzC7YKjDpVTUyW3ytapump",
+    3.83,
+    9.95,
+    2
+   ],
+   [
+    "HW9nGmaNSjz1RD3Sbi5NKDmRJKUS48t85jsxVFMLbtcf",
+    3.7,
+    29.14,
+    11
+   ],
+   [
+    "GwdenXJHpF2ZpkxKzdQKrpjrPcH3NnxnGo31jQ9npump",
+    3.64,
+    17.91,
+    6
+   ]
+  ],
   "coins": 203,
   "verkocht": 178,
   "winst": 558.9,
@@ -455,6 +1566,7 @@
   "inleg": 2403.3,
   "raak": 99,
   "x2": 18,
+  "kas": 572.9,
   "gratis": 19.2,
   "weggestuurd": 0.0,
   "open_inleg": 5.2,
@@ -475,207 +1587,797 @@
    ]
   ]
  },
- "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM": {
-  "tx": 12000,
-  "swaps": 547,
+ "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB": {
+  "tx": 6108,
+  "swaps": 1745,
   "maakt": 0,
-  "van": 1797791813,
-  "tot": 1798089029,
-  "laatste_swap": 1798088668,
-  "coins": 152,
-  "verkocht": 118,
-  "winst": 319.3,
-  "zonder_top3": 1.7,
-  "inleg": 1154.4,
-  "raak": 64,
-  "x2": 12,
-  "gratis": 228.2,
-  "weggestuurd": 10.5,
-  "open_inleg": 236.6,
-  "houdt_sec": 77.5,
-  "per_koop": 5.98,
-  "beste": [
+  "van": 1797485275,
+  "tot": 1798089655,
+  "laatste_swap": 1798072298,
+  "detail": [
    [
-    "6dC6bNpqqxgsdNPofHme2cCdfAsyu2P95x3pdHtApump",
-    228.2
+    "5T9YnDW64hib7tHBagDSZzW1EALswEX2qpG2d9GHpump",
+    113.6,
+    75.85,
+    31
    ],
    [
-    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump",
-    62.3
+    "Huz7Gpt3PEc3EZk1agjJ4hyFCSZssay62MLXkzJuNfKm",
+    -92.32,
+    242.72,
+    24
    ],
    [
-    "5uWKn6wA5tZrB2fSsiZFeC3mHw9iJtJuGJY6W2dtpump",
-    27.1
-   ]
-  ]
- },
- "4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe": {
-  "tx": 6556,
-  "swaps": 3749,
-  "maakt": 64,
-  "van": 1797585029,
-  "tot": 1798089247,
-  "laatste_swap": 1798088889,
-  "coins": 66,
-  "verkocht": 63,
-  "winst": 81585.5,
-  "zonder_top3": 64744.8,
-  "inleg": 3570.3,
-  "raak": 52,
-  "x2": 41,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 171.7,
-  "houdt_sec": 23,
-  "per_koop": 86.07,
-  "beste": [
-   [
-    "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
-    7599.8
+    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
+    79.69,
+    13.07,
+    28
    ],
    [
-    "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump",
-    5527.8
+    "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv",
+    67.71,
+    100.58,
+    18
    ],
    [
-    "7U1x6vRB67XJvXefLygFpURJHQph3L1MDRttHaXpump",
-    3713.0
-   ]
-  ]
- },
- "FcSCwPNo9jEi6T2hpJyS6Qyf7gnbCQBMRp9j4EQq4G58": {
-  "tx": 1903,
-  "swaps": 1008,
-  "maakt": 40,
-  "van": 1797487212,
-  "tot": 1797785911,
-  "laatste_swap": 1797785911,
-  "coins": 41,
-  "verkocht": 40,
-  "winst": 16705.0,
-  "zonder_top3": 7085.5,
-  "inleg": 1396.3,
-  "raak": 34,
-  "x2": 13,
-  "gratis": 15.1,
-  "weggestuurd": 0.0,
-  "open_inleg": 0.0,
-  "houdt_sec": 19.5,
-  "per_koop": 20.05,
-  "beste": [
-   [
-    "6RmDL8XbpvLvG8sraFDD4ugnRNPVkbyUtW5QNN5ipump",
-    5370.2
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump",
+    45.87,
+    21.03,
+    9
    ],
    [
-    "HtQi8mJHJrMVo7tGenkDf9Hu9DbxmqCWP2h7FT2fpump",
-    2458.3
+    "66FbTR47DkibuZWeNmhJ5VRvwAv3asTGihjEx1JFETCH",
+    45.87,
+    27.49,
+    15
    ],
    [
-    "DtdhEpRovHNNQd5DoiEzm7Pefz8n5APuT2n5hLXDpump",
-    1791.0
-   ]
-  ]
- },
- "DcmLCWx82t67rzCXwH98JiB6AMgweLbNUwQiqusFkQn1": {
-  "tx": 4163,
-  "swaps": 3082,
-  "maakt": 0,
-  "van": 1797485458,
-  "tot": 1797631864,
-  "laatste_swap": 1797631766,
-  "coins": 55,
-  "verkocht": 55,
-  "winst": 7786.9,
-  "zonder_top3": 5642.6,
-  "inleg": 4947.6,
-  "raak": 55,
-  "x2": 30,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 1751.5,
-  "houdt_sec": 5,
-  "per_koop": 79.46,
-  "beste": [
-   [
-    "4vU1CWeA8yG4UfeFCqGcg1oSvw1VsP6oXhi4tDQ4ezR4",
-    918.5
+    "92DBgLaRu5Gsdb26HPppa8bwxAvzn9Tp2bppCfYCjnfp",
+    44.23,
+    8.4,
+    17
    ],
    [
-    "J6Q5JMxPXYEYE7KzehdJUzTpkaS8Uq5XXy3VjBfwMv3A",
-    808.1
+    "D41ACMWr9pf8hi41VDQCadp8JgeCycu2BktjzNV94L2E",
+    42.98,
+    51.27,
+    11
    ],
    [
-    "DdSV3kgNs3JY6n9ctm6ysinrDb9jEafayjuRsQi4WQ9Z",
-    417.6
-   ]
-  ]
- },
- "Bi4rd5FH5bYEN8scZ7wevxNZyNmKHdaBcvewdPFxYdLt": {
-  "tx": 12000,
-  "swaps": 1363,
-  "maakt": 0,
-  "van": 1797874519,
-  "tot": 1798089384,
-  "laatste_swap": 1798089379,
-  "coins": 235,
-  "verkocht": 170,
-  "winst": 112.4,
-  "zonder_top3": 28.3,
-  "inleg": 538.6,
-  "raak": 57,
-  "x2": 13,
-  "gratis": 834.4,
-  "weggestuurd": 589.6,
-  "open_inleg": 1.3,
-  "houdt_sec": 47.0,
-  "per_koop": 5.38,
-  "beste": [
+    "4rkayVpTi9ozEmjwGZhsS8xJEQtCJNAW5VjTgYRqpump",
+    38.89,
+    16.42,
+    9
+   ],
+   [
+    "HmC6344wii22uWfY2GvQ64JzzFXrfiV2d2wYFttgbXc3",
+    -25.03,
+    52.96,
+    11
+   ],
+   [
+    "5KrZ9UZenCLqhJmK7EzShQzj5C93e2CzUtGSWkXAYAwx",
+    24.06,
+    67.93,
+    19
+   ],
+   [
+    "2yoVGrUKVPrkZ33XSc2meK3XWM5PQPwnkmSChVYZpump",
+    23.42,
+    5.54,
+    9
+   ],
+   [
+    "3tScu2ywMCndysoegDAfr6WXeMPqUWM3ATDQ3Qwgpump",
+    -23.09,
+    64.01,
+    20
+   ],
+   [
+    "59DYwYYfZr8gXjREudE9kmLTWuFd42m3VVwHndBxpump",
+    -20.3,
+    24.39,
+    3
+   ],
+   [
+    "2nqgNBafX6Q1gXEfBJvT1H5SYSL6bFH9kFjahqs3pump",
+    19.75,
+    2.35,
+    9
+   ],
+   [
+    "6JU5rucYVHXqr3fpu5Vj9dx6FZ3aYgaXAoG9RZMXpump",
+    -18.94,
+    73.09,
+    18
+   ],
+   [
+    "14hPpXudRLAiMRirrJCQGwdvYceYJ3M4cQWN1CDriP8h",
+    18.84,
+    5.04,
+    8
+   ],
+   [
+    "2o5y8mn1ExYxS7nj7DFQBDu4Y9nqYcq4dMD4R7q1pump",
+    17.37,
+    2.98,
+    5
+   ],
+   [
+    "Dzsv2RBKoJBa67VqxjXuPjfERz8AWCb3RWQdEGsjpump",
+    16.74,
+    102.54,
+    11
+   ],
+   [
+    "6wwCquzWceEQjn1T2xdLhchf2UzyVWJ697Z3Hyszpump",
+    -16.67,
+    62.72,
+    6
+   ],
    [
     "ESkDZ93ZHVzHthJMuosNYZny1rDhUNVZ9VGaCrsEpump",
-    41.6
+    15.35,
+    15.23,
+    11
    ],
    [
-    "DmSwihRFWVyy6g8NJVzsXwsgxeBJuJ2WJC24NmFNpump",
-    28.3
+    "6K5vBqcjRCmaRYWNyZsijAx9xsnWQnKkNSuAbpeYpump",
+    -15.28,
+    27.89,
+    5
    ],
    [
-    "3KHHP43q4iHuQPe52tSLnywZeyEmqpqjpk1v9DxHpump",
-    14.2
+    "7AfYZmna8J2CoMWd56ZDiNWZU9V8Q12zePBTbq4YZSoL",
+    13.66,
+    16.93,
+    4
+   ],
+   [
+    "QsjqMhMJDj13i4oXPswKUAeyup36Jgi697nemSFvPbp",
+    13.14,
+    9.39,
+    9
+   ],
+   [
+    "2mco8QXUdanMZwyvp56FSnW5hXvyXENKWYRK5iaupump",
+    -12.57,
+    29.22,
+    8
+   ],
+   [
+    "7Su9DVG6hF745RuEvP33v5ZdYc7HjZ7CsjE48x33me1W",
+    12.39,
+    6.51,
+    8
+   ],
+   [
+    "CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE",
+    -11.63,
+    31.88,
+    7
+   ],
+   [
+    "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump",
+    -11.24,
+    17.18,
+    6
+   ],
+   [
+    "92FSz9rWSxiZxRxSsjATo9DyJPRYQDpuWHVX8tqypump",
+    -11.13,
+    11.95,
+    2
+   ],
+   [
+    "7Ww9EmK2G3mAgmhSHALK2Gj5Fk7H5bcySQCvpV9fQxEL",
+    9.74,
+    2.44,
+    9
+   ],
+   [
+    "64PENK27Zj1R8HzZKCbyRSd7UG7teB4THaUvmdzpump",
+    9.41,
+    2.67,
+    6
+   ],
+   [
+    "26QehLqaR4KSGpNHHRiqXSRLjRn5gUx6f8hGEerZ412c",
+    -9.06,
+    32.35,
+    3
+   ],
+   [
+    "HsqhFsvL99xhodmuHZsVQWPWBCXcno9j2vPBWTqvpump",
+    8.71,
+    12.79,
+    7
+   ],
+   [
+    "FXGRGHgwYHRiZBrcW1WmW1BYTST4nXq31YckGYBYpump",
+    -8.43,
+    18.32,
+    10
+   ],
+   [
+    "H3iDX7wgg5oMuyrKAZ1gVawHNjGhsZecUvoWLsBpump",
+    8.4,
+    2.02,
+    10
+   ],
+   [
+    "7rBgRwajyC9ZCKLu9Nr1jenY2Kz46dSmmaJAvuV2pump",
+    8.06,
+    9.95,
+    5
+   ],
+   [
+    "HvLwpXgHhy4xJLX7B8wi8KDHr2nrVpqqftzWzMhfpump",
+    -7.37,
+    19.42,
+    3
+   ],
+   [
+    "AecwGdnwUF3WbjHcCkxuSzApTmWo6WyJUrEvokJ1pump",
+    7.17,
+    4.45,
+    7
+   ],
+   [
+    "FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42",
+    -7.08,
+    36.85,
+    6
+   ],
+   [
+    "addphXrNrgKwSBhHQvkRsJefPjVdfkXc9zTVvxapump",
+    6.75,
+    9.47,
+    7
+   ],
+   [
+    "9KfXU5uZuMH7GbW2MQg1y5X4V6vorWdPVqjuS28mpump",
+    6.74,
+    4.72,
+    7
+   ],
+   [
+    "E3csAu7GbRJzCpXe2SHCBxfaNvTkTJ134y7kJSxKETCH",
+    6.73,
+    16.72,
+    8
+   ],
+   [
+    "3L7qLV2tHBQ67JRdUCGg9gyzjbqV4S8DnBYtNuQApump",
+    6.72,
+    36.24,
+    15
+   ],
+   [
+    "9oPsELHBsiXp1aTTBYniBt2ts5oFUvWPdmb9mm9jnUn1",
+    -6.18,
+    11.95,
+    2
+   ],
+   [
+    "2fyhBjsD2JyvDGWXGz79aT8a66Yaj6P55aojihkspump",
+    -5.97,
+    34.63,
+    7
+   ],
+   [
+    "6zTURyeQWuepGKh3KcsPQgJT8AfSg2fNrwE1UAaipump",
+    5.58,
+    31.89,
+    24
+   ],
+   [
+    "85LmoUosRmQ9gvhSv8hgxhPRD686Zf8sGczT28zbpump",
+    5.32,
+    5.74,
+    13
+   ],
+   [
+    "FwGUwEKC9GpHJCUYQ89gSs3TZBTktnQd4Kb8b2PWdzth",
+    5.14,
+    1.85,
+    7
+   ],
+   [
+    "8svpMQDJ2Wdks9B3UmfKgz4ZQshhqNvUXsa14FR1pump",
+    4.81,
+    10.81,
+    11
+   ],
+   [
+    "79FwevsN9eMt7mPAGrcuUD6hA1ofR4q3MZqnf7cEETCH",
+    -4.78,
+    11.08,
+    5
+   ],
+   [
+    "AhAbfQfcagTntjf5Wvurfma4Y66ikEQb3Jk5gbVSpump",
+    4.54,
+    5.92,
+    7
+   ],
+   [
+    "FUmffFpjjqh2KcPit2ijAPBDBn242ndkhtURAM3cBAGS",
+    -4.52,
+    11.95,
+    2
+   ],
+   [
+    "7ojtD9o5Jrezk3PmCX2geHeMY955oRSc6ce62oTmETCH",
+    3.96,
+    5.21,
+    2
+   ],
+   [
+    "2njTrmjDJ6A8Mr58neLRSAST49zLiMgi6paFQ918pump",
+    3.94,
+    2.6,
+    7
+   ],
+   [
+    "tPUr44i5RfJdAHYpkmaHoWeTYZNM5jbFdvDFmR7pump",
+    3.73,
+    22.97,
+    7
+   ],
+   [
+    "FRWauZ37dtiUDoijJe47Ten3m7FqXsxLyjQjQToxbonk",
+    3.67,
+    3.49,
+    4
+   ],
+   [
+    "D6HsXXwQRsdLR5MjdPf241AThNGvr7ZPxd9iSMedCiJN",
+    3.66,
+    3.76,
+    4
+   ],
+   [
+    "8hYmM4a3qtaKeNCaVB5QzHuxQfkghXwKucGoxoT7pump",
+    -3.6,
+    30.99,
+    8
+   ],
+   [
+    "G7UWByhU2TXoZXb54PyaqnziDWfT5MRGrzA4Yy8Wpump",
+    3.58,
+    6.04,
+    5
+   ],
+   [
+    "3YcrQNr9e3tPoEJM5DKwFzpjjZXwJPgD8pcz3Aohpump",
+    3.49,
+    3.75,
+    10
+   ]
+  ],
+  "coins": 340,
+  "verkocht": 295,
+  "winst": 466.3,
+  "zonder_top3": 205.3,
+  "inleg": 2913.7,
+  "raak": 164,
+  "x2": 25,
+  "kas": 342.0,
+  "gratis": 197.1,
+  "weggestuurd": 0.0,
+  "open_inleg": 321.4,
+  "houdt_sec": 74,
+  "per_koop": 3.91,
+  "beste": [
+   [
+    "5T9YnDW64hib7tHBagDSZzW1EALswEX2qpG2d9GHpump",
+    113.6
+   ],
+   [
+    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
+    79.7
+   ],
+   [
+    "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv",
+    67.7
    ]
   ]
  },
- "BTf4A2exGK9BCVDNzy65b9dUzXgMqB4weVkvTMFQsadd": {
-  "tx": 1519,
-  "swaps": 1250,
-  "maakt": 5,
-  "van": 1797493726,
-  "tot": 1798087824,
-  "laatste_swap": 1798087824,
-  "coins": 340,
-  "verkocht": 325,
-  "winst": 17.7,
-  "zonder_top3": -23.7,
-  "inleg": 981.2,
-  "raak": 110,
-  "x2": 8,
-  "gratis": 49.5,
-  "weggestuurd": 195.4,
-  "open_inleg": 1.3,
-  "houdt_sec": 15,
-  "per_koop": 2.47,
+ "8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC": {
+  "tx": 9472,
+  "swaps": 1369,
+  "maakt": 0,
+  "van": 1797484887,
+  "tot": 1798089655,
+  "laatste_swap": 1798088483,
+  "detail": [
+   [
+    "GBrutL3SuQDybAhd8qgJjw3csKuYnkUh81hmENVcpump",
+    211.32,
+    32.12,
+    60
+   ],
+   [
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
+    59.24,
+    2.71,
+    40
+   ],
+   [
+    "3NA5LpiR1GVsDtSh2NZHTZhW2iNR41BXsJJ3f4NTpump",
+    53.52,
+    3.19,
+    42
+   ],
+   [
+    "6onVeT29XvQQjsyv9XAAYv8C2MZho2T6BqA8W6SzEcho",
+    30.83,
+    2.6,
+    46
+   ],
+   [
+    "8Hh2sj8ko56Shm5K8K3frSrzUhM1tR7ZP5YF4D1cpump",
+    26.36,
+    2.21,
+    80
+   ],
+   [
+    "8fLtG6bFVb8bdEENJQHyBKfMGsrbciEabXnwLeBDpump",
+    16.21,
+    5.64,
+    37
+   ],
+   [
+    "EvHtdJYSjw1xa8RnSzFckDtqmZZ6W2EC5buiDQqwpump",
+    14.28,
+    2.03,
+    15
+   ],
+   [
+    "dZRyAE8tBAdeNujJHnT2s64Q95A38o36jLpxfCCpump",
+    -13.52,
+    20.0,
+    4
+   ],
+   [
+    "5BT3oX4siAZmkKzLxHTUFpNZ7XnqHKf8ZKH5oLGfpump",
+    9.5,
+    8.09,
+    43
+   ],
+   [
+    "FWjF4NC9E4ekUoPXWAR1jJ7HcEcwhExGDTgC1ytdpump",
+    8.73,
+    4.08,
+    10
+   ],
+   [
+    "H5RXFYMdwYTjkCkv2MgUnB7jQEuZWsSJuqofRdJBpump",
+    6.7,
+    3.15,
+    19
+   ],
+   [
+    "78fofJ7r5QbnCYpgPRwms68BqAxSNpTFcNPN3yWgpump",
+    -6.17,
+    10.15,
+    17
+   ],
+   [
+    "DHXQW3xDa9PvrJnsY8oTNRBZ4LmeAoVwLAsfzWvrpump",
+    6.09,
+    16.51,
+    33
+   ],
+   [
+    "Cr3QTynaf1JWBwM23HEXqrfYfa9m1gLdmmoBA9Kuffff",
+    -2.75,
+    4.52,
+    10
+   ],
+   [
+    "7hVCGa5TfVNHSTCVSEqc6RRB8Qpm7sNTU8y9bUZrpump",
+    2.66,
+    8.08,
+    8
+   ],
+   [
+    "HxrkGfKymCbWaVX24dpuMhPEyQm77HnuHC65YakCpump",
+    -2.65,
+    4.0,
+    3
+   ],
+   [
+    "C8k5DvNrq9Y8K6gRLm6SosHragfUxkgkpxSQkKg4wm8G",
+    2.52,
+    3.09,
+    15
+   ],
+   [
+    "Bc2hf3bVbhN9gQrWzrUw9g3DS4x8cqS2xZJgEkrLpump",
+    2.39,
+    3.07,
+    10
+   ],
+   [
+    "EDU7WXkLxhuFofqUWwR3B4ACu2zureg7fGxqGFYcpump",
+    -2.37,
+    4.01,
+    4
+   ],
+   [
+    "5vjCeG8WkMeQi1C5iwC6JseaJa6KCzecpn4okYfmpump",
+    2.29,
+    3.04,
+    6
+   ],
+   [
+    "HyLzw9ke4wo3RwUFXPJcKDTmeXswu9j65m2uhdngpump",
+    -1.99,
+    3.02,
+    4
+   ],
+   [
+    "DMijqdAeS6SZQ4EHpMFo22ZBizCid347BFGSegCapump",
+    -1.98,
+    3.02,
+    4
+   ],
+   [
+    "6WQwF9Yp1qHitTJf3q3qCiMhnEhd5fChyQCq7yftpump",
+    1.91,
+    10.06,
+    6
+   ],
+   [
+    "7Y4wofkC9bvdqVBkHizkCA8V4sn98458B3JKBRmCpump",
+    -1.87,
+    3.0,
+    3
+   ],
+   [
+    "CQnwyQZD24HhCZo3WzTdN7gRJi6zY8Pu3H4UkauYvort",
+    -1.86,
+    3.18,
+    20
+   ],
+   [
+    "J2mfirATGrFM6hjN6beL7kv262NhvZkyDJqLMhHxpump",
+    -1.85,
+    4.51,
+    4
+   ],
+   [
+    "7r7HEbB4QUx6LMdTHnBNYDGc7bU34iyeihrarwvpump",
+    1.78,
+    3.05,
+    7
+   ],
+   [
+    "4QiUo3mm5pXV4f9sDzrYwyM5Qu8YjTHE4JLY6befpump",
+    1.75,
+    5.99,
+    2
+   ],
+   [
+    "H8XFCq11ckBhdeeSP1NrRToeqxcME3YWJ3qowsLX1QTF",
+    -1.67,
+    3.0,
+    2
+   ],
+   [
+    "FnM63bceQvJFBSnYR9PugoTpPudEum4EWyhMPQG7pump",
+    -1.61,
+    4.51,
+    8
+   ],
+   [
+    "GcYZeB3WKqjPFEudGDuhEPj5SmZvkKnqjWhz4vZppump",
+    -1.57,
+    4.52,
+    11
+   ],
+   [
+    "4itSMLALC66aVd8ZhgzyTLgb8k98BYjyLsEfyRQqpump",
+    1.53,
+    2.11,
+    15
+   ],
+   [
+    "BhA7jEMxXoJu84n8h43abNHU8gY2TCATZxwSPvW5pump",
+    1.5,
+    3.01,
+    3
+   ],
+   [
+    "7FghPPEryMkcBwk88naMFQKFLzcVng4NUZeG1sS2pump",
+    1.49,
+    3.15,
+    19
+   ],
+   [
+    "5dYx1F6zBX6ZnvA3Vpjyec3LDJf1jCvPLUpeEcLEpump",
+    -1.46,
+    3.02,
+    4
+   ],
+   [
+    "crawNZn7eF6a6f8PC4LGJkhb7aiXkwZu2pPAJ3BNtF6",
+    1.43,
+    3.03,
+    6
+   ],
+   [
+    "DFnAvjU9okW2buv58PgR8anY8A8QzSSmBvyUTAx7pump",
+    -1.43,
+    3.02,
+    4
+   ],
+   [
+    "E8MXasay1Pk8AMCi2VbyfbrJ2pcfwhqbSF5ejcqCpump",
+    -1.37,
+    3.01,
+    3
+   ],
+   [
+    "3eUaeJcUx7uZaStgyRNvdJqB8DvN8AusBVdTdUjmpump",
+    1.37,
+    4.11,
+    14
+   ],
+   [
+    "4zC194quSZcZWvZaifjngHYGPHa1fSkLk5DAB1ekpump",
+    -1.28,
+    4.1,
+    13
+   ],
+   [
+    "66ztYskyVd381jWwd3mAdf78RAxU5bRaoGf8JbLdpump",
+    1.28,
+    3.07,
+    10
+   ],
+   [
+    "2fTWjWvpNTK5L81VLFcPEh9oZkyZFT5dtrciomBbpump",
+    1.27,
+    3.13,
+    16
+   ],
+   [
+    "5nDhiQeNsuWu9a1CA8fMbNXQMqrtjG9jDYJDk3ERpump",
+    -1.22,
+    3.04,
+    6
+   ],
+   [
+    "5GxJ74eiWVJEXbzths4SuyitHXx5NXFTiiSDUD9Ppump",
+    -1.21,
+    3.1,
+    12
+   ],
+   [
+    "7uipk6ZVosfgdh1ZnbU2TuuyyFubDyMov64aDpqTpump",
+    1.12,
+    6.0,
+    4
+   ],
+   [
+    "ArWZ4xiVPrNXoE2ikFxuZxUpv4whDJ1181NjBiwmpump",
+    -1.06,
+    3.11,
+    13
+   ],
+   [
+    "9x9tS918i8KedVsbqWsH3wFoH2JPtW3vNnsKjY18pump",
+    1.02,
+    3.19,
+    21
+   ],
+   [
+    "EsDmBpbCFkM7NSFwtYyYCEK1sp5Dm7DmCDRqMGhuSLRu",
+    1.01,
+    3.06,
+    8
+   ],
+   [
+    "ACSmMoLTDa62LsWEVjyHXQeREwr9yM1GjGGN3kwNpump",
+    1.01,
+    2.55,
+    24
+   ],
+   [
+    "FXVtEoBKMuDpi2xNpQQuEKXwK3WMsPVPJwVM9qKKpump",
+    1.0,
+    3.11,
+    14
+   ],
+   [
+    "3Ni2F5Mxem2BgnFLrRBKcWdgTvr53pD2b6zgku7Fpump",
+    -0.98,
+    3.05,
+    7
+   ],
+   [
+    "CJziEXbgT1UYUisrYEhh6mDgKf2QBhMKxuqv521LYbr8",
+    0.94,
+    3.11,
+    13
+   ],
+   [
+    "3kZxzPzkCpRLmo1DBsBWQo2dxAFay9uHfYxas6xApump",
+    -0.94,
+    3.05,
+    7
+   ],
+   [
+    "C5oV5Zc5Yy17yaRUj1GBDLzny9SpsNJ1ibEjeZoqpump",
+    0.94,
+    2.64,
+    21
+   ],
+   [
+    "DRW6EbjH6LwprA84MQWgrdcUKwyqagct8atTaSxNpump",
+    0.91,
+    6.07,
+    6
+   ],
+   [
+    "7BBxsT6EhByobKNJgQSurS5oG46GFk7CEpmePJY9pump",
+    0.88,
+    1.62,
+    19
+   ],
+   [
+    "JnBJTy7HmP9qYBaPoXDpAoBvCqqM4YbJ21CkVrupump",
+    -0.87,
+    3.03,
+    6
+   ],
+   [
+    "3KrEdq6Yej3bBU6V9SwqPvkxmeUrc4VKdtQxDmVppump",
+    -0.83,
+    3.05,
+    7
+   ],
+   [
+    "8QwiNutCnXRaoD86zM7tMs6uRCWQ4M7Cn34wFk46pump",
+    -0.83,
+    3.09,
+    11
+   ],
+   [
+    "2J9mWPXtGiLSrHRCCHrPCQ3FgCc7MqVr31JXjRu5BAGS",
+    0.83,
+    6.03,
+    4
+   ]
+  ],
+  "coins": 169,
+  "verkocht": 118,
+  "winst": 426.9,
+  "zonder_top3": 102.8,
+  "inleg": 461.9,
+  "raak": 72,
+  "x2": 10,
+  "kas": 412.8,
+  "gratis": 0.0,
+  "weggestuurd": 14.2,
+  "open_inleg": 0.0,
+  "houdt_sec": 105.0,
+  "per_koop": 3.05,
   "beste": [
    [
-    "Dm7nYqnxwSMK2GEUoR6zjbejwRFiL75cx7iKjpA7tqn3",
-    15.6
+    "GBrutL3SuQDybAhd8qgJjw3csKuYnkUh81hmENVcpump",
+    211.3
    ],
    [
-    "3TJdHNhVViW4Wg4Y1ggx4Ykr6jCHA6nF3NNUabA5pump",
-    15.6
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
+    59.2
    ],
    [
-    "9WoLGfvFZAov4rShMahHDRQm4Y1ebEVqjM1nPtJapump",
-    10.2
+    "3NA5LpiR1GVsDtSh2NZHTZhW2iNR41BXsJJ3f4NTpump",
+    53.5
    ]
   ]
  },
@@ -686,6 +2388,368 @@
   "van": 1797485100,
   "tot": 1798087675,
   "laatste_swap": 1798067076,
+  "detail": [
+   [
+    "24vweWG3BBY1Bn8EyVRF34q9vKdaHP5eSuvFV18dyixu",
+    213.63,
+    51.58,
+    43
+   ],
+   [
+    "CG1oGRNJfMbCbR2AgeVW2AA6h2yeB9kZERJw7f3tpump",
+    48.62,
+    14.46,
+    28
+   ],
+   [
+    "GLnfJEEC87jUSTpZMVrPkQFsmeQLiHYGkeTAguoAutM3",
+    28.9,
+    4.05,
+    14
+   ],
+   [
+    "FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42",
+    20.42,
+    11.45,
+    13
+   ],
+   [
+    "5KrZ9UZenCLqhJmK7EzShQzj5C93e2CzUtGSWkXAYAwx",
+    -20.4,
+    23.89,
+    2
+   ],
+   [
+    "H3GCCB2XyjsHAYELxtoYuJEqxXqDQvXUEDtwdFT3pump",
+    14.85,
+    2.89,
+    11
+   ],
+   [
+    "GGUot6K5Sc56jyM4yyEBHSgSHJ4hagrYfy2bttEVmTDr",
+    13.08,
+    3.08,
+    13
+   ],
+   [
+    "3npeQ13MMcptE64hBoruf6qRCdYsz4usqwne5uuxUt1P",
+    9.99,
+    2.97,
+    6
+   ],
+   [
+    "8CcjLn9xKtrF1uCCjDwdotKAzT1XM73PZ8KDhuawpump",
+    9.77,
+    2.54,
+    4
+   ],
+   [
+    "7DYrxSS1QRshHn2eeHDFDA9muMU91dhxCZon8xtVpump",
+    8.55,
+    3.7,
+    6
+   ],
+   [
+    "2FF6q3Ji7HxzvpRqmzDZf7boGzb5FnBK5J2KpxAgkDQP",
+    -8.3,
+    11.94,
+    2
+   ],
+   [
+    "6kzYFyev7nT4nXEyjSVwNrY5VLSpzpDhkDZzwS8upump",
+    7.02,
+    2.15,
+    8
+   ],
+   [
+    "E5ZPbViamJi8Q2UVAj57uNoeecaRRgkx1aGTJ4VuhhQr",
+    6.23,
+    1.54,
+    5
+   ],
+   [
+    "3XBRtsj251him3TsrkLCxYoPUsjETUBnaJ1FeEXcpump",
+    6.15,
+    5.17,
+    6
+   ],
+   [
+    "3tScu2ywMCndysoegDAfr6WXeMPqUWM3ATDQ3Qwgpump",
+    5.94,
+    3.17,
+    8
+   ],
+   [
+    "5aLvBdMYLRNHdLJVBrtFgLZdDPmmKSXJ2L4qQwMEvYY1",
+    5.41,
+    2.91,
+    4
+   ],
+   [
+    "SdYsGQMMHmB4e2dHVmhbzXhRHbUeE4ZKxqzuZtBpump",
+    -5.18,
+    12.34,
+    3
+   ],
+   [
+    "G2FA4ZYDFXNLB5CryN13PE6EoxETrT7FAaeNc9eEpump",
+    4.83,
+    11.29,
+    8
+   ],
+   [
+    "H3wbaX1bs6Djv5waLCpjVWn8Q1oPnvTBdfzZfk8npump",
+    -4.68,
+    15.93,
+    2
+   ],
+   [
+    "Ht1Xg28ywP38XXrzbJhLpsvWSb7BD9YmMVWxk3tCGyHD",
+    -4.67,
+    9.35,
+    4
+   ],
+   [
+    "3aQoegES2svx52AP5kyYtYh6HHovmLx7EVAqsWVifPvU",
+    4.62,
+    2.42,
+    4
+   ],
+   [
+    "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+    4.61,
+    37.02,
+    13
+   ],
+   [
+    "2Nt4BHCFoKgR6t7UsfnjAb3GusNtPvn3VTxdw4D1pump",
+    4.32,
+    2.99,
+    4
+   ],
+   [
+    "4v4JotM2VYu79sbtRyEsphCo5BEDaY1Q41ZQTimmRUss",
+    4.18,
+    1.25,
+    2
+   ],
+   [
+    "YNUvrGpEdXACmWeqLDJ211zHg99JLZMxLxmmGuxpump",
+    -4.18,
+    11.94,
+    15
+   ],
+   [
+    "Fua2FhGdBDKordrmMpwCtnLAh9YnEqooyKuq5mVxpump",
+    4.05,
+    1.54,
+    5
+   ],
+   [
+    "2PdMqCcfZXkJ7Z6wZVbTeUyGu3rcomxsJVVRsW3BD86D",
+    -3.92,
+    5.58,
+    3
+   ],
+   [
+    "4hDd1PkyDHbgMbHtKvK5Wdk4LQWQXTjkkiUYMxKNNfCM",
+    3.73,
+    2.23,
+    5
+   ],
+   [
+    "9j8PR3JrFEwWMq6Cjrd53X4KdX1pGULCVfEfHkjaNdRF",
+    -3.72,
+    8.11,
+    5
+   ],
+   [
+    "6zTURyeQWuepGKh3KcsPQgJT8AfSg2fNrwE1UAaipump",
+    3.54,
+    1.41,
+    2
+   ],
+   [
+    "GfruoaagA7pozddcyv2mmFP6SPgjo6ekkGZVS3AMpump",
+    3.24,
+    2.76,
+    7
+   ],
+   [
+    "2Pi5fG9G3AwB3vrKvimDujRsUVevskPiPiwyZcTBbonk",
+    -3.1,
+    6.81,
+    3
+   ],
+   [
+    "3rB56ZCFoU1eo3BJHQfdmiiHrbjAAZVRdNMRCiGkpump",
+    3.0,
+    1.37,
+    4
+   ],
+   [
+    "iSJAn8noGLFMeA37HqLug9y8YwBt1JKutVPPnDapump",
+    2.81,
+    1.54,
+    5
+   ],
+   [
+    "5WDb6Dqown6d38WSyxSpCfz42FbeyHWYbYoey8DSpump",
+    2.73,
+    3.13,
+    5
+   ],
+   [
+    "56zDkaS1BfTovSfnqAEepFoQJHAo94A3tLAkS7vbpump",
+    2.64,
+    2.16,
+    4
+   ],
+   [
+    "2D5GSfKmA1uyZXa8ik2hgvTUPq2K6nVG5Cu5nyio7cYR",
+    -2.61,
+    4.86,
+    4
+   ],
+   [
+    "7XjhFAht56zToUa24TtS6hSBtt4gu9aP1CxQtuhsvk9Y",
+    2.41,
+    1.89,
+    10
+   ],
+   [
+    "EjH4fGzd22ydQFLbvBukHcYZv1GwQiw7wa2Z4trXpump",
+    -2.4,
+    9.94,
+    4
+   ],
+   [
+    "13qPYeSP6toRANaM5Uqq491r2G2a86Bu4iVor9K4pump",
+    -2.35,
+    13.89,
+    5
+   ],
+   [
+    "Fc2dKESo7Z9Jtd4n8KaSsmFobUkiC6QmP45f59wLpump",
+    2.32,
+    1.41,
+    2
+   ],
+   [
+    "2jMvARPxRbgxuHa24AvAv3iWsEQBMoKTFiNM6HjSpump",
+    2.32,
+    3.05,
+    4
+   ],
+   [
+    "EvJgp3zDTaQ5kx9T3XPnRV1HJ4zoBAdNNsWgVuj6pump",
+    2.3,
+    5.94,
+    6
+   ],
+   [
+    "CNV2fZYyDcovQu2oKfavbcLRWoSuHceX2ux5Mvhupump",
+    -2.25,
+    5.71,
+    5
+   ],
+   [
+    "3zBkSked1aW5ZEArfTuisoR1Gj9PHVu156TSDUbpQJpD",
+    2.2,
+    5.64,
+    3
+   ],
+   [
+    "GT1amoLp4TA9mVXaz2cUYDP1DJXeY17VAb2UQHQ3pump",
+    2.07,
+    1.72,
+    4
+   ],
+   [
+    "FAxoHPacCMNReSn6MchSLERiiaV95AQtPSxRJoKtpump",
+    -1.97,
+    9.18,
+    6
+   ],
+   [
+    "95AWgM357YbVrGXsUL2XGRjHUrxcn82ixpJmwBUCpump",
+    -1.92,
+    3.63,
+    5
+   ],
+   [
+    "sXHnhczjn3DZtTi3HMuCS5mzEGgizpeDQDKKxZ7pump",
+    -1.91,
+    5.26,
+    3
+   ],
+   [
+    "9VP4gWqEHixBGKAa6TF4nc5DkF5o5adYcpX2Ueswa6P",
+    -1.9,
+    3.71,
+    2
+   ],
+   [
+    "5W3Wkau4RyVbtrnDPpybwxGF6MtnBgUHAqG6sHuQpump",
+    1.84,
+    2.99,
+    3
+   ],
+   [
+    "5tdQpKgNuP1Ue2iindTmhWewwYXpPDfPjBJBFDoDpump",
+    -1.76,
+    7.97,
+    14
+   ],
+   [
+    "XF4MLWzFToS1CfAQ9xi3FmFmmmoMB88gsk4ayjbpump",
+    1.71,
+    4.05,
+    7
+   ],
+   [
+    "Ezpk3V3D7HTCm6spC5kmojuEWUM25Aa5mKk6t88tpump",
+    1.68,
+    1.45,
+    4
+   ],
+   [
+    "9X9isF5pWmYqvkjMuRdy5Yz8W8Zy6CeqWtTmNkYxjocK",
+    -1.64,
+    3.55,
+    4
+   ],
+   [
+    "CBHuXTexB18WCYM3iZiD4dMq173wJ8iHXSg3gs5Hpump",
+    -1.61,
+    5.71,
+    4
+   ],
+   [
+    "EzGnadTvHrirqzRToNvdsQdUTfqir8L7ri9wAW5Fpump",
+    -1.58,
+    5.64,
+    4
+   ],
+   [
+    "J9kz7MjFK5t5S4KYPLHiEJ6aQVbAKKtMJ1dpdEKZCyAS",
+    -1.54,
+    4.65,
+    3
+   ],
+   [
+    "By3FL9F4eAVyUE3nLzVFc4fZSUZYQSYPtXQakHs9pump",
+    -1.52,
+    3.17,
+    4
+   ],
+   [
+    "DRqDCNQCCrxva3hgD3eigs7CnXiFP6DvL7Dy6ixfpump",
+    -1.51,
+    2.97,
+    3
+   ]
+  ],
   "coins": 327,
   "verkocht": 318,
   "winst": 359.6,
@@ -693,6 +2757,7 @@
   "inleg": 1053.7,
   "raak": 130,
   "x2": 28,
+  "kas": 517.5,
   "gratis": 160.8,
   "weggestuurd": 2.8,
   "open_inleg": 0.0,
@@ -713,157 +2778,1178 @@
    ]
   ]
  },
- "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi": {
-  "tx": 5292,
-  "swaps": 4868,
+ "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT": {
+  "tx": 9567,
+  "swaps": 1949,
   "maakt": 0,
-  "van": 1797484656,
-  "tot": 1798089422,
-  "laatste_swap": 1798089422,
-  "coins": 710,
-  "verkocht": 493,
-  "winst": 1143.9,
-  "zonder_top3": 1025.8,
-  "inleg": 1606.4,
-  "raak": 293,
-  "x2": 170,
-  "gratis": 498.0,
-  "weggestuurd": 112.0,
-  "open_inleg": -1.9,
-  "houdt_sec": 71,
-  "per_koop": 1.66,
+  "van": 1797485095,
+  "tot": 1798089662,
+  "laatste_swap": 1798089662,
+  "detail": [
+   [
+    "BcH58UQD6JJpJ75iitrurMMUSd3WGSiwqtWo6rUUpump",
+    21.75,
+    2.98,
+    11
+   ],
+   [
+    "D2QjKTFUsVMLDx8XDPMyDLcDC8fp3QCrgoEqcmUXpump",
+    20.63,
+    3.64,
+    20
+   ],
+   [
+    "TcNKeSNSt1iJuKTeL2EBsKSotFCeLS7Vr3jKpo3pump",
+    18.31,
+    3.23,
+    13
+   ],
+   [
+    "Bhy2Uhc8kvepfprRaitzgoG3bHDuhayJQcmtAyPipump",
+    17.86,
+    3.54,
+    8
+   ],
+   [
+    "DZpBQ4fL9PJtfJZ4qMrcrbh9mFcwW2u65THfCrDJpump",
+    16.1,
+    2.52,
+    20
+   ],
+   [
+    "3nygvmSVa9VgPMSGezets7RseN4CJT6QfnqvHXizpump",
+    15.82,
+    6.47,
+    32
+   ],
+   [
+    "s8Vnf8vrUyHWrcWUJ8hYfQ9WbBdzZhu1FctP1qNpump",
+    15.07,
+    7.84,
+    14
+   ],
+   [
+    "28xJwZCXzZQ8fproXggPimqeuEZj6w3LUN1Sv1vDpump",
+    15.02,
+    6.87,
+    42
+   ],
+   [
+    "3CTgzeL3tDXLCwp4sLw73KZrhcKFvDaTPcorgp4jpump",
+    15.0,
+    21.52,
+    23
+   ],
+   [
+    "7Ww9EmK2G3mAgmhSHALK2Gj5Fk7H5bcySQCvpV9fQxEL",
+    14.96,
+    3.67,
+    25
+   ],
+   [
+    "By3FL9F4eAVyUE3nLzVFc4fZSUZYQSYPtXQakHs9pump",
+    13.47,
+    3.32,
+    6
+   ],
+   [
+    "2tULPcPxEHVgiBmuGg39XDQ14e8MTQkYUDVRohBvpump",
+    13.4,
+    3.7,
+    13
+   ],
+   [
+    "GahJKRxZALDZRaiq7AV7SRVHMJJFySSwd4QRvC1Kpump",
+    10.66,
+    3.38,
+    12
+   ],
+   [
+    "BfKeWTEyDnwz2bhiQjZq2zSFHhghak7AcnrUDFUepump",
+    7.6,
+    9.37,
+    44
+   ],
+   [
+    "3DnJ9q8HtQ8dWRyr7GKxFmhpseVfz8Cpxej7RsJUpump",
+    7.59,
+    6.49,
+    13
+   ],
+   [
+    "2ypT9oPiBSYydfgXry1CjRYF2xy2ydQDCTTGYmwZpump",
+    6.85,
+    4.14,
+    16
+   ],
+   [
+    "81uwzSbLqBHxd7oADmhz6Rf3THaoysDQUtchnMGSk8s4",
+    6.37,
+    5.01,
+    2
+   ],
+   [
+    "grdFjreKM7MFRmLFspV8HjvC385b7YyvKnLUqfySPRn",
+    5.97,
+    5.09,
+    4
+   ],
+   [
+    "9RWWWFCP8kFe4Ya4iZNdg85JbZDFpnSetmpontyopump",
+    4.91,
+    3.42,
+    23
+   ],
+   [
+    "h7QK3BgQ7kBCQ4EN1bz8yBMy2xNv95TCgAMWFC8ydCk",
+    4.57,
+    6.48,
+    3
+   ],
+   [
+    "14DiK7ooz5Bqgoxk9oYHoWyRaAf8PgCZFXs9wp9NxhkT",
+    4.55,
+    3.5,
+    3
+   ],
+   [
+    "4ug2MRZqvtzHrPsoa43GHQ6tGwohC3ssdE9MxxuRpump",
+    3.53,
+    2.01,
+    5
+   ],
+   [
+    "24bkuEAwYSRTTetHw1sYP4zpxby3UjjzoZ2JWUympump",
+    -3.25,
+    19.92,
+    4
+   ],
+   [
+    "6httyKyGN61mXSVPRt1B9U96PPbn5rF4qxXPqJeupump",
+    2.98,
+    1.51,
+    2
+   ],
+   [
+    "B2oEYMhBKe9ZfZrE3vJGY691fPVENi7sUfkCS9Uqpump",
+    2.95,
+    5.98,
+    2
+   ],
+   [
+    "4Pjf4gWTtpGV2MvFXv3P9X412Sm5jYXB4viwQCPMpump",
+    -2.65,
+    4.52,
+    3
+   ],
+   [
+    "DYNwm3BCiYjDzouoK78CRKaNL74KEZAzJYaZ7T46of5q",
+    2.57,
+    2.96,
+    12
+   ],
+   [
+    "Ee86P7icWx2QLfjceN6CzA54U1tdgmmmhhtxXEMrpump",
+    2.44,
+    5.54,
+    16
+   ],
+   [
+    "867jG89nbWqReUkemu61cAfesvA5dR8htexXMC2gBAGS",
+    -2.17,
+    6.24,
+    7
+   ],
+   [
+    "FNVFvckUzLu62nD2FQRjezicPyYpDuGWj3ESrzuSpump",
+    -2.16,
+    3.1,
+    4
+   ],
+   [
+    "HbKumoBSiH3AEh2r85VcgLRwhfRTAcdxwkjqdXRqpump",
+    2.14,
+    2.01,
+    2
+   ],
+   [
+    "D37KeR2DsqupzWUiQNMLzVpw5ePRnenLfQtNRvwfpump",
+    2.0,
+    5.98,
+    2
+   ],
+   [
+    "2YA69U9kmZi311x85MpAFTCgNHypWFAbJRvHiRy4pump",
+    1.93,
+    1.51,
+    2
+   ],
+   [
+    "AKbtu4RFj7wYHEN6oGC1DTBEdCasbcpJzZSF7pW3pump",
+    -1.88,
+    6.02,
+    4
+   ],
+   [
+    "AYQDwnS7T59qFr1JfAT4adDrjVo5pAUYtPNY5JA6pump",
+    1.87,
+    3.51,
+    16
+   ],
+   [
+    "CsSbM88Df9JAVLtoiMbkZPSVqi68SmpzG4aEKpe1dHJM",
+    1.84,
+    2.04,
+    3
+   ],
+   [
+    "4gjZ5MwKFpTTWDitt77n7sxtHdjzNTnZCDzaTNMUecf2",
+    -1.76,
+    6.01,
+    6
+   ],
+   [
+    "7UiP444NAkX8TYGNkmEqpBiKujdbnsmAqzTW1RGxCQNY",
+    1.72,
+    2.26,
+    3
+   ],
+   [
+    "AnGhvvWwv1sXU5dKxpiPdDWzPEXrDecdL5zhDLaHdfQs",
+    1.71,
+    2.01,
+    2
+   ],
+   [
+    "26uPE3bFwDo4RVHFPhbjFUCJMEw36ftHsyZgfcympump",
+    1.67,
+    2.57,
+    6
+   ],
+   [
+    "58uKs5zaj4vQn9bVJ8dP9vsQmvPY3PYQAzsw9d1kpump",
+    -1.6,
+    8.02,
+    4
+   ],
+   [
+    "5caLNThqPwXcMXyaVpma9D8wz7zxAHwCtHFyL8PAtUgZ",
+    1.53,
+    3.0,
+    2
+   ],
+   [
+    "AMdzYh8LEGcNDPoTiMJd8HB4Wn93Mv1sFDSNAzcizLws",
+    -1.5,
+    5.33,
+    7
+   ],
+   [
+    "CQ3fZrze9UhCbMXVum2enUwHpL3NEspF1QmnXFtkHmch",
+    -1.49,
+    4.99,
+    4
+   ],
+   [
+    "L697WHaNcwNhKKyHhMby3B3kWaT9Xs94WLpe9xAL4vM",
+    -1.49,
+    7.08,
+    6
+   ],
+   [
+    "BPoRz32sxPzS8G6rVT29tdhQHmhRhmXdEGV7ddjc2V5b",
+    -1.48,
+    5.98,
+    2
+   ],
+   [
+    "AdF9yBuVh9q9eGRLs6eCPUb6AZ5hiRyaCafEw2vfpump",
+    -1.47,
+    6.28,
+    9
+   ],
+   [
+    "DiCdPybVBwHPniQKmPcqL998WwcZ6QaAdWBLpy8Ppump",
+    1.45,
+    3.23,
+    23
+   ],
+   [
+    "95NCXSBx7FaFWxRv2QFjmiayWQPDg6dcRyeVGgbd2zDF",
+    1.44,
+    7.35,
+    8
+   ],
+   [
+    "GxJf3ywJJJ1qw5yrMFNPnp9DfX4EQbgRn9SAPFugLLHB",
+    1.44,
+    3.99,
+    2
+   ],
+   [
+    "9P5F6AMTcKAP1ETWUCJvhR9ZryfzqE6br5MTqnxpump",
+    1.39,
+    2.01,
+    2
+   ],
+   [
+    "iVXED4W9E5SLEiVAYkunAP9JaxzZ7SNYmYxjb9Xpump",
+    1.39,
+    2.01,
+    2
+   ],
+   [
+    "2dZBzK1N1Pt8SJBfncYockTYbhXEQQXuuS8623NFpump",
+    1.33,
+    2.01,
+    2
+   ],
+   [
+    "7JedUDoEZJ2qxU8RhB3kxb4aTBfmPW1giCuWXxfVBAGS",
+    -1.31,
+    9.96,
+    2
+   ],
+   [
+    "FNcRUxEHNiPHGRUtk4PoLWapurTsk7PR9PVFFkBapump",
+    1.3,
+    2.4,
+    10
+   ],
+   [
+    "H2xcERQajuteGtVUdUaG5i2NkeyPh5FS9QAFdejgvona",
+    1.28,
+    2.51,
+    5
+   ],
+   [
+    "3AW7bSJUZ3yg9kMKyrjTTZno81KRKQqKEosESYT9pump",
+    1.26,
+    5.53,
+    4
+   ],
+   [
+    "78uXzHm6kuEK3Lv5gDjB1iwh3RWH9GQen5mJZuVUpump",
+    1.21,
+    5.49,
+    14
+   ],
+   [
+    "9zsZpkPvYmErypoB51XmQf7yEKq8UPT1PWt6d37pump",
+    -1.21,
+    8.52,
+    6
+   ],
+   [
+    "EndeVdM8utc2DSDYxkqUQPm8ZR6R2mBovrLs2VYoQzs2",
+    1.19,
+    4.49,
+    3
+   ]
+  ],
+  "coins": 447,
+  "verkocht": 416,
+  "winst": 267.5,
+  "zonder_top3": 206.8,
+  "inleg": 1295.4,
+  "raak": 181,
+  "x2": 24,
+  "kas": 306.1,
+  "gratis": 101.8,
+  "weggestuurd": 63.2,
+  "open_inleg": 0.0,
+  "houdt_sec": 29.0,
+  "per_koop": 2.51,
   "beste": [
    [
-    "9Wvga3aKu3nqGunNbCPku3VzSjNG3AvVs2cZFusgBAGS",
-    47.5
+    "BcH58UQD6JJpJ75iitrurMMUSd3WGSiwqtWo6rUUpump",
+    21.7
    ],
    [
-    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
-    46.8
+    "D2QjKTFUsVMLDx8XDPMyDLcDC8fp3QCrgoEqcmUXpump",
+    20.6
    ],
    [
-    "BzK8x5y33E9JpUL5wU7MrpiejFLBwYgbaouMLoobpump",
+    "TcNKeSNSt1iJuKTeL2EBsKSotFCeLS7Vr3jKpo3pump",
+    18.3
+   ]
+  ]
+ },
+ "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY": {
+  "tx": 2946,
+  "swaps": 2356,
+  "maakt": 6,
+  "van": 1797485918,
+  "tot": 1798087437,
+  "laatste_swap": 1798079581,
+  "detail": [
+   [
+    "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump",
+    43.99,
+    29.86,
+    16
+   ],
+   [
+    "9CWNf5QhmBWb5PWX4gn2pXtJMpKvXhkYQuVBtnWpump",
+    28.09,
+    9.14,
+    12
+   ],
+   [
+    "2FF6q3Ji7HxzvpRqmzDZf7boGzb5FnBK5J2KpxAgkDQP",
+    23.95,
+    29.86,
+    15
+   ],
+   [
+    "5dVSFnXeYgDQBVfRr3vyRsi2fPgwSMKL3p8iPDcupump",
+    18.7,
+    10.01,
+    17
+   ],
+   [
+    "2yoVGrUKVPrkZ33XSc2meK3XWM5PQPwnkmSChVYZpump",
+    17.41,
+    3.0,
+    6
+   ],
+   [
+    "GLqByiGLWL5LvYwFjYR792M6NjkBAnBEm5JQE1iLpump",
+    17.31,
+    9.95,
+    7
+   ],
+   [
+    "8gfks7QN5hRmBmWEjFUkLMSFgoBomYpraToAKr2dpump",
+    13.5,
+    29.85,
+    25
+   ],
+   [
+    "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+    10.23,
+    1.7,
+    4
+   ],
+   [
+    "AviiujzwAzEMibbM8awnkXtLNVi2VSEM75aDVDRipump",
+    9.74,
+    39.8,
+    12
+   ],
+   [
+    "2xWbVpcYG8UE6cnTHR42WnpmD4BcXMAUJxhqzAXFpump",
+    9.6,
+    5.97,
+    5
+   ],
+   [
+    "B9fCBy9XzFtHhhfyjTFsSMw7JGn9tcfbyGwVm9jhWDf5",
+    9.12,
+    9.98,
+    9
+   ],
+   [
+    "pH65HV18gkasUrAVw6sw4pRLM7XHuRzuoF9bpPNpump",
+    -8.97,
+    19.91,
+    3
+   ],
+   [
+    "EFTbpHEDsZjjqDcsS6W1CKh6T6Vm5y5okVTdxvpyV27A",
+    -8.39,
+    29.86,
+    6
+   ],
+   [
+    "ErsHZmiRZ6PwN1TiYPjsduS5aanqaY3XKTiQYnXrhUD",
+    8.25,
+    10.95,
+    18
+   ],
+   [
+    "68AXUSezzYwnVrhcoKtf4tCchPBddbqSGDhLH3165P6V",
+    8.02,
+    9.95,
+    7
+   ],
+   [
+    "9RwgXot2AqAEDuA75q7ASD4Lijtg1LcFAUUX2Wvxpump",
+    -7.73,
+    35.86,
+    10
+   ],
+   [
+    "9QnLDoEHLfLGhYnwFGzTzgfAXTFBDyhewM6bieMipump",
+    7.48,
+    5.0,
+    3
+   ],
+   [
+    "6n6cTtJYF2o3PfhQhZ1gwLJvvq3NgLVWkZNphupypump",
+    7.42,
+    29.86,
+    7
+   ],
+   [
+    "DiDtW4qmsxgGpsKRniBhCwa5z7zTrNbKojzpTH9yNgeW",
+    7.36,
+    5.97,
+    5
+   ],
+   [
+    "EjDJ78w97ix2JQQxuxmVNipSBmNeLqLBmepf2Vp3pump",
+    -7.29,
+    19.91,
+    5
+   ],
+   [
+    "DGYMbVaWeHGJJUhthF8X6b3wnKUZ7J1DKq6NmgTuETCH",
+    7.27,
+    5.97,
+    4
+   ],
+   [
+    "2nqgNBafX6Q1gXEfBJvT1H5SYSL6bFH9kFjahqs3pump",
+    -7.2,
+    19.9,
+    3
+   ],
+   [
+    "zK1P2phPeYMzFhbAmeBtGgHXKqLoCWoavgfMKaJ9eEL",
+    6.73,
+    3.0,
+    5
+   ],
+   [
+    "Fi8c8Zvcwyteieef1G7te8dUtFJnW4f9PQjHzmBdpump",
+    6.65,
+    5.99,
+    4
+   ],
+   [
+    "8CcjLn9xKtrF1uCCjDwdotKAzT1XM73PZ8KDhuawpump",
+    6.56,
+    5.02,
+    15
+   ],
+   [
+    "HE7UuqXAsaPBrEGbfZtRgJ4ZvBFPHNriPBgc4x2zVBMZ",
+    6.48,
+    5.99,
+    3
+   ],
+   [
+    "JCrpFPmoxjt5AjT8SCajETvecdGMBRxEYRSMsnD45tYf",
+    6.45,
+    7.96,
+    17
+   ],
+   [
+    "7acKba3VvNDnQQag66ihLe28pXZzfMMpspzDQ3ohpump",
+    -6.4,
+    13.53,
+    8
+   ],
+   [
+    "7KdyMrBfdM2eYp3E8ChKsAWsuSwhch9VnLwVur2qGYg4",
+    -6.27,
+    9.95,
+    2
+   ],
+   [
+    "Gh7T2goqjbF6fV9Sbf4fukaFcGc6Srj7fhbPa1LHoaoq",
+    5.31,
+    5.99,
+    5
+   ],
+   [
+    "76rQ9eDLHyB2rfTnER9AcmNzQPna9toVXNLLXFwMpump",
+    -5.22,
+    20.3,
+    6
+   ],
+   [
+    "CMc7YYT1hLreuSAbkZtLNHp6M5bunXsZxiZ5vM6qpump",
+    5.02,
+    5.26,
+    3
+   ],
+   [
+    "bn2ihw3T7eHYb8Np1xRn8zke2zLbJyfMgUbDqsDoA2W",
+    5.02,
+    3.0,
+    14
+   ],
+   [
+    "4rkayVpTi9ozEmjwGZhsS8xJEQtCJNAW5VjTgYRqpump",
+    4.96,
+    9.95,
+    7
+   ],
+   [
+    "2HmLdGGaYLb62q2CZLsVqwTUpBQjti1azz12QhJwK8NN",
+    4.94,
+    1.7,
+    5
+   ],
+   [
+    "3xy32TWyL8uqXJyzwcCTgm29qTdokrG4KFQpxM4Dz7eA",
+    4.76,
+    11.94,
+    14
+   ],
+   [
+    "Cac1HLrCYpuZmCx6xk91mDuC9XU7ChvXMgCQGdePpump",
+    -4.7,
+    9.95,
+    2
+   ],
+   [
+    "Gpgv51UfipeHC2oeU8DKbiDbkXGi1PvdH1jsqygCETCH",
+    4.49,
+    19.91,
+    6
+   ],
+   [
+    "2o5y8mn1ExYxS7nj7DFQBDu4Y9nqYcq4dMD4R7q1pump",
+    4.46,
+    5.5,
+    21
+   ],
+   [
+    "CYhrMzfyjcU5Tnn5PBWb6wgpPmDyfVLNc6Hq2Ned7bX4",
+    4.25,
+    5.97,
+    4
+   ],
+   [
+    "6WQwF9Yp1qHitTJf3q3qCiMhnEhd5fChyQCq7yftpump",
+    4.2,
+    5.03,
+    9
+   ],
+   [
+    "BswiNjdAxJhXSCjr9aZNF6KEWDQMxmZQtAftdwGZfdnf",
+    3.69,
+    3.0,
+    4
+   ],
+   [
+    "8tFwqLEsopmaoYuArFySxpXuUmtXmJUeFmXtnpe2LquG",
+    -3.24,
+    11.95,
+    7
+   ],
+   [
+    "9WksNycWkFrqzQYuXmbnFPpT6jMpuiFWEp49wWMQh3Az",
+    3.24,
+    5.97,
+    4
+   ],
+   [
+    "EnZFHjfKkDwmPtzV4yzeE3iPW5BvYnYYHmQAX72Spump",
+    3.05,
+    2.52,
+    5
+   ],
+   [
+    "5WDb6Dqown6d38WSyxSpCfz42FbeyHWYbYoey8DSpump",
+    2.93,
+    9.95,
+    3
+   ],
+   [
+    "9nH4LcMHfVDYYdwxv3bfuQ3jDFfh1wewpkqbzKsWETCH",
+    2.91,
+    9.95,
+    4
+   ],
+   [
+    "6CwKfK1dVp6LKmTuYS9BxcqWJ2pyeyCURVmrcxDEGcLa",
+    2.86,
+    3.25,
+    13
+   ],
+   [
+    "Fn1diBJphUznpVqNGxHdS2tNCTxn2LbdFRD1p7supump",
+    -2.43,
+    7.96,
+    2
+   ],
+   [
+    "D6HsXXwQRsdLR5MjdPf241AThNGvr7ZPxd9iSMedCiJN",
+    -2.41,
+    5.97,
+    2
+   ],
+   [
+    "3bk7LnLpafkhEKiJ9Ftbmeny4SUftfAUDg6m5KfGpump",
+    2.4,
+    9.95,
+    11
+   ],
+   [
+    "CLWT27jMG8swFfzD7KyECfXngreVMpbByhtHHBBXpump",
+    2.23,
+    5.97,
+    6
+   ],
+   [
+    "8y3JzSXvjxKfwFMWvh8Yg2WgasDjRMT2koFB5PXKpump",
+    -2.23,
+    5.98,
+    2
+   ],
+   [
+    "8MWLRQLobnBeY95fW6yaBsgoiAZad57aDWCcQUHTpump",
+    2.19,
+    12.47,
+    6
+   ],
+   [
+    "A1LcKsSxCCPhLwgiHt9zWisJLAxnTFCF2h6UPePDpump",
+    -2.01,
+    39.82,
+    9
+   ],
+   [
+    "E47WUYEmCGAhhoTSwvYDTEUv6KroekPNeZ4BFn3Rpump",
+    1.95,
+    2.5,
+    12
+   ],
+   [
+    "AFw5DYceKAcMNQ58ytpoNq8dHZwmv5Q7iidUYc3qETCH",
+    -1.94,
+    5.97,
+    2
+   ],
+   [
+    "AvSbjhFkwNumjQ4RTmwgJqTF49vmrhbC2sK7pCkFETCH",
+    -1.94,
+    11.97,
+    7
+   ],
+   [
+    "3VNsCXG6fwCyidiAQoouoiztmUFx4c5yHX42Uw3Dpump",
+    1.88,
+    3.02,
+    4
+   ],
+   [
+    "1H3Ax18yzg3Wm6uZzhivkc8tUaSnwe8yDQfxJyrREu2",
+    -1.86,
+    3.41,
+    3
+   ]
+  ],
+  "coins": 476,
+  "verkocht": 445,
+  "winst": 246.9,
+  "zonder_top3": 150.9,
+  "inleg": 1596.6,
+  "raak": 179,
+  "x2": 39,
+  "kas": 187.0,
+  "gratis": 958.5,
+  "weggestuurd": 1015.9,
+  "open_inleg": 2.6,
+  "houdt_sec": 28,
+  "per_koop": 4.0,
+  "beste": [
+   [
+    "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump",
+    44.0
+   ],
+   [
+    "9CWNf5QhmBWb5PWX4gn2pXtJMpKvXhkYQuVBtnWpump",
+    28.1
+   ],
+   [
+    "2FF6q3Ji7HxzvpRqmzDZf7boGzb5FnBK5J2KpxAgkDQP",
     23.9
    ]
   ]
  },
- "9iaawVBEsFG35PSwd4PahwT8fYNQe9XYuRdWm872dUqY": {
-  "tx": 777,
-  "swaps": 489,
-  "maakt": 26,
-  "van": 1797522572,
-  "tot": 1798074171,
-  "laatste_swap": 1798052093,
-  "coins": 97,
-  "verkocht": 83,
-  "winst": 118.5,
-  "zonder_top3": 68.4,
-  "inleg": 309.8,
-  "raak": 38,
-  "x2": 9,
-  "gratis": 52.8,
-  "weggestuurd": 29.7,
-  "open_inleg": 22.9,
-  "houdt_sec": 34,
-  "per_koop": 2.0,
-  "beste": [
-   [
-    "usdcgF6dvw7PkarmLAQqqDBR5fCSty7yFBLQ8WFXm6t",
-    17.8
-   ],
-   [
-    "2SZPyW5mcqfZcrMVYQHq3MttB9grnNymJnbZZZFPpump",
-    17.6
-   ],
-   [
-    "4qsLb8tiuk5PekfUXBqg9myDtoNottuxA8HsYuFTpump",
-    14.7
-   ]
-  ]
- },
- "G6fUXjMKPJzCY1rveAE6Qm7wy5U3vZgKDJmN1VPAdiZC": {
-  "tx": 478,
-  "swaps": 361,
-  "maakt": 0,
-  "van": 1797484567,
-  "tot": 1798085803,
-  "laatste_swap": 1798085803,
-  "coins": 104,
-  "verkocht": 69,
-  "winst": 212.1,
-  "zonder_top3": -9.0,
-  "inleg": 799.3,
-  "raak": 26,
-  "x2": 4,
-  "gratis": 31.3,
-  "weggestuurd": 60.6,
-  "open_inleg": 33.3,
-  "houdt_sec": 17,
-  "per_koop": 6.82,
-  "beste": [
-   [
-    "6dC6bNpqqxgsdNPofHme2cCdfAsyu2P95x3pdHtApump",
-    96.3
-   ],
-   [
-    "FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42",
-    82.0
-   ],
-   [
-    "CG1oGRNJfMbCbR2AgeVW2AA6h2yeB9kZERJw7f3tpump",
-    42.8
-   ]
-  ]
- },
- "7Js5gmq57y9jG2sseKrAeJt3vbncSWSFFHDEsyJDnyVm": {
-  "tx": 4068,
-  "swaps": 3479,
-  "maakt": 0,
-  "van": 1797488709,
-  "tot": 1798089046,
-  "laatste_swap": 1798089046,
-  "coins": 402,
-  "verkocht": 390,
-  "winst": 9.2,
-  "zonder_top3": -9.9,
-  "inleg": 3092.2,
-  "raak": 167,
-  "x2": 2,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 2.5,
-  "houdt_sec": 109.5,
-  "per_koop": 3.23,
-  "beste": [
-   [
-    "76rQ9eDLHyB2rfTnER9AcmNzQPna9toVXNLLXFwMpump",
-    8.0
-   ],
-   [
-    "DVQMnYGWBA4VXFcf8Eswv5dmNvNPo39o4LF1akLLpump",
-    5.9
-   ],
-   [
-    "5cFa6gLj1ah8h1b5eQVNnt8be6fJiBcgJMuV6foU3Z9K",
-    5.2
-   ]
-  ]
- },
  "BnfiHRDpHQ5yQevvwnzTmxtaB1Ek276fV5oTY9bi71EA": {
-  "tx": 1247,
-  "swaps": 874,
+  "tx": 1239,
+  "swaps": 866,
   "maakt": 0,
-  "van": 1797484559,
+  "van": 1797485275,
   "tot": 1798087437,
   "laatste_swap": 1798081488,
-  "coins": 192,
+  "detail": [
+   [
+    "Aon8cZqmf1uamYswqCM5mxc3MYYn2gVqhxrTCvxtLVWk",
+    56.33,
+    9.96,
+    11
+   ],
+   [
+    "H3wbaX1bs6Djv5waLCpjVWn8Q1oPnvTBdfzZfk8npump",
+    44.81,
+    49.89,
+    26
+   ],
+   [
+    "8Xow5hspHSHM6nugjbpN89zMyoVWzMaxYwzHKVvBpump",
+    40.11,
+    18.98,
+    34
+   ],
+   [
+    "FCwhy63rfdJxzfEHx3V2DPFmUCij8MGqwGpVfKH6pump",
+    32.82,
+    14.96,
+    17
+   ],
+   [
+    "CRUtJBG3Vx2RHUNGLUJGzNWxYYwwuuSr5S3xjKAwpump",
+    27.32,
+    7.01,
+    8
+   ],
+   [
+    "24bkuEAwYSRTTetHw1sYP4zpxby3UjjzoZ2JWUympump",
+    23.69,
+    33.96,
+    20
+   ],
+   [
+    "7FT7tTy5XD2DWmeDTN8wyoyMxAGi48iVr2g9euqKWFb4",
+    19.02,
+    3.02,
+    12
+   ],
+   [
+    "7acKba3VvNDnQQag66ihLe28pXZzfMMpspzDQ3ohpump",
+    16.43,
+    18.02,
+    14
+   ],
+   [
+    "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump",
+    -12.32,
+    19.92,
+    3
+   ],
+   [
+    "9yKLm9GFhzGiwYLLx5Vj63Zz1gB5kXHHjnoDpz8y97L4",
+    10.52,
+    19.92,
+    6
+   ],
+   [
+    "QsjqMhMJDj13i4oXPswKUAeyup36Jgi697nemSFvPbp",
+    10.2,
+    4.0,
+    5
+   ],
+   [
+    "6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8",
+    -9.44,
+    24.0,
+    15
+   ],
+   [
+    "6K5vBqcjRCmaRYWNyZsijAx9xsnWQnKkNSuAbpeYpump",
+    9.43,
+    14.08,
+    21
+   ],
+   [
+    "DDqLWsGovrcfMaVaWKCAS83s29i3vkvyZCb1Rv6Rpump",
+    9.42,
+    11.96,
+    6
+   ],
+   [
+    "ESkDZ93ZHVzHthJMuosNYZny1rDhUNVZ9VGaCrsEpump",
+    9.38,
+    9.96,
+    8
+   ],
+   [
+    "G2FA4ZYDFXNLB5CryN13PE6EoxETrT7FAaeNc9eEpump",
+    9.13,
+    11.95,
+    5
+   ],
+   [
+    "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv",
+    8.33,
+    35.85,
+    19
+   ],
+   [
+    "4pd2Jzgtvv24MKtEkHJo5kPomU9UYbHhAzcyeVjxtCY2",
+    7.97,
+    5.01,
+    4
+   ],
+   [
+    "D4tECuhQv2GVaNLVnwUNvUPphwtNHoHGJDHa1iCVi7aU",
+    -7.58,
+    29.88,
+    4
+   ],
+   [
+    "98kpvUM4PkKVN1HryCVVtLgHALgtjAgReZTZDSW9pump",
+    -7.52,
+    15.96,
+    5
+   ],
+   [
+    "3MseMrRibkiVbxmG7kVuboiz3HNELQWKXJ3wveeqpump",
+    -6.68,
+    29.56,
+    16
+   ],
+   [
+    "Az8u8yBpY2mgch5DH4sQd1RFgTRg6eabKwtDPK5Vpump",
+    6.1,
+    13.96,
+    4
+   ],
+   [
+    "HB3U3Fpvsq8ttYLJZBSdWnY8THGMofZZQ4cqVvQPLmj6",
+    -5.9,
+    10.0,
+    6
+   ],
+   [
+    "5eW1MEMNBGcpuz9meAcF1sMCjeJe1kmR8oSXpKu4pump",
+    -5.85,
+    13.97,
+    6
+   ],
+   [
+    "5UPrufCVfQRnBzpsUxzBmG9iCWLRmhM9VU1UHKJdhdqC",
+    -5.64,
+    99.6,
+    16
+   ],
+   [
+    "HW9nGmaNSjz1RD3Sbi5NKDmRJKUS48t85jsxVFMLbtcf",
+    -5.54,
+    17.96,
+    6
+   ],
+   [
+    "3jnjcNwUaGs6dijMD2m8GKrYCwhKwL7jhGTPmCXXpump",
+    5.02,
+    9.96,
+    2
+   ],
+   [
+    "5pvF21K1XXQEmUTmzzRSNuyipmPMPEC6wGLQhrG2pump",
+    4.52,
+    5.01,
+    9
+   ],
+   [
+    "DofCq3BrDNmEKqkWkii4g95pFkkiZ3oSULxcLPu7eo7A",
+    -4.33,
+    12.0,
+    8
+   ],
+   [
+    "2uj5pgjFrC5mXENzwzakD9xidTfF2c7JDSAGqYdqpump",
+    4.21,
+    8.02,
+    4
+   ],
+   [
+    "G5QafdrMQhY92kPzfLYMcNjCPEvN86b4PmPe5C1UETCH",
+    -4.15,
+    15.93,
+    2
+   ],
+   [
+    "77KPz9WxjZgKhLsaksnhAZ7xvXD65mmzZ5gvmrH1pump",
+    3.98,
+    23.94,
+    9
+   ],
+   [
+    "5x9EL9vMrcKqZE76evqL7enJ3WcLm86kNNx9gn9pump",
+    3.73,
+    4.02,
+    8
+   ],
+   [
+    "5aLvBdMYLRNHdLJVBrtFgLZdDPmmKSXJ2L4qQwMEvYY1",
+    3.57,
+    2.0,
+    2
+   ],
+   [
+    "GSTw7JC9QeS4pjJmbeVY6B5coLJuS6YiwjnyXUoKCAD3",
+    -3.46,
+    17.94,
+    5
+   ],
+   [
+    "E2ZUyai92c4oAwA1DDvsCVM2e6Q4vnAPd1iiXMeLmfun",
+    -2.99,
+    5.99,
+    3
+   ],
+   [
+    "6ARcLJiSsDbjfEWFyJx74JaEfAo5DRztfHMjGmYrpump",
+    2.92,
+    7.03,
+    5
+   ],
+   [
+    "B4ogi7H4u7jaRkmyZQgH8u3zdqFbKjh5hxzxvhc3pump",
+    -2.88,
+    9.96,
+    2
+   ],
+   [
+    "8CPnV8EgZ3cbjcPMN7qsAncFNE7qdADQapqr6q7Fpump",
+    -2.82,
+    9.96,
+    2
+   ],
+   [
+    "EXuFwVPdmvqzVdUxn7sVPxGY573id5j2jC74QpuyjMEV",
+    -2.67,
+    4.0,
+    3
+   ],
+   [
+    "7MWoxL1AoyWQJaGXDrR1eAXouzJQsbgRA5TB5SzjFhqF",
+    -2.66,
+    5.01,
+    4
+   ],
+   [
+    "HdswN99zxMKTbyQKyScGmf8M6KY5tLTztf3h7qZ9pump",
+    2.57,
+    1.01,
+    2
+   ],
+   [
+    "Fq2ZibBu8i6xyrs4QWE8BLsqqDW3N7HjtPZSWcNmpump",
+    -2.39,
+    7.52,
+    4
+   ],
+   [
+    "eSh2dehw6t7DyLV4Vi2LaR6uiVd98Qi2mbjewMQpump",
+    -2.15,
+    9.96,
+    2
+   ],
+   [
+    "2HijWb65vpWZ3t3ktQvGJkwFpu1EVsHPQ76uPzppbonk",
+    -2.14,
+    15.96,
+    7
+   ],
+   [
+    "86iPYyJZZ1BfLf1RtgoWBM6bLic9smLQDcjnGE6dJQ3B",
+    -2.11,
+    9.18,
+    5
+   ],
+   [
+    "8EW2WjNeTGciP2RSGP3Yv1bGzJMp1E2j3BGcJmzKpump",
+    -2.09,
+    9.96,
+    2
+   ],
+   [
+    "3gz24FgWqr9cDu76kRBBT9wRTpFmQKdzfVJ88QEApump",
+    -2.04,
+    11.96,
+    3
+   ],
+   [
+    "5gHZDbjAFDx2qmumFkMJvYQ2NjgG7nDKp9d5FBk5AbEr",
+    -2.02,
+    27.92,
+    11
+   ],
+   [
+    "HBbdQbXMUX457E1C36jLJYqGoVXtJpFisKqExQJcE9to",
+    -1.94,
+    9.97,
+    3
+   ],
+   [
+    "59G5uufRvHgq1fxKLsFUcV9Kx7neWFW4B1LdknFFxE9r",
+    -1.91,
+    4.0,
+    3
+   ],
+   [
+    "8MCB3fu8fXRrCpZVvGVTgUDrCEU3LgoJwWMJr1gXETCH",
+    -1.9,
+    9.99,
+    6
+   ],
+   [
+    "3crHoNH1rAG8LemA2rUVTrCw2SZERrHctzeJGagMpump",
+    -1.73,
+    6.02,
+    3
+   ],
+   [
+    "EvnbdZT65P2zU1dWLrWSxiZ615y8bnkSp7YWrnVQpump",
+    -1.71,
+    17.92,
+    2
+   ],
+   [
+    "2HmLdGGaYLb62q2CZLsVqwTUpBQjti1azz12QhJwK8NN",
+    1.61,
+    18.99,
+    13
+   ],
+   [
+    "EudbSMiJFNXvVxMYS2v3yK5uy1dRQPXFaGUE4k75pump",
+    -1.59,
+    7.99,
+    5
+   ],
+   [
+    "5TFE2bq3k5UVbRhqDfjxvR63Zhz5Cco85q8zJ6d5pump",
+    -1.53,
+    12.05,
+    9
+   ],
+   [
+    "ETQuwUanuF1XPk9p6csi1Qbze7uaArd9jM5TapRHpump",
+    1.52,
+    3.73,
+    4
+   ],
+   [
+    "H93DYwuJ6T4JTP8NBYtSuzmaAoHZGxkp7HANhqBbjTsx",
+    1.5,
+    7.98,
+    6
+   ],
+   [
+    "8ha5rSJR1NJwjUx9c3g3ofGSpyqnBcA4CkdsvhgUpump",
+    -1.45,
+    10.0,
+    10
+   ]
+  ],
+  "coins": 191,
   "verkocht": 162,
   "winst": 222.8,
   "zonder_top3": 81.6,
   "inleg": 1272.6,
   "raak": 47,
   "x2": 11,
-  "gratis": 270.9,
+  "kas": 232.5,
+  "gratis": 229.7,
   "weggestuurd": 117.6,
   "open_inleg": 102.4,
   "houdt_sec": 38.5,
@@ -883,47 +3969,1169 @@
    ]
   ]
  },
- "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN": {
-  "tx": 976,
-  "swaps": 616,
-  "maakt": 46,
-  "van": 1797485668,
-  "tot": 1798082561,
-  "laatste_swap": 1798082557,
-  "coins": 86,
-  "verkocht": 72,
-  "winst": -57.1,
-  "zonder_top3": -133.9,
-  "inleg": 622.4,
-  "raak": 24,
-  "x2": 4,
-  "gratis": 11.3,
-  "weggestuurd": 0.0,
-  "open_inleg": 6.1,
-  "houdt_sec": 24.5,
-  "per_koop": 4.55,
-  "beste": [
+ "GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": {
+  "tx": 2430,
+  "swaps": 1901,
+  "maakt": 0,
+  "van": 1797484924,
+  "tot": 1798089637,
+  "laatste_swap": 1798089412,
+  "detail": [
    [
-    "H9yaab4xL3FEm2ftiG3vBt7LLE8KpRtUU9ZX5LxauFKZ",
-    55.9
+    "HS99vo6emdKS2kizWdSA7KHLrvhHx2j1tDa9PsESBAGS",
+    31.35,
+    3.43,
+    20
    ],
    [
-    "7J48NQr5Ery3CX8Gf11yTRa9tsBzcrEhhyCMSESdpump",
-    11.9
+    "7JedUDoEZJ2qxU8RhB3kxb4aTBfmPW1giCuWXxfVBAGS",
+    27.91,
+    16.36,
+    43
+   ],
+   [
+    "2J9mWPXtGiLSrHRCCHrPCQ3FgCc7MqVr31JXjRu5BAGS",
+    26.04,
+    3.27,
+    23
+   ],
+   [
+    "88dJCtsYuGreUqhC4K4J3yZBhvNSwr1esHLkxZbhBAGS",
+    24.01,
+    10.6,
+    38
+   ],
+   [
+    "FzeFWDN6BgjBMhDuq7cfNwqFvp9s6eACBdpKAhGnpump",
+    23.03,
+    4.22,
+    15
+   ],
+   [
+    "7MyYrzgZQcQuSoPuNdQA3nQgKxBrR8zqfj9k51GpBAGS",
+    19.08,
+    9.64,
+    21
+   ],
+   [
+    "D3LovQJh6rwsxtSUvRs4Y1cUpVnQM3ujvyA4NmAdBAGS",
+    17.0,
+    13.98,
+    28
+   ],
+   [
+    "2RvAgfPhjdj5UB4ogGpJjae5HWRs5gDV2XaDdmmDpump",
+    11.69,
+    3.03,
+    10
+   ],
+   [
+    "AtVSWHZKEYJPd4yZxHm6t1WSDiximS88yyGQVkN2pump",
+    10.49,
+    7.96,
+    13
+   ],
+   [
+    "5yGC75w1dJLpCcV2MTEfmUxowBFSaRkff1F1jwJFBAGS",
+    9.14,
+    10.96,
+    27
+   ],
+   [
+    "7a8yRYSyctnBNVtpeP4nEzNfDYB1LPAW2wubMnEnBAGS",
+    8.25,
+    4.48,
+    6
+   ],
+   [
+    "6Ti7Q8Jq5dAMCQ7eauzkmwkMTe3tUg3eJ9L6RuGVBAGS",
+    7.78,
+    8.38,
+    21
+   ],
+   [
+    "FzqY6LgAV5NyfzuQH8wTSvRsYSiC7NrhFmnc9G9NBAGS",
+    6.21,
+    4.68,
+    21
+   ],
+   [
+    "APvHQQcMDANLjrW1mUii9WRXQ9N8FtUYuPqmZN86pump",
+    6.07,
+    2.75,
+    24
+   ],
+   [
+    "5123GiZKJfkesY3251Aj9XCJeNuhXy7GNmHa72fUpump",
+    5.89,
+    1.28,
+    13
+   ],
+   [
+    "kdteaRqLByX3Eczj7HqdWbFUVUDp65dw2QymAjncszX",
+    -5.29,
+    13.44,
+    16
+   ],
+   [
+    "491N2QJ89kh49V2BEZ1iLfqQawc864D3X3LexTQVBAGS",
+    5.16,
+    3.76,
+    7
+   ],
+   [
+    "DeSKxHsortH4pbJjA9jKc35HgUNsi2ytxaEK6kvyDTyi",
+    5.15,
+    3.09,
+    12
+   ],
+   [
+    "FuQnK5AsMroXm5x2f1QrqRksiLcVN3GAvkb6B5CSBAGS",
+    -4.97,
+    11.75,
+    10
+   ],
+   [
+    "EFLsVwPWZLZyadTHd4VVgSqcf1EpSnMMP327qsoxBAGS",
+    4.19,
+    3.03,
+    9
+   ],
+   [
+    "DF2m5NvZpL514jLuegQDYYcqxUN9qNx72vt8cPk5pump",
+    3.91,
+    1.51,
+    7
+   ],
+   [
+    "Enr6zwbtQUZ7YHLwVMSCuBH6bAsGHP6EaHBUefU4BAGS",
+    3.7,
+    3.46,
+    18
    ],
    [
     "3irZRwaMFxcU5cqdELLkxSfd37CXvVKjD2bc3Nbsbonk",
-    9.0
+    -3.29,
+    7.96,
+    8
+   ],
+   [
+    "CNTP3ZabnUudLh8sUTamtvMqcGtT81x3n9eNMvFHBAGS",
+    -3.17,
+    9.97,
+    5
+   ],
+   [
+    "FjCzuFHasSZrHaMRcEm2jUS4d5WdA3u289BkpTRBAGS",
+    3.14,
+    12.51,
+    33
+   ],
+   [
+    "4x7obdgGv9XRWWCTBFhK4thcAH7Eqq6pVdp8w6Aqpump",
+    -2.89,
+    8.96,
+    6
+   ],
+   [
+    "5XGuFNUkHAELBFG88CHcH3kfvZX6xjeufPUscrNRpump",
+    2.87,
+    3.05,
+    7
+   ],
+   [
+    "FsDxQFuswLe8Kt4voB1Yk3DA32kTqXJZziMCMHi9pump",
+    -2.84,
+    11.15,
+    8
+   ],
+   [
+    "BswiNjdAxJhXSCjr9aZNF6KEWDQMxmZQtAftdwGZfdnf",
+    -2.74,
+    4.86,
+    10
+   ],
+   [
+    "DpkHiATnvL9eqkTJYicoAhDi1fRZoeCrtjtAMuK7BAGS",
+    -2.62,
+    13.09,
+    20
+   ],
+   [
+    "CW49ymv9Tt6Gq281m9BCRqKT7opUzVvemoff4LrhKKt",
+    -2.46,
+    2.49,
+    2
+   ],
+   [
+    "84MdTUvU3qhrDF4SZPgU3BmRY6eGNcgQw24aetNtpump",
+    -2.42,
+    2.99,
+    2
+   ],
+   [
+    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
+    -2.13,
+    6.18,
+    8
+   ],
+   [
+    "ArHJkfbeXqYzvZQ2jgwrv2bft5BToy654wcFDFMJpump",
+    -2.01,
+    3.98,
+    8
+   ],
+   [
+    "BqfTfd6E5MafeyQDzNtC15QZzx5K34DXMAymLr2hpump",
+    -1.94,
+    6.5,
+    8
+   ],
+   [
+    "HCzWnPSxDWSNwjYyi8CWGnWj5pZ6GTy43qESkjPEpump",
+    -1.78,
+    4.98,
+    4
+   ],
+   [
+    "5kwETQF35So9NPRJUWwLkdcUP3fYt99sHHpU96A5BAGS",
+    1.68,
+    2.49,
+    2
+   ],
+   [
+    "Gka57o1izc3uVroBTEhykiJ6oXx28xbrooX2M2zVpump",
+    1.66,
+    4.63,
+    10
+   ],
+   [
+    "2MH6MBeXKsTyzcssmgGuFfXYnt3uST8N92aqZvEcpump",
+    -1.66,
+    2.99,
+    2
+   ],
+   [
+    "3U6okMiCnXP4YjFNLyjzsPMd4D3AMEUaNg93Xh2aBAGS",
+    -1.62,
+    11.15,
+    7
+   ],
+   [
+    "CsajLrSwDNFc6Bnhuwry7KQfeRxPra4hyEYpJfCDETCH",
+    -1.6,
+    3.43,
+    3
+   ],
+   [
+    "CWaY4bQ8fJd8PnJjvAzt4F6Ymku6WhzJ5ZTqtNjo22oM",
+    -1.6,
+    3.75,
+    8
+   ],
+   [
+    "Bfd5DZgxpatkdrTgdRMxGnEEpNXgS7hvegCizVp1pump",
+    1.56,
+    3.79,
+    9
+   ],
+   [
+    "E6MHiwCGjisqnPXHFxjSa8agoNDGwxgLApJ6KwuobZt",
+    1.56,
+    1.5,
+    3
+   ],
+   [
+    "7pq2Ddw3fNMgVGXASsQh3iyXwiHj64MF4izrmn7zpump",
+    -1.55,
+    2.99,
+    2
+   ],
+   [
+    "9MXk2LJ9H3FCtcFYpAmZThkvybumbM62mDauSSRQpump",
+    -1.55,
+    2.75,
+    6
+   ],
+   [
+    "4Kmt3LfsNwjT5DJWj8vq3qXREmZ5LnrdAhYAUckYpump",
+    1.51,
+    1.51,
+    3
+   ],
+   [
+    "7Y435zG6VoGH3YwdKf4x1QWnztFCEm1HnDigK4qipump",
+    1.49,
+    3.78,
+    13
+   ],
+   [
+    "6D63ZcZTWQFVPnvaMoZ7noNgvhd8nQcHsquQfX3QBAGS",
+    -1.44,
+    4.98,
+    4
+   ],
+   [
+    "FvXkbnFBq2E8EwheF1eaD5tSSy7bq8LpGKxAnuzxv3mV",
+    -1.43,
+    8.0,
+    11
+   ],
+   [
+    "649E6Fm4UQFPoky82N2zvmwjvdPAutqeoezc9vZpBAGS",
+    -1.39,
+    2.99,
+    3
+   ],
+   [
+    "GhGsRW9X1sUXAwDqnJprXEj24DjP9ucyJLWyuw5rBAGS",
+    -1.37,
+    5.97,
+    5
+   ],
+   [
+    "6NDJtvGXBgsPE5xBDRYjoePkWxNrR5nm36cspjkMpump",
+    -1.36,
+    4.08,
+    2
+   ],
+   [
+    "HsqhFsvL99xhodmuHZsVQWPWBCXcno9j2vPBWTqvpump",
+    -1.34,
+    2.49,
+    2
+   ],
+   [
+    "HnfPToqCK4xkPZ9jFPcUx5TT6vWzXxGQSfEoV8A6JSkU",
+    -1.34,
+    3.04,
+    10
+   ],
+   [
+    "9Tgv5HKnhh1ZVPR5mhZu1ANS1j8xK8CTY2tBSXfNCNvk",
+    -1.32,
+    5.97,
+    4
+   ],
+   [
+    "8AQ7Liq923Gc45TCNwhnBQzRZvkRd5QTmCibcFY4BAGS",
+    -1.31,
+    5.97,
+    4
+   ],
+   [
+    "B4ogi7H4u7jaRkmyZQgH8u3zdqFbKjh5hxzxvhc3pump",
+    -1.28,
+    2.99,
+    3
+   ],
+   [
+    "B8esrK2AWsgkYfmBEkrgYhM8thZnfTcYbPPD3HfqBAGS",
+    -1.27,
+    3.49,
+    3
+   ],
+   [
+    "Csk6nz4xeFrN5qnt1JQmSoLPtXa41iNfNWg8yn4ddrMz",
+    -1.25,
+    6.08,
+    9
+   ]
+  ],
+  "coins": 309,
+  "verkocht": 282,
+  "winst": 188.1,
+  "zonder_top3": 102.8,
+  "inleg": 927.4,
+  "raak": 119,
+  "x2": 19,
+  "kas": 193.7,
+  "gratis": 48.5,
+  "weggestuurd": 16.5,
+  "open_inleg": 26.3,
+  "houdt_sec": 340.5,
+  "per_koop": 2.53,
+  "beste": [
+   [
+    "HS99vo6emdKS2kizWdSA7KHLrvhHx2j1tDa9PsESBAGS",
+    31.3
+   ],
+   [
+    "7JedUDoEZJ2qxU8RhB3kxb4aTBfmPW1giCuWXxfVBAGS",
+    27.9
+   ],
+   [
+    "2J9mWPXtGiLSrHRCCHrPCQ3FgCc7MqVr31JXjRu5BAGS",
+    26.0
+   ]
+  ]
+ },
+ "6FWhUybWmnjsQ933v2r6o7bhEG5yH9g9XsV7NVWKj5EW": {
+  "tx": 3933,
+  "swaps": 2567,
+  "maakt": 12,
+  "van": 1797484938,
+  "tot": 1798089659,
+  "laatste_swap": 1798089659,
+  "detail": [
+   [
+    "DmSwihRFWVyy6g8NJVzsXwsgxeBJuJ2WJC24NmFNpump",
+    32.62,
+    5.47,
+    53
+   ],
+   [
+    "4ueMBub6VjhsFYPofKjA7HpPHVkGWee1NuCH4YFDpump",
+    32.08,
+    3.13,
+    64
+   ],
+   [
+    "AJrzaZhWvG9ctD9EjkMGJJNWk6r3pQnGc5w3dSropump",
+    24.4,
+    3.35,
+    33
+   ],
+   [
+    "75na7a7JFngGw4q2zThgVvpfgjiKkpLrtn36zEDJpump",
+    16.33,
+    3.4,
+    29
+   ],
+   [
+    "HetQEfqMkGmv5QxnCEysM89UJgUo6N2F5wSCFv6dpump",
+    15.55,
+    2.03,
+    70
+   ],
+   [
+    "FwGUwEKC9GpHJCUYQ89gSs3TZBTktnQd4Kb8b2PWdzth",
+    5.85,
+    5.6,
+    10
+   ],
+   [
+    "FhETNRmCy2xDczjqhfdJBj8njjiEgkbrXzFuKbzxpump",
+    4.15,
+    11.95,
+    63
+   ],
+   [
+    "4J8K3gjZAMvooA1Pam6yVZUSGH9kg6RCQBtxShUupump",
+    4.13,
+    6.28,
+    18
+   ],
+   [
+    "AKYiS4VrRPqdK9AXTBV8mohxFoAZ1xHW322d3vFzpump",
+    4.1,
+    3.24,
+    31
+   ],
+   [
+    "4d2pJHeUQaRKn8LDbV4V8NYn4it3YnuDhtzNg3UCpump",
+    3.87,
+    6.3,
+    26
+   ],
+   [
+    "Ak3LUsVeywyR8vbAr6Bd2qNi4kjgikGdg1kzDo2bpump",
+    -3.63,
+    9.57,
+    14
+   ],
+   [
+    "9eA3EBFgHo8c1PSCFUpTDdtBhVH8qMajozPACRKBpump",
+    3.6,
+    1.52,
+    22
+   ],
+   [
+    "ETA4jmprtGFoNcHXrZ4sYx9ZCVbUedS5np9JcsJ6pump",
+    3.58,
+    1.62,
+    22
+   ],
+   [
+    "DGgQi1E9j36oheSEFWKoXymeape8c4NK943f3PApump",
+    3.33,
+    1.54,
+    34
+   ],
+   [
+    "Fb7ouHscZAxWmbKKPkRqBSF2otYpeXypSXLwdXLGpump",
+    3.16,
+    6.3,
+    32
+   ],
+   [
+    "DZpBQ4fL9PJtfJZ4qMrcrbh9mFcwW2u65THfCrDJpump",
+    3.14,
+    3.77,
+    10
+   ],
+   [
+    "6TX9qC4rrmzeGNM6e2iTFYToJw8L8ME4Ffp16nkNKUwU",
+    3.1,
+    1.53,
+    12
+   ],
+   [
+    "AuEV7jFLsuEs7Hr4P5dHJuqu34h5XFPwRHF5NJFpump",
+    2.7,
+    7.71,
+    33
+   ],
+   [
+    "4TDN64k5ykhqhtJL8kdeWaB4Sfy4BCx7HkAxvFaWpump",
+    2.69,
+    6.27,
+    16
+   ],
+   [
+    "hDrYfjGGkMax3dsCZaE8vndvcAzJRMD8KC16Ejzpump",
+    2.69,
+    1.87,
+    27
+   ],
+   [
+    "2T7JgD4qj4Qw7tAvP1XnpEw7Ze5tkdMqf3ck7agKpump",
+    2.64,
+    6.46,
+    9
+   ],
+   [
+    "CJtdn3n3MDFeW2bGpJiU9eoYd7F2KE7a9FFcLW7Xpump",
+    2.55,
+    6.7,
+    29
+   ],
+   [
+    "95NCXSBx7FaFWxRv2QFjmiayWQPDg6dcRyeVGgbd2zDF",
+    -2.47,
+    4.59,
+    29
+   ],
+   [
+    "5wWXh7J4yvTkTeUcbd52ZY4797eaxebzodbsscidpump",
+    2.47,
+    2.54,
+    33
+   ],
+   [
+    "3o4p2zh7HVKNTJnC7HmtkaLMRJ73Tgsbe6Lbmb4Cpump",
+    -2.26,
+    3.95,
+    12
+   ],
+   [
+    "PbTYjoK4jfqEvFGNQAARqRT758gyP4xDJ1FZZvkpump",
+    2.09,
+    3.11,
+    9
+   ],
+   [
+    "AfmwiTpHcG8w3BvFJebUx6c1J2rEbvivPnrLdfqypump",
+    -2.0,
+    7.14,
+    38
+   ],
+   [
+    "3cT1cwQXgWxSTVkToLrD3T9zgkbbcvCmL9CPf9vUrhW9",
+    -1.98,
+    2.0,
+    3
+   ],
+   [
+    "3K6ve5ZDJZkkGvBFYfYst21pL5hSBkpcTxX2tgDmpump",
+    1.94,
+    1.73,
+    22
+   ],
+   [
+    "GtXV7VhKv9mnwD3AAPXnQzLpTXJSm8pcqWSmbcjypump",
+    -1.8,
+    3.77,
+    12
+   ],
+   [
+    "8hJ3hMmZQX85euQdgSQNHRti4AcNyntywfaux1E4pump",
+    1.55,
+    6.87,
+    11
+   ],
+   [
+    "5awHY3r3n1oZ6HUjoV5sgWaBUqqkzgFHX8tz575SVnPD",
+    -1.42,
+    5.01,
+    16
+   ],
+   [
+    "Bc2hf3bVbhN9gQrWzrUw9g3DS4x8cqS2xZJgEkrLpump",
+    1.2,
+    1.35,
+    14
+   ],
+   [
+    "6pMcYRtAxArB9qaYoyFk5n251ikZX7J7TUJ8USNrETCH",
+    -1.19,
+    5.14,
+    15
+   ],
+   [
+    "w6Y5yGFJhHjbZkUn4ZdSUM9YsMf9qEdsYE5UNtupump",
+    1.18,
+    1.51,
+    12
+   ],
+   [
+    "8sg3EBkbakyMA9ZEe4YCmD2uQrShgZ81ogJJYWhqpump",
+    -1.16,
+    1.97,
+    7
+   ],
+   [
+    "WGdm9zs8RZr4AA5oUqCovhcrFQPxLoQ5Ch8Znrdpump",
+    1.07,
+    6.47,
+    10
+   ],
+   [
+    "C1K2HLcngKFWHvp7FA3nYVyLnUqFNmgejHAmNq23pump",
+    1.06,
+    1.52,
+    2
+   ],
+   [
+    "Gs5489jiQYnYQJsquZ1WUwC6CbLP2ue763NzPGYvpump",
+    -1.06,
+    2.89,
+    16
+   ],
+   [
+    "HMFTEhuwrzmn4nS5mHNRgReQD2CAiDdHavcz7WrZpump",
+    -1.05,
+    2.21,
+    7
+   ],
+   [
+    "55rmLu7hLWm7kopZQ2c9vavPRK2V9aY1AivmwHbmpump",
+    -1.04,
+    2.38,
+    15
+   ],
+   [
+    "DL1Qcu5qk4ApmcB8CGCZdc4xxkWkoqXA7pUbJuBspump",
+    1.02,
+    2.0,
+    12
+   ],
+   [
+    "DhUe294TyUG76UnJ4cABSRs3xH9HqGQ3Uf9imXb8pump",
+    -0.99,
+    2.19,
+    9
+   ],
+   [
+    "Hk8ydyBectNDF72TfZHBz2MeD17YDkXXdm7tWPzCTBNa",
+    0.96,
+    2.29,
+    12
+   ],
+   [
+    "A3vp7i5qu1Ni3Sn9PczssfkXEhvJAnRVuD4aA3x8pump",
+    -0.96,
+    2.05,
+    9
+   ],
+   [
+    "DmrgM2vUkDSafVNMiq4m8LrZcM9UU1VLzNTdxvN3pump",
+    0.92,
+    4.2,
+    15
+   ],
+   [
+    "9Tjn8cfJ9N7Y3wHoN8JJT2LT2HW6j79PVCPrskevpump",
+    0.9,
+    4.6,
+    13
+   ],
+   [
+    "698AvD6oiqfmfXkdN9fD8b19wcu9WUkCjkGBLBMWpump",
+    -0.9,
+    2.16,
+    19
+   ],
+   [
+    "BALLoXNWkUuGxz3N8RDE1F39WaTVMVet1q63XKBpttej",
+    -0.9,
+    2.09,
+    8
+   ],
+   [
+    "Gsgxnb1suHbsTXG7BAAoURmb78jzTxYWTDb6Smaapump",
+    0.87,
+    4.59,
+    5
+   ],
+   [
+    "35TWMn2dAKfZeTahKoaFmdnVHg3ZgjVPUqsufmgXpump",
+    -0.87,
+    3.02,
+    2
+   ],
+   [
+    "J8Ydtiuy6MrhGetQ3QhZmHPt4dNYDj1yGNBYudgNpump",
+    -0.84,
+    2.09,
+    11
+   ],
+   [
+    "BsSrz7i6QWS353npPSgNbQtRpy1p7KNjz64AqzjFpump",
+    -0.84,
+    2.09,
+    8
+   ],
+   [
+    "CU3GNmJFbpBpixAW1yyKoV8PtggQb3PsU84A35zppump",
+    -0.84,
+    2.44,
+    17
+   ],
+   [
+    "83Yur3ECq5N5sUNja2ovHCnDTxjo3M2x4pUKvA5tpump",
+    -0.83,
+    2.1,
+    10
+   ],
+   [
+    "CuYAVSZuujDqcard8fFMnSWGJxg7MuwhfYAjQAzLpump",
+    -0.81,
+    2.0,
+    2
+   ],
+   [
+    "3XwmaZ4pRFt4q2Yp7au8gzfwApqLikZpU4qGjxejHaFj",
+    -0.8,
+    2.29,
+    10
+   ],
+   [
+    "HJEoU3nsTwWjtbRNAZwbAFeXFdF5XxyqQBbYmWMUmeEg",
+    0.78,
+    1.14,
+    21
+   ],
+   [
+    "CzFJ5VepK5HV6hdG861mHLKcFtGDSTUZZGNTgpY5pump",
+    0.77,
+    1.79,
+    5
+   ],
+   [
+    "CS15HwGhvnWvynUZ8MKkGvxvXRh6Vu8Mnup6quE7pump",
+    -0.74,
+    2.21,
+    7
+   ]
+  ],
+  "coins": 290,
+  "verkocht": 276,
+  "winst": 155.7,
+  "zonder_top3": 66.6,
+  "inleg": 557.0,
+  "raak": 134,
+  "x2": 14,
+  "kas": 135.7,
+  "gratis": 5.9,
+  "weggestuurd": 15.0,
+  "open_inleg": 10.9,
+  "houdt_sec": 87.0,
+  "per_koop": 1.52,
+  "beste": [
+   [
+    "DmSwihRFWVyy6g8NJVzsXwsgxeBJuJ2WJC24NmFNpump",
+    32.6
+   ],
+   [
+    "4ueMBub6VjhsFYPofKjA7HpPHVkGWee1NuCH4YFDpump",
+    32.1
+   ],
+   [
+    "AJrzaZhWvG9ctD9EjkMGJJNWk6r3pQnGc5w3dSropump",
+    24.4
    ]
   ]
  },
  "3PwXa9BRA2sUdjtcGxs4bVLBau2dHTuZwtb6CbpTpdvA": {
-  "tx": 956,
-  "swaps": 735,
+  "tx": 957,
+  "swaps": 736,
   "maakt": 0,
   "van": 1797485847,
   "tot": 1798059276,
   "laatste_swap": 1798048988,
+  "detail": [
+   [
+    "3keZZF8saAmZGijh18n45kzTxk8BhhsoG2dV3wn6wNFT",
+    18.65,
+    7.54,
+    16
+   ],
+   [
+    "Fn7nSyEVQsSjsBBTKRGB5FtZHte9XoKWcckwTLnMpump",
+    9.88,
+    3.51,
+    15
+   ],
+   [
+    "3zugrFUEsnWWvXUizKvkPEPTXzNsnBQ1DwksTRwmpump",
+    6.13,
+    3.03,
+    6
+   ],
+   [
+    "8Jdu4mD3NsFS1di8kxAB8Na9a6wvvSmqVbtuTtJnpump",
+    4.71,
+    3.27,
+    7
+   ],
+   [
+    "5t7JgNps6jVqKcNU1XEf6XciVMhJviaFSrDhW45Tpump",
+    4.17,
+    3.27,
+    6
+   ],
+   [
+    "HxTGBE2kV2K59GCCFuma9n7geFRYG2YyL4jvu941pump",
+    3.95,
+    3.1,
+    10
+   ],
+   [
+    "73kd5Gw4Kv2b8kwjE3UKaCmaxk1hCZtWt8tf9A2Jpump",
+    3.76,
+    2.71,
+    4
+   ],
+   [
+    "FJctHqRR3zqm3UonCu7tT1e7oBFwqWVvabrfNAc4pump",
+    3.72,
+    4.52,
+    6
+   ],
+   [
+    "31s27N3zB1aJfKqK7JGDfDLX4rZjaUtzFT98FoNypump",
+    2.78,
+    3.03,
+    7
+   ],
+   [
+    "BvXUi535XZGF27QC9UBWkj6Aij5Jtr5wmtYnmmgtpump",
+    2.77,
+    2.5,
+    4
+   ],
+   [
+    "HgTpQbDimcsNxDuP3zUqYq2BuF9NM4JNpmmE1qEdpump",
+    2.76,
+    3.04,
+    7
+   ],
+   [
+    "J1tU5yTHREoKfwLBqDxw4xyY1Fq472ejwkmaYVZcpump",
+    2.61,
+    4.0,
+    4
+   ],
+   [
+    "AV7h87N98qSvoi6BcXXtth8QYVZi9WVynVmaf6yz3Qa4",
+    2.28,
+    4.32,
+    14
+   ],
+   [
+    "4PmPs9z7HojhtuXAyDEWBkpLQNn4GfPp112wDz2WJyPo",
+    2.09,
+    3.71,
+    6
+   ],
+   [
+    "8cEz5a9U63dao89GHe4wqWjGsEZj921EGhiso6yEpump",
+    2.0,
+    3.76,
+    6
+   ],
+   [
+    "BSFyYiDzCVBP4UA5aQ4BVqrPXc6uLhySj5yp9i6epump",
+    1.95,
+    2.04,
+    7
+   ],
+   [
+    "A7WvpsV7RhcQHeWjm9mhE98VNs4EXbZiaZeqPPw6pump",
+    1.91,
+    4.98,
+    2
+   ],
+   [
+    "4kHN95Rd7ayRHGve3WRoKqMcdJuKikyYG1ywZPMppump",
+    1.91,
+    5.02,
+    6
+   ],
+   [
+    "TemHv9HzDQR8rSgyViw7Qb7XApDRVnXMBnVmYwqgpsY",
+    1.84,
+    3.1,
+    10
+   ],
+   [
+    "AawrUt1SW7D5dVKAjQ9nmF2u1aXadLubGSG8tDkApump",
+    1.83,
+    3.52,
+    6
+   ],
+   [
+    "JrSJKcqHXZKaeLBJbeT2Po96JTicm7bR3d3dsQJpump",
+    -1.82,
+    13.22,
+    7
+   ],
+   [
+    "8unRfhszNxEtafCkX9aJ947jWH3rvQeuYfmXEyngpump",
+    1.7,
+    2.02,
+    3
+   ],
+   [
+    "7ogk6KqKPF2VdnKRrxQWAU2dxyqdPXqLkSqghvmZpump",
+    1.66,
+    3.02,
+    6
+   ],
+   [
+    "HgFDpJBn8zYhqEwXJwpxAGtcRr8tnkV8CpcM1uHfpump",
+    1.65,
+    5.26,
+    8
+   ],
+   [
+    "5K9w4aNMemHnPeXAtqrcR1BDo9ZBytoK1szB7vXrpump",
+    1.64,
+    1.76,
+    3
+   ],
+   [
+    "GLvrNK5by3iqZftW7tYDocLHRw4u47KCZSxhD7wmsJdG",
+    1.6,
+    5.02,
+    5
+   ],
+   [
+    "4hT4aSeADD6U5LHtw1x2oqYAyvbETnRhTrUKbV3cpump",
+    -1.57,
+    3.0,
+    2
+   ],
+   [
+    "u5asXdK6D3jsAwVXii8pXYsgo6qnfHX8jddgNpvpump",
+    -1.39,
+    2.26,
+    3
+   ],
+   [
+    "5hQyKMcnY8rqrfLA5gmmjYKsVjKJiXeaWyfe4zripump",
+    1.38,
+    2.0,
+    2
+   ],
+   [
+    "6UtSf9w8g9oUdPF2NHEZkZrQ33bcz2GFRpzBL5XQpump",
+    1.27,
+    2.71,
+    3
+   ],
+   [
+    "GmXJcZ9poTsyUuUKCWFXmshxjBeixfmjNpG8fCWSpump",
+    1.26,
+    4.27,
+    6
+   ],
+   [
+    "6NPMEYrLmi5PFSRJBvBDPwekThhG5gn8rbH1TCshpump",
+    1.25,
+    3.0,
+    3
+   ],
+   [
+    "HoQEF3JJ34A1DBLv5oEfE1HgHtwss1fn1JhHA6u5pump",
+    -1.22,
+    2.0,
+    2
+   ],
+   [
+    "AzLEAPmekEFsiavaiaREuB7Cq77WZKmX7UomW5L65VbG",
+    1.18,
+    2.56,
+    8
+   ],
+   [
+    "ANXvCLHVHfwgqgP6GZhHD1CDXjKQSZkMVF4zDZatpump",
+    -1.16,
+    2.47,
+    3
+   ],
+   [
+    "FodfktFcGzqCN1E73ccHx38JveMV9uWdh6D29xjYpump",
+    1.14,
+    2.77,
+    6
+   ],
+   [
+    "Gh6jBwLnDaxdWAMSvMUNkwZs6xzof2TUA9VAUiMSpump",
+    1.13,
+    2.5,
+    5
+   ],
+   [
+    "FABNK2sB8QJ2h72xr8aG1iyfYFBTfF1N7FXthyG7pump",
+    -1.12,
+    3.02,
+    4
+   ],
+   [
+    "9AhZG93W127WmMpa3VKmCZUHGaVtJ9RZXy6eujtpump",
+    -1.12,
+    2.5,
+    2
+   ],
+   [
+    "BT7N5F3K8HMQyifuJyCKWtbvfZVGUZT6Ec8vDayPpump",
+    -0.97,
+    2.0,
+    2
+   ],
+   [
+    "JCfB6T1JuNcdK8B32SKrEAYWW6B6nES7uqacTppfpump",
+    -0.96,
+    2.0,
+    2
+   ],
+   [
+    "g6TKP63FwxcqwzNtVtBSXujHf3nxrRC8bGfN6S9NSSY",
+    0.96,
+    3.0,
+    4
+   ],
+   [
+    "Ht39vhd9MHkR3AEVHFBbCAvqeJZvCSQPZdVZAemxpump",
+    0.94,
+    2.5,
+    4
+   ],
+   [
+    "4PADc87iCeG2B2LMZEGk1wcWsLK3VtM2NFjH8nb9pump",
+    0.94,
+    3.04,
+    5
+   ],
+   [
+    "BHLERutKH1b6LGKBF6C6hMCWpR85miWuD5AoL3rQpump",
+    -0.92,
+    6.0,
+    2
+   ],
+   [
+    "8RjGS8YhWhrUzzWrvw9UCgnGxugzxw2rSnPUPgjspump",
+    0.87,
+    1.52,
+    3
+   ],
+   [
+    "AG3pLz68cnykEKiLmHv87ectVviQGpvei6ZRTxxppump",
+    0.86,
+    3.28,
+    8
+   ],
+   [
+    "2gcaFAkRHeWWTJcMqdTpA6do6oUPcdzKwXKzDqLmpump",
+    -0.83,
+    4.01,
+    3
+   ],
+   [
+    "Buc6DjUmkdFdV6s15yhrDtHSFUoidBVuCgtnzxfkpump",
+    0.8,
+    4.27,
+    7
+   ],
+   [
+    "1MBLMpn5RDc1kTy6LE11fbcRVJyLwuu7AujjBphpump",
+    0.77,
+    2.5,
+    2
+   ],
+   [
+    "UPRwHUo2oF9qXozrYkk4ZoFpiQSss6YZCkerSVnpump",
+    -0.76,
+    3.51,
+    4
+   ],
+   [
+    "EMhRDLESdZWyCw4swRLQsjfjC5TsKK4ZygaW5JRApump",
+    0.76,
+    2.02,
+    5
+   ],
+   [
+    "7ZkwJCuY8gC5xevRvfVbjq7GcdPHFes94ZGgeJZ4pump",
+    -0.75,
+    6.02,
+    6
+   ],
+   [
+    "7s4JrhQjTP3D67A3gtzzN435QBpAHHneQPVToUpjpump",
+    0.69,
+    2.04,
+    5
+   ],
+   [
+    "1mhLVrCvQGCnjugwBhVAjyVzU4fz697JxhN4FDzpump",
+    -0.67,
+    1.76,
+    3
+   ],
+   [
+    "H1xa6h7znwDYZxGuFGo4jDKc8voTFn37jVyKammhpump",
+    0.65,
+    1.5,
+    2
+   ],
+   [
+    "EoMiJoSh1XQv2ZDygUHktAobPRob1zXahThjudPLpump",
+    -0.65,
+    3.0,
+    3
+   ],
+   [
+    "Fiqruvo8fA2ZiV2g8GpFMudUw2siUiYDEUiFvapCpump",
+    0.64,
+    2.5,
+    5
+   ],
+   [
+    "H4cAcZyRAyfYnFXRaoXvZDELYJ9j7XvS9kQ7svCypump",
+    -0.63,
+    4.02,
+    6
+   ],
+   [
+    "7VCYbbjMREB31wkBr5C46vhhwcfw19C8yvdS4xTMpump",
+    -0.61,
+    2.51,
+    4
+   ]
+  ],
   "coins": 215,
   "verkocht": 199,
   "winst": 88.0,
@@ -931,6 +5139,7 @@
   "inleg": 510.2,
   "raak": 112,
   "x2": 8,
+  "kas": 88.1,
   "gratis": 0.1,
   "weggestuurd": 0.0,
   "open_inleg": 0.0,
@@ -951,81 +5160,772 @@
    ]
   ]
  },
- "GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN": {
-  "tx": 2433,
-  "swaps": 1905,
-  "maakt": 0,
-  "van": 1797484608,
-  "tot": 1798089412,
-  "laatste_swap": 1798089412,
-  "coins": 310,
-  "verkocht": 283,
-  "winst": 185.9,
-  "zonder_top3": 100.7,
-  "inleg": 932.1,
-  "raak": 119,
-  "x2": 19,
-  "gratis": 47.2,
-  "weggestuurd": 16.5,
-  "open_inleg": 26.3,
-  "houdt_sec": 335,
-  "per_koop": 2.53,
-  "beste": [
+ "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2": {
+  "tx": 1811,
+  "swaps": 1038,
+  "maakt": 55,
+  "van": 1797485824,
+  "tot": 1798085048,
+  "laatste_swap": 1798083145,
+  "detail": [
    [
-    "HS99vo6emdKS2kizWdSA7KHLrvhHx2j1tDa9PsESBAGS",
-    31.3
+    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
+    25.93,
+    1.45,
+    10
    ],
    [
-    "7JedUDoEZJ2qxU8RhB3kxb4aTBfmPW1giCuWXxfVBAGS",
-    27.9
+    "painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1",
+    12.93,
+    10.7,
+    28
    ],
    [
-    "2J9mWPXtGiLSrHRCCHrPCQ3FgCc7MqVr31JXjRu5BAGS",
-    26.0
+    "FEVHnWvjDEZiBsutjf7MxmGL18bxrJKQZ4xNCdn2pump",
+    12.51,
+    7.88,
+    18
+   ],
+   [
+    "kittjAYdDfcoad2QxgzAWUUCfHzPdooZpfdnDP9Y7aw",
+    9.14,
+    7.28,
+    33
+   ],
+   [
+    "2ZdKQhiUjA3oT1d1C8WmsENdfor7k4faPtf2T3SFpump",
+    9.1,
+    6.63,
+    9
+   ],
+   [
+    "AP6qcwDgcXxKkmRH9xg8dB7RL3x9k8yxKWZqk63Lpump",
+    7.71,
+    7.63,
+    17
+   ],
+   [
+    "7UfMcVuxtCCjX8hGYPbnfGgb2x3wx8ro24Nq8gCMpump",
+    7.57,
+    10.28,
+    28
+   ],
+   [
+    "DX9mYoFNgkg8s978xW7Wgkdo7Kad5CiNuCVfb7gDpump",
+    7.49,
+    9.44,
+    20
+   ],
+   [
+    "9obkSUyi5ckKU5A5icrbctCJNHfYCQViw78Jcrfxpump",
+    6.19,
+    11.22,
+    34
+   ],
+   [
+    "3P1iRMYGCHbwUs9pMau8a1UrDTwMPXZa2wkGYdCYpump",
+    5.8,
+    10.08,
+    27
+   ],
+   [
+    "CBFEjDuve6F68FzSGN9fCvFyw3BeP4FRmsFyzv9pump",
+    5.55,
+    7.38,
+    16
+   ],
+   [
+    "BGTogcT6hWmeUpwqhBut7LgyocpuK8Xk7VvKKf44pump",
+    4.45,
+    4.08,
+    9
+   ],
+   [
+    "94ToXYU8oEt5CpaZvVQzz76nhGxTxzV4D3yPjdwNpump",
+    3.96,
+    1.73,
+    2
+   ],
+   [
+    "DeSKxHsortH4pbJjA9jKc35HgUNsi2ytxaEK6kvyDTyi",
+    3.93,
+    2.89,
+    2
+   ],
+   [
+    "FVG2HahM9pphzvbrUHwJVghh8HXrN2sSiZ2mj5ebpump",
+    3.78,
+    7.65,
+    17
+   ],
+   [
+    "9jE4Ded37SFLgV6uDHRJv9CiWgpPGrNyMWHGDv6Npump",
+    3.46,
+    4.08,
+    5
+   ],
+   [
+    "2jYDT9teJXN4N5AEktPhMUYRbTvQLdpLdXKCUZGcpump",
+    3.28,
+    6.86,
+    10
+   ],
+   [
+    "FWThk4mMgd1MV35XkJyNUEVAsaWfJkqUxFq9xJeQpump",
+    3.21,
+    4.08,
+    6
+   ],
+   [
+    "DreBNkqn8TK5gaAAT4M6CdGR1KfKDgeH2ofu577Npump",
+    3.0,
+    4.08,
+    5
+   ],
+   [
+    "BYgBJ8hiXTHw5JreeM7grUyHdY1CSgYn4iWvb46Mpump",
+    2.99,
+    5.09,
+    6
+   ],
+   [
+    "G1S9Qz1LPWmcUPEuvXJw8uBvGK6ysqa4PPCNS9ARpump",
+    2.61,
+    4.91,
+    18
+   ],
+   [
+    "A5Xdh3qqN5vsUhsMWWKN1MuUHRfaMAHPPWXiH5FLpump",
+    2.61,
+    8.0,
+    26
+   ],
+   [
+    "EjJrEbaKHFEGW1HxYznP1vq7XcTi65hxXntss5DFpump",
+    2.35,
+    4.58,
+    8
+   ],
+   [
+    "Cr1mmV3mEggNFVV7sa1n5ETUP5TbrfM4ShxiL7uUpump",
+    2.31,
+    4.09,
+    7
+   ],
+   [
+    "EJKgB3H3JjMsn5t1UipYqebhVneCVTVeYALQZT11pump",
+    2.11,
+    4.08,
+    6
+   ],
+   [
+    "AecwGdnwUF3WbjHcCkxuSzApTmWo6WyJUrEvokJ1pump",
+    2.07,
+    4.08,
+    5
+   ],
+   [
+    "AjQmBh8GfFhMWTohoJoKejdjBkQtoBvEktcGvopGpump",
+    2.04,
+    4.08,
+    5
+   ],
+   [
+    "93A9qkCJcbxjEUnJVcG5b4UM7LByKYgx3tWGcoiopump",
+    2.02,
+    4.58,
+    9
+   ],
+   [
+    "FfsuJKcmJKfVjWVMCMbwM2iNVPFRR4JotJD73xrhpump",
+    1.94,
+    5.18,
+    19
+   ],
+   [
+    "H6iGpEYPVKZNYPR4xyVrA6GXBxnUqEHwWiQWnFsjpump",
+    1.86,
+    4.08,
+    4
+   ],
+   [
+    "EpiGNG4v2xmJhEcYWXEtUseAtcKqQG3uK7MEmRCzpump",
+    1.81,
+    5.21,
+    19
+   ],
+   [
+    "88uSYcz3Gip22AjwhCjrP6rThokuz4wBZcxC2JGFpump",
+    1.63,
+    4.08,
+    6
+   ],
+   [
+    "GS12VxbmtfHktWFECq9a14r4wq3ejc7f1bxxZinVpump",
+    1.62,
+    4.08,
+    5
+   ],
+   [
+    "A5wwCvfz6UfNroePMVZB3x3M5vL9csiyb7gBrki6pump",
+    1.62,
+    4.08,
+    4
+   ],
+   [
+    "7dTdGNj9xzwsGGuAnZ2vPKFsggGAkrtkyMP7ZAY7pump",
+    1.61,
+    5.35,
+    35
+   ],
+   [
+    "ETV7rZ9dKrcue4iQ4Je4D3Ez7arWNd5vJooYW8Eopump",
+    1.61,
+    5.08,
+    7
+   ],
+   [
+    "DqgKC1ATFE4VFmzJBKj1sk25JUZpXV3G8spZJJoApump",
+    1.6,
+    4.08,
+    5
+   ],
+   [
+    "DKS5iz1c9SvzHwJ7G9kk6fQaEj7S3jxNovirmq8Zpump",
+    1.59,
+    4.08,
+    5
+   ],
+   [
+    "8ztojQq4dx8tzTAp3o8yakJEVYNk7CYiFsEELqaNpump",
+    1.51,
+    4.58,
+    8
+   ],
+   [
+    "9394tdxM8ANPdDtYmKz3Jej3xxCjLEyubg2aA7CSpump",
+    1.45,
+    4.58,
+    7
+   ],
+   [
+    "4UZJ9XfuKmDPvBnnh1gRxEuzkUeegmgmuRJFEMSSpump",
+    1.37,
+    4.69,
+    22
+   ],
+   [
+    "CmPDoUTr6p25qjQrxEyUmK5iiU2JRor3diB25XrGpump",
+    1.37,
+    4.08,
+    3
+   ],
+   [
+    "6MriFgRHsa6jjJmTe9VV4ZAsnatNFKyCedWw9Uo3pump",
+    1.34,
+    4.08,
+    5
+   ],
+   [
+    "3tKVrRVCJmEeo2waod8kVYs4bWo3mdxwvatsQDzSpump",
+    -1.31,
+    4.08,
+    3
+   ],
+   [
+    "DYQaWCtDc1JFMMkoK21CwR8ptXtGf54UfsS81vcLpump",
+    1.24,
+    4.08,
+    5
+   ],
+   [
+    "8uwYdw1zqW3soTqtTqF3cez8pbpuLmcvwZtQwMBWpump",
+    1.24,
+    4.08,
+    4
+   ],
+   [
+    "DDKAmJG3dapNDEN8vUYeb3jxFcRpAJbq4e3ViEqGpump",
+    1.23,
+    4.08,
+    2
+   ],
+   [
+    "3rCtQYmH5wWU32332vAt32bCSpyk75Gc1hu6NHkcpump",
+    1.17,
+    4.58,
+    7
+   ],
+   [
+    "C4D8t2RYkFBYNFqvtoDnksSm5VNMXNmVxEkJak8Gpump",
+    1.16,
+    4.08,
+    5
+   ],
+   [
+    "BPhWd8phvnqGWGgharmuACgKsnSyhkQpnMm6ABcVpump",
+    1.13,
+    5.08,
+    9
+   ],
+   [
+    "4GA81pTS9hcPEKSBGgzkTiv9mq3MZr1n8ER36GSGpump",
+    1.11,
+    4.08,
+    4
+   ],
+   [
+    "GUoboqGc85nxEA854rwNfSrPs4efoGYFDiXr5FZnpump",
+    1.1,
+    4.08,
+    5
+   ],
+   [
+    "7UJVDSfyrq1Ed7kjSSuHnMNqRuYyuXCVZfwxcQgtpump",
+    1.1,
+    4.08,
+    4
+   ],
+   [
+    "B1jux8mfmbnefpvmyrbjemrAG56ejGr2LyQqqQuxpump",
+    1.08,
+    4.08,
+    4
+   ],
+   [
+    "2Sd8xnbsx62p7yL4RVziJVE7t3mEuQ4fMDpgn1Qjpump",
+    1.07,
+    4.08,
+    4
+   ],
+   [
+    "HoPi8bz6FajrZZytrtqXnTYWC4xpbVn4MLQgB8E8pump",
+    0.93,
+    8.01,
+    6
+   ],
+   [
+    "4mgfkGxrHtQ9a6NW7RQrDLmLTgVLLzWup6TZKhiQpump",
+    -0.75,
+    1.65,
+    25
+   ],
+   [
+    "EF6LzZygmgHyQmKe3Fba9LBbvEYL18t1WkdFrQVGpump",
+    0.61,
+    1.0,
+    2
+   ],
+   [
+    "FXVtEoBKMuDpi2xNpQQuEKXwK3WMsPVPJwVM9qKKpump",
+    -0.45,
+    0.87,
+    2
+   ],
+   [
+    "AtfW76By7Ru5PFDzBuVadDqbU836Cb7zvSjyd3Srpump",
+    -0.44,
+    1.51,
+    26
    ]
-  ]
- },
- "ApRnQN2HkbCn7W2WWiT2FEKvuKJp9LugRyAE1a9Hdz1": {
-  "tx": 2777,
-  "swaps": 1402,
-  "maakt": 0,
-  "van": 1797486651,
-  "tot": 1798088894,
-  "laatste_swap": 1798088894,
-  "coins": 214,
-  "verkocht": 177,
-  "winst": -274.4,
-  "zonder_top3": -387.0,
-  "inleg": 2620.0,
-  "raak": 92,
-  "x2": 13,
-  "gratis": 135.6,
-  "weggestuurd": 77.9,
-  "open_inleg": 123.7,
-  "houdt_sec": 80,
-  "per_koop": 6.76,
+  ],
+  "coins": 119,
+  "verkocht": 76,
+  "winst": 193.3,
+  "zonder_top3": 141.9,
+  "inleg": 286.5,
+  "raak": 61,
+  "x2": 12,
+  "kas": 84.6,
+  "gratis": 39.8,
+  "weggestuurd": 92.1,
+  "open_inleg": 56.4,
+  "houdt_sec": 3.5,
+  "per_koop": 4.08,
   "beste": [
    [
-    "E5akQaeWm197CUMohPpnN2P3TkU7Sc7WKd6qVeuVpump",
-    52.8
+    "7V8te69ruoijRkaHPq9xrm1U5stDrTsoWQ4U4rB7pump",
+    25.9
    ],
    [
-    "2bmzJWpUjxER84EFn1cCy56ZvUhjhvNVmppJnVZPpump",
-    33.1
+    "painUjbUqxcEh28h5bXZPY2qrmK7jgjiYgSYrwAr8Z1",
+    12.9
    ],
    [
-    "2FJMuXQnmRZYmQeEc11n63wEqYozPRMMmLPdPAtqpump",
-    26.7
+    "FEVHnWvjDEZiBsutjf7MxmGL18bxrJKQZ4xNCdn2pump",
+    12.5
    ]
   ]
  },
  "6nhskL8RVpXzWXC7mcC1UXpe3ze2p6P6og1jXVGUW88s": {
-  "tx": 797,
+  "tx": 798,
   "swaps": 407,
   "maakt": 0,
   "van": 1797523737,
-  "tot": 1798089368,
+  "tot": 1798089577,
   "laatste_swap": 1798088724,
+  "detail": [
+   [
+    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump",
+    250.06,
+    20.12,
+    16
+   ],
+   [
+    "3kPG1iyicruoVHJMBSXtA18oPsJABzgkBvrgToLupump",
+    32.37,
+    3.94,
+    5
+   ],
+   [
+    "HRifYQ19224juysyQoMmAGVzu7aeFP7T1wEoXgfvpump",
+    -9.29,
+    15.08,
+    3
+   ],
+   [
+    "24bkuEAwYSRTTetHw1sYP4zpxby3UjjzoZ2JWUympump",
+    7.94,
+    21.69,
+    9
+   ],
+   [
+    "HuYNEnVQmEotTR6XFCrtZQaTTwcTLaesonekkWMapump",
+    7.92,
+    4.56,
+    4
+   ],
+   [
+    "2W82ryeAtjp5y7pSFfGwD2gKs6uHgc6RGiFwS5PSpump",
+    7.69,
+    7.97,
+    5
+   ],
+   [
+    "HiV1NcAfzTeEJRukThATABwvowvSe2q28ZPYJQZXpump",
+    -6.38,
+    14.08,
+    5
+   ],
+   [
+    "DA7V75AWpjKqNqwNJLsxncx7U7asDfWhAhrriQiYpump",
+    6.1,
+    8.49,
+    4
+   ],
+   [
+    "32mUy1KXEtR15YPnyVkDGBepMAv22xLctBMrmE8ppump",
+    5.03,
+    1.49,
+    3
+   ],
+   [
+    "GjFJPmzxmkG93hhwus7Z66rqWKQcccqvRzExHamgYE39",
+    -5.0,
+    7.05,
+    5
+   ],
+   [
+    "HFbF1x1ZgVgmuy1yNoropTpFeQyWwdXxfsoVpf6phL4E",
+    -4.91,
+    7.04,
+    3
+   ],
+   [
+    "CCj4HinZ7VNj5znmoHNUmE7c1bWvqQGrWzsVcR2Vpump",
+    4.39,
+    4.02,
+    2
+   ],
+   [
+    "CwxMHzCtcb2jfXNVur8ZWYUcGdW2MMxS8BZr6Zpipump",
+    3.1,
+    2.48,
+    3
+   ],
+   [
+    "4CGowEQSdYbbi3yZTLzWzPF9uTrr5LquG3mmhwsnPMZf",
+    2.98,
+    5.03,
+    3
+   ],
+   [
+    "9853ZEzH8mRSusxQ5gQLwFt9eNJN1rzwQhFKZyM5EFM3",
+    2.76,
+    4.44,
+    3
+   ],
+   [
+    "7Pjkaz6Ek4SjoEEmwYPeTR7sjjK6oToKwHa1r3oiZTSr",
+    -2.35,
+    6.04,
+    4
+   ],
+   [
+    "F25CaaNh4AaMupTzYJBKhjQn8j2t6maaa4cVq29ZQQ1u",
+    2.03,
+    1.52,
+    2
+   ],
+   [
+    "CBHuXTexB18WCYM3iZiD4dMq173wJ8iHXSg3gs5Hpump",
+    -2.03,
+    6.9,
+    3
+   ],
+   [
+    "7ZbKkG9nUxfPzifyf6dVDaERvGubRD95FsUnA8LApbKZ",
+    1.99,
+    4.02,
+    2
+   ],
+   [
+    "2YGirziXJREZZJL9kNaykW4gey6exxX4oSBxKXc1PeYw",
+    -1.99,
+    3.54,
+    3
+   ],
+   [
+    "5tdQpKgNuP1Ue2iindTmhWewwYXpPDfPjBJBFDoDpump",
+    1.78,
+    1.98,
+    2
+   ],
+   [
+    "RzgkDTKWTi8KJN2vbri1SFuqfC3ZFxLKYdswk1Epump",
+    1.76,
+    3.02,
+    2
+   ],
+   [
+    "BXSPqKjbuGUBhLSuAeuGTcHz2jL4KzmDgvUVF15Ppair",
+    1.73,
+    4.02,
+    2
+   ],
+   [
+    "3uSZzJh6aC7FdDdF91BEHqWGAaqHcH9gLjcvsaRbLend",
+    -1.71,
+    2.53,
+    2
+   ],
+   [
+    "CemuN4JvWe15puUdvwZ9V9BuVpstHxHukLzrHpkPpump",
+    1.71,
+    1.52,
+    3
+   ],
+   [
+    "EqEKWthZjcLfAZ9HtfWPd5nKCDoWVizgPj3yKsthDkEP",
+    -1.66,
+    5.92,
+    3
+   ],
+   [
+    "GH2MZhBjFhyYV3T1kkxGS7XoaVZ94qvoWMZhKBh9pump",
+    -1.6,
+    4.03,
+    5
+   ],
+   [
+    "F2y57z7aQDwv3C3PGoa4NnttgkzHyK7nDztzmx9jpump",
+    -1.59,
+    3.04,
+    3
+   ],
+   [
+    "7wrRfcsGqpcRiScUPk8WwfthhJ6UbPWUP4CyhM4Ypump",
+    1.56,
+    2.04,
+    5
+   ],
+   [
+    "9jbz87yNFp2DvMY6kkRyALDtcVjA46RnfiLk3XKbpump",
+    1.52,
+    3.86,
+    4
+   ],
+   [
+    "5mmwWWcSVyqMW6nHzhiXBhryvF6eVuCanMxW9wmmFNGk",
+    -1.51,
+    3.54,
+    4
+   ],
+   [
+    "F6BEw4pt5m1BqGkR77fUjKLjujuByhNZe1eqFrN5pump",
+    -1.5,
+    3.04,
+    3
+   ],
+   [
+    "6hDfyQZeNYWU2cKEum9DgtUvDWA9tTt6k2MrKxiMpump",
+    1.48,
+    1.52,
+    2
+   ],
+   [
+    "5kgQQTnQpfTKL1u4dEquQqTosUDMz7wqpKGrjmKWpump",
+    1.46,
+    6.03,
+    2
+   ],
+   [
+    "D7BcKKgAKhx8r8Bsj92ep7aYcvvSBTp7FXgZY1iRpump",
+    -1.31,
+    3.04,
+    3
+   ],
+   [
+    "2eLJxkXxJEPRWypQbujy7obWmjFZ2E1J8Cr6ovdcpump",
+    -1.26,
+    4.02,
+    2
+   ],
+   [
+    "22E64f8k7Cptszet6HmefJ83NUAKKavp2JaBAcshpump",
+    -1.15,
+    2.48,
+    3
+   ],
+   [
+    "F8sfgTneL3vi9TDKaUqbZNCd16pRSs7LAnrGVJZ3Gb24",
+    1.15,
+    2.53,
+    2
+   ],
+   [
+    "GcYZeB3WKqjPFEudGDuhEPj5SmZvkKnqjWhz4vZppump",
+    1.12,
+    5.99,
+    7
+   ],
+   [
+    "2iw46djz1gnHbwzkBfYhmYTKzMYJhEREZmhKfhKhpump",
+    -1.1,
+    3.0,
+    3
+   ],
+   [
+    "J8Ydtiuy6MrhGetQ3QhZmHPt4dNYDj1yGNBYudgNpump",
+    -1.04,
+    2.02,
+    2
+   ],
+   [
+    "BrU1fJup9X8oC47gGH8LTqVLBU1P7HzvcCuSL2nSETCH",
+    -1.02,
+    2.57,
+    2
+   ],
+   [
+    "EP1W59C8FvpdwQ1wrWK5C7zNzzGzuYJSkoBXs8WkwurT",
+    -0.98,
+    3.02,
+    2
+   ],
+   [
+    "7E5vQ6Dz1Mm1LnGwhyUPd7TYbpfGJgBxAYdjcVM8pump",
+    -0.96,
+    4.28,
+    4
+   ],
+   [
+    "GoFXFKNQ2vyuCCuHLFLKJYYzAxip5usTDR8eyaZvpump",
+    -0.89,
+    2.02,
+    2
+   ],
+   [
+    "4khWWRBy83jyZTefzDYo1fytD5JrN55fZcS9k1T7pump",
+    0.88,
+    1.49,
+    2
+   ],
+   [
+    "64FjszGFH6RchTXwvsA2hwYmDyn8jFaWKgXY1tYMpump",
+    -0.83,
+    3.54,
+    4
+   ],
+   [
+    "CZJTYaAA8zitAsbALegrgjxxwQPWsDJLnEttU3C9pump",
+    -0.81,
+    3.04,
+    3
+   ],
+   [
+    "9jg9QZwNxexnjRpcnt2X74teB8PfzzK5EcgfipdFSTNK",
+    -0.78,
+    4.03,
+    2
+   ],
+   [
+    "CnGnM8Hw3A5nz2EBLUTh5Jrqvk7dMk29n9X3G3iapump",
+    -0.78,
+    3.51,
+    3
+   ],
+   [
+    "FjUkCx7Uekj8N3KznWh7nXG6dSJsbWQMRQ7oWcokpump",
+    0.77,
+    2.02,
+    2
+   ],
+   [
+    "6JfbjCMNcgu3xPUn6F3suUp6Xgoq3XbwiHuxNSGYpump",
+    -0.76,
+    0.99,
+    2
+   ],
+   [
+    "2bmzJWpUjxER84EFn1cCy56ZvUhjhvNVmppJnVZPpump",
+    0.76,
+    1.98,
+    2
+   ],
+   [
+    "9jfcazDueMqy6oX9CnSd7pE7ixvXA94s5Xq34txGpump",
+    -0.74,
+    4.02,
+    2
+   ],
+   [
+    "9hjTpm2We7voce4wuygnmwPT9d4heszP9BYQxjripump",
+    0.72,
+    2.02,
+    2
+   ],
+   [
+    "8MWLRQLobnBeY95fW6yaBsgoiAZad57aDWCcQUHTpump",
+    0.67,
+    4.02,
+    2
+   ],
+   [
+    "DAbV9aC9qrYqvnM4b2AxSYuaKCsXqkQ7saNRcR1apump",
+    -0.67,
+    3.04,
+    3
+   ],
+   [
+    "38jqNxWWNAutq6JWaeMqexkzuotTyyoQGyd4GTudpump",
+    -0.66,
+    2.53,
+    3
+   ],
+   [
+    "H2ZvK2jpBPCeVFWRpTwY6X2G6N4TDAa2K9jrbNvvpump",
+    -0.63,
+    4.02,
+    2
+   ],
+   [
+    "DtWg2yKe1KFRX5abFaacs7jMrL7Uez5bEUjYcS6YkQHo",
+    -0.62,
+    5.92,
+    3
+   ]
+  ],
   "coins": 155,
   "verkocht": 145,
   "winst": 290.3,
@@ -1033,6 +5933,7 @@
   "inleg": 449.5,
   "raak": 60,
   "x2": 8,
+  "kas": 287.4,
   "gratis": 1.0,
   "weggestuurd": 0.0,
   "open_inleg": 3.9,
@@ -1050,265 +5951,6 @@
    [
     "24bkuEAwYSRTTetHw1sYP4zpxby3UjjzoZ2JWUympump",
     7.9
-   ]
-  ]
- },
- "4yo9CUuTBbds9NFhZd4MzPiZZkUvveXdTnAH8qMsE8ku": {
-  "tx": 1712,
-  "swaps": 233,
-  "maakt": 0,
-  "van": 1797485750,
-  "tot": 1798089310,
-  "laatste_swap": 1798085013,
-  "coins": 65,
-  "verkocht": 60,
-  "winst": 0.2,
-  "zonder_top3": -24.2,
-  "inleg": 139.4,
-  "raak": 21,
-  "x2": 3,
-  "gratis": 3.4,
-  "weggestuurd": 5.7,
-  "open_inleg": 0.0,
-  "houdt_sec": 151.5,
-  "per_koop": 2.0,
-  "beste": [
-   [
-    "Ap6AzKqaUjxF1wUAfTpj7b6ypGbZ3zAHoz7Ye3JApump",
-    18.9
-   ],
-   [
-    "7HKqrbB4iSDR1tNfwikdJkKcMhXMMsiJkRrFFN7spump",
-    3.4
-   ],
-   [
-    "AsLRivTXabYgPnr7BJ4Qf91ds3cmYP5NfeM21Urmpump",
-    2.1
-   ]
-  ]
- },
- "4BdKaxN8G6ka4GYtQQWk4G4dZRUTX2vQH9GcXdBREFUk": {
-  "tx": 12000,
-  "swaps": 4,
-  "maakt": 0,
-  "van": 1797781555,
-  "tot": 1798088779,
-  "laatste_swap": 1798021217,
-  "coins": 3,
-  "verkocht": 0,
-  "winst": 0,
-  "zonder_top3": 0,
-  "inleg": 0,
-  "raak": 0,
-  "x2": 0,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0.0,
-  "houdt_sec": null,
-  "per_koop": null,
-  "beste": []
- },
- "FqojC24nUn3x6oMQC2ypBHmtH7rFAnKS6DvwsJoCMaiv": {
-  "tx": 1411,
-  "swaps": 280,
-  "maakt": 0,
-  "van": 1797484664,
-  "tot": 1798088483,
-  "laatste_swap": 1798083931,
-  "coins": 75,
-  "verkocht": 58,
-  "winst": 13.8,
-  "zonder_top3": -67.1,
-  "inleg": 479.8,
-  "raak": 12,
-  "x2": 3,
-  "gratis": 33.1,
-  "weggestuurd": 0.5,
-  "open_inleg": 68.2,
-  "houdt_sec": 83.0,
-  "per_koop": 5.08,
-  "beste": [
-   [
-    "8sWe4GzK1YqG3vyzKHf8ZyB1WB5asofw2o6TqgFePtPo",
-    51.9
-   ],
-   [
-    "BZFYNPeQAEW3HWQ4DNsTVahC1n4ZjTgn6jB2nnBbB96W",
-    25.9
-   ],
-   [
-    "DiDtW4qmsxgGpsKRniBhCwa5z7zTrNbKojzpTH9yNgeW",
-    3.1
-   ]
-  ]
- },
- "2T5NgDDidkvhJQg8AHDi74uCFwgp25pYFMRZXBaCUNBH": {
-  "tx": 425,
-  "swaps": 320,
-  "maakt": 0,
-  "van": 1797484632,
-  "tot": 1798087484,
-  "laatste_swap": 1798087484,
-  "coins": 74,
-  "verkocht": 57,
-  "winst": 15.8,
-  "zonder_top3": -9.3,
-  "inleg": 195.4,
-  "raak": 34,
-  "x2": 1,
-  "gratis": 7.8,
-  "weggestuurd": 0.0,
-  "open_inleg": 0.0,
-  "houdt_sec": 85,
-  "per_koop": 2.56,
-  "beste": [
-   [
-    "56GLyLm9Aix4b55PxoYM6uhY51WPjUYLmjXkNPLepump",
-    14.3
-   ],
-   [
-    "R5cJa46bYHMYrX1uCapJoHths1Y5Pd1uDtxbYZSyrUp",
-    8.6
-   ],
-   [
-    "Fjf732cWZqnqkcwiKjoCEDrAWqqTWhEC6YVgaWBwpump",
-    2.2
-   ]
-  ]
- },
- "sAdNbe1cKNMDqDsa4npB3TfL62T14uAo2MsUQfLvzLT": {
-  "tx": 12000,
-  "swaps": 576,
-  "maakt": 0,
-  "van": 1797738343,
-  "tot": 1798089432,
-  "laatste_swap": 1798021267,
-  "coins": 137,
-  "verkocht": 123,
-  "winst": 389.5,
-  "zonder_top3": 207.3,
-  "inleg": 924.7,
-  "raak": 68,
-  "x2": 13,
-  "gratis": 251.2,
-  "weggestuurd": 73.8,
-  "open_inleg": 7.1,
-  "houdt_sec": 77,
-  "per_koop": 5.28,
-  "beste": [
-   [
-    "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump",
-    101.2
-   ],
-   [
-    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump",
-    46.2
-   ],
-   [
-    "J9VqxuY877Tem53xKYWpBB3k5UyFe9eFPXLiuTFxpump",
-    34.8
-   ]
-  ]
- },
- "6FWhUybWmnjsQ933v2r6o7bhEG5yH9g9XsV7NVWKj5EW": {
-  "tx": 3921,
-  "swaps": 2556,
-  "maakt": 12,
-  "van": 1797484842,
-  "tot": 1798089468,
-  "laatste_swap": 1798089468,
-  "coins": 286,
-  "verkocht": 273,
-  "winst": 154.9,
-  "zonder_top3": 65.8,
-  "inleg": 554.6,
-  "raak": 131,
-  "x2": 14,
-  "gratis": 4.8,
-  "weggestuurd": 15.0,
-  "open_inleg": 9.8,
-  "houdt_sec": 92,
-  "per_koop": 1.53,
-  "beste": [
-   [
-    "DmSwihRFWVyy6g8NJVzsXwsgxeBJuJ2WJC24NmFNpump",
-    32.6
-   ],
-   [
-    "4ueMBub6VjhsFYPofKjA7HpPHVkGWee1NuCH4YFDpump",
-    32.1
-   ],
-   [
-    "AJrzaZhWvG9ctD9EjkMGJJNWk6r3pQnGc5w3dSropump",
-    24.4
-   ]
-  ]
- },
- "HoXVLSy7ZKXrftW6pCniu8ErSRRm9AM3qEFW5QPFxhHf": {
-  "tx": 913,
-  "swaps": 768,
-  "maakt": 0,
-  "van": 1797511228,
-  "tot": 1798089218,
-  "laatste_swap": 1798089218,
-  "coins": 151,
-  "verkocht": 145,
-  "winst": 40.8,
-  "zonder_top3": 2.4,
-  "inleg": 271.4,
-  "raak": 58,
-  "x2": 9,
-  "gratis": 3.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0.0,
-  "houdt_sec": 144,
-  "per_koop": 1.31,
-  "beste": [
-   [
-    "295MQCjcBqjF9PjBa7tb8JQxRFWz5h2eiarKRjnKpump",
-    25.6
-   ],
-   [
-    "BateFy849eF3hgKUVrep6cFga7Gk69xTnPD6rnJzpump",
-    9.7
-   ],
-   [
-    "AtVSWHZKEYJPd4yZxHm6t1WSDiximS88yyGQVkN2pump",
-    3.1
-   ]
-  ]
- },
- "F5EhA1gJVTNhS43bbxQjLb8uGM5WW5kBRzNuRmF2T1db": {
-  "tx": 805,
-  "swaps": 522,
-  "maakt": 0,
-  "van": 1797485841,
-  "tot": 1798074873,
-  "laatste_swap": 1798065685,
-  "coins": 56,
-  "verkocht": 47,
-  "winst": 54.3,
-  "zonder_top3": -189.9,
-  "inleg": 884.8,
-  "raak": 18,
-  "x2": 7,
-  "gratis": 24.4,
-  "weggestuurd": 1.7,
-  "open_inleg": 0.0,
-  "houdt_sec": 62,
-  "per_koop": 3.99,
-  "beste": [
-   [
-    "5kgQQTnQpfTKL1u4dEquQqTosUDMz7wqpKGrjmKWpump",
-    143.6
-   ],
-   [
-    "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
-    68.5
-   ],
-   [
-    "8fLtG6bFVb8bdEENJQHyBKfMGsrbciEabXnwLeBDpump",
-    32.0
    ]
   ]
  }
