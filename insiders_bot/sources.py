@@ -105,7 +105,13 @@ def parse_helius_swap(tx, wallet=None, focus=None):
             sol += lamports
         if n.get("fromUserAccount") == wallet:
             sol -= lamports
-    sol += tokens_in.pop(WSOL, 0) - tokens_out.pop(WSOL, 0)
+    wsol = tokens_in.pop(WSOL, 0) - tokens_out.pop(WSOL, 0)
+    if acct is not None and acct.get("nativeBalanceChange") is not None and any(a.get("tokenBalanceChanges") for a in tx["accountData"]):
+        # Tijdelijk ingepakte SOL zit al in het SOL-saldo; de overboeking ook meetellen zou de trade verdubbelen (fout tot 24-12).
+        # Alleen wat echt in zijn eigen WSOL-rekening bij- of afging telt extra.
+        wsol = sum(float((b.get("rawTokenAmount") or {}).get("tokenAmount") or 0) / 1e9 for a in tx["accountData"]
+                   for b in a.get("tokenBalanceChanges") or [] if b.get("mint") == WSOL and b.get("userAccount") == wallet)
+    sol += wsol
     usd = tokens_in.pop(USDC, 0) + tokens_in.pop(USDT, 0) - tokens_out.pop(USDC, 0) - tokens_out.pop(USDT, 0)
     if usd and SOL_USD["price"] > 0:
         sol += usd / SOL_USD["price"]

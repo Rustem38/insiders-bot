@@ -577,6 +577,20 @@ class LiveBot(unittest.TestCase):
         self.assertEqual(t["K"]["status"], "open")        # K heeft geen stop-loss
         self.assertIn("Optie J (nieuw", self.bot.report())
 
+    def test_wrapped_sol_not_counted_twice(self):
+        from insiders_bot.sources import WSOL, parse_helius_swap
+        bal = lambda u, m, n, d: {"userAccount": u, "mint": m, "rawTokenAmount": {"tokenAmount": str(n), "decimals": d}}
+        tx = {"feePayer": "W", "fee": 0, "timestamp": 1, "tokenTransfers": [
+            {"mint": WSOL, "tokenAmount": 2.993, "toUserAccount": "W", "fromUserAccount": "P"},
+            {"mint": "COIN", "tokenAmount": 100, "toUserAccount": "P", "fromUserAccount": "W"}],
+            "accountData": [{"account": "W", "nativeBalanceChange": 2957000000, "tokenBalanceChanges": []},
+                            {"account": "x", "tokenBalanceChanges": [bal("P", WSOL, -2993000000, 9), bal("W", "COIN", -100000000, 6)]}]}
+        self.assertAlmostEqual(parse_helius_swap(tx, wallet="W").sol_amount, 2.957)
+        # blijft de opbrengst op zijn eigen WSOL-rekening staan, dan telt die wel
+        tx["accountData"][0]["nativeBalanceChange"] = 0
+        tx["accountData"][1]["tokenBalanceChanges"].append(bal("W", WSOL, 2993000000, 9))
+        self.assertAlmostEqual(parse_helius_swap(tx, wallet="W").sol_amount, 2.993)
+
     def test_topwallets_score(self):
         from insiders_bot.models import Swap
         from insiders_bot.topwallets import score
