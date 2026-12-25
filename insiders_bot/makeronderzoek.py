@@ -37,7 +37,7 @@ def trades(h, mint, t0):
     ss = dict.fromkeys(sigs(FIRST))
     n = len(ss)
     if n >= FIRST:                 # anders hebben we alles al
-        for d in LATER:
+        for d in (d for d in LATER if t0 + d < time.time() - 60):      # jonge coin: later op de dag bestaat nog niet
             ss.update(dict.fromkeys(sigs(100, t0 + d)))
     sw = {s.signature + s.wallet: s for s in h.parse_signatures(list(ss), focus=mint)}.values()
     return n, [[s.timestamp - t0, s.wallet, s.side[0], round(s.sol_amount, 4), s.sol_amount / s.token_amount]
