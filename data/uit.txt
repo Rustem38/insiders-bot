@@ -186,3 +186,4 @@
 # UIT 25-12 13:35 (0 van 7 op 2x, -0.99 SOL) hyYmkQydC1B9WgnjUZiaRgKxETABRY84pWJzpd4PhFy
 # UIT 25-12 13:35 (2 van 9 op 2x, -0.30 SOL) hiGLyrVp3WVxACTrJetn53AxooP5t4ucEpVZPft2ZJc
 # UIT 25-12 13:35 (4 van 17 op 2x, -0.28 SOL) 6ydRqYRaPa6WsyLRkJAvLJntocrpLXAzTABqKMuhSxZr
+# UIT 25-12 14:35 (0 van 7 op 2x, -1.09 SOL) AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy
