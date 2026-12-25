@@ -37,7 +37,7 @@ from . import chainprice
 from .groups import KNOWN_EXCHANGES
 from . import coinwatch
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
-                     find_fresh_groups)
+                     MIN_FUND_SOL, find_fresh_groups)
 
 WSOL = "So11111111111111111111111111111111111111112"
 SKIP_MINTS = {WSOL, "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
@@ -166,7 +166,9 @@ def needs_tx(role, kind):
     """Moeten we de hele tx ophalen (1 credit)? role: 'maker', 'follow', 'wacht' of 'open'."""
     if role == "maker":
         return kind in ("create", "trade", "transfer")
-    if role in ("follow", "wacht"):
+    if role == "follow":
+        return kind in ("create", "trade")       # een gevulde wallet kan de coin ook zelf maken
+    if role == "wacht":
         return kind == "trade"
     return False      # open posities: koers komt gratis van DexScreener
 
@@ -468,7 +470,9 @@ D_WATCH = 6 * 3600          # zo lang na het signaal wachten we op die verkoop
 MAX_FOLLOW_PER_MAKER = 25
 MAX_FOLLOW_DIENST = 50      # bundel-diensten: tot 50 verse wallets tegelijk (Rus 19-12: werkend gaat voor zuinig)
 DIENST_SHARE = 0.9          # alleen bij bijna volle uurlimiet diensten overslaan
-P_MAX_MC = 150_000          # optie P: boven deze marktwaarde is het geen vroege instap in een launch meer
+BRON_MAX_MC = 30_000        # Rus 25-12: "na 30k zijn we absoluut laat": boven deze marktwaarde kopen we geen bron meer na
+BLIJFT_ZO = ("K9nnvP",)     # Rus 25-12: "deze mag wel blijven zoals ie is": geen grens en alleen groepjes volgen
+LOS_MAX_TX = 10             # een los gevulde wallet die na zoveel transacties nog niets kocht, is geen launch-wallet (als bij P)
 P_MIN_SOL = 0.5             # optie P: kreeg een wallet minstens zoveel van een bron, dan volgen we die ook even
 P_FOLLOW = 15               # optie P: hooguit zoveel van zulke wallets per bron, de nieuwste eerst
 QUICK_LAG = 45              # optie N/O: traders verkopen vaak binnen een minuut, later instappen zegt niets
@@ -738,8 +742,11 @@ class Live:
             for dest, sol in sol_transfers_from(tx, addr):
                 tr.append([ts, dest, sol])
             self.st["transfers"][addr] = [x for x in tr if now - x[0] <= FOLLOW_FOR][-300:]
-            for w in find_fresh_groups(self.st["transfers"][addr], int(now)):
-                if w not in self.st["follow"] and w not in self.makers:
+            # Rus 25-12: "1 keer is genoeg": elke wallet die SOL van een bron krijgt, niet alleen groepjes van 3 of meer
+            los = {d for t0, d, sol in tr if t0 == ts and sol >= MIN_FUND_SOL and d not in KNOWN_EXCHANGES
+                   and not addr.startswith(BLIJFT_ZO)}
+            for w in los | find_fresh_groups(self.st["transfers"][addr], int(now)):
+                if w not in self.st["follow"] and w not in self.makers and w not in getattr(self, "off", ()):
                     self.st["follow"][w] = {"maker": addr, "since": now}
                     print(f"volg verse wallet {w[:6]} van maker {addr[:6]}")
                     mine = sorted((v["since"], x) for x, v in self.st["follow"].items()
@@ -749,6 +756,12 @@ class Live:
                         del self.st["follow"][x]
         maker = addr if addr in self.makers else (self.st["follow"].get(addr) or {}).get("maker")
         s = swap_of(tx, wallet=addr)
+        if maker and maker != addr:
+            for m in created_mints(tx):      # de gevulde wallet maakt zelf de coin
+                self.st["follow"][addr].setdefault("bought", m)
+                self.signal(maker, m, "verse wallet maakte de coin", ts)
+            if not (s and s["side"] == "buy") and self.tel_los(addr):
+                return
         if s and maker:
             if s["side"] == "buy":
                 f = self.st["follow"].get(addr)
@@ -758,6 +771,7 @@ class Live:
                     f["bought"] = s["mint"]
                 if self.signal(maker, s["mint"], "maker kocht" if addr == maker else "verse wallet kocht", ts):
                     self.st["trades"][-1]["maker_px"] = s["price"]     # wat betaalde hij zelf? (kosten van onze vertraging)
+                    self.te_duur(self.st["trades"][-1], s["price"])
             else:
                 for t in self.st["trades"]:
                     if t["mint"] == s["mint"] and t["maker"] == maker:
@@ -860,6 +874,27 @@ class Live:
         print(f"SIGNAAL {mint[:8]} van maker {maker[:6]} ({how}), {now - first_ts:.1f} s na zijn tx")
         return True
 
+    def tel_los(self, addr):
+        """Tel de transacties van een gevulde wallet; kocht hij na LOS_MAX_TX nog niets, dan laten we hem los."""
+        f = self.st["follow"].get(addr)
+        if not f or f.get("bought"):
+            return False
+        f["n"] = f.get("n", 0) + 1
+        if f["n"] < LOS_MAX_TX:
+            return False
+        del self.st["follow"][addr]
+        return True
+
+    @staticmethod
+    def te_duur(t, price):
+        """Is de coin al boven BRON_MAX_MC, dan kopen we de bron niet meer na (Rus 25-12)."""
+        mc = (price or 0) * 1e9 * (SOL_USD_EST.get("v") or 0)
+        if mc <= BRON_MAX_MC or t["maker"].startswith(BLIJFT_ZO):
+            return False
+        t["status"], t["reden"] = "gemist", f"te duur (${mc:,.0f}, max ${BRON_MAX_MC:,})"
+        print(f"{t['mint'][:8]} niet gekocht: {t['reden']}")
+        return True
+
     def _on_coin_tx(self, t, tx, now):
         s = swap_of(tx, mint=t["mint"])
         if not s:
@@ -872,7 +907,10 @@ class Live:
             if now - t["first"] > MAX_LAG:
                 t["status"], t["reden"] = "gemist", f"te laat ({now - t['first']:.0f} s na de maker)"
                 return
+            if self.te_duur(t, s["price"]):
+                return
             t["entry"] = s["price"] * (1 + SLIPPAGE)
+            t["grens"] = True         # gekocht onder de regel van BRON_MAX_MC
             t["t_in"] = now
             t["lag_s"] = round(now - t["first"], 1)
             t["status"], t["x"], t["peak"] = "open", 1.0, 1.0
@@ -928,6 +966,12 @@ class Live:
                         o["status"] = "ongeldig"
                 return
             elif ratio > 3 or ratio < 1 / 3:   # bronnen meten anders: instap opnieuw ijken op DexScreener
+                if t.get("grens") and self.te_duur(t, price):         # bij nader inzien was hij al te duur: deze koop telt nergens mee
+                    t["status"] = "ongeldig"
+                    for o in (b, e, i, k, jj, q):
+                        if o:
+                            o["status"] = "ongeldig"
+                    return
                 print(f"prijsbronnen verschillen ({ratio:.2f}x) bij {t['mint'][:8]}: instap geijkt op DexScreener")
                 t["entry"] = price * (1 + SLIPPAGE)
                 t["geijkt"] = True
@@ -1432,6 +1476,7 @@ class Live:
             return
         if logs is not None and not needs_tx(self.role_of(addr), log_kind(logs)):
             self.st["skipped"] = self.st.get("skipped", 0) + 1
+            self.tel_los(addr)
             return
         tx = await asyncio.to_thread(self.get_tx, sig)
         if tx:
@@ -1756,10 +1801,11 @@ class Live:
                       and self.clock() - t["t_signal"] >= EXEC_DELAY + 10]:
                 # nog geen swap van een ander gezien: instap op de koers van DexScreener
                 p = await self.dex(t["mint"])
-                if p and t["mint"] not in LOW_LIQ and t["status"] == "wacht" and self.clock() - t["first"] <= MAX_LAG:
+                if p and t["mint"] not in LOW_LIQ and t["status"] == "wacht" and self.clock() - t["first"] <= MAX_LAG \
+                        and not self.te_duur(t, p):
                     now = self.clock()
                     t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
-                             x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener",
+                             x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener", grens=True,
                              B={"status": "open", "x": 1.0, "peak": 1.0}, E={"status": "open", "x": 1.0, "peak": 1.0},
                              I={"status": "open", "x": 1.0, "peak": 1.0}, jup_wacht=True,
                              **({"K": {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])},
@@ -1847,6 +1893,8 @@ class Live:
                 # de prijs van de trader staat op de blockchain: wijkt de site meer dan 3x af, dan klopt de koers niet
                 if j.get("maker_px") and not 1 / 3 <= price / j["maker_px"] <= 3:
                     j["status"], j["reden"] = "ongeldig", "koersbron klopt niet"
+                    return
+                if j.get("opt") == "P" and self.te_duur(j, price):
                     return
                 j.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, lag_s=round(now - j["first"], 1),
                          x=1.0, peak=1.0)
@@ -1970,7 +2018,7 @@ class Live:
     def open_p(self, bron, mint, how, prijs, ts, now):
         ps = self.st.setdefault("ptrades", [])
         mc = (prijs or 0) * 1e9 * (SOL_USD_EST.get("v") or 0)
-        if (mint in SKIP_MINTS or mint.endswith("BAGS") or now - ts > QUICK_LAG or mc > P_MAX_MC
+        if (mint in SKIP_MINTS or mint.endswith("BAGS") or now - ts > QUICK_LAG or mc > BRON_MAX_MC
                 or any(j["mint"] == mint for j in ps) or not self.top10.mag_kopen(bron, ps)):
             return False
         ps.append({"mint": mint, "maker": bron, "opt": "P", "how": how, "maker_px": prijs, "first": ts, "t_signal": now,

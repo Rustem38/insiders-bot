@@ -395,6 +395,57 @@ class LiveBot(unittest.TestCase):
         self.bot.save()
         self.assertIn("afgesloten", open(os.path.join(self.dir, "LIVE.md")).read())
 
+    def _fund(self, dest, sol):
+        ins = [{"program": "system", "parsed": {"type": "transfer", "info": {"source": "MAKER", "destination": dest,
+                                                                              "lamports": int(sol * 1e9)}}}]
+        self.bot.on_tx("MAKER", _rawtx(["MAKER"], [int(9e9)], [int(3e9)], ins=ins, t=int(self.now[0])))
+
+    def test_one_funded_wallet_is_enough(self):
+        """Rus 25-12: '1 keer is genoeg'."""
+        self._fund("SOLO", 4.0)
+        self._fund("KLEIN", 0.1)
+        self.bot.off = {"UIT"}
+        self._fund("UIT", 4.0)
+        self.assertEqual(set(self.bot.st["follow"]), {"SOLO"})
+        self.assertIn("SOLO", self.bot.wanted())
+        self.bot.on_tx("SOLO", _rawtx(["SOLO"], [int(5e9)], [int(4e9)], [], [("SOLO", "ZELFpump", 5e6)],
+                                      logs=["Program log: Instruction: Create"], t=int(self.now[0])))
+        self.assertEqual([(x["mint"], x["how"]) for x in self.bot.st["trades"]], [("ZELFpump", "verse wallet maakte de coin")])
+
+    def test_funded_wallet_without_buy_is_dropped(self):
+        self._fund("DRUK", 4.0)
+        for i in range(self.live.LOS_MAX_TX):
+            self.assertIn("DRUK", self.bot.st["follow"])
+            self.bot.on_tx("DRUK", _rawtx(["DRUK"], [int(5e9)], [int(4e9)], t=int(self.now[0])))
+        self.assertNotIn("DRUK", self.bot.st["follow"])
+
+    def test_no_buy_above_30k(self):
+        """Rus 25-12: 'na 30k zijn we absoluut laat'."""
+        L = self.live
+        old, L.SOL_USD_EST["v"] = L.SOL_USD_EST["v"], 60.0
+        try:
+            t0 = int(self.now[0])
+            self.bot.on_tx("MAKER", self.buy("MAKER", "DUURpump", 1, 1 / 1.08e-6, t=t0))      # $65K: bron zelf laat
+            t = self.bot.st["trades"][-1]
+            self.assertEqual((t["mint"], t["status"]), ("DUURpump", "gemist"))
+            self.bot.on_tx("MAKER", self.buy("MAKER", "SNELpump", 1, 1 / 1.9e-7, t=t0))       # $11K: bron op tijd
+            t = self.bot.st["trades"][-1]
+            self.assertEqual(t["status"], "wacht")
+            self.now[0] += 2
+            self.bot.on_tx("SNELpump", self.buy("X", "SNELpump", 1, 1 / 3.3e-6, t=t0 + 2))    # wij pas op $198K
+            self.assertEqual(t["status"], "gemist")
+            self.assertNotIn("I", t)
+            self.bot.on_tx("MAKER", self.buy("MAKER", "GOEDpump", 1, 1 / 1.9e-7, t=int(self.now[0])))
+            self.now[0] += 2
+            self.bot.on_tx("GOEDpump", self.buy("X", "GOEDpump", 1, 1 / 4.8e-7, t=int(self.now[0])))   # $28.800
+            self.assertEqual(self.bot.st["trades"][-1]["status"], "open")
+            K = "K9nnvPcbowjeEpx7qTAWv81soz6Qr1PguomoefrHVro"      # Rus: "deze mag wel blijven zoals ie is"
+            self.bot.makers.add(K)
+            self.bot.on_tx(K, self.buy(K, "K9COINpump", 1, 1 / 7.5e-7, t=int(self.now[0])))            # $45.000
+            self.assertEqual(self.bot.st["trades"][-1]["status"], "wacht")
+        finally:
+            L.SOL_USD_EST["v"] = old
+
     def test_fresh_wallets_followed_and_maker_sell_exits(self):
         ins = [{"program": "system", "parsed": {"type": "transfer", "info": {"source": "MAKER", "destination": d,
                                                                               "lamports": int(2e9)}}} for d in "ABC"]
