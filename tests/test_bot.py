@@ -1308,5 +1308,16 @@ class TestMakersAchter(unittest.TestCase):
         self.assertEqual(r["TRADER"], [{"maker": "M", "coins": 3, "sec_na_launch": 2, "elders": {"ANDER": 1}}])
 
 
+class TestHonderd(unittest.TestCase):
+    def test_top_en_vroege_kopers(self):
+        from insiders_bot.honderd import beste_pool, top_van, vroege_kopers
+        self.assertEqual(top_van([[1, 1, 90, 1, 2, 5], [2, 2, 4, 2, 3, 5], [3, 9, 9, 9, 9, 0]]), (2, 3))    # piek zonder slot of handel telt niet
+        S = lambda w, side, tok, sol, t: Swap("s", w, "M", side, tok, sol, t)
+        k = vroege_kopers([S("A", "buy", 100, 1, 10), S("B", "buy", 1, 1, 11), S("A", "sell", 50, 9, 20)], 0.02)
+        self.assertEqual(k, {"A": [0, 1.0, 100.0, 9.0, 50.0]})
+        P = lambda dex, addr, vol: {"baseToken": {"address": "M"}, "dexId": dex, "pairAddress": addr, "volume": {"h24": vol}, "priceUsd": "1"}
+        self.assertEqual(beste_pool([P("pumpfun", "c", 9), P("pumpswap", "a", 1), P("raydium", "b", 2)])["M"][0], "b")
+
+
 if __name__ == "__main__":
     unittest.main()
