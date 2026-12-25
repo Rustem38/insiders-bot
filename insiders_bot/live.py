@@ -35,7 +35,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import chainprice
 from .groups import KNOWN_EXCHANGES
-from . import coinwatch
+from . import coinwatch, makerkoop
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
                      find_fresh_groups)
 
@@ -482,6 +482,7 @@ LOS_MAX_TX = 10             # een los gevulde wallet die na zoveel transacties n
 LOS_MIN_SOL = 0.1           # Rus 25-12: "0,1 sol is genoeg": vanaf dit bedrag volgen we een wallet die geld kreeg van een bron
 P_MIN_SOL = LOS_MIN_SOL             # optie P: kreeg een wallet minstens zoveel van een bron, dan volgen we die ook even
 P_FOLLOW = 15               # optie P: hooguit zoveel van zulke wallets per bron, de nieuwste eerst
+R_DELEN = 3                 # optie R: makers verdeeld over 3 verbindingen (max 1.000 abonnementen per verbinding)
 QUICK_LAG = 45              # optie N/O: traders verkopen vaak binnen een minuut, later instappen zegt niets
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
@@ -1285,7 +1286,7 @@ class Live:
             out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
                        f"{sum(1 for o in os_ if (o.get('peak') or 0) >= TAKE_PROFIT)} haalden 2x · "
                        f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}")
-        out += self.n_lines() + self.o_lines() + self.p_lines() + self.q_lines(trades)
+        out += self.n_lines() + self.o_lines() + self.p_lines() + self.q_lines(trades) + self.r_lines()
         now = self.clock() if trades else 0
         blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open"
                     and now - max(t.get("px_t") or 0, t.get("t_in") or 0) > BLIND_AFTER)
@@ -1526,6 +1527,7 @@ class Live:
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
                "ntrades": self.st.get("ntrades", [])[-12000:], "otrades": self.st.get("otrades", [])[-12000:],
+               "rtrades": self.st.get("rtrades", [])[-12000:], "rwatch": self.st.get("rwatch", {}),
                "ptrades": self.st.get("ptrades", [])[-12000:], "top10": self.top10.st if getattr(self, "top10", None) else {},
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
@@ -1983,7 +1985,7 @@ class Live:
 
     # -- optie P (idee Rus 24-12): de groepen achter de top 10 van de 24-uurs-trend, zie top10.py. Eigen lijst st["ptrades"].
     def extra_trades(self):
-        return self.st.get("ntrades", []) + self.st.get("otrades", []) + self.st.get("ptrades", [])
+        return self.st.get("ntrades", []) + self.st.get("otrades", []) + self.st.get("ptrades", []) + self.st.get("rtrades", [])
 
     def p_bronnen(self):
         t = getattr(self, "top10", None)
@@ -2056,6 +2058,124 @@ class Live:
             out.append("  - P per bron (beste eerst): " + " · ".join(
                 f"{m[:6]} {sum(v):+.2f} ({len(v)})" for m, v in sorted(per.items(), key=lambda z: -sum(z[1]))[:8]))
         return out
+
+    # -- optie R (Rus 25-12): meekopen als de maker zijn eigen coin bijkoopt, zie makerkoop.py. Eigen lijst st["rtrades"].
+    def on_maker(self, addr, tx, ts, now):
+        w = self.st.get("rwatch", {})
+        for mint in makerkoop.makers(w).get(addr, []):
+            s = swap_of(tx, mint=mint, wallet=addr)
+            if makerkoop.is_bijkoop(s) and now - ts <= QUICK_LAG:
+                w[mint]["af"] = "bijkoop gezien"
+                self.__dict__.setdefault("_rkoop", []).append((mint, addr, s, ts))
+
+    def open_r(self, mint, maker, s, ts, erin, eruit):
+        """Alleen als de maker nog niets van deze coin verkocht. Geen grens op de marktwaarde: bijkopen komt pas laat."""
+        rs = self.st.setdefault("rtrades", [])
+        if mint in SKIP_MINTS or mint.endswith("BAGS") or any(j["mint"] == mint for j in rs):
+            return None
+        if eruit > 0:
+            print(f"optie R: maker {maker[:6]} koopt {mint[:8]} bij, maar verkocht er al voor {eruit:.2f} SOL van, niet kopen")
+            return None
+        rs.append({"mint": mint, "maker": maker, "opt": "R", "how": f"maker kocht {s['sol']:.2f} SOL bij", "maker_px": s["price"],
+                   "maker_in": round(erin, 2), "first": ts, "t_signal": self.clock(),
+                   "status": "wacht", "x": None, "peak": None})
+        print(f"OPTIE R: maker {maker[:6]} koopt {mint[:8]} bij ({s['sol']:.2f} SOL), meekopen")
+        return rs[-1]
+
+    def r_lines(self):
+        if "rwatch" not in self.st:
+            return []
+        rs = [j for j in self.st.get("rtrades", []) if j["status"] in ("open", "dicht")]
+        vals = [self.i_value(j) for j in rs]
+        return [f"- R (maker koopt zijn eigen coin bij): {sum(vals):+.2f} SOL · {len(rs)} trades · "
+                f"{sum(1 for j in rs if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
+                f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)} · "
+                f"{len(makerkoop.makers(self.st['rwatch']))} makers gevolgd"]
+
+    async def _makers_zoeken(self):
+        from .sources import HeliusSource
+        h = self.rh = HeliusSource(self.key)
+        dienst = {}
+        await asyncio.sleep(120)
+        while True:
+            try:
+                now = self.clock()
+                gezien = {j["mint"]: j["t_signal"] for j in self.st.get("otrades", [])[-400:]}
+                if getattr(self, "hunter", None):
+                    gezien.update(dict(self.hunter.st["seen"]))
+                if getattr(self, "top10", None):
+                    gezien.update({m: c["t"] for m, c in list(self.top10.st["coins"].items())})
+                watch = {m: dict(w) for m, w in self.st.get("rwatch", {}).items()}     # kopie: st wordt intussen gebruikt
+                await asyncio.to_thread(makerkoop.bijwerken, watch, gezien, h, dienst, now)
+                for m, w in self.st.get("rwatch", {}).items():
+                    if w.get("af") and m in watch:
+                        watch[m]["af"] = w["af"]        # bijkoop gezien terwijl we makers opzochten
+                self.st["rwatch"] = watch
+            except Exception as e:
+                print(f"FOUT in optie R (gaat door): {type(e).__name__}: {e}")
+            await asyncio.sleep(120)
+
+    async def _makers_volgen(self, deel):
+        """Eigen verbinding, los van de andere opties: Helius staat 1.000 abonnementen per verbinding toe."""
+        import websockets
+        while True:
+            try:
+                async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
+                    nr, vraagt, subs, volgt = 0, {}, {}, set()
+                    while True:
+                        want = {a for a in makerkoop.makers(self.st.get("rwatch", {})) if sum(map(ord, a)) % R_DELEN == deel}
+                        for a in want - volgt:
+                            nr += 1
+                            vraagt[nr] = a
+                            await ws.send(json.dumps({"jsonrpc": "2.0", "id": nr, "method": "logsSubscribe",
+                                                      "params": [{"mentions": [a]}, {"commitment": "confirmed"}]}))
+                        for sid in [i for i, a in subs.items() if a not in want]:
+                            nr += 1
+                            await ws.send(json.dumps({"jsonrpc": "2.0", "id": nr, "method": "logsUnsubscribe", "params": [sid]}))
+                            del subs[sid]
+                        volgt = want
+                        tot = time.monotonic() + 15
+                        while time.monotonic() < tot:
+                            try:
+                                msg = json.loads(await asyncio.wait_for(ws.recv(), max(0.1, tot - time.monotonic())))
+                            except asyncio.TimeoutError:
+                                break
+                            if msg.get("id") in vraagt:
+                                a = vraagt.pop(msg["id"])
+                                if isinstance(msg.get("result"), int):
+                                    subs[msg["result"]] = a
+                                else:
+                                    volgt.discard(a)       # volgende ronde opnieuw proberen
+                            elif msg.get("method") == "logsNotification":
+                                v = msg["params"]["result"]["value"]
+                                a = subs.get(msg["params"]["subscription"])
+                                if a and not v.get("err") and log_kind(v.get("logs") or []) in ("trade", "create"):
+                                    asyncio.create_task(self._maker_tx(a, v["signature"]))
+            except Exception as e:
+                print(f"optie R: verbinding {deel} weg, opnieuw over 15 s: {type(e).__name__}: {e}")
+                await asyncio.sleep(15)
+
+    async def _maker_tx(self, addr, sig):
+        tx = await asyncio.to_thread(self.get_tx, sig)
+        if tx:
+            now = self.clock()
+            self.on_maker(addr, tx, tx.get("blockTime") or int(now), now)
+
+    async def _makers_kopen(self):
+        while True:
+            await asyncio.sleep(0.5)
+            while self.__dict__.get("_rkoop"):
+                mint, maker, s, ts = self._rkoop.pop(0)
+                try:
+                    born = self.st["rwatch"][mint]["born"]
+                    erin, eruit = await asyncio.to_thread(makerkoop.saldo, self.rh, maker, mint, born)
+                    j = self.open_r(mint, maker, s, ts, max(erin, s["sol"]), eruit)
+                    if j:
+                        asyncio.create_task(self.quick(j))
+                except Exception as e:
+                    if mint in self.st["rwatch"]:
+                        self.st["rwatch"][mint].pop("af", None)       # niet kunnen controleren: de volgende bijkoop telt
+                    print(f"FOUT in optie R {mint[:8]} (gaat door): {type(e).__name__}: {e}")
 
     async def _top10(self):
         from .hunt import Hunter
@@ -2177,6 +2297,10 @@ class Live:
         asyncio.create_task(self._hunt())
         asyncio.create_task(self._watch_coins())
         asyncio.create_task(self._top10())
+        asyncio.create_task(self._makers_zoeken())
+        asyncio.create_task(self._makers_kopen())
+        for deel in range(R_DELEN):
+            asyncio.create_task(self._makers_volgen(deel))
         while True:
             try:
                 async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
@@ -2190,6 +2314,10 @@ class Live:
                             addr = self._pending.pop(msg["id"])
                             if isinstance(msg.get("result"), int):
                                 self.subs[msg["result"]] = addr
+                            elif msg.get("error"):
+                                self.geweigerd = getattr(self, "geweigerd", 0) + 1
+                                if self.geweigerd in (1, 100, 1000):
+                                    print(f"abonnement geweigerd ({self.geweigerd}x, {len(self.subs)} gelukt): {str(msg['error'])[:150]}")
                             continue
                         if msg.get("method") != "logsNotification":
                             continue

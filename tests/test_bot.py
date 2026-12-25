@@ -1320,5 +1320,97 @@ class TestHonderd(unittest.TestCase):
         self.assertEqual(beste_pool([P("pumpfun", "c", 9), P("pumpswap", "a", 1), P("raydium", "b", 2)])["M"][0], "b")
 
 
+class TestOptieR(unittest.TestCase):
+    def setUp(self):
+        from insiders_bot import live
+        self.live, self.nu = live, [1_000_000.0]
+        self.b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: self.nu[0])
+        self.b.load_makers()
+        self.b.st["rwatch"] = {"COIN": {"maker": "DEV", "born": 990_000, "t": 999_000}}
+        self.oud, self.s = live.swap_of, {"side": "buy", "mint": "COIN", "price": 1e-6, "sol": 2.0, "tokens": 1, "wallet": "DEV"}
+        live.swap_of = lambda tx, mint=None, wallet=None: self.s if mint in (None, self.s["mint"]) else None
+
+    def tearDown(self):
+        self.live.swap_of = self.oud
+
+    def test_eerste_bijkoop_geeft_een_koop(self):
+        b, tx = self.b, {"blockTime": self.nu[0]}
+        self.assertNotIn("DEV", b.wanted())                  # eigen verbinding, de andere opties merken er niets van
+        self.s["side"] = "sell"
+        b.on_maker("DEV", tx, self.nu[0], self.nu[0])
+        self.assertFalse(b.__dict__.get("_rkoop"))
+        self.s["side"] = "buy"
+        b.on_maker("DEV", tx, self.nu[0], self.nu[0])
+        b.on_maker("DEV", tx, self.nu[0], self.nu[0])
+        (mint, maker, s, ts), = b._rkoop                     # alleen de eerste
+        j = b.open_r(mint, maker, s, ts, 3.0, 0.0)
+        self.assertIsNone(b.open_r(mint, maker, s, ts, 3.0, 0.0))        # een coin maar een keer
+        self.nu[0] += 4
+        b.n_price(j, 1.01e-6, self.nu[0])
+        self.assertEqual(j["status"], "open")
+        self.assertIn("R (maker koopt zijn eigen coin bij)", b.r_lines()[0])
+
+    def test_eigen_verbinding(self):
+        import asyncio, sys, types
+        b, nu = self.b, self.nu
+        berichten = [{"id": 1, "result": 77}, {"method": "logsNotification", "params": {"subscription": 77, "result": {
+            "value": {"err": None, "signature": "sig", "logs": ["Program log: Instruction: Buy"]}}}}]
+
+        class WS:
+            verstuurd = []
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *a):
+                return False
+
+            async def send(self, m):
+                WS.verstuurd.append(json.loads(m))
+
+            async def recv(self):
+                if berichten:
+                    return json.dumps(berichten.pop(0))
+                await asyncio.sleep(60)
+        b.get_tx = lambda sig: {"blockTime": nu[0]}
+        nep = types.SimpleNamespace(connect=lambda *a, **k: WS())
+        echt = sys.modules.get("websockets")
+        sys.modules["websockets"] = nep
+
+        async def kort():
+            taak = asyncio.create_task(b._makers_volgen(sum(map(ord, "DEV")) % self.live.R_DELEN))
+            await asyncio.sleep(0.4)
+            taak.cancel()
+        try:
+            asyncio.run(kort())
+        finally:
+            if echt:
+                sys.modules["websockets"] = echt
+            else:
+                del sys.modules["websockets"]
+        self.assertEqual(WS.verstuurd[0]["params"][0], {"mentions": ["DEV"]})
+        self.assertEqual(b._rkoop[0][:2], ("COIN", "DEV"))
+
+    def test_maker_die_al_verkocht_niet(self):
+        self.assertIsNone(self.b.open_r("COIN", "DEV", self.s, self.nu[0], 5.0, 0.2))
+        self.assertEqual(self.b.st["rtrades"], [])
+
+    def test_makers_opzoeken(self):
+        from insiders_bot import makerkoop
+
+        class H:
+            def oldest_signatures(self, a, n=1):
+                return ["sig"]
+
+            def _rpc(self, m, p):
+                if m == "getTransaction":
+                    return {"blockTime": 999_500, "transaction": {"message": {"accountKeys": ["DEV2"]}}}
+                return []
+        w = {"OUD": {"maker": "X", "born": 1, "t": 1}}
+        self.assertEqual(makerkoop.bijwerken(w, {"NIEUW": 999_900, "VER": 5}, H(), {}, self.nu[0]), 1)
+        self.assertEqual(makerkoop.makers(w), {"DEV2": ["NIEUW"]})
+        self.assertEqual(makerkoop.bijwerken(w, {"NIEUW": 999_900}, H(), {}, self.nu[0]), 0)       # niet nog eens
+
+
 if __name__ == "__main__":
     unittest.main()
