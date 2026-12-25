@@ -1521,12 +1521,12 @@ class Live:
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "t_half", "reden")}
                       for o in ("D", "E", "G", "I", "K", "J", "Q") if t.get(o)}}
-                  for t in self.st["trades"][-3500:]]
+                  for t in self.st["trades"][-12000:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
-               "ntrades": self.st.get("ntrades", [])[-3500:], "otrades": self.st.get("otrades", [])[-3500:],
-               "ptrades": self.st.get("ptrades", [])[-3500:], "top10": self.top10.st if getattr(self, "top10", None) else {},
+               "ntrades": self.st.get("ntrades", [])[-12000:], "otrades": self.st.get("otrades", [])[-12000:],
+               "ptrades": self.st.get("ptrades", [])[-12000:], "top10": self.top10.st if getattr(self, "top10", None) else {},
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
         for sec in _SECRETS:
