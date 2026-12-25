@@ -15,12 +15,14 @@ from concurrent.futures import ThreadPoolExecutor
 from .groups import KNOWN_EXCHANGES, is_service
 from .hunt import GT
 from .sources import _get
-from .top10 import Top10
+from .top10 import MAX_AGE, Top10
 
 X = 100
 PUMP_START = 2.8e-8         # SOL per token bij de launch op pump.fun
 CURVE = ("pumpfun", "launchlab", "moonit")     # nog op de bonding curve: kan nooit 100x zijn (die loopt vol rond 15x)
 VROEG = 1000                # eerste transacties per coin
+MIN_VOLUME = 500            # dollar in het topkwartier: zonder echte handel is een koers niets waard (zelfde grens als een lege pool)
+ECHTE_KOOP = 0.05           # SOL: launchprijs alleen uit echte kopen, stofjes geven onzinprijzen
 
 
 def _dex(mints):
@@ -44,11 +46,19 @@ def beste_pool(pairs):
 
 def top_van(candles):
     """Hoogste slotkoers waarbij echt gehandeld werd: (moment, prijs). Een losse uitschieter binnen een kwartier telt niet."""
-    c = [(k[4], k[0]) for k in candles if len(k) > 5 and k[5] > 0 and k[4]]
+    c = [(k[4], k[0]) for k in candles if len(k) > 5 and k[5] >= MIN_VOLUME and k[4]]
     if not c:
         return None
     p, t = max(c)
     return t, p
+
+
+def launchprijs(mint, swaps):
+    """SOL per token bij de start: vast op pump.fun, anders de middelste van de eerste echte kopen."""
+    if mint.endswith("pump"):
+        return PUMP_START
+    p = sorted([s.sol_amount / s.token_amount for s in swaps if s.token_amount > 0 and s.sol_amount >= ECHTE_KOOP][:5])
+    return p[len(p) // 2] if p else None
 
 
 def vroege_kopers(swaps, grens):
@@ -108,8 +118,9 @@ class Honderd:
 
     def achter(self, mint, top_px):
         swaps = self.h.earliest_swaps(mint, n=VROEG)
-        koers = [s.sol_amount / s.token_amount for s in swaps[:5] if s.token_amount > 0 and s.sol_amount > 0.001]
-        start = PUMP_START if mint.endswith("pump") else (min(koers) if koers else None)
+        if not swaps or time.time() - swaps[0].timestamp > MAX_AGE:      # gevestigde munten en aandelen-tokens: geen launch
+            return None
+        start = launchprijs(mint, swaps)
         if not start or top_px / start < X:
             return None
         k = vroege_kopers(swaps, top_px / X)
@@ -144,7 +155,10 @@ class Honderd:
         for m in todo:
             if m and m not in pools:
                 self.st["bekeken"][m] = 0
-        rij = sorted((m for m in todo if m in pools), key=lambda m: -pools[m][1])       # hoogste prijs eerst
+        oud = [m for m in pools if pools[m][2] and time.time() - pools[m][2] > MAX_AGE]
+        self.st["bekeken"].update(dict.fromkeys(oud, 0))
+        # pump.fun-coins eerst (vaste launchprijs), daarbinnen de hoogste prijs eerst
+        rij = sorted((m for m in todo if m in pools and m not in self.st["bekeken"]), key=lambda m: (not m.endswith("pump"), -pools[m][1]))
         print(f"{len(rij)} coins van de curve af")
         n = 0
         for m in rij:
