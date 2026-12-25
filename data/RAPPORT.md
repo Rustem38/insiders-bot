@@ -1,13 +1,13 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-25 13:43 UTC · test loopt 7.2 dagen
+Bijgewerkt: 2026-12-25 19:35 UTC · test loopt 7.5 dagen
 
 | | |
 | --- | --- |
-| Afgesloten trades | 27 (winst 4, verlies 23) |
-| Open trades | 7 |
-| Winst/verlies | +16257489.379 SOL bij 0.25 SOL per trade |
-| Gem. onze x | 2389402.73x |
+| Afgesloten trades | 29 (winst 5, verlies 24) |
+| Open trades | 8 |
+| Winst/verlies | +16257490.178 SOL bij 0.25 SOL per trade |
+| Gem. onze x | 2224616.51x |
 | Gem. insider x | 0.62x |
 | Test geslaagd? | JA (doel: winst na kosten, min. 50 trades) |
 
@@ -15,6 +15,8 @@ Bijgewerkt: 2026-12-25 13:43 UTC · test loopt 7.2 dagen
 
 | Token | Insider | Reden | Onze x | Insider x | Winst SOL |
 | --- | --- | --- | --- | --- | --- |
+| [FDL22c…](https://dexscreener.com/solana/FDL22cU3HmQKqqa8Njvxdv3mRH7U1bYzJ1999kY5uPip) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.817x | ?x | -0.0461 |
+| [x8UMiF…](https://dexscreener.com/solana/x8UMiFUa6zfCNvhcVbSFng7osqmGhANi1nXn5XxEx1Z) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | take profit 4.5x | 4.352x | ?x | +0.8447 |
 | [CMSiVy…](https://dexscreener.com/solana/CMSiVyVUtwz8UB8WVp3EcPhTsbnyCsAn683K9Qyrpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.767x | ?x | -0.0587 |
 | [29A2P8…](https://dexscreener.com/solana/29A2P8CkpwMhZ975cWRHde1dbSe6cz5yWpvUqqA4pump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.903x | ?x | -0.0244 |
 | [DdcZrt…](https://dexscreener.com/solana/DdcZrtzYyZtjLqEmpEegbF5rGz6moTanGMRiV5PXMASS) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | stop-loss 0.46x | 0.436x | ?x | -0.1420 |
