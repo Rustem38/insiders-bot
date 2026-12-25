@@ -381,6 +381,7 @@
     "KNoTuHz4QEgsuQnTVBuD8NsviNaoLUYbMwuqkRRDfLN",
     "R5cJa46bYHMYrX1uCapJoHths1Y5Pd1uDtxbYZSyrUp",
     "RFNW1HHByoJwBjT5z9fVXzUpNqLA6QoeLbNFqbmpump",
+    "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
     "SfboZJy1LPBejVVUDmgjjgLFVS1HcfQufAjFiq2pump",
     "TAiLxQhVTADM4hng8gRwKuGYv4kVszj6LLhR3z5sCGk",
     "VyNpLdEEMKweVqz4acvpc7yPG7MfNGkd8Xtw7hopump",
@@ -393,10 +394,10 @@
     "zuWHy5rMbUpujK7nC5viAKAERYNuE2GUNA5xqNUpump"
    ],
    "wallets": 2,
-   "sol_in": 32.67,
-   "sol_uit": 3.25,
+   "sol_in": 32.93,
+   "sol_uit": 3.51,
    "x2": 0,
-   "buys": 53
+   "buys": 54
   },
   {
    "funders": [
@@ -438,6 +439,7 @@
     "Gj9NWySPGbFwyUhdnRdyTv8xXwwWJCK3TLZ9ULdQpump",
     "Gq5eW7Mog4tAizybKLjdkZqtpp4XpWbVzCNEeBuvVnxz",
     "H1qCdzitM2CcFmXpWavTE3GGZmpUeMY5dPQruqPppump",
+    "H6Q3fPpvhF3H7H81v52wXWaG9xcSde6oPJHXG7KVpump",
     "HQxhaNMfdxnVK8rQkuK8hNQgAzSM3HntTJuqeVNzpump",
     "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
     "Hq8ZWTqWkN674zYQQqYK7nvVeZFisiKtbm8kcYrVpump",
@@ -456,11 +458,11 @@
     "ucR7FSrutaPjSFoxsGCwv6zBNjURoXXiwtqrHUhkGrw",
     "wEVwPzpADSb3wDDJ4V2Tzn6cAgsgKpTuhqs8pCWpump"
    ],
-   "wallets": 32,
-   "sol_in": 106181.08,
+   "wallets": 33,
+   "sol_in": 106183.59,
    "sol_uit": 21.63,
    "x2": 0,
-   "buys": 57
+   "buys": 58
   },
   {
    "funders": [
@@ -1033,16 +1035,17 @@
     "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump",
     "FR1unUuNBfoUiuiH2qQCkZeF1wQVuyRLfsz41hGopump",
     "GRUoxsVnAdP6s4kvpdyLHvZFKgHujsv5gUaAYMtSpump",
+    "H6Q3fPpvhF3H7H81v52wXWaG9xcSde6oPJHXG7KVpump",
     "H7Y2KbTNi4KehHrqgV8jNFLTXxP2Lsyj6yQiMZnrpump",
     "Hq8ZWTqWkN674zYQQqYK7nvVeZFisiKtbm8kcYrVpump",
     "J3JD1ZNrMRAB5vJQEdVYbJN4PvQ9eNDYk96HU53Wpump",
     "UR1Lc2UhQ2mtUhLdZFc8fUCQSVsNz441vqFwPYfpump"
    ],
    "wallets": 4,
-   "sol_in": 71.26,
+   "sol_in": 71.33,
    "sol_uit": 54.39,
    "x2": 0,
-   "buys": 17
+   "buys": 18
   },
   {
    "funders": [
@@ -1062,13 +1065,14 @@
     "DusKYusjQuy4Qb1Y794ajbknHfbapMvJCuWcDHkZpump",
     "EkNR7RGRW93ca4is9nXXwcX5NBG1j6GW6F45unjcpump",
     "FhAJNv5AUjFoZp65qZij6RqZUGagxX7kq88opUeepump",
-    "GwKpzn5pBSCDZxAwkSMHMjZBADrqvTYTAN8sy6dJpump"
+    "GwKpzn5pBSCDZxAwkSMHMjZBADrqvTYTAN8sy6dJpump",
+    "H6Q3fPpvhF3H7H81v52wXWaG9xcSde6oPJHXG7KVpump"
    ],
    "wallets": 10,
-   "sol_in": 17.73,
+   "sol_in": 19.23,
    "sol_uit": 3.98,
    "x2": 1,
-   "buys": 15
+   "buys": 16
   },
   {
    "funders": [
@@ -1369,6 +1373,27 @@
   },
   {
    "funders": [
+    "FDdLwDybDGjUY1XuGFm6Na4HRQKykG27u2WB18TYC1iz",
+    "3SiQo8MJMzXaZcJexMivmk5CRgrNxDUh4bDbgb3wFAmW",
+    "FcGDnpGRNcEFGTG4GnzmfGkbk2Kn5NCjeGFkyVRpSYse"
+   ],
+   "coins": [
+    "5KMmHArffDFqi83VuBenXyDU2RTj3uNJLWZMHV7cpump",
+    "7e2mR8Y6V2h1JY7711BbjAQ2ccgUxY1M8Stn4ygKpump",
+    "9kYU9aBEQTXaVvNJJydaD5gyapWvtCtcAw37GR26pump",
+    "AV1iyRp5PKdoA46LFudTAxM58hox4jMHR3s1m3nvETCH",
+    "H6Q3fPpvhF3H7H81v52wXWaG9xcSde6oPJHXG7KVpump",
+    "HzBPThrLmoHZp5o9rf3Vq1k7ZAi7vwWp5WzAiMutpump",
+    "zuWHy5rMbUpujK7nC5viAKAERYNuE2GUNA5xqNUpump"
+   ],
+   "wallets": 2,
+   "sol_in": 5.02,
+   "sol_uit": 0.0,
+   "x2": 0,
+   "buys": 9
+  },
+  {
+   "funders": [
     "Dv34prGm2BT7Ph2n6qKLgzeLgjnii87RJJ7Db6ZQQvKM"
    ],
    "coins": [
@@ -1459,26 +1484,6 @@
    "wallets": 2,
    "sol_in": 17.87,
    "sol_uit": 5.55,
-   "x2": 0,
-   "buys": 8
-  },
-  {
-   "funders": [
-    "3SiQo8MJMzXaZcJexMivmk5CRgrNxDUh4bDbgb3wFAmW",
-    "FDdLwDybDGjUY1XuGFm6Na4HRQKykG27u2WB18TYC1iz",
-    "FcGDnpGRNcEFGTG4GnzmfGkbk2Kn5NCjeGFkyVRpSYse"
-   ],
-   "coins": [
-    "5KMmHArffDFqi83VuBenXyDU2RTj3uNJLWZMHV7cpump",
-    "7e2mR8Y6V2h1JY7711BbjAQ2ccgUxY1M8Stn4ygKpump",
-    "9kYU9aBEQTXaVvNJJydaD5gyapWvtCtcAw37GR26pump",
-    "AV1iyRp5PKdoA46LFudTAxM58hox4jMHR3s1m3nvETCH",
-    "HzBPThrLmoHZp5o9rf3Vq1k7ZAi7vwWp5WzAiMutpump",
-    "zuWHy5rMbUpujK7nC5viAKAERYNuE2GUNA5xqNUpump"
-   ],
-   "wallets": 2,
-   "sol_in": 4.52,
-   "sol_uit": 0.0,
    "x2": 0,
    "buys": 8
   },
