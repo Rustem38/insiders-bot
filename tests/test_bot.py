@@ -403,10 +403,11 @@ class LiveBot(unittest.TestCase):
     def test_one_funded_wallet_is_enough(self):
         """Rus 25-12: '1 keer is genoeg'."""
         self._fund("SOLO", 4.0)
-        self._fund("KLEIN", 0.1)
+        self._fund("KLEIN", 0.1)          # Rus 25-12: 0,1 SOL is genoeg
+        self._fund("TEWEINIG", 0.05)
         self.bot.off = {"UIT"}
         self._fund("UIT", 4.0)
-        self.assertEqual(set(self.bot.st["follow"]), {"SOLO"})
+        self.assertEqual(set(self.bot.st["follow"]), {"SOLO", "KLEIN"})
         self.assertIn("SOLO", self.bot.wanted())
         self.bot.on_tx("SOLO", _rawtx(["SOLO"], [int(5e9)], [int(4e9)], [], [("SOLO", "ZELFpump", 5e6)],
                                       logs=["Program log: Instruction: Create"], t=int(self.now[0])))

@@ -37,7 +37,7 @@ from . import chainprice
 from .groups import KNOWN_EXCHANGES
 from . import coinwatch
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
-                     MIN_FUND_SOL, find_fresh_groups)
+                     find_fresh_groups)
 
 WSOL = "So11111111111111111111111111111111111111112"
 SKIP_MINTS = {WSOL, "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
@@ -473,7 +473,8 @@ DIENST_SHARE = 0.9          # alleen bij bijna volle uurlimiet diensten overslaa
 BRON_MAX_MC = 30_000        # Rus 25-12: "na 30k zijn we absoluut laat": boven deze marktwaarde kopen we geen bron meer na
 BLIJFT_ZO = ("K9nnvP",)     # Rus 25-12: "deze mag wel blijven zoals ie is": geen grens en alleen groepjes volgen
 LOS_MAX_TX = 10             # een los gevulde wallet die na zoveel transacties nog niets kocht, is geen launch-wallet (als bij P)
-P_MIN_SOL = 0.5             # optie P: kreeg een wallet minstens zoveel van een bron, dan volgen we die ook even
+LOS_MIN_SOL = 0.1           # Rus 25-12: "0,1 sol is genoeg": vanaf dit bedrag volgen we een wallet die geld kreeg van een bron
+P_MIN_SOL = LOS_MIN_SOL             # optie P: kreeg een wallet minstens zoveel van een bron, dan volgen we die ook even
 P_FOLLOW = 15               # optie P: hooguit zoveel van zulke wallets per bron, de nieuwste eerst
 QUICK_LAG = 45              # optie N/O: traders verkopen vaak binnen een minuut, later instappen zegt niets
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
@@ -743,7 +744,7 @@ class Live:
                 tr.append([ts, dest, sol])
             self.st["transfers"][addr] = [x for x in tr if now - x[0] <= FOLLOW_FOR][-300:]
             # Rus 25-12: "1 keer is genoeg": elke wallet die SOL van een bron krijgt, niet alleen groepjes van 3 of meer
-            los = {d for t0, d, sol in tr if t0 == ts and sol >= MIN_FUND_SOL and d not in KNOWN_EXCHANGES
+            los = {d for t0, d, sol in tr if t0 == ts and sol >= LOS_MIN_SOL and d not in KNOWN_EXCHANGES
                    and not addr.startswith(BLIJFT_ZO)}
             for w in los | find_fresh_groups(self.st["transfers"][addr], int(now)):
                 if w not in self.st["follow"] and w not in self.makers and w not in getattr(self, "off", ()):
