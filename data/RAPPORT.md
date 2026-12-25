@@ -1,13 +1,13 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-25 07:56 UTC · test loopt 7.0 dagen
+Bijgewerkt: 2026-12-25 13:43 UTC · test loopt 7.2 dagen
 
 | | |
 | --- | --- |
-| Afgesloten trades | 24 (winst 4, verlies 20) |
-| Open trades | 9 |
-| Winst/verlies | +16257489.604 SOL bij 0.25 SOL per trade |
-| Gem. onze x | 2688077.98x |
+| Afgesloten trades | 27 (winst 4, verlies 23) |
+| Open trades | 7 |
+| Winst/verlies | +16257489.379 SOL bij 0.25 SOL per trade |
+| Gem. onze x | 2389402.73x |
 | Gem. insider x | 0.62x |
 | Test geslaagd? | JA (doel: winst na kosten, min. 50 trades) |
 
@@ -15,6 +15,9 @@ Bijgewerkt: 2026-12-25 07:56 UTC · test loopt 7.0 dagen
 
 | Token | Insider | Reden | Onze x | Insider x | Winst SOL |
 | --- | --- | --- | --- | --- | --- |
+| [CMSiVy…](https://dexscreener.com/solana/CMSiVyVUtwz8UB8WVp3EcPhTsbnyCsAn683K9Qyrpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.767x | ?x | -0.0587 |
+| [29A2P8…](https://dexscreener.com/solana/29A2P8CkpwMhZ975cWRHde1dbSe6cz5yWpvUqqA4pump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.903x | ?x | -0.0244 |
+| [DdcZrt…](https://dexscreener.com/solana/DdcZrtzYyZtjLqEmpEegbF5rGz6moTanGMRiV5PXMASS) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | stop-loss 0.46x | 0.436x | ?x | -0.1420 |
 | [SPCXxc…](https://dexscreener.com/solana/SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | take profit 43099269.9x | 41474495.783x | ?x | +10451572.6853 |
 | [4T2rzv…](https://dexscreener.com/solana/4T2rzv2ERqF8npeehP8dRt7wiM8vg7Qt8j2bjeDfpump) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | maximale looptijd (geen swaps meer) | 0.744x | ?x | -0.0644 |
 | [6c8yjU…](https://dexscreener.com/solana/6c8yjUcjoFJAZGdWEPEBedPpp8Me9YNjHHJePEA5pump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.867x | ?x | -0.0335 |
