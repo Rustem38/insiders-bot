@@ -168,6 +168,11 @@ def log_kind(logs):
     return "other"
 
 
+def ws_deel(addr, delen=None):
+    """Vaste verbinding voor dit adres."""
+    return sum(map(ord, addr)) % (delen or WS_DELEN)
+
+
 def needs_tx(role, kind):
     """Moeten we de hele tx ophalen (1 credit)? role: 'maker', 'follow', 'wacht' of 'open'."""
     if role == "maker":
@@ -482,7 +487,8 @@ LOS_MAX_TX = 10             # een los gevulde wallet die na zoveel transacties n
 LOS_MIN_SOL = 0.1           # Rus 25-12: "0,1 sol is genoeg": vanaf dit bedrag volgen we een wallet die geld kreeg van een bron
 P_MIN_SOL = LOS_MIN_SOL             # optie P: kreeg een wallet minstens zoveel van een bron, dan volgen we die ook even
 P_FOLLOW = 15               # optie P: hooguit zoveel van zulke wallets per bron, de nieuwste eerst
-R_DELEN = 3                 # optie R: makers verdeeld over 3 verbindingen (max 1.000 abonnementen per verbinding)
+WS_DELEN = 5                # Helius: max 1.000 abonnementen per verbinding. Tot 25-12 stond alles op 1 verbinding (1.670): de rest viel stil weg
+R_DELEN = 3                 # optie R: makers op eigen verbindingen
 QUICK_LAG = 45              # optie N/O: traders verkopen vaak binnen een minuut, later instappen zegt niets
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
@@ -570,10 +576,11 @@ class Live:
                         t[k]["status"] = "ongeldig"
         self.st = st
         self.makers = set()
-        self.subs = {}          # sub id -> adres
+        self.subs = {}          # (deel, sub id) -> adres
         self.watching = set()   # adressen met een abonnement
         self.last_price_fetch = defaultdict(float)
         self.ws = None
+        self.wss = {}           # deel -> open verbinding
         self._req = 0
         self._pending = {}
 
@@ -1450,25 +1457,75 @@ class Live:
     async def _subscribe(self, addr):
         self._req += 1
         self._pending[self._req] = addr
-        await self.ws.send(json.dumps({"jsonrpc": "2.0", "id": self._req, "method": "logsSubscribe",
-                                       "params": [{"mentions": [addr]}, {"commitment": "confirmed"}]}))
         self.watching.add(addr)
+        await self.wss[ws_deel(addr)].send(json.dumps({"jsonrpc": "2.0", "id": self._req, "method": "logsSubscribe",
+                                                       "params": [{"mentions": [addr]}, {"commitment": "confirmed"}]}))
 
     async def _unsubscribe(self, addr):
-        for sid, a in list(self.subs.items()):
+        for (deel, sid), a in list(self.subs.items()):
             if a == addr:
                 self._req += 1
-                await self.ws.send(json.dumps({"jsonrpc": "2.0", "id": self._req, "method": "logsUnsubscribe",
-                                               "params": [sid]}))
-                del self.subs[sid]
+                await self.wss[deel].send(json.dumps({"jsonrpc": "2.0", "id": self._req, "method": "logsUnsubscribe",
+                                                      "params": [sid]}))
+                del self.subs[deel, sid]
         self.watching.discard(addr)
 
-    async def _sync_subs(self):
+    async def _sync_subs(self, deel=None):
+        """Abonnementen bijwerken op de open verbindingen (of alleen op dit deel)."""
         want = self.wanted()
+        mag = lambda a: ws_deel(a) in self.wss and deel in (None, ws_deel(a))      # noqa: E731
         for a in want - self.watching:
-            await self._subscribe(a)
+            if mag(a) and a not in self.watching:      # een andere ronde kan hem net gedaan hebben
+                await self._subscribe(a)
         for a in self.watching - want:
-            await self._unsubscribe(a)
+            if mag(a):
+                await self._unsubscribe(a)
+
+    def _op_antwoord(self, deel, msg):
+        """Antwoord op een abonnement-verzoek. Een geweigerd adres proberen we bij de volgende ronde opnieuw."""
+        addr = self._pending.pop(msg["id"])
+        if isinstance(msg.get("result"), int):
+            self.subs[deel, msg["result"]] = addr
+        elif msg.get("error"):
+            self.watching.discard(addr)
+            self.geweigerd = getattr(self, "geweigerd", 0) + 1
+            if self.geweigerd in (1, 100, 1000):
+                print(f"abonnement geweigerd ({self.geweigerd}x, {len(self.subs)} gelukt): {str(msg['error'])[:150]}")
+
+    async def _luister(self, deel):
+        """Eén van de WS_DELEN verbindingen: elk adres hoort bij een vast deel, zodat geen verbinding boven de 1.000 komt."""
+        import websockets   # alleen op de server nodig (pip install websockets)
+        fout = 0
+        while True:
+            try:
+                async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
+                    self.subs = {k: a for k, a in self.subs.items() if k[0] != deel}
+                    self._pending = {i: a for i, a in self._pending.items() if ws_deel(a) != deel}
+                    self.watching = {a for a in self.watching if ws_deel(a) != deel}
+                    self.wss[deel] = self.ws = ws
+                    await self._sync_subs(deel)
+                    print(f"verbonden (deel {deel + 1} van {WS_DELEN}), {len(self.watching)} abonnementen")
+                    fout = 0
+                    async for raw in ws:
+                        msg = json.loads(raw)
+                        if "id" in msg and msg["id"] in self._pending:
+                            self._op_antwoord(deel, msg)
+                            continue
+                        if msg.get("method") != "logsNotification":
+                            continue
+                        p = msg["params"]
+                        addr = self.subs.get((deel, p["subscription"]))
+                        v = p["result"]["value"]
+                        if addr and not v.get("err"):
+                            asyncio.create_task(self._handle(addr, v["signature"], v.get("logs")))
+                    raise ConnectionError("verbinding gesloten")
+            except Exception as e:
+                self.wss.pop(deel, None)
+                self.ws = next(iter(self.wss.values()), None)
+                fout += 1
+                wait = min(120, 5 * 2 ** min(fout - 1, 5))
+                print(f"websocket deel {deel + 1} weg, opnieuw verbinden over {wait} s:", e)
+                await asyncio.sleep(wait)
 
     def role_of(self, addr):
         trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
@@ -2123,7 +2180,7 @@ class Live:
                 async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
                     nr, vraagt, subs, volgt = 0, {}, {}, set()
                     while True:
-                        want = {a for a in makerkoop.makers(self.st.get("rwatch", {})) if sum(map(ord, a)) % R_DELEN == deel}
+                        want = {a for a in makerkoop.makers(self.st.get("rwatch", {})) if ws_deel(a, R_DELEN) == deel}
                         for a in want - volgt:
                             nr += 1
                             vraagt[nr] = a
@@ -2287,7 +2344,6 @@ class Live:
             await asyncio.sleep(120)
 
     async def run(self):
-        import websockets   # alleen op de server nodig (pip install websockets)
         _SECRETS[:] = [self.key, self.gh_token]
         self.start_status_server()
         self.load_makers()
@@ -2301,37 +2357,7 @@ class Live:
         asyncio.create_task(self._makers_kopen())
         for deel in range(R_DELEN):
             asyncio.create_task(self._makers_volgen(deel))
-        while True:
-            try:
-                async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
-                    self.ws, self.subs, self.watching, self._pending = ws, {}, set(), {}
-                    await self._sync_subs()
-                    print(f"verbonden, {len(self.watching)} abonnementen")
-                    self._ws_fail = 0
-                    async for raw in ws:
-                        msg = json.loads(raw)
-                        if "id" in msg and msg["id"] in self._pending:
-                            addr = self._pending.pop(msg["id"])
-                            if isinstance(msg.get("result"), int):
-                                self.subs[msg["result"]] = addr
-                            elif msg.get("error"):
-                                self.geweigerd = getattr(self, "geweigerd", 0) + 1
-                                if self.geweigerd in (1, 100, 1000):
-                                    print(f"abonnement geweigerd ({self.geweigerd}x, {len(self.subs)} gelukt): {str(msg['error'])[:150]}")
-                            continue
-                        if msg.get("method") != "logsNotification":
-                            continue
-                        p = msg["params"]
-                        addr = self.subs.get(p["subscription"])
-                        v = p["result"]["value"]
-                        if addr and not v.get("err"):
-                            asyncio.create_task(self._handle(addr, v["signature"], v.get("logs")))
-            except Exception as e:
-                self._ws_fail = getattr(self, "_ws_fail", 0) + 1
-                wait = min(120, 5 * 2 ** min(self._ws_fail - 1, 5))
-                print(f"websocket weg, opnieuw verbinden over {wait} s:", e)
-                self.ws = None
-                await asyncio.sleep(wait)
+        await asyncio.gather(*(self._luister(deel) for deel in range(WS_DELEN)))
 
 
 def main(data_dir="data", repo_dir="."):

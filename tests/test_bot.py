@@ -1378,7 +1378,7 @@ class TestOptieR(unittest.TestCase):
         sys.modules["websockets"] = nep
 
         async def kort():
-            taak = asyncio.create_task(b._makers_volgen(sum(map(ord, "DEV")) % self.live.R_DELEN))
+            taak = asyncio.create_task(b._makers_volgen(self.live.ws_deel("DEV", self.live.R_DELEN)))
             await asyncio.sleep(0.4)
             taak.cancel()
         try:
@@ -1390,6 +1390,37 @@ class TestOptieR(unittest.TestCase):
                 del sys.modules["websockets"]
         self.assertEqual(WS.verstuurd[0]["params"][0], {"mentions": ["DEV"]})
         self.assertEqual(b._rkoop[0][:2], ("COIN", "DEV"))
+
+    def test_abonnementen_verdeeld_over_verbindingen(self):
+        import asyncio
+        b, live = self.b, self.live
+        namen = {f"W{i:04d}" for i in range(3000)}
+        b.wanted = lambda: namen
+        per = {}
+
+        class WS:
+            def __init__(self, deel):
+                self.deel = deel
+
+            async def send(self, m):
+                m = json.loads(m)
+                per.setdefault(self.deel, []).append(m)
+        b.wss = {d: WS(d) for d in range(live.WS_DELEN - 1)}           # laatste deel nog niet verbonden
+        asyncio.run(b._sync_subs())
+        self.assertNotIn(live.WS_DELEN - 1, per)
+        b.wss[live.WS_DELEN - 1] = WS(live.WS_DELEN - 1)
+        asyncio.run(b._sync_subs())
+        self.assertEqual(sum(map(len, per.values())), 3000)
+        self.assertLess(max(map(len, per.values())), 1000)
+        i = per[0][0]["id"]
+        a = per[0][0]["params"][0]["mentions"][0]
+        b._op_antwoord(0, {"id": i, "error": {"code": -32006}})
+        self.assertNotIn(a, b.watching)                                  # geweigerd: volgende ronde opnieuw
+        b._op_antwoord(0, {"id": per[0][1]["id"], "result": 9})
+        a = b.subs[0, 9]
+        b.wanted = lambda: namen - {a}
+        asyncio.run(b._sync_subs())
+        self.assertNotIn((0, 9), b.subs)
 
     def test_maker_die_al_verkocht_niet(self):
         self.assertIsNone(self.b.open_r("COIN", "DEV", self.s, self.nu[0], 5.0, 0.2))
