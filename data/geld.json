@@ -108,9 +108,10 @@
   "coins": [
    "3BsakLoKJq8sNyXL3rtETH38apYusuN3jG9pd9KTpump",
    "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump",
-   "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump"
+   "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump",
+   "4BnpeiTbCMPbyoQj8QzEUqgCTVNPeCamcPpTK25hpump"
   ],
-  "sol": 97.93,
+  "sol": 184.4,
   "kind": "beurs/dienst"
  },
  "6tckHFBpiJ8YgYN8FUskvtvTpXQZ55g5LHeo1kvELoDQ": {
@@ -463,6 +464,20 @@
    "5bJb9LTTogDd9HATCypShSpb9QeL24hyb7XQ8ZVLpump"
   ],
   "sol": 3.0,
+  "kind": "wallet"
+ },
+ "9JGuAkSDoQHsjAVYZ4sgQAho6ZpnzBdTQtmRTWNZAoMX": {
+  "coins": [
+   "4BnpeiTbCMPbyoQj8QzEUqgCTVNPeCamcPpTK25hpump"
+  ],
+  "sol": 50.0,
+  "kind": "wallet"
+ },
+ "7FXA2Rzwg53YqS7GGKCxKb4NxruxAdvCyQu15Ypj2YEF": {
+  "coins": [
+   "4BnpeiTbCMPbyoQj8QzEUqgCTVNPeCamcPpTK25hpump"
+  ],
+  "sol": 36.47,
   "kind": "wallet"
  }
 }
