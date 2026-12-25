@@ -407,6 +407,11 @@ class LiveBot(unittest.TestCase):
         self._fund("TEWEINIG", 0.05)
         self.bot.off = {"UIT"}
         self._fund("UIT", 4.0)
+        ins = [{"program": "system", "parsed": {"type": "transfer", "info": {"source": "MAKER", "destination": "POOL",
+                                                                              "lamports": int(1e9)}}}]
+        self.bot.on_tx("MAKER", _rawtx(["MAKER"], [int(9e9)], [int(8e9)], [], [("MAKER", "IETSpump", 5e6)], ins=ins,
+                                       t=int(self.now[0])))        # koop: de SOL gaat naar de pool, geen verse wallet
+        self.bot.st["trades"].clear()
         self.assertEqual(set(self.bot.st["follow"]), {"SOLO", "KLEIN"})
         self.assertIn("SOLO", self.bot.wanted())
         self.bot.on_tx("SOLO", _rawtx(["SOLO"], [int(5e9)], [int(4e9)], [], [("SOLO", "ZELFpump", 5e6)],

@@ -144,6 +144,12 @@ def sol_transfers_from(tx, src):
     return out
 
 
+def pure_transfer(tx):
+    """Alleen SOL overgemaakt, geen handel? Bij een koop gaat de SOL naar de pool en fooien-adressen: die volgen we niet."""
+    m = tx.get("meta") or {}
+    return not m.get("preTokenBalances") and not m.get("postTokenBalances")
+
+
 SYSTEM_PROGRAMS = {"11111111111111111111111111111111", "ComputeBudget111111111111111111111111111111"}
 
 
@@ -705,8 +711,9 @@ class Live:
 
     def wanted(self):
         now = self.clock()
+        # tussen 01:45 en 02:10 op 25-12 kwamen er ook pool-adressen op deze lijst (geen "puur"): die laten we los
         self.st["follow"] = {w: v for w, v in self.st["follow"].items()
-                             if now - v["since"] <= FOLLOW_FOR and v["maker"] in self.makers}
+                             if (v.get("puur") or not 1798159500 <= v["since"] <= 1798162200) and now - v["since"] <= FOLLOW_FOR and v["maker"] in self.makers}
         open_mints = {t["mint"] for t in self.st["trades"] if t["status"] in ("wacht", "open")}
         # een verse wallet die al gekocht heeft, gaf zijn signaal: niet meer apart volgen (scheelt credits;
         # verkopen van de groep zien we via het abonnement op de coin zelf)
@@ -745,10 +752,10 @@ class Live:
             self.st["transfers"][addr] = [x for x in tr if now - x[0] <= FOLLOW_FOR][-300:]
             # Rus 25-12: "1 keer is genoeg": elke wallet die SOL van een bron krijgt, niet alleen groepjes van 3 of meer
             los = {d for t0, d, sol in tr if t0 == ts and sol >= LOS_MIN_SOL and d not in KNOWN_EXCHANGES
-                   and not addr.startswith(BLIJFT_ZO)}
+                   and pure_transfer(tx) and not addr.startswith(BLIJFT_ZO)}
             for w in los | find_fresh_groups(self.st["transfers"][addr], int(now)):
                 if w not in self.st["follow"] and w not in self.makers and w not in getattr(self, "off", ()):
-                    self.st["follow"][w] = {"maker": addr, "since": now}
+                    self.st["follow"][w] = {"maker": addr, "since": now, "puur": True}
                     print(f"volg verse wallet {w[:6]} van maker {addr[:6]}")
                     mine = sorted((v["since"], x) for x, v in self.st["follow"].items()
                                   if v["maker"] == addr and not v.get("bought"))
@@ -2009,7 +2016,7 @@ class Live:
             if (s and s["side"] == "buy") or gemaakt or f[addr]["n"] >= 10:
                 del f[addr]              # signaal gegeven, of te druk voor een verse launch-wallet
             return
-        for dest, sol in sol_transfers_from(tx, addr):
+        for dest, sol in sol_transfers_from(tx, addr) if pure_transfer(tx) else ():
             if sol >= P_MIN_SOL and dest not in f and dest not in KNOWN_EXCHANGES and dest not in self.p_bronnen() \
                     and dest not in self.top10.st["uit"] and not self.top10.st["dienst"].get(dest):
                 f[dest] = {"maker": bron, "since": now}
