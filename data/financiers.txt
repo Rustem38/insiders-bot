@@ -245,3 +245,17 @@ A7CxJ8v856tFYpQBQgC6SCvv57avokaKnGAwWpZMbybC  # auto-groep 59: betaalde bundels 
 8JkVMoJx95X8Z5zLTmVJMgVzRVvW28BFNTpnNv3LA8UZ  # auto-groep 59: betaalde bundels in 2 coins
 GLoDsH1Tussa6wgd3ATnuk5XdriVkz7V2tPDsrDayfNH  # auto-groep 77: betaalde bundels in 2 coins
 2icH8oKy1B5xtCBWT8vJXrLfSuUSExqHDpJ4UgZUeafT  # auto-groep 77: betaalde bundels in 2 coins
+CrNViA7MXmqwJYArRxKR2f7Qyu717yazfP7gMdi1Rg4R  # auto-groep 1: betaalde bundels in 135 coins
+4Ri6Rd7zN6M6H8jF3vPc6MqnmFioVcPaizZt3crLVGXd  # auto-groep 59: betaalde bundels in 3 coins
+HrMzhHxF7m2jFUc272wYMTch1ubrSrTMMhdX8SU1unzp  # auto-groep 59: betaalde bundels in 3 coins
+GfqFox9vBwSvtBbjujckQFqU6yxhHg2oQ2RjPhBsLfAx  # auto-groep 60: betaalde bundels in 3 coins
+EQUiJsxnuQVj11s6JFcXowgJLMW32UZimpNgkrgSy25N  # auto-groep 60: betaalde bundels in 3 coins
+8xcuj2bywAT5QVB7fsexr3phzAFT1JjSPbk97Wri3PhW  # auto-groep 63: betaalde bundels in 2 coins
+Bt6Viy98AkYwFL5VD15ScWY6BvzDCX3HJCM7Mj6pHJMa  # auto-groep 63: betaalde bundels in 2 coins
+FwHuEib8A75WUmVydXDMubM4y1Sjae7Rz9BKKrjTNcyM  # auto-groep 67: betaalde bundels in 2 coins
+EeAgvpxB6ZtnmCdSWbxX5CbD1dsEQmJXBwdCg3UpRe8E  # auto-groep 67: betaalde bundels in 2 coins
+9DUoQfDGNErUBXGvXng5RTV2wsY1tVc5rFU1pEi6FMaw  # auto-groep 68: betaalde bundels in 2 coins
+D8rSnPKgeKNhrJtaoutGPzWcWC8m9rPNZpHTxjkS9BmS  # auto-groep 27: betaalde bundels in 9 coins
+2YLXvHZCdBKR69nqoViebJd48VBrJvS8aJtYzDV1rkkq  # auto-groep 27: betaalde bundels in 9 coins
+BAT7jorF9tcKRyT4WHuX9UP1YiGJFZBgu5eJ1Cv3LzbA  # auto-groep 68: betaalde bundels in 2 coins
+3ArtL24FLk1DbHqtpXWxKbxMkA3suyLb9rxA42Gm6Cuy  # auto-groep 71: betaalde bundels in 2 coins

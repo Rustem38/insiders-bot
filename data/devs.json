@@ -3484,5 +3484,21 @@
   "dev_buy": 0.01,
   "early": 15,
   "t": 1798140183
+ },
+ "HBYMi3RGKkG7K6FbWZVcMG7vVQbAQHVhAErGnQZspump": {
+  "dev": "D33yprZMc7rZe9kevNHvXurSmuENEa7o1aHF95SLDknn",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 16.8,
+  "early": 12,
+  "t": 1798162956
+ },
+ "H2e4rXjN1jg8oohx2CjeourTqWn8JEAKmiJwYvHbREZh": {
+  "dev": "8qBp5rCLwBJXSCDgk5r6y6Mo8KgJDVhFpMrvgZVeCMui",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 16.2,
+  "early": 9,
+  "t": 1798162957
  }
 }
