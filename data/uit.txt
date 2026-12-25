@@ -91,7 +91,6 @@
 # UIT 24-12 ochtend (5 van 32 op 2x, -0.05 SOL) GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE
 # UIT 24-12 ochtend (4 van 18 op 2x, -0.04 SOL) C79kEyuNWSsoSeP7BADWGjwdy24XQfVQkeZUs9uMP6J9
 # UIT 24-12 09:05 (0 van 7 op 2x, -0.74 SOL) 2CDJRnG4hca5zAfcqEuAyKmViLULBgbH3jkWSbtJoYLi
-# UIT 24-12 09:05 (1 van 14 op 2x, +0.97 SOL) GXeNrCQV5MtTb416JU4wzwo6U6dCZewj5dF59eEDGQjH
 # UIT 24-12 09:05 (2 van 9 op 2x, -1.01 SOL) A7xvXEVMoH6eJrc6ZmNxgwdmDHwCsKu2NSmyFBqkq6cT
 # UIT 24-12 09:05 (5 van 22 op 2x, +1.33 SOL) A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR
 # UIT 24-12 09:05 (0 van 7 op 2x, -0.07 SOL) 84XgQHzhjUJ3uQ96tMyz6WLLYhr3ntwufqym7fhSwqJP

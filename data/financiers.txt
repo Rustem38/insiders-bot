@@ -261,3 +261,4 @@ BAT7jorF9tcKRyT4WHuX9UP1YiGJFZBgu5eJ1Cv3LzbA  # auto-groep 68: betaalde bundels 
 3ArtL24FLk1DbHqtpXWxKbxMkA3suyLb9rxA42Gm6Cuy  # auto-groep 71: betaalde bundels in 2 coins
 GEMZVSWdanyF8bredDrYbm9X4pC3xv1nTocNLBG5urDj  # auto-groep 1: betaalde bundels in 145 coins
 2KWjug8Xe8EZXTtZ4A5fzPMuoMiVPL9ymxfF6eLGrS1Q  # auto-groep 62: betaalde bundels in 3 coins
+GXeNrCQV5MtTb416JU4wzwo6U6dCZewj5dF59eEDGQjH  # trend: blijft aan, ook als hij de 2-van-de-8-regel niet haalt (Rus 25-12 23:08)
