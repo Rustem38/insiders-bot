@@ -36,6 +36,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import chainprice
 from .groups import KNOWN_EXCHANGES
 from . import coinwatch, makerkoop
+from .coinstrategie import Coinstrategie
 from .startkoop import Startkoop
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
                      find_fresh_groups)
@@ -1295,7 +1296,7 @@ class Live:
             out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
                        f"{sum(1 for o in os_ if (o.get('peak') or 0) >= TAKE_PROFIT)} haalden 2x · "
                        f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)}")
-        out += self.n_lines() + self.o_lines() + self.p_lines() + self.q_lines(trades) + self.r_lines() + self.optie_t.regels()
+        out += self.n_lines() + self.o_lines() + self.p_lines() + self.q_lines(trades) + self.r_lines() + self.optie_t.regels() + self.optie_u.regels()
         now = self.clock() if trades else 0
         blind = sum(1 for t in trades if (t.get("I") or {}).get("status") == "open"
                     and now - max(t.get("px_t") or 0, t.get("t_in") or 0) > BLIND_AFTER)
@@ -1587,7 +1588,8 @@ class Live:
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
                "ntrades": self.st.get("ntrades", [])[-12000:], "otrades": self.st.get("otrades", [])[-12000:],
-               "rtrades": self.st.get("rtrades", [])[-12000:], "strades": self.st.get("strades", [])[-12000:], "ttrades": self.st.get("ttrades", [])[-12000:], "rwatch": self.st.get("rwatch", {}),
+               "rtrades": self.st.get("rtrades", [])[-12000:], "strades": self.st.get("strades", [])[-12000:], "ttrades": self.st.get("ttrades", [])[-12000:],
+               "utrades": self.st.get("utrades", [])[-12000:], "ukijkt": self.optie_u.reden, "rwatch": self.st.get("rwatch", {}),
                "ptrades": self.st.get("ptrades", [])[-12000:], "top10": self.top10.st if getattr(self, "top10", None) else {},
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
@@ -2165,6 +2167,15 @@ class Live:
             self._optie_t = Startkoop(self, TRADE_SOL, FEE_SOL)
         return self._optie_t
 
+    @property
+    def optie_u(self):
+        if "_optie_u" not in self.__dict__:
+            from .hunt import GT
+            from .sources import _get
+            self._optie_u = Coinstrategie(self, FEE_SOL, lambda pad: _get(GT + pad),
+                                          lambda paren: (coinwatch._json("https://api.dexscreener.com/latest/dex/pairs/solana/" + ",".join(paren)) or {}).get("pairs") or [])
+        return self._optie_u
+
     def log(self, regel):
         print(regel)
 
@@ -2381,6 +2392,8 @@ class Live:
         asyncio.create_task(self._makers_zoeken())
         asyncio.create_task(self._makers_kopen())
         asyncio.create_task(self.optie_t.volg())
+        asyncio.create_task(self.optie_u.zoeken())
+        asyncio.create_task(self.optie_u.volgen())
         for deel in range(R_DELEN):
             asyncio.create_task(self._makers_volgen(deel))
         await asyncio.gather(*(self._luister(deel) for deel in range(WS_DELEN)))

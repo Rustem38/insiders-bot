@@ -2,6 +2,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -1411,6 +1412,118 @@ class TestOptieT(unittest.TestCase):
         self.tik(1.1, j)
         self.assertEqual(j["status"], "gemist")
         self.assertIn("+0.00 SOL · 0 trades", self.t.regels()[0])
+
+
+class TestOptieU(unittest.TestCase):
+    def setUp(self):
+        from insiders_bot import coinstrategie, live
+        self.u, self.nu = coinstrategie, [1_800_000_000.0]
+        self.b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: self.nu[0])
+        self.o = coinstrategie.Coinstrategie(self.b, 0.002)
+        coinstrategie.PAUZE = 0
+
+    def kaarsen(self, koersen, vol=lambda n: 10 + n):
+        n = len(koersen)
+        return [[self.nu[0] - 300 * (n - i), k, k, k, k, vol(i)] for i, k in enumerate(koersen)]
+
+    def test_kandidaten(self):
+        def pool(mint, uur=2, liq=60000, kopers=150, dex="pumpswap", quote=self.u.WSOL, vol=9000):
+            return {"attributes": {"address": "P" + mint, "reserve_in_usd": str(liq), "volume_usd": {"h1": str(vol)}, "market_cap_usd": "9e5",
+                                   "transactions": {"h1": {"buyers": kopers}},
+                                   "pool_created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(self.nu[0] - uur * 3600))},
+                    "relationships": {"base_token": {"data": {"id": "solana_" + mint}}, "quote_token": {"data": {"id": "solana_" + quote}},
+                                      "dex": {"data": {"id": dex}}}}
+        k = self.u.kandidaten([pool("GOED"), pool("JONG", uur=.9), pool("KLEIN", liq=49000), pool("STIL", kopers=99), pool("CURVE", dex="pump-fun"),
+                               pool("USDC", quote="X"), pool("DOOD", vol=4000), {}], self.nu[0])
+        self.assertEqual(list(k), ["GOED"])
+
+    def test_koersbeeld(self):
+        b = lambda ks, **kw: self.u.koersbeeld(self.kaarsen(ks, **kw), self.nu[0])
+        op = [1.0] * 15 + [1.2, 1.4, 1.6, 1.8, 2.0]
+        self.assertIsNone(b(op + [1.8, 1.6, 1.7, 1.85]))
+        self.assertEqual(b(op + [1.8, 1.6, 1.7, 1.75]), "trekt nog niet aan")
+        self.assertEqual(b(op + [1.9, 1.95]), "nog geen dip")
+        self.assertEqual(b(op), "nog geen dip")
+        self.assertEqual(b(op + [1.2, 1.9]), "te diep gezakt")
+        self.assertEqual(b([1.0] * 20 + [1.2, 1.0, 1.15]), "nog niet genoeg gestegen")
+        self.assertEqual(b(op + [1.8, 1.6, 1.7, 1.85], vol=lambda n: 99 - n), "volume stijgt niet")
+
+    def test_maker_en_houders(self):
+        v = self.u.mint_veilig
+        self.assertIsNone(v({"mintAuthority": None, "freezeAuthority": None, "extensions": [{"extension": "metadataPointer", "state": {}}]}))
+        self.assertEqual(v({"mintAuthority": "X"}), "maker kan bijmaken")
+        self.assertEqual(v({"freezeAuthority": "X"}), "maker kan blokkeren")
+        self.assertEqual(v({"extensions": [{"extension": "permanentDelegate", "state": {"delegate": "X"}}]}), "maker kan blokkeren")
+        rek = [("a", "POOL", 500), ("b", "KLUIS", 100)] + [(f"r{i}", f"w{i}", 10) for i in range(12)] + [("z", "w0", 5)]
+        deel, h = self.u.top10(rek, {"KLUIS": "Programma", "w0": self.u.SYSTEEM}, "POOL", 1000)
+        self.assertAlmostEqual(deel, 0.105)
+        self.assertEqual((len(h), h[0]), (10, {"r0": 10, "z": 5}))
+
+    def koop(self, mint="COIN"):
+        j = self.o.koop({"mint": mint, "pair": "P", "mc": 9e5, "kopers": 120, "liq": 60000, "oud": 7200}, .2, [{"a": 100.0}], self.nu[0])
+        if j:
+            self.tik(j, 1.0)
+        return j
+
+    def tik(self, j, x, liq=60000, vol=9000, sec=5, dump=False):
+        self.nu[0] += sec
+        self.o.stap(j, {"px": 1e-6 * x, "liq": liq, "vol": vol}, self.nu[0], dump)
+
+    def test_helft_en_rest(self):
+        j = self.koop()
+        self.assertEqual((j["status"], j["x"], j["inzet"]), ("open", 0.975, 0.25))       # kosten tellen mee
+        for x in (2.1, 2.1):
+            self.tik(j, x)
+        self.assertAlmostEqual(j["half"], 2.05, delta=.01)
+        for x in (3.0, 2.4, 2.2, 2.2):
+            self.assertEqual(j["status"], "open")
+            self.tik(j, x)
+        self.assertEqual((j["status"], j["reden"]), ("dicht", "rest 25% onder de top"))
+        self.assertAlmostEqual(j["pnl"], .125 * (j["half"] - 1) + .125 * (j["x"] - 1) - .006, places=3)
+
+    def test_alles_verkopen(self):
+        for kw, reden in (({"x": .7}, "stop-loss op -25%"), ({"x": 1, "liq": 47000}, "geld uit de pool gehaald"),
+                          ({"x": 1, "vol": 4000}, "handel opgedroogd"), ({"x": 1, "dump": True}, "grote houder verkocht"),
+                          ({"x": 1, "sec": 3 * 3600}, "na 3 uur te weinig gebeurd")):
+            j = self.koop(reden)
+            self.tik(j, **kw)
+            self.assertEqual(j["status"], "open")
+            self.tik(j, kw["x"], liq=kw.get("liq", 60000))
+            self.assertEqual((j["status"], j["reden"]), ("dicht", reden))
+        j = self.koop("LEEG")
+        self.tik(j, 5, liq=100)                               # hoge koers, maar er zit niets meer in de pool
+        self.assertEqual(j["reden"], "pool leeggehaald")
+        self.assertAlmostEqual(j["pnl"], -j["inzet"] - .004, places=3)
+
+    def test_grenzen(self):
+        for m in "ABC":
+            self.koop(m)
+        self.assertIsNone(self.koop("D"))                      # hooguit 3 tegelijk
+        self.o.trades[0].update(status="dicht", pnl=-0.25)
+        self.assertIsNone(self.koop("A"))                      # een coin maar een keer
+        self.assertAlmostEqual(self.koop("D")["inzet"], 0.2)   # 20% van wat er over is
+
+    def test_zoekronde(self):
+        tijd = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(self.nu[0] - 9000))
+        pool = {"attributes": {"address": "PAAR", "reserve_in_usd": "80000", "volume_usd": {"h1": "20000"}, "fdv_usd": "9e5",
+                               "transactions": {"h1": {"buyers": 300}}, "pool_created_at": tijd},
+                "relationships": {"base_token": {"data": {"id": "solana_COIN"}}, "quote_token": {"data": {"id": "solana_" + self.u.WSOL}},
+                                  "dex": {"data": {"id": "pumpswap"}}}}
+        k = self.kaarsen([1.0] * 15 + [1.5, 2.0, 1.6, 1.85])
+        self.o.g = lambda pad: {"data": [pool]} if "trending" in pad else {"data": {"attributes": {"ohlcv_list": k[::-1]}}}
+        acc = lambda wie, n: {"owner": "Tok", "data": {"parsed": {"info": {"owner": wie, "tokenAmount": {"uiAmount": n}}}}}
+        db = {"COIN": {"data": {"parsed": {"info": {"supply": "1000000000", "decimals": 6, "mintAuthority": None}}}},
+              "t1": acc("PAAR", 700), "t2": acc("WIE", 100), "WIE": {"owner": self.u.SYSTEEM, "data": ["", "base64"]}, "PAAR": {"owner": "Amm", "data": ["", "base64"]}}
+        def rpc(m, p, cost=1):
+            return {"value": [{"address": "t1"}, {"address": "t2"}] if m == "getTokenLargestAccounts" else [db.get(a) for a in p[0]]}
+        self.b.optie_t.rpc = rpc
+        (c, deel, h), = self.o.zoek(self.nu[0])
+        self.assertAlmostEqual(deel, 0.1)
+        j = self.o.koop(c, deel, h, self.nu[0])
+        self.assertFalse(self.o.gedumpt(j))
+        db["t2"] = acc("WIE", 40)
+        self.assertTrue(self.o.gedumpt(j))
+        self.assertIn("- U (", self.o.regels()[0])
 
 
 class TestOptieR(unittest.TestCase):
