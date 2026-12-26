@@ -1504,5 +1504,15 @@ class TestOptieR(unittest.TestCase):
         self.assertEqual(makerkoop.bijwerken(w, {"NIEUW": 999_900}, H(), {}, self.nu[0]), 0)       # niet nog eens
 
 
+class TestDNareken(unittest.TestCase):
+    def test_speel(self):
+        from insiders_bot.dnareken import speel
+        c = [[0, 1, 1, 1, 1], [60, 1, 2.3, .9, 2], [120, 2, 2.2, .1, .1]]
+        self.assertEqual(speel(c, 30)[:2], (2.0, "2x"))
+        self.assertEqual(speel([c[0], [60, 1, 2.3, .1, .1]], 30)[1], "stop")      # beide in één minuut = stop
+        self.assertEqual(speel(c, 30, "hoog", 60)[1], "stop")                     # een minuut later = duurder erin
+        self.assertIsNone(speel([[9000, 1, 1, 1, 1]], 30))
+
+
 if __name__ == "__main__":
     unittest.main()

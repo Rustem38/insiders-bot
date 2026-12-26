@@ -842,6 +842,7 @@ class Live:
                else "24 uur voorbij" if now - d["t_in"] >= MAX_HOLD_B else None)
         if why:
             d["status"], d["reden"] = "dicht", why
+            d["t_uit"] = now
             d["pnl"] = round(TRADE_SOL * (x - 1) - 2 * FEE_SOL, 4)
             print(f"OPTIE D VERKOOP {t['mint'][:8]} {d['x']}x: {why} ({d['pnl']:+} SOL)")
             void_bad_prices(t)
@@ -1577,7 +1578,8 @@ class Live:
         keep = ("mint", "maker", "how", "t_signal", "status", "x", "peak", "lag_s", "reden", "pnl", "entry", "t_in", "geijkt", "dex_checked", "px_t",
                 "maker_px", "maker_uit", "maker_uit_t")
         trades = [{**{k: t.get(k) for k in keep}, "entry_mc": self.entry_mc(t), "REAL": t.get("ECHT"),
-                   **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "t_half", "reden")}
+                   **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "t_half", "reden",
+                                                          "entry", "t_in", "t_trigger", "t_uit")}
                       for o in ("D", "E", "G", "I", "K", "J", "Q") if t.get(o)}}
                   for t in self.st["trades"][-12000:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
