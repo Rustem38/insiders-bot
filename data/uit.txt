@@ -225,3 +225,4 @@
 # UIT 26-12 02:35 (1 van 8 op 2x, -0.79 SOL) 89ucNf68tJ1dP81qW9CNTW8Rro8GBcWHmg7duutsDfMN
 # UIT 26-12 02:35 (5 van 23 op 2x, -0.69 SOL) CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A
 # UIT 26-12 02:35 (1 van 8 op 2x, -0.19 SOL) 7tUfooFRz2RLiot5Ta2Js1irrKUQAuVpPBrU9NVHywoh
+# UIT 26-12 03:35 (1 van 10 op 2x, -0.84 SOL) HpmPWQLTGjjAraja35Hx8VzsSGt9JdpGX2NqHW68usd5
