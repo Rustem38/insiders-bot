@@ -1584,7 +1584,7 @@ class Live:
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
                "ntrades": self.st.get("ntrades", [])[-12000:], "otrades": self.st.get("otrades", [])[-12000:],
-               "rtrades": self.st.get("rtrades", [])[-12000:], "rwatch": self.st.get("rwatch", {}),
+               "rtrades": self.st.get("rtrades", [])[-12000:], "strades": self.st.get("strades", [])[-12000:], "rwatch": self.st.get("rwatch", {}),
                "ptrades": self.st.get("ptrades", [])[-12000:], "top10": self.top10.st if getattr(self, "top10", None) else {},
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
@@ -2042,7 +2042,8 @@ class Live:
 
     # -- optie P (idee Rus 24-12): de groepen achter de top 10 van de 24-uurs-trend, zie top10.py. Eigen lijst st["ptrades"].
     def extra_trades(self):
-        return self.st.get("ntrades", []) + self.st.get("otrades", []) + self.st.get("ptrades", []) + self.st.get("rtrades", [])
+        return self.st.get("ntrades", []) + self.st.get("otrades", []) + self.st.get("ptrades", []) + self.st.get("rtrades", []) \
+            + self.st.get("strades", [])
 
     def p_bronnen(self):
         t = getattr(self, "top10", None)
@@ -2122,32 +2123,38 @@ class Live:
         for mint in makerkoop.makers(w).get(addr, []):
             s = swap_of(tx, mint=mint, wallet=addr)
             if makerkoop.is_bijkoop(s) and now - ts <= QUICK_LAG:
-                w[mint]["af"] = "bijkoop gezien"
-                self.__dict__.setdefault("_rkoop", []).append((mint, addr, s, ts))
+                opties = [o for o, k in (("R", "af"), ("S", "af_s")) if not w[mint].get(k)]
+                for o in opties:
+                    w[mint]["af" if o == "R" else "af_s"] = "bijkoop gezien"
+                self.__dict__.setdefault("_rkoop", []).append((mint, addr, s, ts, opties))
 
-    def open_r(self, mint, maker, s, ts, erin, eruit):
-        """Alleen als de maker nog niets van deze coin verkocht. Geen grens op de marktwaarde: bijkopen komt pas laat."""
-        rs = self.st.setdefault("rtrades", [])
+    def open_r(self, mint, maker, s, ts, erin, eruit, opt="R"):
+        """R: alleen als de maker nog niets van deze coin verkocht. S: verkopen maakt niet uit. Geen grens op de marktwaarde: bijkopen komt pas laat."""
+        rs = self.st.setdefault("rtrades" if opt == "R" else "strades", [])
         if mint in SKIP_MINTS or mint.endswith("BAGS") or any(j["mint"] == mint for j in rs):
             return None
-        if eruit > 0:
+        if opt == "R" and eruit > 0:
             print(f"optie R: maker {maker[:6]} koopt {mint[:8]} bij, maar verkocht er al voor {eruit:.2f} SOL van, niet kopen")
             return None
-        rs.append({"mint": mint, "maker": maker, "opt": "R", "how": f"maker kocht {s['sol']:.2f} SOL bij", "maker_px": s["price"],
-                   "maker_in": round(erin, 2), "first": ts, "t_signal": self.clock(),
+        rs.append({"mint": mint, "maker": maker, "opt": opt, "how": f"maker kocht {s['sol']:.2f} SOL bij", "maker_px": s["price"],
+                   "maker_in": round(erin, 2), "maker_uit_sol": round(eruit, 2), "first": ts, "t_signal": self.clock(),
                    "status": "wacht", "x": None, "peak": None})
-        print(f"OPTIE R: maker {maker[:6]} koopt {mint[:8]} bij ({s['sol']:.2f} SOL), meekopen")
+        print(f"OPTIE {opt}: maker {maker[:6]} koopt {mint[:8]} bij ({s['sol']:.2f} SOL), meekopen")
         return rs[-1]
 
     def r_lines(self):
         if "rwatch" not in self.st:
             return []
-        rs = [j for j in self.st.get("rtrades", []) if j["status"] in ("open", "dicht")]
-        vals = [self.i_value(j) for j in rs]
-        return [f"- R (maker koopt zijn eigen coin bij): {sum(vals):+.2f} SOL · {len(rs)} trades · "
-                f"{sum(1 for j in rs if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
-                f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)} · "
-                f"{len(makerkoop.makers(self.st['rwatch']))} makers gevolgd"]
+        out = []
+        for lijst, kop in (("rtrades", "- R (maker koopt zijn eigen coin bij, nog niets verkocht)"),
+                           ("strades", "- S (2e inkoop van de maker, verkocht of niet)")):
+            rs = [j for j in self.st.get(lijst, []) if j["status"] in ("open", "dicht")]
+            vals = [self.i_value(j) for j in rs]
+            out.append(f"{kop}: {sum(vals):+.2f} SOL · {len(rs)} trades · "
+                       f"{sum(1 for j in rs if j['peak'] >= TAKE_PROFIT)} haalden 2x · "
+                       f"W {sum(1 for v in vals if v > 0.01)} / V {sum(1 for v in vals if v < -0.01)} · "
+                       f"{len(makerkoop.makers(self.st['rwatch']))} makers gevolgd")
+        return out
 
     async def _makers_zoeken(self):
         from .sources import HeliusSource
@@ -2165,8 +2172,9 @@ class Live:
                 watch = {m: dict(w) for m, w in self.st.get("rwatch", {}).items()}     # kopie: st wordt intussen gebruikt
                 await asyncio.to_thread(makerkoop.bijwerken, watch, gezien, h, dienst, now)
                 for m, w in self.st.get("rwatch", {}).items():
-                    if w.get("af") and m in watch:
-                        watch[m]["af"] = w["af"]        # bijkoop gezien terwijl we makers opzochten
+                    for k in ("af", "af_s"):
+                        if w.get(k) and m in watch:
+                            watch[m][k] = w[k]          # bijkoop gezien terwijl we makers opzochten
                 self.st["rwatch"] = watch
             except Exception as e:
                 print(f"FOUT in optie R (gaat door): {type(e).__name__}: {e}")
@@ -2222,16 +2230,21 @@ class Live:
         while True:
             await asyncio.sleep(0.5)
             while self.__dict__.get("_rkoop"):
-                mint, maker, s, ts = self._rkoop.pop(0)
+                mint, maker, s, ts, opties = self._rkoop.pop(0)
                 try:
                     born = self.st["rwatch"][mint]["born"]
-                    erin, eruit = await asyncio.to_thread(makerkoop.saldo, self.rh, maker, mint, born)
-                    j = self.open_r(mint, maker, s, ts, max(erin, s["sol"]), eruit)
-                    if j:
-                        asyncio.create_task(self.quick(j))
+                    erin, eruit, eerder = await asyncio.to_thread(makerkoop.saldo, self.rh, maker, mint, born, ts)
+                    for o in opties:
+                        if o == "S" and not eerder:
+                            self.st["rwatch"][mint].pop("af_s", None)     # dit was pas zijn eerste inkoop: op de tweede wachten
+                            continue
+                        j = self.open_r(mint, maker, s, ts, max(erin, s["sol"]), eruit, o)
+                        if j:
+                            asyncio.create_task(self.quick(j))
                 except Exception as e:
                     if mint in self.st["rwatch"]:
-                        self.st["rwatch"][mint].pop("af", None)       # niet kunnen controleren: de volgende bijkoop telt
+                        for o in opties:
+                            self.st["rwatch"][mint].pop("af" if o == "R" else "af_s", None)       # niet kunnen controleren: de volgende bijkoop telt
                     print(f"FOUT in optie R {mint[:8]} (gaat door): {type(e).__name__}: {e}")
 
     async def _top10(self):

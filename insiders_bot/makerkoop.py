@@ -3,6 +3,7 @@
 Voorbeeld is TAPP (2DJHA6): de maker dumpte niet, maar stopte 139 SOL terug in zijn coin.
 1. Van elke coin die de bot al ziet (5m-trend, top 10, optie O) zoeken we de maker op en volgen we zijn wallet een dag.
 2. Koopt hij zijn eigen coin bij, dan kijken we of hij er sinds de launch nog niets van verkocht.
+   Optie S (Rus 26-12): zelfde signaal, maar verkopen maakt niet uit; wel moet het minstens zijn tweede inkoop zijn.
 3. Zo ja: meteen meekopen, zonder grens op de marktwaarde (eigen lijst st["rtrades"], verkopen als optie I).
 """
 from .groups import KNOWN_EXCHANGES, MIN_BUY, is_service
@@ -42,22 +43,23 @@ def bijwerken(watch, gezien, h, dienst, now, log=print):
 
 
 def makers(watch):
-    """{maker: [coins]} van wie we nog op een bijkoop wachten."""
+    """{maker: [coins]} van wie we nog op een bijkoop wachten, voor optie R ("af") of optie S ("af_s")."""
     out = {}
     for m, w in list(watch.items()):
-        if w["maker"] and not w.get("af"):
+        if w["maker"] and not (w.get("af") and w.get("af_s")):
             out.setdefault(w["maker"], []).append(m)
     return out
 
 
-def saldo(h, maker, mint, born):
-    """(SOL erin, SOL eruit) van de maker in zijn eigen coin sinds de launch."""
+def saldo(h, maker, mint, born, ts=None):
+    """(SOL erin, SOL eruit, aantal kopen vóór ts) van de maker in zijn eigen coin sinds de launch."""
     r = h._rpc("getTransactionsForAddress", [maker, {"transactionDetails": "signatures", "sortOrder": "asc", "limit": 1000,
                                                       "filters": {"status": "succeeded", "blockTime": {"gte": born}}}])
     if r is None:
         raise RuntimeError("geen antwoord")
     sw = [s for s in h.parse_signatures([x["signature"] for x in r.get("data", [])], focus=mint) if s.wallet == maker]
-    return sum(s.sol_amount for s in sw if s.side == "buy"), sum(s.sol_amount for s in sw if s.side == "sell")
+    return (sum(s.sol_amount for s in sw if s.side == "buy"), sum(s.sol_amount for s in sw if s.side == "sell"),
+            sum(1 for s in sw if s.side == "buy" and ts and s.timestamp < ts))
 
 
 def is_bijkoop(s):

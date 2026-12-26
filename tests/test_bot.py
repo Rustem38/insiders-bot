@@ -1366,13 +1366,50 @@ class TestOptieR(unittest.TestCase):
         self.s["side"] = "buy"
         b.on_maker("DEV", tx, self.nu[0], self.nu[0])
         b.on_maker("DEV", tx, self.nu[0], self.nu[0])
-        (mint, maker, s, ts), = b._rkoop                     # alleen de eerste
+        (mint, maker, s, ts, opties), = b._rkoop                     # alleen de eerste
         j = b.open_r(mint, maker, s, ts, 3.0, 0.0)
         self.assertIsNone(b.open_r(mint, maker, s, ts, 3.0, 0.0))        # een coin maar een keer
         self.nu[0] += 4
         b.n_price(j, 1.01e-6, self.nu[0])
         self.assertEqual(j["status"], "open")
-        self.assertIn("R (maker koopt zijn eigen coin bij)", b.r_lines()[0])
+        self.assertEqual(opties, ["R", "S"])
+        self.assertIn("- R (maker koopt", b.r_lines()[0])
+        self.assertIn("- S (2e inkoop", b.r_lines()[1])
+
+    def koop(self, saldo):
+        """Draait _makers_kopen even met dit saldo (erin, eruit, eerdere kopen)."""
+        import asyncio
+        from insiders_bot import makerkoop
+        b, oud = self.b, makerkoop.saldo
+        b.rh, makerkoop.saldo = None, lambda *a: saldo
+
+        async def quick(j):
+            pass
+        b.quick = quick
+
+        async def kort():
+            t = asyncio.create_task(b._makers_kopen())
+            await asyncio.sleep(0.8)
+            t.cancel()
+        b.on_maker("DEV", {}, self.nu[0], self.nu[0])
+        try:
+            asyncio.run(kort())
+        finally:
+            makerkoop.saldo = oud
+
+    def test_optie_s(self):
+        b = self.b
+        self.koop((1.0, 0.0, 0))                              # pas zijn eerste inkoop: R koopt, S wacht op de tweede
+        self.assertEqual((len(b.st["rtrades"]), b.st.get("strades")), (1, None))
+        self.koop((2.0, 5.0, 1))                              # tweede inkoop na verkopen: S koopt, R niet nog eens
+        self.assertEqual((len(b.st["rtrades"]), len(b.st["strades"])), (1, 1))
+        self.assertEqual(b.st["strades"][0]["opt"], "S")
+        self.koop((3.0, 5.0, 2))
+        self.assertEqual(len(b.st["strades"]), 1)
+
+    def test_verkocht_dan_alleen_s(self):
+        self.koop((2.0, 1.0, 1))
+        self.assertEqual((self.b.st["rtrades"], len(self.b.st["strades"])), ([], 1))
 
     def test_eigen_verbinding(self):
         import asyncio, sys, types
