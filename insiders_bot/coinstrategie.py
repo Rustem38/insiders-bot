@@ -29,7 +29,8 @@ BEURS = {"5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "GpMZbSM2GgvTKHJirzeGfM
 SYSTEEM = "11111111111111111111111111111111"
 LIJSTEN = [f"/trending_pools?duration={d}&page={p}" for d, n in (("1h", 3), ("6h", 2), ("24h", 2)) for p in range(1, n + 1)]
 PER_RONDE = 8
-PAUZE = 2.5
+PAUZE = 4.0
+GEEN_MEME = {"orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE"}      # aanvulling op topwallets.NO_MEME
 
 
 # -- regels (zonder netwerk, getest)
@@ -233,7 +234,7 @@ class Coinstrategie:
         for pad in LIJSTEN:
             pools += (self.haal(pad) or {}).get("data") or []
         had = {j["mint"] for j in self.trades}
-        k = {m: c for m, c in kandidaten(pools, nu).items() if m not in had and m not in SKIP_MINTS and m not in NO_MEME}
+        k = {m: c for m, c in kandidaten(pools, nu).items() if m not in had and m not in SKIP_MINTS and m not in NO_MEME | GEEN_MEME}
         self.reden = {m: self.reden.get(m, "moet nog bekeken worden") for m in k}
         goed = []
         for m in sorted(k, key=lambda m: self.gezien.get(m, 0))[:PER_RONDE]:
@@ -242,7 +243,9 @@ class Coinstrategie:
                 self.reden[m] = self.vast[m][0]
                 continue
             d = self.haal(f"/pools/{k[m]['pair']}/ohlcv/minute?aggregate=5&limit=300&currency=token&token=base") or {}
-            r = koersbeeld((((d.get("data") or {}).get("attributes")) or {}).get("ohlcv_list") or [], nu)
+            if not d:
+                self.gezien[m] = 0
+            r = koersbeeld((((d.get("data") or {}).get("attributes")) or {}).get("ohlcv_list") or [], nu) if d else "koers niet kunnen ophalen, zo opnieuw"
             deel, groot = 1, []
             if not r:
                 r, deel, groot = self.houders(m, k[m]["pair"])
