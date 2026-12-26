@@ -3596,5 +3596,47 @@
   "dev_buy": 2.53,
   "early": 29,
   "t": 1798249071
+ },
+ "ubkF6bvmiREzX9GLfJVNJWsExScApH4euhZFbPARt4W": {
+  "dev": "8sBy9bUMwSSsXHB2ErLVKkH4LamKm4cXQvL8n6Zjuc5i",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 0.38,
+  "early": 2,
+  "t": 1798270499
+ },
+ "mSsgXSLRWrHLWXFjvCg3g8iowBXeD2GxWgBhNLTpump": {
+  "dev": "8z5zjUF3DJxgpF7fpzC4WDg4tvzaiiT5hxv9KfrCfWTu",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 86.07,
+  "early": 23,
+  "t": 1798270499
+ },
+ "heeM18rH9R8Jn4q7RqwqSU9XhPAvL56pe1ntYuvpump": {
+  "dev": "95WbzMfN5vWDAGBPcYW33JcfqNJC8D3eXsdxs3gcoQq",
+  "own": [
+   "2oDZdUmfufDaKe2C3c94rymTBpK8b94nXH2ZAVjW54Wk"
+  ],
+  "own_sol": 1.04,
+  "dev_buy": 0.02,
+  "early": 7,
+  "t": 1798270501
+ },
+ "Hn459m2vcCEgofdS5HfsCNSpMuJmwj7RkZdZSQ3Kpump": {
+  "dev": "3e58ifUxqQZBtnezJsAg8ohZG3rawjVSNS3rhXrtjbXm",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 0,
+  "early": 3,
+  "t": 1798270501
+ },
+ "H2u3sszKhW6PoM4uK73Q6cTesZFttVZB1fFo6yzipump": {
+  "dev": "9VKcmURQQSF6yoK2aXqRcmPYwRqtL5qEJRpqkiSbLppp",
+  "own": [],
+  "own_sol": 0,
+  "dev_buy": 3.03,
+  "early": 16,
+  "t": 1798270502
  }
 }

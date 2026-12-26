@@ -1,6 +1,6 @@
 # Bundel-groepen
 
-Bijgewerkt: 2026-12-26 01:46 UTC · 725 stijgers in kaart · **94 groepen** gevonden.
+Bijgewerkt: 2026-12-26 07:41 UTC · 730 stijgers in kaart · **94 groepen** gevonden.
 
 Een groep = financiers die in minstens 2 verschillende coins de bundel-wallets betaalden (direct of via een tussen-wallet). De live-bot volgt deze financiers.
 
@@ -8,9 +8,9 @@ Winst = wat hun bundel-wallets in de eerste swaps van die coin al terugverkochte
 
 | # | Coins | Bundel-wallets | SOL in | SOL uit (vroeg) | Kopen met 2x | Financiers (aantal coins) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 148 | 146 | 513.3 | 176.1 | 4 van 215 | [2ojv9B…HG8S](https://solscan.io/account/2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S) (144), [G2YxRa…wd3t](https://solscan.io/account/G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t) (14), [DeJy7j…LJQd](https://solscan.io/account/DeJy7jXczTm4aM7tsC3k2fXVXRvKU4FisXwwisoSLJQd) (5), [GEMZVS…urDj](https://solscan.io/account/GEMZVSWdanyF8bredDrYbm9X4pC3xv1nTocNLBG5urDj) (2) +1 |
+| 1 | 149 | 146 | 513.4 | 176.1 | 4 van 216 | [2ojv9B…HG8S](https://solscan.io/account/2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S) (145), [G2YxRa…wd3t](https://solscan.io/account/G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t) (14), [DeJy7j…LJQd](https://solscan.io/account/DeJy7jXczTm4aM7tsC3k2fXVXRvKU4FisXwwisoSLJQd) (5), [GEMZVS…urDj](https://solscan.io/account/GEMZVSWdanyF8bredDrYbm9X4pC3xv1nTocNLBG5urDj) (2) +1 |
 | 2 | 97 | 73 | 191.0 | 94.8 | 5 van 120 | [4tiLvw…g7sg](https://solscan.io/account/4tiLvw9zBsrcxS1WJZN9EEbqJ3p8RVokdTCzrVRGg7sg) (97) |
-| 3 | 60 | 66 | 352.3 | 160.3 | 3 van 81 | [GTVrFJ…fhje](https://solscan.io/account/GTVrFJCuFtKZVq6WYZFuCwWti1oKZUt8CtGuJJSsfhje) (60) |
+| 3 | 61 | 66 | 352.6 | 160.3 | 3 van 82 | [GTVrFJ…fhje](https://solscan.io/account/GTVrFJCuFtKZVq6WYZFuCwWti1oKZUt8CtGuJJSsfhje) (61) |
 | 4 | 57 | 2 | 36.2 | 4.5 | 0 van 57 | [8h5eiz…Sbsx](https://solscan.io/account/8h5eizMgJ14dpEht6YfcMwYhZwiD2q88BFM4FNPdSbsx) (57) |
 | 5 | 56 | 37 | 106185.8 | 25.3 | 1 van 62 | [3fsEw3…ugQt](https://solscan.io/account/3fsEw3NcHfU1oDnZKnWcztMZWta3mnTkjZRGmHmxugQt) (56) |
 | 6 | 40 | 11 | 13.0 | 10.9 | 1 van 60 | [8d9aV5…EAGj](https://solscan.io/account/8d9aV5LRyFV17xm3EBhaWbXv6vYMF8AerZCPPCN3EAGj) (40) |
@@ -30,13 +30,13 @@ Winst = wat hun bundel-wallets in de eerste swaps van die coin al terugverkochte
 | 20 | 18 | 5 | 103.7 | 40.4 | 0 van 18 | [88xTWZ…XMAZ](https://solscan.io/account/88xTWZMeKfiTgbfEmPLdsUCQcZinwUfk25EBQZ21XMAZ) (16), [HxEpRc…r5BZ](https://solscan.io/account/HxEpRcehmKJTNECxTcWYtRs4DxyD1FCXBVTQ4jERr5BZ) (13), [BY4Stc…BEcx](https://solscan.io/account/BY4StcU9Y2BpgH8quZzorg31EGE4L1rjomN8FNsCBEcx) (5) |
 | 21 | 15 | 10 | 19.2 | 4.0 | 1 van 16 | [BfP2dB…B34G](https://solscan.io/account/BfP2dBiHbiqYvsmESsgHEL8wQtZt25sbDNKnwmNRB34G) (15) |
 | 22 | 12 | 10 | 41.4 | 9.8 | 0 van 12 | [8mowmV…NtBt](https://solscan.io/account/8mowmVCEewZ9W2cEaQyQeQEeSxhGr1hvRviLwozwNtBt) (12), [9FoTJw…oFbS](https://solscan.io/account/9FoTJww6TPNBa7e5rrPb9BDybxVhDYo5PPUpBdgJoFbS) (10) |
-| 23 | 10 | 12 | 71.0 | 29.5 | 0 van 14 | [AxiomR…TTSk](https://solscan.io/account/AxiomRXZAq1Jgjj9pHmNqVP7Lhu67wLXZJZbaK87TTSk) (10) |
-| 24 | 10 | 6 | 40.0 | 11.6 | 0 van 10 | [ALpUXH…VAb7](https://solscan.io/account/ALpUXHw8v739Dkt4oS8sjew1V8ymm7Bb7UKpJ6S4VAb7) (10), [6xfPFK…Z2sG](https://solscan.io/account/6xfPFKnwv48XvxpFf4athewqGFvSTKQcMmfzYapgZ2sG) (5), [6shieJ…mWrB](https://solscan.io/account/6shieJ4y64wmhc7uh7x98kFEm9YY9a37iVik4yMrmWrB) (4) |
-| 25 | 10 | 5 | 4.0 | 0.4 | 0 van 10 | [6nYqyf…PgtT](https://solscan.io/account/6nYqyfBv9TUWuvhJC1P4CJLEjPJteuWPXp3ZNJLDPgtT) (10), [HhKykd…aLNA](https://solscan.io/account/HhKykdAHtHXJVfCqRH7KFgGtjwUKzkZqB4zNiVCFaLNA) (10) |
-| 26 | 9 | 8 | 47.9 | 10.8 | 0 van 11 | [5TjSh5…KHkf](https://solscan.io/account/5TjSh51DeZfDF2mWTYPDWzJhYkNkMQk3ZHfq13JaKHkf) (9), [F34Pd6…syJd](https://solscan.io/account/F34Pd6DgZKE6iRDe5CRLauHSaonkqxZHv9dSjsR7syJd) (2), [C2bNME…ftfi](https://solscan.io/account/C2bNMEUu5jsnhpA3yKmUz2fVML4HkqLW3DV3kJwZftfi) (2) |
-| 27 | 9 | 5 | 6.6 | 6.5 | 1 van 9 | [689rD4…WjA1](https://solscan.io/account/689rD478v4XcXNEfpokFNWn7nntpY8cHspXzwXMKWjA1) (9) |
-| 28 | 9 | 2 | 11.3 | 9.4 | 0 van 9 | [D8rSnP…9BmS](https://solscan.io/account/D8rSnPKgeKNhrJtaoutGPzWcWC8m9rPNZpHTxjkS9BmS) (9), [2YLXvH…rkkq](https://solscan.io/account/2YLXvHZCdBKR69nqoViebJd48VBrJvS8aJtYzDV1rkkq) (8) |
-| 29 | 8 | 9 | 104.5 | 11.7 | 0 van 9 | [AkbiCv…7zC5](https://solscan.io/account/AkbiCvpW9sgYP8CCondVmpecNGyJ88jka6t8HXja7zC5) (8) |
+| 23 | 11 | 2 | 14.1 | 10.7 | 0 van 11 | [D8rSnP…9BmS](https://solscan.io/account/D8rSnPKgeKNhrJtaoutGPzWcWC8m9rPNZpHTxjkS9BmS) (11), [2YLXvH…rkkq](https://solscan.io/account/2YLXvHZCdBKR69nqoViebJd48VBrJvS8aJtYzDV1rkkq) (10) |
+| 24 | 10 | 12 | 71.0 | 29.5 | 0 van 14 | [AxiomR…TTSk](https://solscan.io/account/AxiomRXZAq1Jgjj9pHmNqVP7Lhu67wLXZJZbaK87TTSk) (10) |
+| 25 | 10 | 6 | 40.0 | 11.6 | 0 van 10 | [ALpUXH…VAb7](https://solscan.io/account/ALpUXHw8v739Dkt4oS8sjew1V8ymm7Bb7UKpJ6S4VAb7) (10), [6xfPFK…Z2sG](https://solscan.io/account/6xfPFKnwv48XvxpFf4athewqGFvSTKQcMmfzYapgZ2sG) (5), [6shieJ…mWrB](https://solscan.io/account/6shieJ4y64wmhc7uh7x98kFEm9YY9a37iVik4yMrmWrB) (4) |
+| 26 | 10 | 5 | 4.0 | 0.4 | 0 van 10 | [6nYqyf…PgtT](https://solscan.io/account/6nYqyfBv9TUWuvhJC1P4CJLEjPJteuWPXp3ZNJLDPgtT) (10), [HhKykd…aLNA](https://solscan.io/account/HhKykdAHtHXJVfCqRH7KFgGtjwUKzkZqB4zNiVCFaLNA) (10) |
+| 27 | 9 | 10 | 104.8 | 11.7 | 0 van 10 | [AkbiCv…7zC5](https://solscan.io/account/AkbiCvpW9sgYP8CCondVmpecNGyJ88jka6t8HXja7zC5) (9) |
+| 28 | 9 | 8 | 47.9 | 10.8 | 0 van 11 | [5TjSh5…KHkf](https://solscan.io/account/5TjSh51DeZfDF2mWTYPDWzJhYkNkMQk3ZHfq13JaKHkf) (9), [F34Pd6…syJd](https://solscan.io/account/F34Pd6DgZKE6iRDe5CRLauHSaonkqxZHv9dSjsR7syJd) (2), [C2bNME…ftfi](https://solscan.io/account/C2bNMEUu5jsnhpA3yKmUz2fVML4HkqLW3DV3kJwZftfi) (2) |
+| 29 | 9 | 5 | 6.6 | 6.5 | 1 van 9 | [689rD4…WjA1](https://solscan.io/account/689rD478v4XcXNEfpokFNWn7nntpY8cHspXzwXMKWjA1) (9) |
 | 30 | 8 | 8 | 14.6 | 4.9 | 0 van 8 | [CH6fqS…Gy6E](https://solscan.io/account/CH6fqSQbBjfzkyAw5kv5EucSJenfNAuLA8Dq3qmAGy6E) (8) |
 | 31 | 8 | 3 | 1.8 | 2.5 | 0 van 8 | [HWjmoU…mz16](https://solscan.io/account/HWjmoUNYckccg9Qrwi43JTzBcGcM1nbdAtATf9GXmz16) (8), [jFBKp5…vaHB](https://solscan.io/account/jFBKp5P9EtJeeDj9yX6bYAURYnp8P1Kkwv1q4EMvaHB) (7) |
 | 32 | 8 | 2 | 6.4 | 2.3 | 0 van 9 | [FpfsHu…MdTj](https://solscan.io/account/FpfsHusKvqc9LhupVPB1R67HuCiWDKrZMN4SJitrMdTj) (8), [J8Sxd1…F9yN](https://solscan.io/account/J8Sxd1NcbqT8DCu2hzSSSCn7SdZ4hBq2sWhY4y2rF9yN) (8) |
