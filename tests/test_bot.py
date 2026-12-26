@@ -1344,6 +1344,75 @@ class TestHonderdVerloop(unittest.TestCase):
         self.assertNotIn("verloop", h.st["coins"]["NEP"])
 
 
+class TestOptieT(unittest.TestCase):
+    def setUp(self):
+        from insiders_bot import live, startkoop
+        self.sk, self.nu = startkoop, [1_000_000.0]
+        self.b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: self.nu[0])
+        json.dump({"optie_t": {"wallets": ["GROEP"]}}, open(f"{self.b.data_dir}/live_config.json", "w"))
+        self.t = self.b.optie_t
+
+    def koop(self, eerst=0):
+        pool = {"coin": "KC", "sol": "KS", "n_coin": 5e8, "n_sol": 100.0}
+        j = self.t.start("GROEP", {"mint": "COIN", "sol": 80, "price": 2e-7}, pool, self.nu[0] - eerst, self.nu[0])
+        j["gecheckt"] = True
+        self.tik(1.1, j)
+        return j
+
+    def tik(self, sec, j, keer=None):
+        """Koers naar `keer` maal de start, bij gelijk product."""
+        if keer is not None:
+            j["pool"].update(n_sol=100 * keer ** .5, n_coin=5e8 / keer ** .5)
+        self.nu[0] += sec
+        self.t.stap(j, self.nu[0])
+
+    def test_pool_uit_tx(self):
+        bal = lambda i, m, o, n: {"accountIndex": i, "mint": m, "owner": o, "uiTokenAmount": {"uiAmount": n}}
+        tx = {"transaction": {"message": {"accountKeys": [{"pubkey": "GROEP", "signer": True}, {"pubkey": "A1"}, {"pubkey": "KC"},
+                                                          {"pubkey": "KS"}, {"pubkey": "FEE"}]}},
+              "meta": {"postTokenBalances": [bal(1, "COIN", "GROEP", 9e8), bal(2, "COIN", "POOL", 1e8), bal(3, self.sk.WSOL, "POOL", 90),
+                                             bal(4, self.sk.WSOL, "FEEBAAS", 500)]}}
+        self.assertEqual(self.sk.pool_van(tx, "COIN"), {"coin": "KC", "sol": "KS", "n_coin": 1e8, "n_sol": 90.0})
+        self.assertIsNone(self.sk.pool_van(tx, "ANDERE"))
+
+    def test_helft_op_2x_rest_op_3x(self):
+        j = self.koop()
+        self.assertEqual(j["status"], "open")
+        self.assertIsNone(self.t.start("GROEP", {"mint": "COIN", "sol": 1, "price": 1}, j["pool"], self.nu[0], self.nu[0]))
+        self.tik(5, j, 1.9)
+        self.assertNotIn("order", j)
+        self.tik(5, j, 2.2)
+        self.assertNotIn("half", j)                       # verkoop is pas na de vertraging rond
+        self.tik(1.1, j)
+        self.assertAlmostEqual(j["half"], 2.14, delta=0.05)
+        self.tik(5, j, 2.9)
+        self.assertEqual(j["status"], "open")
+        self.tik(5, j, 3.3)
+        self.tik(1.1, j)
+        self.assertEqual((j["status"], j["reden"]), ("dicht", "rest op 3x verkocht"))
+        self.assertAlmostEqual(j["pnl"], 0.125 * (j["half"] - 1) + 0.125 * (j["x"] - 1) - 0.006, places=3)
+        self.assertIn("1 haalden 3x", self.t.regels()[0])
+
+    def test_pool_leeg_tijdens_de_verkoop_is_verlies(self):
+        j = self.koop()
+        self.tik(5, j, 2.2)
+        j["pool"].update(n_sol=0.0, n_coin=0.0)            # leeggehaald voor onze verkoop aankomt
+        self.nu[0] += 1.1
+        self.t.stap(j, self.nu[0])
+        self.nu[0] += 6
+        self.t.stap(j, self.nu[0])
+        self.assertEqual(j["reden"], "pool leeggehaald")
+        self.assertAlmostEqual(j["pnl"], -0.254, places=3)
+        self.assertIn("0 haalden 2x", self.t.regels()[0])
+
+    def test_bestaande_coin_is_geen_start(self):
+        j = self.t.start("GROEP", {"mint": "OUD", "sol": 5, "price": 1}, {"n_coin": 1, "n_sol": 50}, self.nu[0], self.nu[0])
+        j["geen_start"] = True
+        self.tik(1.1, j)
+        self.assertEqual(j["status"], "gemist")
+        self.assertIn("+0.00 SOL · 0 trades", self.t.regels()[0])
+
+
 class TestOptieR(unittest.TestCase):
     def setUp(self):
         from insiders_bot import live
