@@ -31,7 +31,7 @@ def coin(h, mint):
     sw = h.parse_signatures(list(info), focus=mint)
     rows = [[s.timestamp - t0, info.get(s.signature, (0, 0))[1], plek.get(s.signature, 0), s.side[0], round(s.sol_amount, 4),
              s.sol_amount / s.token_amount, s.wallet[:6]] for s in sw if s.token_amount > 0 and s.sol_amount > 0]
-    return {"t0": t0, "slot0": first[0][2], "n": len(info), "swaps": sorted(rows, key=lambda r: (r[0], r[1] or 0, r[2]))}
+    return {"t0": t0, "slot0": first[0][2], "n": len(info), "wie": {s.wallet[:6]: s.wallet for s in sw}, "swaps": sorted(rows, key=lambda r: (r[0], r[1] or 0, r[2]))}
 
 
 def begin(h, mint):
