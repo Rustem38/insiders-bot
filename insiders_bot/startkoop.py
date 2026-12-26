@@ -1,4 +1,5 @@
-"""Optie T (Rus 26-12): meteen kopen als een bekende groep een nieuwe coin start, helft verkopen op 2x, de rest op 3x.
+"""Optie T (Rus 26-12): meteen kopen als een bekende groep een nieuwe coin start, alles verkopen op 2x.
+(Tot 26-12 14:56 was het de helft op 2x en de rest op 3x; die trades blijven zo in de telling staan.)
 
 Snelheid: eigen verbinding, en de koers komt rechtstreeks uit de twee kluizen van de pool (coin en SOL) via
 accountSubscribe. Zo weten we binnen ongeveer een seconde wat onze tokens bij verkoop echt opleveren, met
@@ -14,7 +15,7 @@ import urllib.request
 WSOL = "So11111111111111111111111111111111111111112"
 VERTRAGING = 1.0       # seconden voor versturen + verwerken, net als bij de andere opties
 KOSTEN = 0.0125        # handelskosten PumpSwap per koop of verkoop, aan de hoge kant genomen
-HELFT, REST = 2.0, 3.0
+DOEL, REST = 2.0, 3.0      # REST alleen nog voor trades waarvan de helft al onder de oude regel verkocht was
 START_MAX = 60         # coin ouder dan dit bij de koop van de groep = geen start
 LEEG_SOL = 0.5
 HOUD = 24 * 3600
@@ -107,10 +108,8 @@ class Startkoop:
                 j.pop("order")
                 if j.get("half"):
                     return self.dicht(j, "rest op 3x verkocht", nu)
-                x = opbrengst(p, j["tokens"] / 2) / (self.inzet / 2)
-                j["half"], j["pnl_half"], j["t_half"] = round(x, 3), round(self.inzet / 2 * (x - 1), 4), round(nu)
-                self.b.log(f"OPTIE T {j['mint'][:8]}: helft verkocht op {x:.2f}x na {(nu - j['t_in']) / 60:.0f} min, rest wacht op 3x")
-        elif x >= (REST if j.get("half") else HELFT):
+                return self.dicht(j, "alles op 2x verkocht", nu)
+        elif x >= (REST if j.get("half") else DOEL):
             j["order"] = nu
         elif nu - j["t_in"] >= HOUD:
             self.dicht(j, "24 uur voorbij", nu)
@@ -135,8 +134,8 @@ class Startkoop:
             return []
         q = [j for j in self.trades if j["status"] in ("open", "dicht")]
         v = [self.waarde(j) for j in q]
-        return [f"- T (meteen kopen bij de start van een bekende groep, helft op 2x, rest op 3x): {sum(v):+.2f} SOL · {len(q)} trades · "
-                f"{sum(1 for j in q if j.get('half'))} haalden 2x · {sum(1 for j in q if 'op 3x' in (j.get('reden') or ''))} haalden 3x · "
+        return [f"- T (meteen kopen bij de start van een bekende groep, alles op 2x): {sum(v):+.2f} SOL · {len(q)} trades · "
+                f"{sum(1 for j in q if j.get('half') or 'op 2x' in (j.get('reden') or ''))} haalden 2x · "
                 f"W {sum(1 for a in v if a > 0.01)} / V {sum(1 for a in v if a < -0.01)} · {len(w)} groepen gevolgd"]
 
     # -- netwerk

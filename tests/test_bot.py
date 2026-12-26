@@ -1376,23 +1376,27 @@ class TestOptieT(unittest.TestCase):
         self.assertEqual(self.sk.pool_van(tx, "COIN"), {"coin": "KC", "sol": "KS", "n_coin": 1e8, "n_sol": 90.0})
         self.assertIsNone(self.sk.pool_van(tx, "ANDERE"))
 
-    def test_helft_op_2x_rest_op_3x(self):
+    def test_alles_op_2x(self):
         j = self.koop()
         self.assertEqual(j["status"], "open")
         self.assertIsNone(self.t.start("GROEP", {"mint": "COIN", "sol": 1, "price": 1}, j["pool"], self.nu[0], self.nu[0]))
         self.tik(5, j, 1.9)
         self.assertNotIn("order", j)
         self.tik(5, j, 2.2)
-        self.assertNotIn("half", j)                       # verkoop is pas na de vertraging rond
+        self.assertEqual(j["status"], "open")             # verkoop is pas na de vertraging rond
         self.tik(1.1, j)
-        self.assertAlmostEqual(j["half"], 2.14, delta=0.05)
+        self.assertEqual((j["status"], j["reden"]), ("dicht", "alles op 2x verkocht"))
+        self.assertAlmostEqual(j["pnl"], 0.25 * (j["x"] - 1) - 0.004, places=3)
+        self.assertIn("1 haalden 2x", self.t.regels()[0])
+
+    def test_oude_trade_met_halve_verkoop(self):
+        j = self.koop()
+        j.update(half=2.0, pnl_half=0.125)
         self.tik(5, j, 2.9)
-        self.assertEqual(j["status"], "open")
+        self.assertNotIn("order", j)
         self.tik(5, j, 3.3)
         self.tik(1.1, j)
-        self.assertEqual((j["status"], j["reden"]), ("dicht", "rest op 3x verkocht"))
-        self.assertAlmostEqual(j["pnl"], 0.125 * (j["half"] - 1) + 0.125 * (j["x"] - 1) - 0.006, places=3)
-        self.assertIn("1 haalden 3x", self.t.regels()[0])
+        self.assertEqual(j["reden"], "rest op 3x verkocht")
 
     def test_pool_leeg_tijdens_de_verkoop_is_verlies(self):
         j = self.koop()
