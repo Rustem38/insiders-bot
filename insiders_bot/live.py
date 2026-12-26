@@ -1483,7 +1483,11 @@ class Live:
 
     def save(self):
         os.makedirs(self.data_dir, exist_ok=True)
-        json.dump(self.st, open(self.path, "w"))
+        # dumps in één keer is vele malen sneller dan json.dump; zolang dit loopt staan alle verbindingen stil
+        s = json.dumps(self.st)
+        with open(self.path + ".nieuw", "w") as f:
+            f.write(s)
+        os.replace(self.path + ".nieuw", self.path)
         open(f"{self.data_dir}/LIVE.md", "w").write(self.report())
 
     def publish(self):
@@ -1561,7 +1565,7 @@ class Live:
         fout = 0
         while True:
             try:
-                async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
+                async with websockets.connect(self.wss_url, ping_interval=30, ping_timeout=120, max_size=None) as ws:
                     self.subs = {k: a for k, a in self.subs.items() if k[0] != deel}
                     self._pending = {i: a for i, a in self._pending.items() if ws_deel(a) != deel}
                     self.watching = {a for a in self.watching if ws_deel(a) != deel}
@@ -2269,7 +2273,7 @@ class Live:
         import websockets
         while True:
             try:
-                async with websockets.connect(self.wss_url, ping_interval=30, max_size=None) as ws:
+                async with websockets.connect(self.wss_url, ping_interval=30, ping_timeout=120, max_size=None) as ws:
                     nr, vraagt, subs, volgt = 0, {}, {}, set()
                     while True:
                         want = {a for a in makerkoop.makers(self.st.get("rwatch", {})) if ws_deel(a, R_DELEN) == deel}

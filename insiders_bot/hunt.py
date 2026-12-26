@@ -45,7 +45,8 @@ class Hunter:
         self.st = st
 
     def save(self):
-        json.dump(self.st, open(self.path, "w"))
+        with open(self.path, "w") as f:
+            f.write(json.dumps(self.st))
 
     def trending(self):
         out = []

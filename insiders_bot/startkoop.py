@@ -202,7 +202,7 @@ class Startkoop:
         import websockets
         while True:
             try:
-                async with websockets.connect(self.b.wss_url, ping_interval=20, max_size=None) as ws:
+                async with websockets.connect(self.b.wss_url, ping_interval=20, ping_timeout=120, max_size=None) as ws:
                     nr, vraagt, subs, volgt, vers = 0, {}, {}, set(), 0
                     while True:
                         want = {("wallet", w) for w in self.wallets()}
