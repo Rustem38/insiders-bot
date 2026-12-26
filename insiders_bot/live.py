@@ -2060,7 +2060,7 @@ class Live:
         if not t:
             return set()
         ps = self.st.get("ptrades", [])
-        koopt = {a for a in list(t.st["bron"]) if t.mag_kopen(a, ps)}
+        koopt = {a for a in list(t.st["bron"]) if t.mag_kopen(a, ps, self.i_value)}
         f = self.st["pfollow"] = {w: v for w, v in self.st.get("pfollow", {}).items()
                                   if now - v["since"] <= FOLLOW_FOR and v["maker"] in koopt}
         return koopt | set(f)
@@ -2092,7 +2092,7 @@ class Live:
         ps = self.st.setdefault("ptrades", [])
         mc = (prijs or 0) * 1e9 * (SOL_USD_EST.get("v") or 0)
         if (mint in SKIP_MINTS or mint.endswith("BAGS") or now - ts > QUICK_LAG or mc > BRON_MAX_MC
-                or any(j["mint"] == mint for j in ps) or not self.top10.mag_kopen(bron, ps)):
+                or any(j["mint"] == mint for j in ps) or not self.top10.mag_kopen(bron, ps, self.i_value)):
             return False
         ps.append({"mint": mint, "maker": bron, "opt": "P", "how": how, "maker_px": prijs, "first": ts, "t_signal": now,
                    "status": "wacht", "x": None, "peak": None})
@@ -2113,7 +2113,7 @@ class Live:
             out.append(f"  - P: {sum(1 for c in list(t.st['coins'].values()) if c['wie'])} top 10-coins nagetrokken · "
                        f"{len(t.st['bron'])} wallets gevolgd · "
                        f"{sum(1 for b in list(t.st['bron'].values()) if len(b['coins']) > 1)} zaten achter 2 of meer top 10-coins · "
-                       f"{len(t.st['uit'])} afgevallen (geen 2 keer 2x in 8 trades, onthouden)")
+                       f"{len(t.st['uit'])} afgevallen (geen 2 keer 2x in 8 trades en niet in de plus, onthouden)")
         per = {}
         for j, v in zip(ps, vals):
             per.setdefault(j["maker"], []).append(v)
@@ -2281,7 +2281,7 @@ class Live:
         while True:
             try:
                 await asyncio.to_thread(self.top10.step, uitstroom)
-                self.top10.opruimen(self.st.get("ptrades", []))
+                self.top10.opruimen(self.st.get("ptrades", []), self.i_value)
             except Exception as e:
                 print(f"FOUT in top 10 (gaat door): {type(e).__name__}: {e}")
             await asyncio.sleep(120)

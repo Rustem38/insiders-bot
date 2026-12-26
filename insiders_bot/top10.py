@@ -147,16 +147,18 @@ class Top10:
         ts = [j for j in trades if j["maker"] == bron and j["status"] in ("wacht", "open", "dicht")]
         return sorted(ts, key=lambda j: j["t_signal"])[-PROEF:]
 
-    def mag_kopen(self, bron, trades):
+    def mag_kopen(self, bron, trades, waarde=None):
         """Rus 26-12 15:30: in elke 8 trades op rij moet 2 keer een 2x zitten. Bij 7 missers kan dat niet meer.
-        Eerdere treffers geven geen extra trades."""
+        Eerdere treffers geven geen extra trades. Rus 15:33: een wallet die zelf in de plus staat blijft (waarde = winst per trade)."""
+        if waarde and sum(waarde(j) for j in trades if j["maker"] == bron and j["status"] in ("open", "dicht")) > 0:
+            return True
         return sum(not self.gelukt(j) for j in self.laatste(bron, trades)) <= PROEF - TREFFERS
 
-    def opruimen(self, trades):
+    def opruimen(self, trades, waarde=None):
         """Bronnen met minder dan 2 treffers in hun laatste 8 trades: eraf en onthouden. Open trades die nog kunnen stijgen wachten we af."""
         weg = []
         for a in list(self.st["bron"]):
-            if self.mag_kopen(a, trades) or any(j["status"] != "dicht" and (j.get("x") is None or j["x"] > 0.1)
+            if self.mag_kopen(a, trades, waarde) or any(j["status"] != "dicht" and (j.get("x") is None or j["x"] > 0.1)
                                                 for j in self.laatste(a, trades)):
                 continue
             ts = [j for j in trades if j["maker"] == a and j["status"] in ("wacht", "open", "dicht")]

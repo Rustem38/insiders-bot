@@ -1212,7 +1212,10 @@ class TestTop10(unittest.TestCase):
         tr[-1]["peak"] = 2.1
         self.assertTrue(t.mag_kopen("DEV", tr))
         tr[-1].update(peak=1.5, status="dicht")
-        self.assertEqual(t.opruimen(tr), ["DEV"])
+        self.assertTrue(t.mag_kopen("DEV", tr, lambda j: 0.1))                     # in de plus: blijft
+        self.assertEqual(t.opruimen(tr, lambda j: 0.1), [])
+        self.assertFalse(t.mag_kopen("DEV", tr, lambda j: -0.1))
+        self.assertEqual(t.opruimen(tr, lambda j: -0.1), ["DEV"])
         self.lijst = ["C2"]
         t.step(lambda w: {})
         self.assertNotIn("DEV", t.st["bron"])                # onthouden: komt niet terug
