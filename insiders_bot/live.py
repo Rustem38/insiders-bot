@@ -2113,7 +2113,7 @@ class Live:
             out.append(f"  - P: {sum(1 for c in list(t.st['coins'].values()) if c['wie'])} top 10-coins nagetrokken · "
                        f"{len(t.st['bron'])} wallets gevolgd · "
                        f"{sum(1 for b in list(t.st['bron'].values()) if len(b['coins']) > 1)} zaten achter 2 of meer top 10-coins · "
-                       f"{len(t.st['uit'])} afgevallen (1 van de 8 niet gehaald, onthouden)")
+                       f"{len(t.st['uit'])} afgevallen (geen 2 keer 2x in 8 trades, onthouden)")
         per = {}
         for j, v in zip(ps, vals):
             per.setdefault(j["maker"], []).append(v)

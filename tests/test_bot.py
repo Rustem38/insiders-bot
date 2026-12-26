@@ -1194,16 +1194,23 @@ class TestTop10(unittest.TestCase):
         t.step(lambda w: {})
         self.assertEqual(sum(1 for b in t.st["bron"] if b.startswith("W")), 60)
 
-    def test_een_van_de_acht(self):
+    def test_twee_van_elke_acht(self):
         t, _ = self.maak()
         t.step(lambda w: {})
-        tr = [{"mint": f"m{i}", "maker": "DEV", "status": "dicht", "x": 0.1, "peak": 1.0, "t_signal": self.nu[0]} for i in range(7)]
-        self.assertTrue(t.mag_kopen("DEV", tr))
-        tr.append({"mint": "m8", "maker": "DEV", "status": "open", "x": 1.5, "peak": 1.5, "t_signal": self.nu[0]})
+
+        def reeks(*tops):
+            return [{"mint": f"m{i}", "maker": "DEV", "status": "dicht", "x": 0.1, "peak": p, "t_signal": self.nu[0] + i} for i, p in enumerate(tops)]
+        self.assertTrue(t.mag_kopen("DEV", reeks(*[1] * 6)))
+        self.assertTrue(t.mag_kopen("DEV", reeks(*[1] * 6, 2, 2)))
+        self.assertTrue(t.mag_kopen("DEV", reeks(*[1] * 9, 2, 2)))                  # alleen de laatste 8 tellen
+        self.assertFalse(t.mag_kopen("DEV", reeks(*[3] * 9, *[1] * 6, 2, 1)))         # veel treffers van vroeger helpen niet
+        self.assertFalse(t.mag_kopen("DEV", reeks(*[1] * 7)))                       # 2 van de 8 kan niet meer
+        tr = reeks(1, 1, 1, 1, 1, 1, 2, 1)
+        tr[-1].update(status="open", x=1.5)
         self.assertFalse(t.mag_kopen("DEV", tr))
         self.assertEqual(t.opruimen(tr), [])                 # de laatste kan nog stijgen
         tr[-1]["peak"] = 2.1
-        self.assertTrue(t.mag_kopen("DEV", tr))              # gelukt: weer 8 erbij
+        self.assertTrue(t.mag_kopen("DEV", tr))
         tr[-1].update(peak=1.5, status="dicht")
         self.assertEqual(t.opruimen(tr), ["DEV"])
         self.lijst = ["C2"]

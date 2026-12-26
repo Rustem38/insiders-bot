@@ -4,7 +4,7 @@
    Ook een coin die maar even op plek 10 staat telt mee.
 2. Van elke nieuwe coin vastleggen: de maker, de bundel, wie hen betaalde en waar hun SOL heen ging.
 3. Die wallets volgen. Bij hun volgende launch zo vroeg mogelijk meekopen (testgeld, eigen lijst st["ptrades"]).
-4. Minstens 1 van de 8 trades moet lukken (zelf in de top 10 of 2x), anders gaat de bron eraf. Hij blijft
+4. In elke 8 trades op rij moeten er minstens 2 lukken (zelf in de top 10 of 2x), anders gaat de bron eraf. Hij blijft
    onthouden en komt nooit terug.
 """
 import json
@@ -18,7 +18,7 @@ TOP = 10
 MAX_AGE = 30 * 86400        # coins ouder dan 30 dagen zijn gevestigde tokens, geen launch
 MAX_BRONNEN = 400           # grens voor het aantal abonnementen op de websocket
 GOED_X = 2.0                  # gelukt = 2x, net als bij de andere opties (met 10x vielen ook winnende bronnen stil)
-PROEF = 8                   # 1 van de 8
+PROEF, TREFFERS = 8, 2      # in elke 8 trades op rij minstens 2 treffers
 
 
 class Top10:
@@ -143,18 +143,23 @@ class Top10:
         c = self.st["coins"].get(j["mint"])
         return (j.get("peak") or 0) >= GOED_X or bool(c and c["t"] > j["t_signal"])
 
-    def mag_kopen(self, bron, trades):
-        """Nieuwe bronnen krijgen 8 proeftrades; elke gelukte trade geeft er weer 8 bij."""
+    def laatste(self, bron, trades):
         ts = [j for j in trades if j["maker"] == bron and j["status"] in ("wacht", "open", "dicht")]
-        return len(ts) < PROEF * (1 + sum(self.gelukt(j) for j in ts))
+        return sorted(ts, key=lambda j: j["t_signal"])[-PROEF:]
+
+    def mag_kopen(self, bron, trades):
+        """Rus 26-12 15:30: in elke 8 trades op rij moet 2 keer een 2x zitten. Bij 7 missers kan dat niet meer.
+        Eerdere treffers geven geen extra trades."""
+        return sum(not self.gelukt(j) for j in self.laatste(bron, trades)) <= PROEF - TREFFERS
 
     def opruimen(self, trades):
-        """Bronnen die hun proef niet haalden: eraf en onthouden. Open trades die nog kunnen stijgen wachten we af."""
+        """Bronnen met minder dan 2 treffers in hun laatste 8 trades: eraf en onthouden. Open trades die nog kunnen stijgen wachten we af."""
         weg = []
         for a in list(self.st["bron"]):
-            ts = [j for j in trades if j["maker"] == a and j["status"] in ("wacht", "open", "dicht")]
-            if self.mag_kopen(a, trades) or any(j["status"] != "dicht" and (j.get("x") is None or j["x"] > 0.1) for j in ts):
+            if self.mag_kopen(a, trades) or any(j["status"] != "dicht" and (j.get("x") is None or j["x"] > 0.1)
+                                                for j in self.laatste(a, trades)):
                 continue
+            ts = [j for j in trades if j["maker"] == a and j["status"] in ("wacht", "open", "dicht")]
             self.st["uit"][a] = f"{sum(self.gelukt(j) for j in ts)} van {len(ts)} gelukt"
             del self.st["bron"][a]
             weg.append(a)
