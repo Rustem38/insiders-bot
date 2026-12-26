@@ -22,6 +22,9 @@ PUMP_START = 2.8e-8         # SOL per token bij de launch op pump.fun
 CURVE = ("pumpfun", "launchlab", "moonit")     # nog op de bonding curve: kan nooit 100x zijn (die loopt vol rond 15x)
 VROEG = 1000                # eerste transacties per coin
 MIN_VOLUME = 500            # dollar in het topkwartier: zonder echte handel is een koers niets waard (zelfde grens als een lege pool)
+MIN_KOPERS = 10             # verloop: minder vroege kopers of een onmogelijke x = nepkoers
+MAX_X = 20000
+MAX_WIE = 60                # wallets per coin, de grootste eerst
 ECHTE_KOOP = 0.05           # SOL: launchprijs alleen uit echte kopen, stofjes geven onzinprijzen
 
 
@@ -141,7 +144,38 @@ class Honderd:
         return {"x": round(top_px / start), "start": start, "launch": swaps[0].timestamp, "maker": maker, "kopers": k,
                 "drukke_bots": [w for w in wie if soort[w]], "betaler": fin}
 
+    def handel(self, wallet, mint, born):
+        """Alle kopen en verkopen van deze wallet in deze coin: [sec na launch, "b"/"s", SOL, tokens]."""
+        r = self.h._rpc("getTransactionsForAddress", [wallet, {"transactionDetails": "signatures", "sortOrder": "asc", "limit": 1000,
+                                                               "filters": {"status": "succeeded", "blockTime": {"gte": int(born)}}}])
+        if r is None:
+            raise RuntimeError("geen antwoord")
+        sw = self.h.parse_signatures([x["signature"] for x in r.get("data", [])], focus=mint)
+        return [[s.timestamp - born, "b" if s.side == "buy" else "s", round(s.sol_amount, 4), s.token_amount]
+                for s in sorted(sw, key=lambda s: s.timestamp) if s.wallet == wallet and s.mint == mint]
+
+    def verloop(self):
+        """Wat deden de maker en de vroege kopers die nog niets verkocht hadden daarna? Alleen coins met echte handel."""
+        for m, c in self.st["coins"].items():
+            if "verloop" in c or len(c["kopers"]) < MIN_KOPERS or c["x"] > MAX_X:
+                continue
+            if time.time() > self.eind:
+                return
+            wie = [w for w, v in sorted(c["kopers"].items(), key=lambda kv: -kv[1][1])
+                   if v[4] < v[2] / 2 and v[1] >= ECHTE_KOOP and w not in c["drukke_bots"]][:MAX_WIE]
+            wie = list(dict.fromkeys([c["maker"], *wie]))
+
+            def een(w):
+                try:
+                    return self.handel(w, m, c["launch"])
+                except Exception:
+                    return None
+            with ThreadPoolExecutor(6) as ex:
+                c["verloop"] = {w: h for w, h in zip(wie, ex.map(een, wie)) if w and h is not None}
+            print(f"verloop {m[:6]}: {len(c['verloop'])} van {len(wie)} wallets")
+
     def run(self):
+        self.verloop()
         todo = self.kandidaten()
         print(f"{len(todo)} kandidaten, SOL ${self.sol:.0f}")
         pools = {}

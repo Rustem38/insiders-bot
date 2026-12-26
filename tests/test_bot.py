@@ -1320,6 +1320,30 @@ class TestHonderd(unittest.TestCase):
         self.assertEqual(beste_pool([P("pumpfun", "c", 9), P("pumpswap", "a", 1), P("raydium", "b", 2)])["M"][0], "b")
 
 
+class TestHonderdVerloop(unittest.TestCase):
+    def test_verloop(self):
+        from insiders_bot.honderd import Honderd
+        from insiders_bot.models import Swap
+
+        class H:
+            def _rpc(self, m, p):
+                return {"data": [{"signature": p[0]}]}
+
+            def parse_signatures(self, sigs, focus=None):
+                return [Swap("s", sigs[0], "COIN", "sell", 9.0, 50.0, 160), Swap("s", sigs[0], "COIN", "buy", 9.0, 1.0, 101)]
+        h = Honderd(H(), data_dir=tempfile.mkdtemp())
+        k = {f"W{i}": [0, 1.0, 9.0, 0.0, 0.0] for i in range(10)}
+        k["WEG"] = [0, 1.0, 9.0, 1.0, 9.0]
+        h.st["coins"] = {"COIN": {"x": 200, "launch": 100, "maker": "DEV", "kopers": k, "drukke_bots": ["W1"]},
+                         "NEP": {"x": 200, "launch": 100, "maker": "DEV", "kopers": {}, "drukke_bots": []}}
+        h.verloop()
+        v = h.st["coins"]["COIN"]["verloop"]
+        self.assertEqual(v["W0"], [[1, "b", 1.0, 9.0], [60, "s", 50.0, 9.0]])
+        self.assertIn("DEV", v)
+        self.assertFalse({"W1", "WEG"} & set(v))
+        self.assertNotIn("verloop", h.st["coins"]["NEP"])
+
+
 class TestOptieR(unittest.TestCase):
     def setUp(self):
         from insiders_bot import live
