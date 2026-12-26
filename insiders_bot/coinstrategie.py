@@ -29,7 +29,7 @@ BEURS = {"5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "GpMZbSM2GgvTKHJirzeGfM
 SYSTEEM = "11111111111111111111111111111111"
 LIJSTEN = [f"/trending_pools?duration={d}&page={p}" for d, n in (("1h", 3), ("6h", 2), ("24h", 2)) for p in range(1, n + 1)]
 PER_RONDE = 8
-PAUZE = 4.0
+PAUZE = 8.0
 GEEN_MEME = {"orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE"}      # aanvulling op topwallets.NO_MEME
 
 
@@ -283,7 +283,7 @@ class Coinstrategie:
                         self.koop(c, deel, groot, self.b.clock())
             except Exception as e:
                 self.b.log(f"FOUT in optie U zoeken (gaat door): {type(e).__name__}: {e}")
-            await asyncio.sleep(90)
+            await asyncio.sleep(20)
 
     async def volgen(self):
         ronde = 0
