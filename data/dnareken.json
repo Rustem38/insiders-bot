@@ -5,7 +5,7 @@
 "t_in": 1798028868.7088976,
 "bot_x": 2.784,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00014755055870165748,
+"bot_entry": 0.00014702458858151856,
 "minuut": [
 1798028820,
 0.00013642708493557035,
@@ -36,7 +36,7 @@
 "t_in": 1798029913.7847853,
 "bot_x": 0.031,
 "bot_reden": "stop-loss",
-"bot_entry": 0.00014884865745856354,
+"bot_entry": 0.0001483180600353149,
 "minuut": [
 1798029900,
 0.00014528579161919957,
@@ -67,7 +67,7 @@
 "t_in": 1798032103.8189363,
 "bot_x": 2.008,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00016257141574585636,
+"bot_entry": 0.0001619919011183049,
 "minuut": [
 1798032060,
 0.0001549277473684134,
@@ -98,7 +98,7 @@
 "t_in": 1798036782.3260393,
 "bot_x": 2.025,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00012882084806629834,
+"bot_entry": 0.00012836164331959975,
 "minuut": [
 1798036740,
 0.00012025517422953176,
@@ -129,7 +129,7 @@
 "t_in": 1798042123.2957914,
 "bot_x": 0.896,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 1.1590167472375691e-09,
+"bot_entry": 1.1548852266038847e-09,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -142,7 +142,7 @@
 "t_in": 1798045935.5604777,
 "bot_x": 2.073,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00011386180524861879,
+"bot_entry": 0.00011345592466156562,
 "minuut": [
 1798045920,
 0.00010959774652946906,
@@ -173,7 +173,7 @@
 "t_in": 1798049496.0324657,
 "bot_x": 2.003,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0001245556664364641,
+"bot_entry": 0.00012411166568569747,
 "minuut": [
 1798049460,
 0.00011694335374502547,
@@ -204,7 +204,7 @@
 "t_in": 1798052287.7727115,
 "bot_x": 0.0,
 "bot_reden": "stop-loss",
-"bot_entry": 0.00010329157251381217,
+"bot_entry": 0.0001029233713949382,
 "minuut": [
 1798052280,
 0.00010017596133870964,
@@ -235,7 +235,7 @@
 "t_in": 1798053311.3722405,
 "bot_x": 2.017,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010576414157458563,
+"bot_entry": 0.00010538712654502649,
 "minuut": [
 1798053300,
 0.00010349672024791903,
@@ -266,7 +266,7 @@
 "t_in": 1798057870.4857194,
 "bot_x": 2.016,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010873122444751381,
+"bot_entry": 0.00010834363272513242,
 "minuut": [
 1798057860,
 0.00010361096150528181,
@@ -297,7 +297,7 @@
 "t_in": 1798065757.6957188,
 "bot_x": 2.025,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0001421109067679558,
+"bot_entry": 0.0001416043272513243,
 "minuut": [
 1798065720,
 0.00013485567402137305,
@@ -328,7 +328,7 @@
 "t_in": 1798077760.5214956,
 "bot_x": 2.044,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.4486156975138124e-05,
+"bot_entry": 3.436322495585639e-05,
 "minuut": [
 1798077720,
 3.221815365305705e-05,
@@ -359,7 +359,7 @@
 "t_in": 1798081697.6767783,
 "bot_x": 0.908,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 3.2928438466850834e-05,
+"bot_entry": 3.281105921130077e-05,
 "minuut": null,
 "candles": 1,
 "hoog": null,
@@ -372,7 +372,7 @@
 "t_in": 1798081992.4085767,
 "bot_x": 2.139,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 4.341213128453039e-05,
+"bot_entry": 4.3257381047675105e-05,
 "minuut": [
 1798081980,
 4.5523774086486e-05,
@@ -403,7 +403,7 @@
 "t_in": 1798085847.6663504,
 "bot_x": 2.107,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.2044495027624314e-05,
+"bot_entry": 3.19302667451442e-05,
 "minuut": [
 1798085820,
 3.111933108851186e-05,
@@ -434,7 +434,7 @@
 "t_in": 1798089141.2710972,
 "bot_x": 2.011,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.629113238950276e-05,
+"bot_entry": 3.616176621542083e-05,
 "minuut": [
 1798089120,
 3.332253649234806e-05,
@@ -465,7 +465,7 @@
 "t_in": 1798102379.155504,
 "bot_x": 2.007,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.3973098895027626e-05,
+"bot_entry": 3.385199576221307e-05,
 "minuut": [
 1798102320,
 3.171483792917157e-05,
@@ -496,7 +496,7 @@
 "t_in": 1798106522.6856172,
 "bot_x": 2.104,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.7651045372928175e-05,
+"bot_entry": 3.7516831547969396e-05,
 "minuut": [
 1798106520,
 3.782664967956721e-05,
@@ -527,7 +527,7 @@
 "t_in": 1798109756.0721953,
 "bot_x": 2.162,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 4.168751436464088e-05,
+"bot_entry": 4.1538911830488517e-05,
 "minuut": [
 1798109700,
 3.647894087549303e-05,
@@ -558,7 +558,7 @@
 "t_in": 1798111827.319277,
 "bot_x": 2.961,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.7437793301104975e-10,
+"bot_entry": 1.7375633195997648e-10,
 "minuut": null,
 "candles": 1,
 "hoog": null,
@@ -571,7 +571,7 @@
 "t_in": 1798111965.6799223,
 "bot_x": 2.934,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 2.475659772099448e-10,
+"bot_entry": 2.466834844025898e-10,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -584,7 +584,7 @@
 "t_in": 1798111965.6800115,
 "bot_x": 0.913,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 1.6745473964088397e-06,
+"bot_entry": 1.6685781753972925e-06,
 "minuut": null,
 "candles": 1,
 "hoog": null,
@@ -597,7 +597,7 @@
 "t_in": 1798116004.3439586,
 "bot_x": 2.025,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00017215262085635362,
+"bot_entry": 0.00017153895232489702,
 "minuut": [
 1798116000,
 0.00017037211123209324,
@@ -628,7 +628,7 @@
 "t_in": 1798122240.4871993,
 "bot_x": 8.47,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00018130112638121547,
+"bot_entry": 0.00018065484638022367,
 "minuut": [
 1798122240,
 0.00018548470073053786,
@@ -659,7 +659,7 @@
 "t_in": 1798122532.7745774,
 "bot_x": 2.033,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00016473491367403315,
+"bot_entry": 0.00016414768687463214,
 "minuut": [
 1798122480,
 0.00015187444054692826,
@@ -690,7 +690,7 @@
 "t_in": 1798135421.8442328,
 "bot_x": 3.245,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0001102147658839779,
+"bot_entry": 0.00010982188581518541,
 "minuut": [
 1798135380,
 0.00010718319982259638,
@@ -721,7 +721,7 @@
 "t_in": 1798136931.11535,
 "bot_x": 4.268,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010730949723756906,
+"bot_entry": 0.00010692697351383167,
 "minuut": [
 1798136880,
 0.0001036992148664962,
@@ -752,7 +752,7 @@
 "t_in": 1798140880.7819402,
 "bot_x": 0.0,
 "bot_reden": "stop-loss",
-"bot_entry": 0.00010700042610497238,
+"bot_entry": 0.00010661900412007063,
 "minuut": [
 1798140840,
 0.00010224240064705525,
@@ -783,7 +783,7 @@
 "t_in": 1798147721.6178114,
 "bot_x": 0.01,
 "bot_reden": "stop-loss",
-"bot_entry": 0.0001045278570441989,
+"bot_entry": 0.00010415524896998233,
 "minuut": [
 1798147680,
 0.00010142750055604914,
@@ -814,7 +814,7 @@
 "t_in": 1798181815.1198237,
 "bot_x": 2.097,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 2.5591089779005525e-05,
+"bot_entry": 2.549986580341377e-05,
 "minuut": [
 1798181760,
 2.4570949547632756e-05,
@@ -845,7 +845,7 @@
 "t_in": 1798186630.1599443,
 "bot_x": 2.052,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 2.970791726519337e-05,
+"bot_entry": 2.960201812831077e-05,
 "minuut": [
 1798186620,
 3.0242882194907847e-05,
@@ -876,7 +876,7 @@
 "t_in": 1798187661.7093751,
 "bot_x": 2.018,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 2.6852100000000003e-05,
+"bot_entry": 2.67563809299588e-05,
 "minuut": [
 1798187640,
 2.7179428087127245e-05,
@@ -907,7 +907,7 @@
 "t_in": 1798198298.6122696,
 "bot_x": 0.942,
 "bot_reden": null,
-"bot_entry": 4.2262386671270724e-07,
+"bot_entry": 4.2111734902884054e-07,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -920,7 +920,7 @@
 "t_in": 1798198298.612511,
 "bot_x": 0.942,
 "bot_reden": null,
-"bot_entry": 4.166278867403315e-07,
+"bot_entry": 4.151427427898764e-07,
 "minuut": null,
 "candles": 1,
 "hoog": null,
@@ -933,7 +933,7 @@
 "t_in": 1798198563.5326707,
 "bot_x": 0.005,
 "bot_reden": "stop-loss",
-"bot_entry": 5.1237812361878454e-05,
+"bot_entry": 5.105516609770453e-05,
 "minuut": [
 1798198560,
 5.1610916295440526e-05,
@@ -964,7 +964,7 @@
 "t_in": 1798199610.0753527,
 "bot_x": 0.0,
 "bot_reden": "stop-loss",
-"bot_entry": 6.849016298342541e-05,
+"bot_entry": 6.824601765744556e-05,
 "minuut": [
 1798199580,
 6.923128909428685e-05,
@@ -995,7 +995,7 @@
 "t_in": 1798204027.513202,
 "bot_x": 0.203,
 "bot_reden": "stop-loss",
-"bot_entry": 0.0009537935151933703,
+"bot_entry": 0.0009503935491465569,
 "minuut": null,
 "candles": 1,
 "hoog": null,
@@ -1008,7 +1008,7 @@
 "t_in": 1798204027.5132377,
 "bot_x": 0.0,
 "bot_reden": "stop-loss",
-"bot_entry": 0.00015255751104972375,
+"bot_entry": 0.0001520136927604473,
 "minuut": [
 1798204020,
 0.00015232687088977907,
@@ -1039,7 +1039,7 @@
 "t_in": 1798215212.23435,
 "bot_x": 0.003,
 "bot_reden": "stop-loss",
-"bot_entry": 0.0001469942306629834,
+"bot_entry": 0.00014647024367274867,
 "minuut": [
 1798215180,
 0.0001455926427476309,
@@ -1070,7 +1070,7 @@
 "t_in": 1798221330.2312045,
 "bot_x": 2.054,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00014884865745856354,
+"bot_entry": 0.0001483180600353149,
 "minuut": [
 1798221300,
 0.00014483861975053567,
@@ -1101,7 +1101,7 @@
 "t_in": 1798226773.9990582,
 "bot_x": 2.002,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00011998141367403317,
+"bot_entry": 0.00011955371865803415,
 "minuut": [
 1798226760,
 0.0001164586871677215,
@@ -1132,7 +1132,7 @@
 "t_in": 1798231622.5708692,
 "bot_x": 0.004,
 "bot_reden": "stop-loss",
-"bot_entry": 0.00011485083287292819,
+"bot_entry": 0.00011444142672160095,
 "minuut": [
 1798231620,
 0.00011416679164859404,
@@ -1163,7 +1163,7 @@
 "t_in": 1798235278.1522756,
 "bot_x": 2.029,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 8.734350207182321e-05,
+"bot_entry": 8.703215067686874e-05,
 "minuut": [
 1798235220,
 8.326080528318281e-05,
@@ -1194,7 +1194,7 @@
 "t_in": 1798239225.2136726,
 "bot_x": 2.01,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00011318184875690608,
+"bot_entry": 0.00011277839199529135,
 "minuut": [
 1798239180,
 0.00011121285158750695,
@@ -1225,7 +1225,7 @@
 "t_in": 1798248991.8363948,
 "bot_x": 2.121,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.870806864640884e-05,
+"bot_entry": 3.8570086874632134e-05,
 "minuut": [
 1798248960,
 3.804432268420963e-05,
@@ -1256,12 +1256,30 @@
 "t_in": 1798252742.5812483,
 "bot_x": 2.163,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.7088535911602206e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 3.69563272513243e-05,
+"minuut": [
+1798252740,
+3.793906045103827e-05,
+4.196331421316913e-05,
+3.753277753923369e-05,
+4.173901905860246e-05
+],
+"candles": 54,
+"hoog": [
+2.0,
+"2x",
+18
+],
+"slot": [
+2.0,
+"2x",
+17
+],
+"laat": [
+2.0,
+"2x",
+20
+]
 },
 {
 "mint": "7n83doGdtr75mngrDGU5NpBJmMmgkTKEV8ssgtxxZs3h",
@@ -1269,12 +1287,30 @@
 "t_in": 1798256278.9528186,
 "bot_x": 2.002,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 5.159015345303868e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 5.140625120659212e-05,
+"minuut": [
+1798256220,
+5.059938957275173e-05,
+5.451542410998907e-05,
+4.983204237353305e-05,
+5.180543918369508e-05
+],
+"candles": 61,
+"hoog": [
+2.0,
+"2x",
+30
+],
+"slot": [
+2.0,
+"2x",
+28
+],
+"laat": [
+2.0,
+"2x",
+32
+]
 },
 {
 "mint": "CVkpeSXKRdhLDgTCZjkLgd98uvAEsQCGLB3Zw7DMpmvv",
@@ -1282,12 +1318,30 @@
 "t_in": 1798260077.0173886,
 "bot_x": 2.056,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 4.3257595718232044e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 4.310339635079458e-05,
+"minuut": [
+1798260060,
+4.185554013575893e-05,
+4.6057294772889674e-05,
+4.185554013575893e-05,
+4.497034892487688e-05
+],
+"candles": 104,
+"hoog": [
+2.0,
+"2x",
+22
+],
+"slot": [
+2.0,
+"2x",
+21
+],
+"laat": [
+2.0,
+"2x",
+22
+]
 },
 {
 "mint": "AC5YRpmvcMxJpZkfdDoiwgF1bRDP6qNRBd25aCq6CZvE",
@@ -1295,12 +1349,30 @@
 "t_in": 1798266596.0845764,
 "bot_x": 2.101,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 4.169369578729282e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 4.154507121836374e-05,
+"minuut": [
+1798266540,
+4.059672699099299e-05,
+4.3457503782881155e-05,
+4.005579220136048e-05,
+4.178463895786939e-05
+],
+"candles": 91,
+"hoog": [
+2.0,
+"2x",
+19
+],
+"slot": [
+2.0,
+"2x",
+18
+],
+"laat": [
+2.0,
+"2x",
+20
+]
 },
 {
 "mint": "E1jeNmCDGJ21jpjycUFoZUjezRrV5j8DzHZ6VQHW3H4u",
@@ -1308,12 +1380,30 @@
 "t_in": 1798276812.5560055,
 "bot_x": 2.08,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.137071995856354e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 3.1258893466745146e-05,
+"minuut": [
+1798276800,
+3.0624655552625134e-05,
+3.434048667327073e-05,
+3.0624655552625134e-05,
+3.246456247572174e-05
+],
+"candles": 74,
+"hoog": [
+2.0,
+"2x",
+15
+],
+"slot": [
+2.0,
+"2x",
+13
+],
+"laat": [
+2.0,
+"2x",
+14
+]
 },
 {
 "mint": "5Nv7VK65cZ8TP9YqBFcXyqMBbK1UeScwtZBwmdmzpump",
@@ -1321,12 +1411,30 @@
 "t_in": 1798089512.7386067,
 "bot_x": 1.646,
 "bot_reden": null,
-"bot_entry": 4.900631878453038e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 4.883162707474985e-05,
+"minuut": [
+1798089480,
+4.819192957813558e-05,
+5.0306941702793424e-05,
+4.676661940935311e-05,
+4.960282281408784e-05
+],
+"candles": 43,
+"hoog": [
+1.5499657899423998,
+"einde",
+40
+],
+"slot": [
+1.5719677674031656,
+"einde",
+40
+],
+"laat": [
+1.512166531507467,
+"einde",
+40
+]
 },
 {
 "mint": "6E1BaVhLsGE6CKtB5jizWVSScMC8zqcmAc5wyyHaJR3m",
@@ -1334,12 +1442,30 @@
 "t_in": 1798092753.8509803,
 "bot_x": 2.051,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.529283964088398e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.5238325603296057e-05,
+"minuut": [
+1798092720,
+1.4512738911949266e-05,
+1.4858976584869825e-05,
+1.3426081661615185e-05,
+1.3968438030231315e-05
+],
+"candles": 74,
+"hoog": [
+2.0,
+"2x",
+28
+],
+"slot": [
+2.0,
+"2x",
+26
+],
+"laat": [
+2.0,
+"2x",
+25
+]
 },
 {
 "mint": "6E1BaVhLsGE6CKtB5jizWVSScMC8zqcmAc5wyyHaJR3m",
@@ -1347,12 +1473,30 @@
 "t_in": 1798092941.2960536,
 "bot_x": 2.007,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.489722859116022e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.484412477928193e-05,
+"minuut": [
+1798092900,
+1.4084667781976996e-05,
+1.6320217346017187e-05,
+1.3970759383861323e-05,
+1.580282565560186e-05
+],
+"candles": 74,
+"hoog": [
+2.0,
+"2x",
+29
+],
+"slot": [
+2.0,
+"2x",
+28
+],
+"laat": [
+2.0,
+"2x",
+28
+]
 },
 {
 "mint": "6E1BaVhLsGE6CKtB5jizWVSScMC8zqcmAc5wyyHaJR3m",
@@ -1360,12 +1504,30 @@
 "t_in": 1798092941.2961752,
 "bot_x": 2.007,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.489722859116022e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.484412477928193e-05,
+"minuut": [
+1798092900,
+1.4084667781976996e-05,
+1.6320217346017187e-05,
+1.3970759383861323e-05,
+1.580282565560186e-05
+],
+"candles": 74,
+"hoog": [
+2.0,
+"2x",
+29
+],
+"slot": [
+2.0,
+"2x",
+28
+],
+"laat": [
+2.0,
+"2x",
+28
+]
 },
 {
 "mint": "2F7D8vm4LT6Lrv35KstqYo8YQuGWgyydo7277edckKFt",
@@ -1373,12 +1535,30 @@
 "t_in": 1798097497.0262148,
 "bot_x": 2.04,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.2746093508287293e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.2700657798705121e-05,
+"minuut": [
+1798097460,
+1.2076785583625272e-05,
+1.3314437381648052e-05,
+1.1923853930817588e-05,
+1.3090921309321527e-05
+],
+"candles": 93,
+"hoog": [
+2.0,
+"2x",
+29
+],
+"slot": [
+2.0,
+"2x",
+29
+],
+"laat": [
+2.0,
+"2x",
+28
+]
 },
 {
 "mint": "B9EyEfGfxhaFaQUSHkTXir9RNH97MwXNhShZbV7Hxwrg",
@@ -1386,12 +1566,30 @@
 "t_in": 1798103351.3940237,
 "bot_x": 2.057,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.1386180524861878e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.1345592466156561e-05,
+"minuut": [
+1798103340,
+1.1218655074133504e-05,
+1.2237973645170883e-05,
+1.1108178083009123e-05,
+1.1808567576915444e-05
+],
+"candles": 101,
+"hoog": [
+2.0,
+"2x",
+40
+],
+"slot": [
+2.0,
+"2x",
+33
+],
+"laat": [
+2.0,
+"2x",
+41
+]
 },
 {
 "mint": "B9EyEfGfxhaFaQUSHkTXir9RNH97MwXNhShZbV7Hxwrg",
@@ -1399,12 +1597,30 @@
 "t_in": 1798104522.331071,
 "bot_x": 2.095,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.603461035911602e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.5977452148322543e-05,
+"minuut": [
+1798104480,
+1.5008999128444004e-05,
+1.5831270536102846e-05,
+1.5008999128444004e-05,
+1.5640265638626848e-05
+],
+"candles": 101,
+"hoog": [
+2.0,
+"2x",
+25
+],
+"slot": [
+2.0,
+"2x",
+25
+],
+"laat": [
+2.0,
+"2x",
+26
+]
 },
 {
 "mint": "AkSJHWdFQ9NQj27nSkddLpGRkNfafz1WJ1uqSyxtS7Uq",
@@ -1412,12 +1628,30 @@
 "t_in": 1798115322.2312658,
 "bot_x": 2.003,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.1942508563535912e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.1899937374926427e-05,
+"minuut": [
+1798115280,
+1.1383885748197105e-05,
+1.2498949703541755e-05,
+1.1383885748197105e-05,
+1.199599092623991e-05
+],
+"candles": 75,
+"hoog": [
+2.0,
+"2x",
+30
+],
+"slot": [
+2.0,
+"2x",
+27
+],
+"laat": [
+2.0,
+"2x",
+28
+]
 },
 {
 "mint": "AkSJHWdFQ9NQj27nSkddLpGRkNfafz1WJ1uqSyxtS7Uq",
@@ -1425,12 +1659,30 @@
 "t_in": 1798115526.2757096,
 "bot_x": 2.023,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.4124550759668509e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.4074201294879341e-05,
+"minuut": [
+1798115520,
+1.4304181787099844e-05,
+1.5827526025990642e-05,
+1.3994260913862486e-05,
+1.492959965126116e-05
+],
+"candles": 75,
+"hoog": [
+2.0,
+"2x",
+36
+],
+"slot": [
+2.0,
+"2x",
+32
+],
+"laat": [
+2.0,
+"2x",
+35
+]
 },
 {
 "mint": "D2KZRt1XVX2aDTqpXBdRumD3hjA9NrscQWZ67ZKfpump",
@@ -1438,12 +1690,30 @@
 "t_in": 1798125055.5732305,
 "bot_x": 0.284,
 "bot_reden": "stop-loss",
-"bot_entry": 9.64920075966851e-06,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 9.614804473219543e-06,
+"minuut": [
+1798125000,
+8.779963244022165e-06,
+9.954997922844123e-06,
+8.779963244022165e-06,
+9.922149989842553e-06
+],
+"candles": 9,
+"hoog": [
+0.27532564859204317,
+"stop",
+5
+],
+"slot": [
+0.2762371323398018,
+"stop",
+5
+],
+"laat": [
+0.2561388628915391,
+"stop",
+5
+]
 },
 {
 "mint": "6sC74EZktus4ddxNC2MCJV2Wv6T1JCnYgPjCyQ8Tpump",
@@ -1451,12 +1721,30 @@
 "t_in": 1798128000.4062426,
 "bot_x": 2.067,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 9.828462016574587e-06,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 9.793426721600942e-06,
+"minuut": [
+1798128000,
+1.0655818202906539e-05,
+1.2198877164479602e-05,
+1.0505763680709714e-05,
+1.2162600586082004e-05
+],
+"candles": 43,
+"hoog": [
+2.0,
+"2x",
+27
+],
+"slot": [
+2.0,
+"2x",
+27
+],
+"laat": [
+2.0,
+"2x",
+28
+]
 },
 {
 "mint": "6sC74EZktus4ddxNC2MCJV2Wv6T1JCnYgPjCyQ8Tpump",
@@ -1464,12 +1752,30 @@
 "t_in": 1798128152.83336,
 "bot_x": 2.175,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.2517380870165746e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.2472760447321954e-05,
+"minuut": [
+1798128120,
+1.2487810483899008e-05,
+1.3366200061760473e-05,
+1.2467095898906405e-05,
+1.3058347011545617e-05
+],
+"candles": 43,
+"hoog": [
+2.0,
+"2x",
+26
+],
+"slot": [
+2.0,
+"2x",
+25
+],
+"laat": [
+2.0,
+"2x",
+27
+]
 },
 {
 "mint": "6sC74EZktus4ddxNC2MCJV2Wv6T1JCnYgPjCyQ8Tpump",
@@ -1477,12 +1783,30 @@
 "t_in": 1798128601.5936773,
 "bot_x": 1.791,
 "bot_reden": null,
-"bot_entry": 1.79199442679558e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.7856065450264864e-05,
+"minuut": [
+1798128600,
+1.8971935601734343e-05,
+1.9478712453298762e-05,
+1.8438993492195113e-05,
+1.914567726405042e-05
+],
+"candles": 43,
+"hoog": [
+1.646868761503897,
+"einde",
+30
+],
+"slot": [
+1.6755157110001402,
+"einde",
+30
+],
+"laat": [
+1.621912624283192,
+"einde",
+30
+]
 },
 {
 "mint": "Ctc4DvhCuRnTPX3LtxQArGXusQb5bsoKJHVmkMwtpump",
@@ -1490,12 +1814,30 @@
 "t_in": 1798132181.6928184,
 "bot_x": 2.154,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 2.098592990331492e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 2.091112183637434e-05,
+"minuut": [
+1798132140,
+2.0680756053012197e-05,
+2.393516673868685e-05,
+2.0325862156085852e-05,
+2.319044819051001e-05
+],
+"candles": 31,
+"hoog": [
+2.0,
+"2x",
+8
+],
+"slot": [
+2.0,
+"2x",
+7
+],
+"laat": [
+2.0,
+"2x",
+9
+]
 },
 {
 "mint": "Ctc4DvhCuRnTPX3LtxQArGXusQb5bsoKJHVmkMwtpump",
@@ -1503,12 +1845,30 @@
 "t_in": 1798132405.7984154,
 "bot_x": 2.07,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.205685787292818e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 3.194258552089464e-05,
+"minuut": [
+1798132380,
+3.211467478834873e-05,
+3.47144818815655e-05,
+3.156703588572159e-05,
+3.3458765202701344e-05
+],
+"candles": 31,
+"hoog": [
+2.0,
+"2x",
+11
+],
+"slot": [
+2.0,
+"2x",
+11
+],
+"laat": [
+2.0,
+"2x",
+11
+]
 },
 {
 "mint": "Ctc4DvhCuRnTPX3LtxQArGXusQb5bsoKJHVmkMwtpump",
@@ -1516,12 +1876,30 @@
 "t_in": 1798132405.7986658,
 "bot_x": 2.07,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 3.205685787292818e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 3.194258552089464e-05,
+"minuut": [
+1798132380,
+3.211467478834873e-05,
+3.47144818815655e-05,
+3.156703588572159e-05,
+3.3458765202701344e-05
+],
+"candles": 31,
+"hoog": [
+2.0,
+"2x",
+11
+],
+"slot": [
+2.0,
+"2x",
+11
+],
+"laat": [
+2.0,
+"2x",
+11
+]
 },
 {
 "mint": "Hpu4scEmiPTKKDUXEntqUcm3qWf4DUMwyBDwiPMrpump",
@@ -1529,12 +1907,30 @@
 "t_in": 1798138081.432106,
 "bot_x": 1.584,
 "bot_reden": null,
-"bot_entry": 1.685055814917127e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.6790491347851678e-05,
+"minuut": [
+1798138080,
+1.6904220912312243e-05,
+1.9280640241297487e-05,
+1.574387022717911e-05,
+1.6131532375040216e-05
+],
+"candles": 11,
+"hoog": [
+1.3496246968409589,
+"einde",
+9
+],
+"slot": [
+1.6130909101247637,
+"einde",
+9
+],
+"laat": [
+1.620067299219595,
+"einde",
+9
+]
 },
 {
 "mint": "BTt652So117Na1o7iSn7XkSU5RJFf67vHKcJqGH9pump",
@@ -1542,12 +1938,30 @@
 "t_in": 1798138838.199699,
 "bot_x": 1.646,
 "bot_reden": null,
-"bot_entry": 1.6257141574585636e-05,
-"minuut": null,
-"candles": 0,
-"hoog": null,
-"slot": null,
-"laat": null
+"bot_entry": 1.619919011183049e-05,
+"minuut": [
+1798138800,
+1.4957611985808544e-05,
+1.8706342210564705e-05,
+1.4620324244368343e-05,
+1.8211734722878192e-05
+],
+"candles": 8,
+"hoog": [
+1.3915262347855504,
+"einde",
+5
+],
+"slot": [
+1.4293183125590385,
+"einde",
+5
+],
+"laat": [
+1.583016285298761,
+"einde",
+5
+]
 },
 {
 "mint": "D34X7kMSQyeECdHU7QPqTU7Ax6Yk2U7nGqXQY96Spump",
@@ -1555,7 +1969,7 @@
 "t_in": 1798139667.812338,
 "bot_x": 1.136,
 "bot_reden": null,
-"bot_entry": 2.137535953038674e-05,
+"bot_entry": 2.1299163272513243e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1568,7 +1982,7 @@
 "t_in": 1798143103.0493858,
 "bot_x": 0.005,
 "bot_reden": "stop-loss",
-"bot_entry": 0.0001898933038674033,
+"bot_entry": 0.00018921639552678046,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1581,7 +1995,7 @@
 "t_in": 1798156408.3951797,
 "bot_x": 1.435,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 1.773450158839779e-05,
+"bot_entry": 1.767128381400824e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1594,7 +2008,7 @@
 "t_in": 1798156408.395602,
 "bot_x": 1.435,
 "bot_reden": null,
-"bot_entry": 1.773450158839779e-05,
+"bot_entry": 1.767128381400824e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1607,7 +2021,7 @@
 "t_in": 1798165769.2494612,
 "bot_x": 2.144,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.5781172030386742e-05,
+"bot_entry": 1.5724917245438495e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1620,7 +2034,7 @@
 "t_in": 1798168059.5058024,
 "bot_x": 2.025,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.2962443301104974e-05,
+"bot_entry": 1.2916236374337846e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1633,7 +2047,7 @@
 "t_in": 1798174291.2214036,
 "bot_x": 2.031,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.6825832458563537e-05,
+"bot_entry": 1.6765853796350795e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1646,7 +2060,7 @@
 "t_in": 1798190057.0543048,
 "bot_x": 5.394,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.6090243162983425e-05,
+"bot_entry": 1.603288663919953e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1659,7 +2073,7 @@
 "t_in": 1798190575.178442,
 "bot_x": 0.001,
 "bot_reden": "stop-loss",
-"bot_entry": 1.220830973756906e-05,
+"bot_entry": 1.2164791053560917e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1672,7 +2086,7 @@
 "t_in": 1798191610.4093232,
 "bot_x": 2.152,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.744397472375691e-05,
+"bot_entry": 1.738179258387287e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1685,7 +2099,7 @@
 "t_in": 1798196757.4212573,
 "bot_x": 2.011,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.8433002348066302e-05,
+"bot_entry": 1.8367294643908185e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1698,7 +2112,7 @@
 "t_in": 1798208715.511336,
 "bot_x": 2.087,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.3939108080110498e-05,
+"bot_entry": 1.388941965862272e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1711,7 +2125,7 @@
 "t_in": 1798215471.4752295,
 "bot_x": 2.021,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.4600520303867403e-05,
+"bot_entry": 1.4548474161271336e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1724,7 +2138,7 @@
 "t_in": 1798236008.2993739,
 "bot_x": 0.003,
 "bot_reden": "stop-loss",
-"bot_entry": 1.9477662776243095e-05,
+"bot_entry": 1.9408231194820485e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1737,7 +2151,7 @@
 "t_in": 1798243693.1451087,
 "bot_x": 2.291,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.686292099447514e-05,
+"bot_entry": 1.680281012360212e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1750,7 +2164,7 @@
 "t_in": 1798266499.7340786,
 "bot_x": 2.059,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.2783182044198895e-05,
+"bot_entry": 1.2737614125956445e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1763,7 +2177,7 @@
 "t_in": 1798272457.7133174,
 "bot_x": 2.961,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.2597739364640885e-05,
+"bot_entry": 1.2552832489699824e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1774,9 +2188,9 @@
 "mint": "AkTnuZ6rBywcZHcg5XnpV3ZqND2MeRuMMt55vPLFMj6Z",
 "maker": "ARPo4R",
 "t_in": 1798277831.7387254,
-"bot_x": 1.045,
-"bot_reden": null,
-"bot_entry": 1.0928755248618784e-05,
+"bot_x": 2.144,
+"bot_reden": "2.0x gehaald",
+"bot_entry": 1.088979776339023e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1789,7 +2203,7 @@
 "t_in": 1798118868.74317,
 "bot_x": 2.314,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0002538710283149171,
+"bot_entry": 0.00025296606003531486,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1802,7 +2216,7 @@
 "t_in": 1798118868.743551,
 "bot_x": 2.314,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0002538710283149171,
+"bot_entry": 0.00025296606003531486,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1815,7 +2229,7 @@
 "t_in": 1798119076.8749194,
 "bot_x": 0.459,
 "bot_reden": "stop-loss",
-"bot_entry": 0.0006237055455801105,
+"bot_entry": 0.0006214822366097704,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1828,7 +2242,7 @@
 "t_in": 1798133523.1449912,
 "bot_x": 2.043,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00013345691505524865,
+"bot_entry": 0.0001329811842260153,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1841,7 +2255,7 @@
 "t_in": 1798134207.6423924,
 "bot_x": 2.986,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0001238757099447514,
+"bot_entry": 0.0001234341330194232,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1854,7 +2268,7 @@
 "t_in": 1798141796.2970037,
 "bot_x": 2.682,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 8.635447444751381e-05,
+"bot_entry": 8.604664861683343e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1867,7 +2281,7 @@
 "t_in": 1798142413.2330568,
 "bot_x": 3.297,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010057174654696133,
+"bot_entry": 0.00010021324072984109,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1880,7 +2294,7 @@
 "t_in": 1798142413.2331614,
 "bot_x": 3.297,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010057174654696133,
+"bot_entry": 0.00010021324072984109,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1893,7 +2307,7 @@
 "t_in": 1798142642.727611,
 "bot_x": 4.085,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0003520938342541436,
+"bot_entry": 0.0003508387333725721,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1906,7 +2320,7 @@
 "t_in": 1798203764.4171858,
 "bot_x": 0.753,
 "bot_reden": null,
-"bot_entry": 0.00012350482458563537,
+"bot_entry": 0.00012306456974690996,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1919,7 +2333,7 @@
 "t_in": 1798205072.640055,
 "bot_x": 2.118,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010384790055248619,
+"bot_entry": 0.00010347771630370807,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1932,7 +2346,7 @@
 "t_in": 1798206633.3950856,
 "bot_x": 1.0,
 "bot_reden": null,
-"bot_entry": 0.0001524956968232044,
+"bot_entry": 0.0001519520988816951,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1945,7 +2359,7 @@
 "t_in": 1798211839.5823727,
 "bot_x": 1.806,
 "bot_reden": null,
-"bot_entry": 0.0001442744046961326,
+"bot_entry": 0.00014376011300765154,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1958,7 +2372,7 @@
 "t_in": 1798212876.956124,
 "bot_x": 2.024,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00021795696270718234,
+"bot_entry": 0.00021718001648028253,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1971,7 +2385,7 @@
 "t_in": 1798054724.8441901,
 "bot_x": 2.03,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00013345691505524865,
+"bot_entry": 0.0001329811842260153,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1984,7 +2398,7 @@
 "t_in": 1798055165.6380272,
 "bot_x": 1.345,
 "bot_reden": null,
-"bot_entry": 0.00029089775,
+"bot_entry": 0.000289860793407887,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -1997,7 +2411,7 @@
 "t_in": 1798065597.2198853,
 "bot_x": 2.452,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 9.426669544198894e-05,
+"bot_entry": 9.393066509711595e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2010,7 +2424,7 @@
 "t_in": 1798065757.6955411,
 "bot_x": 2.271,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010180803107734806,
+"bot_entry": 0.00010144511830488523,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2023,7 +2437,7 @@
 "t_in": 1798065757.6958253,
 "bot_x": 2.271,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010180803107734806,
+"bot_entry": 0.00010144511830488523,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2036,7 +2450,7 @@
 "t_in": 1798121581.4374728,
 "bot_x": 2.09,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010366245787292818,
+"bot_entry": 0.00010329293466745144,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2049,7 +2463,7 @@
 "t_in": 1798124254.844071,
 "bot_x": 1.995,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 0.00032508101726519336,
+"bot_entry": 0.0003239222083578576,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2062,7 +2476,7 @@
 "t_in": 1798128601.593884,
 "bot_x": 2.422,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00011281096339779006,
+"bot_entry": 0.0001124088287227781,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2075,7 +2489,7 @@
 "t_in": 1798128826.5890353,
 "bot_x": 2.005,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0002083757575966851,
+"bot_entry": 0.00020763296527369043,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2088,7 +2502,7 @@
 "t_in": 1798141261.6847825,
 "bot_x": 0.93,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 8.956881422651934e-05,
+"bot_entry": 8.924953031194822e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2101,7 +2515,7 @@
 "t_in": 1798151134.661098,
 "bot_x": 0.873,
 "bot_reden": null,
-"bot_entry": 0.00010341520096685083,
+"bot_entry": 0.00010304655915244261,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2114,7 +2528,7 @@
 "t_in": 1798151374.8425994,
 "bot_x": 1.0,
 "bot_reden": null,
-"bot_entry": 9.581205110497238e-05,
+"bot_entry": 9.547051206592114e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2127,7 +2541,7 @@
 "t_in": 1798151374.8442316,
 "bot_x": 1.0,
 "bot_reden": null,
-"bot_entry": 9.581205110497238e-05,
+"bot_entry": 9.547051206592114e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2140,7 +2554,7 @@
 "t_in": 1798164625.891151,
 "bot_x": 2.913,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 1.887188335635359e-05,
+"bot_entry": 1.880461118304885e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2153,7 +2567,7 @@
 "t_in": 1798169548.0794544,
 "bot_x": 2.343,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 6.61412223756906e-05,
+"bot_entry": 6.590545026486168e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2166,7 +2580,7 @@
 "t_in": 1798187148.6219065,
 "bot_x": 2.775,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 9.222682596685084e-05,
+"bot_entry": 9.189806709829313e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2179,7 +2593,7 @@
 "t_in": 1798221330.2310789,
 "bot_x": 1.897,
 "bot_reden": null,
-"bot_entry": 0.00012090862707182322,
+"bot_entry": 0.00012047762683931726,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2192,7 +2606,7 @@
 "t_in": 1798223490.014485,
 "bot_x": 2.44,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 9.333948204419889e-05,
+"bot_entry": 9.300675691583284e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2205,7 +2619,7 @@
 "t_in": 1798231440.8124053,
 "bot_x": 2.146,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 9.840824861878452e-05,
+"bot_entry": 9.805745497351382e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2218,7 +2632,7 @@
 "t_in": 1798050590.0528874,
 "bot_x": 0.953,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 9.241226864640885e-05,
+"bot_entry": 9.208284873454974e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2231,7 +2645,7 @@
 "t_in": 1798057202.2961142,
 "bot_x": 2.126,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00011757065883977901,
+"bot_entry": 0.00011715155738669807,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2244,7 +2658,7 @@
 "t_in": 1798059315.3808687,
 "bot_x": 2.069,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0001202286705801105,
+"bot_entry": 0.00011980009417304296,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2257,7 +2671,7 @@
 "t_in": 1798060931.2985723,
 "bot_x": 2.541,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0004365938819060774,
+"bot_entry": 0.00043503756562683935,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2270,7 +2684,7 @@
 "t_in": 1798066729.6654387,
 "bot_x": 1.147,
 "bot_reden": null,
-"bot_entry": 9.426669544198894e-05,
+"bot_entry": 9.393066509711595e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2283,7 +2697,7 @@
 "t_in": 1798066729.665574,
 "bot_x": 1.147,
 "bot_reden": null,
-"bot_entry": 9.426669544198894e-05,
+"bot_entry": 9.393066509711595e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2296,7 +2710,7 @@
 "t_in": 1798066892.760783,
 "bot_x": 1.101,
 "bot_reden": null,
-"bot_entry": 9.822280593922651e-05,
+"bot_entry": 9.787267333725721e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2309,7 +2723,7 @@
 "t_in": 1798078408.055228,
 "bot_x": 0.552,
 "bot_reden": "stop-loss",
-"bot_entry": 7.566061325966852e-05,
+"bot_entry": 7.53909075927016e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2322,7 +2736,7 @@
 "t_in": 1798079275.1761773,
 "bot_x": 0.177,
 "bot_reden": "stop-loss",
-"bot_entry": 3.819501056629834e-05,
+"bot_entry": 3.805885768098882e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2335,7 +2749,7 @@
 "t_in": 1798128000.4063811,
 "bot_x": 0.95,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 7.78241111878453e-05,
+"bot_entry": 7.754669334902885e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2348,7 +2762,7 @@
 "t_in": 1798131957.7548258,
 "bot_x": 2.351,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 7.776229696132598e-05,
+"bot_entry": 7.748509947027664e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2361,7 +2775,7 @@
 "t_in": 1798132181.6928601,
 "bot_x": 2.402,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0001941584854972376,
+"bot_entry": 0.00019346637316068277,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2374,7 +2788,7 @@
 "t_in": 1798148190.6656506,
 "bot_x": 0.934,
 "bot_reden": "24 uur voorbij",
-"bot_entry": 0.00011862150069060775,
+"bot_entry": 0.0001181986533254856,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2387,7 +2801,7 @@
 "t_in": 1798209238.102723,
 "bot_x": 2.996,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0002586307237569061,
+"bot_entry": 0.0002577087886992349,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2400,7 +2814,7 @@
 "t_in": 1798210023.6313283,
 "bot_x": 2.71,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.0001566990642265193,
+"bot_entry": 0.00015614048263684518,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2413,7 +2827,7 @@
 "t_in": 1798214691.7527432,
 "bot_x": 2.242,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 9.877913397790055e-05,
+"bot_entry": 9.842701824602707e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2426,7 +2840,7 @@
 "t_in": 1798216509.7697678,
 "bot_x": 2.612,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00014377989088397788,
+"bot_entry": 0.00014326736197763388,
 "minuut": null,
 "candles": 0,
 "hoog": null,
@@ -2439,7 +2853,20 @@
 "t_in": 1798217330.651091,
 "bot_x": 2.201,
 "bot_reden": "2.0x gehaald",
-"bot_entry": 0.00010162258839779006,
+"bot_entry": 0.0001012603366686286,
+"minuut": null,
+"candles": 0,
+"hoog": null,
+"slot": null,
+"laat": null
+},
+{
+"mint": "DM8c2XabzmRhKtEN8uu5Xj1hXbDe11oUJiWzV8QuU1UL",
+"maker": "JVDmCG",
+"t_in": 1798278039.7748442,
+"bot_x": 2.953,
+"bot_reden": "2.0x gehaald",
+"bot_entry": 3.5903071924661564e-05,
 "minuut": null,
 "candles": 0,
 "hoog": null,
