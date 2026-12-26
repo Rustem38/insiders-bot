@@ -35,7 +35,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import chainprice
 from .groups import KNOWN_EXCHANGES
-from . import coinwatch, makerkoop
+from . import coinwatch, lpveilig, makerkoop
 from .coinstrategie import Coinstrategie
 from .startkoop import Startkoop
 from .makers import (FEE_SOL, FOLLOW_FOR, MAX_HOLD, SLIPPAGE, STOP_LOSS, TAKE_PROFIT, TRADE_SOL,
@@ -491,6 +491,7 @@ P_MIN_SOL = LOS_MIN_SOL             # optie P: kreeg een wallet minstens zoveel 
 P_FOLLOW = 15               # optie P: hooguit zoveel van zulke wallets per bron, de nieuwste eerst
 WS_DELEN = 5                # Helius: max 1.000 abonnementen per verbinding. Tot 25-12 stond alles op 1 verbinding (1.670): de rest viel stil weg
 R_DELEN = 3                 # optie R: makers op eigen verbindingen
+LP_REDEN = "LP niet geburnd of gelockt"
 QUICK_LAG = 45              # optie N/O: traders verkopen vaak binnen een minuut, later instappen zegt niets
 MAX_LAG = 120               # later dan 2 min na de maker is niet meer onze strategie
 
@@ -823,6 +824,8 @@ class Live:
         if not price or (d.get("status") not in ("koop", "open") and (t.get("G") or {}).get("status") != "open"):
             return
         if d["status"] == "koop":
+            if not self.lp_mag(t, "D"):
+                return
             d.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, x=1.0, peak=1.0)
             # optie G (idee Rus 19-12): instap als D, maar geen stop-loss; verkopen zodra de bundel/groep verkoopt
             t["G"] = {"status": "open", "entry": d["entry"], "t_in": now, "x": 1.0, "peak": 1.0}
@@ -914,6 +917,51 @@ class Live:
         print(f"{t['mint'][:8]} niet gekocht: {t['reden']}")
         return True
 
+    # -- Rus 26-12 16:59: alleen nog coins waarvan de LP geburnd of gelockt is, in alle opties (zie lpveilig.py)
+    lp_plicht = True
+
+    @property
+    def lp(self):
+        if "_lp" not in self.__dict__:
+            self._lp = lpveilig.Wacht(self.st.setdefault("lp", {}), self.snel_rpc)
+        return self._lp
+
+    def snel_rpc(self, method, params):
+        """Buiten de gedeelde wachtrij: hier wacht een koop op."""
+        self.st["rpc"].append(self.clock())
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+        r = json.load(urllib.request.urlopen(urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"}), timeout=10))
+        if "error" in r:
+            raise RuntimeError(str(r["error"])[:120])
+        return r.get("result")
+
+    def lp_mag(self, t, optie=None):
+        """Mag deze koop door? Nog niet nagekeken = wachten. Niet veilig = de koop vervalt (bij optie "D" alleen die optie)."""
+        ok = True if not self.lp_plicht else self.lp.mag(t["mint"], self.clock())
+        if ok is False:
+            o = t[optie] if optie else t
+            o["status"], o["reden"] = "gemist", LP_REDEN
+            print(f"OPTIE {optie or t.get('opt') or 'I'} {t['mint'][:8]}: {LP_REDEN}, niet kopen")
+        return bool(ok)
+
+    def lp_wachtend(self):
+        """Coins waarvoor nu een koop klaarstaat of zo klaar kan staan."""
+        ts = self.st["trades"]
+        uit = [t["mint"] for t in ts if t["status"] == "wacht" or (t.get("D") or {}).get("status") == "koop"]
+        for j in self.st.get("jtrades", []) + self.extra_trades() + self.st.get("ttrades", []) + self.st.get("utrades", []):
+            if j["status"] == "wacht":
+                uit.append(j["mint"])
+        return uit
+
+    async def _lp_lus(self):
+        while True:
+            try:
+                self.lp.onthoud(await asyncio.to_thread(self.lp.kijk, self.lp_wachtend(), self.clock()))
+            except Exception as e:
+                print(f"FOUT in LP-controle (gaat door, tot die tijd geen koop): {type(e).__name__}: {str(e).replace(self.key, '***')}")
+                await asyncio.sleep(2)
+            await asyncio.sleep(0.5)
+
     def _on_coin_tx(self, t, tx, now):
         s = swap_of(tx, mint=t["mint"])
         if not s:
@@ -926,7 +974,7 @@ class Live:
             if now - t["first"] > MAX_LAG:
                 t["status"], t["reden"] = "gemist", f"te laat ({now - t['first']:.0f} s na de maker)"
                 return
-            if self.te_duur(t, s["price"]):
+            if self.te_duur(t, s["price"]) or not self.lp_mag(t):
                 return
             t["entry"] = s["price"] * (1 + SLIPPAGE)
             t["grens"] = True         # gekocht onder de regel van BRON_MAX_MC
@@ -1874,7 +1922,7 @@ class Live:
                 # nog geen swap van een ander gezien: instap op de koers van DexScreener
                 p = await self.dex(t["mint"])
                 if p and t["mint"] not in LOW_LIQ and t["status"] == "wacht" and self.clock() - t["first"] <= MAX_LAG \
-                        and not self.te_duur(t, p):
+                        and not self.te_duur(t, p) and self.lp_mag(t):
                     now = self.clock()
                     t.update(entry=p * (1 + SLIPPAGE), t_in=now, lag_s=round(now - t["first"], 1), status="open",
                              x=1.0, peak=1.0, dex_checked=True, instap_bron="DexScreener", grens=True,
@@ -1917,7 +1965,8 @@ class Live:
         if not price:
             return
         if j["status"] == "wacht":
-            j.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, x=1.0, peak=1.0)
+            if self.lp_mag(j):
+                j.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, x=1.0, peak=1.0)
             return
         if j["status"] != "open":
             return
@@ -1966,7 +2015,7 @@ class Live:
                 if j.get("maker_px") and not 1 / 3 <= price / j["maker_px"] <= 3:
                     j["status"], j["reden"] = "ongeldig", "koersbron klopt niet"
                     return
-                if j.get("opt") == "P" and self.te_duur(j, price):
+                if (j.get("opt") == "P" and self.te_duur(j, price)) or not self.lp_mag(j):
                     return
                 j.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, lag_s=round(now - j["first"], 1),
                          x=1.0, peak=1.0)
@@ -2385,6 +2434,7 @@ class Live:
         self.load_makers()
         print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
         asyncio.create_task(self._housekeeping())
+        asyncio.create_task(self._lp_lus())
         asyncio.create_task(self._prices())
         asyncio.create_task(self._hunt())
         asyncio.create_task(self._watch_coins())

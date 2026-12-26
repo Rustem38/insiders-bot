@@ -149,6 +149,8 @@ class Coinstrategie:
             if nu - j["t_signal"] > 120 or m["liq"] < MIN_POOL * POOL_WEG:
                 j["status"], j["reden"] = "gemist", "te laat of pool kleiner geworden"
                 return
+            if not self.b.lp_mag(j):
+                return
             j.update(status="open", entry=m["px"] * (1 + KOSTEN), liq0=m["liq"], t_in=nu, x=round(1 - 2 * KOSTEN, 3), peak=round(1 - 2 * KOSTEN, 3))
             self.b.log(f"OPTIE U PAPER KOOP {j['mint'][:8]} {j['inzet']} SOL, pool ${m['liq']:,.0f}")
             return

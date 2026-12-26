@@ -96,8 +96,7 @@ def main():
     cp = sub.add_parser("connecties", help="met welke wallets hoort deze wallet samen, en wie neemt het over")
     cp.add_argument("wallets", nargs="+")
     sub.add_parser("top10", help="proef: de top 10 van de 24-uurs-trend en wie erachter zit")
-    lq = sub.add_parser("lpcheck", help="welke coins hebben een LP die niemand eruit kan halen")
-    lq.add_argument("--pools", type=int, default=150)
+    sub.add_parser("lpcheck", help="welke coins kwamen van een launchpad (LP niet leeg te halen)")
     lc = sub.add_parser("launchcheck", help="koersverloop in de eerste minuten van een coin")
     lc.add_argument("mints", nargs="+")
     dn = sub.add_parser("dnareken", help="optie D naspelen met 1-minuutkoersen")
@@ -219,15 +218,8 @@ def main():
         ms = sorted({t["mint"] for k in ("trades", "otrades", "ptrades", "ntrades", "rtrades", "strades", "ttrades", "utrades")
                      for t in d.get(k, []) if t["t_signal"] >= 1798026600 and not t["mint"].endswith("BAGS")})
         van = lpveilig.van_launchpad(h._rpc, ms)
-        rest = [m for m in ms if m not in van]
-        pools = {}
-        for m in rest[-a.pools:]:
-            try:
-                pools[m] = lpveilig.lp_van(h._rpc, m)
-            except Exception as e:
-                pools[m] = type(e).__name__
-        json.dump({"van": van, "rest": rest, "pools": pools}, open("data/lpcheck.json", "w"))
-        print(len(ms), "coins,", len(van), "van een launchpad,", len(pools), "pools bekeken")
+        json.dump({"van": van, "rest": [m for m in ms if m not in van]}, open("data/lpcheck.json", "w"))
+        print(len(ms), "coins,", len(van), "van een launchpad")
         return
     if a.cmd == "launchcheck":
         from insiders_bot import launchcheck

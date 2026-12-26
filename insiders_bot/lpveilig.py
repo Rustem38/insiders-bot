@@ -4,10 +4,13 @@ Veilig is bewezen op de blockchain, niet aan het adres te zien (ook nepcoins ein
 - Pump.fun: de coin heeft een bonding curve van Pump.fun zelf. Die kan niemand leeghalen, en bij de overstap naar
   PumpSwap wordt de LP automatisch geburnd.
 - LaunchLab (Raydium): idem, met een eigen curve.
-- Eigen pool op PumpSwap: alleen als de LP-tokens geburnd zijn.
-Al het andere, ook als we het niet kunnen nakijken, telt als niet veilig.
+- Eigen pool op PumpSwap: alleen als alle LP-tokens geburnd zijn.
+Al het andere telt als niet veilig, ook een slot bij een andere dienst dat we niet kunnen nakijken.
+Nagekeken op 346 leeggehaalde pools (24 t/m 26-12): 344 daarvan kwamen niet van een launchpad.
 """
 import base64
+import json
+import urllib.request
 
 from .chainprice import PUMP, b58decode, b58encode, pda
 
@@ -37,15 +40,61 @@ def van_launchpad(rpc, mints):
     return uit
 
 
-def lp_van(rpc, mint):
-    """PumpSwap-pools van een coin: [{"pool", "maker", "lp_mint", "gestort", "over"}]. over = LP-tokens die nog bestaan."""
-    out = []
-    for offset in (43, 75):
-        for a in rpc("getProgramAccounts", [PUMPSWAP, {"encoding": "base64", "commitment": "confirmed",
-                                                       "filters": [{"memcmp": {"offset": offset, "bytes": mint}}]}]) or []:
-            d = base64.b64decode(a["account"]["data"][0])
-            lp = b58encode(d[107:139])
-            s = ((rpc("getTokenSupply", [lp, {"commitment": "confirmed"}]) or {}).get("value") or {}).get("amount")
-            out.append({"pool": a["pubkey"], "maker": b58encode(d[11:43]), "lp_mint": lp,
-                        "gestort": int.from_bytes(d[203:211], "little"), "over": None if s is None else int(s)})
-    return out
+def geburnd(rpc, pool):
+    """PumpSwap-pool waarvan alle LP-tokens geburnd zijn: er is geld in gestort, maar er bestaat geen LP-token meer."""
+    a = (rpc("getAccountInfo", [pool, {"encoding": "base64", "commitment": "confirmed"}]) or {}).get("value")
+    if not a or a.get("owner") != PUMPSWAP:
+        return False
+    d = base64.b64decode(a["data"][0])
+    s = ((rpc("getTokenSupply", [b58encode(d[107:139]), {"commitment": "confirmed"}]) or {}).get("value") or {}).get("amount")
+    return s is not None and int(s) == 0 and int.from_bytes(d[203:211], "little") > 0
+
+
+def hoofdpool(mint, haal=None):
+    """Adres van de grootste pool volgens DexScreener, of None."""
+    haal = haal or (lambda m: json.load(urllib.request.urlopen(urllib.request.Request(
+        f"https://api.dexscreener.com/tokens/v1/solana/{m}", headers={"User-Agent": "insiders-bot/0.1"}), timeout=10)))
+    ps = [p for p in haal(mint) or [] if (p.get("baseToken") or {}).get("address") == mint]
+    return max(ps, key=lambda p: (p.get("liquidity") or {}).get("usd") or 0)["pairAddress"] if ps else None
+
+
+class Wacht:
+    """Houdt per coin bij of kopen mag. Onbekend = nog niet kopen. "Niet veilig" pas na POGINGEN keer kijken, want een
+    coin van een seconde oud staat nog niet overal; launchpad-coins zijn meestal bij de eerste keer al bevestigd."""
+    POGINGEN = 4
+    OPNIEUW = 600          # een eigen pool kan later alsnog geburnd worden
+
+    def __init__(self, st, rpc, pool=hoofdpool):
+        self.st, self.rpc, self.pool, self.keer = st, rpc, pool, {}
+
+    def bekend(self, mint, nu):
+        r = self.st.get(mint)
+        return r if r and (r["lp"] or nu - r["t"] <= self.OPNIEUW) else None
+
+    def mag(self, mint, nu):
+        r = self.bekend(mint, nu)
+        return None if r is None else bool(r["lp"])
+
+    def kijk(self, mints, nu):
+        """Draait in een aparte thread en verandert self.st niet: het antwoord gaat via onthoud()."""
+        ms, nieuw = [m for m in dict.fromkeys(mints) if not self.bekend(m, nu)], {}
+        if not ms:
+            return nieuw
+        van = van_launchpad(self.rpc, ms)
+        for m in ms:
+            if m in van:
+                nieuw[m] = {"lp": van[m], "t": round(nu)}
+                self.keer.pop(m, None)
+                continue
+            self.keer[m] = self.keer.get(m, 0) + 1
+            if self.keer[m] < self.POGINGEN:
+                continue
+            p = self.pool(m)
+            self.keer.pop(m)
+            nieuw[m] = {"lp": "geburnd" if p and geburnd(self.rpc, p) else "", "t": round(nu)}
+        return nieuw
+
+    def onthoud(self, nieuw):
+        self.st.update(nieuw)
+        for m in sorted(self.st, key=lambda m: self.st[m]["t"])[:-5000]:
+            del self.st[m]

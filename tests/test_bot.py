@@ -6,11 +6,12 @@ import time
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from insiders_bot import replay, scoring
+from insiders_bot import live as _live, replay, scoring
 from insiders_bot.models import Swap
 from insiders_bot.paper import Settings
 
 DAY = 86400
+_live.Live.lp_plicht = False       # de LP-regel heeft eigen tests (TestLP); de rest test de andere regels
 
 
 def sw(w, m, side, sol, t, tok=1000.0, sig=None):
@@ -1353,6 +1354,87 @@ class TestHonderdVerloop(unittest.TestCase):
         self.assertIn("DEV", v)
         self.assertFalse({"W1", "WEG"} & set(v))
         self.assertNotIn("verloop", h.st["coins"]["NEP"])
+
+
+class TestLP(unittest.TestCase):
+    PUMP = "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump"
+    EIGEN = "yLbhE8iNyRFVNR7rLSUgxcagkERWHRBMvtLR8qkjnvS"
+
+    def setUp(self):
+        from insiders_bot import live, lpveilig
+        self.lp, self.live, self.nu = lpveilig, live, [1_000_000.0]
+        self.curve = lpveilig.curves(self.PUMP)[0][0]
+        self.over, self.vragen = "0", []
+        self.b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: self.nu[0])
+        self.b.lp_plicht = True
+        self.b._lp = lpveilig.Wacht(self.b.st.setdefault("lp", {}), self.rpc, lambda m: "POOL")
+
+    def rpc(self, method, params):
+        import base64
+        self.vragen.append(method)
+        if method == "getMultipleAccounts":
+            return {"value": [{"owner": self.lp.PUMP} if a == self.curve else None for a in params[0]]}
+        if method == "getAccountInfo":
+            d = bytearray(300)
+            d[107:139], d[203:211] = b"\7" * 32, (5000).to_bytes(8, "little")
+            return {"value": {"owner": self.lp.PUMPSWAP, "data": [base64.b64encode(bytes(d)).decode(), "base64"]}}
+        return {"value": {"amount": self.over}}
+
+    def kijk(self, keer=1):
+        for _ in range(keer):
+            self.b.lp.onthoud(self.b.lp.kijk(self.b.lp_wachtend(), self.nu[0]))
+
+    def test_launchpad_meteen_goed(self):
+        self.assertEqual(self.lp.van_launchpad(self.rpc, [self.EIGEN, self.PUMP]), {self.PUMP: "Pump.fun"})
+        self.assertRaises(RuntimeError, self.lp.van_launchpad, lambda m, p: None, [self.PUMP])
+
+    def test_eigen_pool(self):
+        self.assertTrue(self.lp.geburnd(self.rpc, "POOL"))
+        self.over = "5000"
+        self.assertFalse(self.lp.geburnd(self.rpc, "POOL"))
+        self.assertFalse(self.lp.geburnd(lambda m, p: {"value": {"owner": "RAYDIUM", "data": ["", "base64"]}}, "POOL"))
+
+    def trade(self, mint, **kw):
+        return {"mint": mint, "maker": "M", "first": self.nu[0], "t_signal": self.nu[0] - 2, "status": "wacht", "x": None, "peak": None, **kw}
+
+    def test_koop_wacht_op_controle(self):
+        goed, fout = self.trade(self.PUMP, opt="O"), self.trade(self.EIGEN, opt="O")
+        self.b.st["otrades"] = [goed, fout]
+        self.over = "5000"
+        for j in (goed, fout):
+            self.b.n_price(j, 1e-7, self.nu[0])
+            self.assertEqual(j["status"], "wacht")            # nog niet nagekeken: niet kopen
+        self.kijk()
+        for j in (goed, fout):
+            self.b.n_price(j, 1e-7, self.nu[0])
+        self.assertEqual((goed["status"], fout["status"]), ("open", "wacht"))       # pas na 4 keer kijken is "nee" echt nee
+        self.kijk(3)
+        self.b.n_price(fout, 1e-7, self.nu[0])
+        self.assertEqual((fout["status"], fout["reden"]), ("gemist", self.live.LP_REDEN))
+        n = len(self.vragen)
+        self.b.st["otrades"].append(self.trade(self.EIGEN))
+        self.kijk()
+        self.assertEqual(len(self.vragen), n)                 # al bekend
+        self.nu[0] += 700
+        self.assertIsNone(self.b.lp.mag(self.EIGEN, self.nu[0]))       # een "nee" vervalt na 10 minuten, een "ja" niet
+        self.assertTrue(self.b.lp.mag(self.PUMP, self.nu[0]))
+
+    def test_alle_opties(self):
+        nee = {"lp": "", "t": self.nu[0]}
+        self.b.st["lp"][self.EIGEN] = nee
+        d = self.trade(self.EIGEN, D={"status": "koop"})
+        d["status"] = "open"
+        self.b.d_price(d, 1e-7, self.nu[0])
+        self.assertEqual((d["D"]["status"], d["status"]), ("gemist", "open"))      # wat al open stond loopt gewoon af
+        j = self.trade(self.EIGEN)
+        self.b.j_price(j, 1e-7, self.nu[0])
+        self.assertEqual(j["status"], "gemist")
+        t = self.trade(self.EIGEN, gecheckt=True, pool={"coin": "C", "sol": "S", "n_coin": 1e9, "n_sol": 100.0})
+        self.b.optie_t.stap(t, self.nu[0])
+        self.assertEqual((t["status"], t["reden"]), ("gemist", self.live.LP_REDEN))
+        u = self.trade(self.EIGEN, inzet=0.25)
+        self.b.optie_u.stap(u, {"px": 1e-7, "liq": 90000, "vol": 9000}, self.nu[0])
+        self.assertEqual(u["status"], "gemist")
 
 
 class TestOptieT(unittest.TestCase):

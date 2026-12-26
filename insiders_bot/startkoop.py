@@ -88,6 +88,8 @@ class Startkoop:
                 if p["n_sol"] < LEEG_SOL:
                     j["status"], j["reden"] = "gemist", "pool al leeg"
                     return
+                if not self.b.lp_mag(j):
+                    return
                 n = tokens_voor(p, self.inzet)
                 j.update(status="open", tokens=n, entry=self.inzet / n, t_in=nu, lag_s=round(nu - j["first"], 1), x=1.0, peak=1.0)
                 self.b.log(f"OPTIE T PAPER KOOP {j['mint'][:8]} {j['lag_s']} s na de start, pool {p['n_sol']:.0f} SOL")
