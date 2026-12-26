@@ -34,11 +34,30 @@ def coin(h, mint):
     return {"t0": t0, "slot0": first[0][2], "n": len(info), "swaps": sorted(rows, key=lambda r: (r[0], r[1] or 0, r[2]))}
 
 
+def begin(h, mint):
+    """De eerste 4 transacties: [blok, seconde, wie tekent, welke opdrachten (uit de logs)]. Zit er tijd tussen pool en eerste koop?"""
+    r = h._rpc("getTransactionsForAddress", [mint, {"transactionDetails": "signatures", "sortOrder": "asc", "limit": 4,
+                                                    "filters": {"status": "succeeded"}}]) or {}
+    out = []
+    for x in r.get("data", []):
+        tx = h._rpc("getTransaction", [x["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}]) or {}
+        keys = ((tx.get("transaction") or {}).get("message") or {}).get("accountKeys") or [{}]
+        logs = (tx.get("meta") or {}).get("logMessages") or []
+        out.append([x.get("slot"), x.get("blockTime"), (keys[0].get("pubkey") or "?")[:6],
+                    [y.split("Instruction: ")[1] for y in logs if "Instruction: " in y][:14]])
+    return out
+
+
 def run(h, mints, data_dir="data", budget_s=12 * 60):
     p = f"{data_dir}/launchcheck.json.gz"
     out = json.load(gzip.open(p, "rt")) if os.path.exists(p) else {}
     start = time.time()
     for m in mints:
+        if m in out and "begin" not in out[m]:
+            try:
+                out[m]["begin"] = begin(h, m)
+            except Exception as e:
+                print(f"{m[:8]} begin fout: {type(e).__name__}")
         if m in out or time.time() - start > budget_s:
             continue
         try:
