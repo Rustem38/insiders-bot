@@ -1,5 +1,5 @@
 {
- "max_credits_per_hour": 10000,
+ "max_credits_per_hour": 20000,
  "goede_bronnen": [
   "J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1",
   "5MBY8E",
@@ -7,7 +7,7 @@
   "K9nnvPcbowjeEpx7qTAWv81soz6Qr1PguomoefrHVro"
  ],
  "goede_bronnen_vanaf": 1798099200,
- "jacht_coins_per_uur": 25,
+ "jacht_coins_per_uur": 100,
  "opnieuw_vanaf": 1798099200,
  "goede_bronnen_vanaf2": 1798099200,
  "bron_tot": {

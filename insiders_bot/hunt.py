@@ -13,6 +13,7 @@ Credits worden begrensd met MAX_COINS_PER_HOUR.
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 
 from .groups import KNOWN_EXCHANGES, bundle_of
@@ -21,6 +22,7 @@ GT = "https://api.geckoterminal.com/api/v2/networks/solana"
 
 MAX_COINS_PER_HOUR = 30     # 20-12 10:00: zonder limiet ging het hele maandtegoed in ~1 uur op (Helius 429)
 MAX_BUNDLE_LOOKUP = 12      # de 12 grootste bundel-kopers nasporen
+PARALLEL = 6                # wallets tegelijk nasporen; het tempo zelf zit in sources.THROTTLE
 GELD_WALLETS = 8            # geldspoor: de 8 grootste bundel-kopers
 GELD_AFTER = 30 * 60        # geldspoor: 30 min na de trend kijken waar de bundelaars hun SOL heen stuurden
 GELD_UNTIL = 6 * 3600
@@ -95,14 +97,18 @@ class Hunter:
                 size[x["wallet"]] = size.get(x["wallet"], 0) + x["sol_amount"]
         bundle = sorted(bundle_of(swaps), key=lambda w: -size.get(w, 0))[:MAX_BUNDLE_LOOKUP]
         known, new = set(), []
-        for w in bundle:
-            chain = []
-            a = w
+
+        def betalers(w):
+            chain, a = [], w
             for _ in range(2):
                 a = self.funder(a)
                 if not a or a == "BOT" or a in KNOWN_EXCHANGES:
                     break
                 chain.append(a)
+            return chain
+        with ThreadPoolExecutor(PARALLEL) as ex:
+            ketens = list(ex.map(betalers, bundle))
+        for w, chain in zip(bundle, ketens):
             for a in [w] + chain:
                 if a in makers:
                     known.add(a)
@@ -207,12 +213,16 @@ class Hunter:
             if age > GELD_UNTIL:
                 continue
             dests = set()
-            for w in b["w"][:GELD_WALLETS]:
+
+            def uit(w):
                 try:
-                    sol = self.outflows_cheap(w)
+                    return self.outflows_cheap(w)
                 except Exception as e:
                     self.log(f"[geldspoor {w[:6]}: {e}]")
-                    continue
+                    return {}
+            with ThreadPoolExecutor(PARALLEL) as ex:
+                stromen = list(ex.map(uit, b["w"][:GELD_WALLETS]))
+            for sol in stromen:
                 dests |= {d for d, amt in sol.items() if d not in KNOWN_EXCHANGES and d not in b["w"]}
             new = []
             for d in dests:

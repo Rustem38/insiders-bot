@@ -828,7 +828,8 @@ class Live:
                 return
             d.update(status="open", entry=price * (1 + SLIPPAGE), t_in=now, x=1.0, peak=1.0)
             # optie G (idee Rus 19-12): instap als D, maar geen stop-loss; verkopen zodra de bundel/groep verkoopt
-            t["G"] = {"status": "open", "entry": d["entry"], "t_in": now, "x": 1.0, "peak": 1.0}
+            if "G" not in self.WEG:
+                t["G"] = {"status": "open", "entry": d["entry"], "t_in": now, "x": 1.0, "peak": 1.0}
             print(f"OPTIE D PAPER KOOP {t['mint'][:8]} na de verkoop van de groep")
             return
         x = price * (1 - SLIPPAGE) / d["entry"]
@@ -917,6 +918,10 @@ class Live:
         print(f"{t['mint'][:8]} niet gekocht: {t['reden']}")
         return True
 
+    # Rus 26-12 17:47: op elkaar lijkende opties eruit. Ze openen niets meer en staan niet meer in het rapport; wat nog
+    # open stond loopt af. "I" loopt onzichtbaar door: H en de uurrondes (2 van de 8) rekenen met die trades.
+    WEG = frozenset("GIJKLMQ")
+
     # -- Rus 26-12 16:59: alleen nog coins waarvan de LP geburnd of gelockt is, in alle opties (zie lpveilig.py)
     lp_plicht = True
 
@@ -990,7 +995,7 @@ class Live:
             t["I"] = {"status": "open", "x": 1.0, "peak": 1.0}
             # extra optie K (20-12, Rus: coins vinden VOORDAT ze de 5m-trend halen): alleen kopen als deze groep
             # al eerder coins in de 5m-trend had (geleerd door de jacht); verkopen als optie I
-            if self.trend_score(t["maker"]) >= K_MIN_TREND:
+            if "K" not in self.WEG and self.trend_score(t["maker"]) >= K_MIN_TREND:
                 t["K"] = {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])}
                 # optie J (nieuw, Rus 23-12): als K, maar met stop-loss (winnaars stijgen meteen na onze instap)
                 t["J"] = {"status": "open", "x": 1.0, "peak": 1.0}
@@ -1193,7 +1198,7 @@ class Live:
         return c.get("wallets", []), float(c.get("vanaf", 0))
 
     def open_q(self, t):
-        if "Q" not in t and (t.get("I") or {}).get("status") == "open":
+        if "Q" not in self.WEG and "Q" not in t and (t.get("I") or {}).get("status") == "open":
             wallets, vanaf = self.q_conf()
             if t["maker"] in wallets and t["t_signal"] >= vanaf:
                 t["Q"] = {"status": "open", "x": 1.0, "peak": 1.0}
@@ -1225,7 +1230,7 @@ class Live:
 
     def q_lines(self, trades):
         wallets, _ = self.q_conf()
-        if not wallets:
+        if not wallets or "Q" in self.WEG:
             return []
         qs = [(t["maker"], t["Q"]) for t in trades if (t.get("Q") or {}).get("status") in ("open", "dicht")]
         vals = [self.q_value(q) for _, q in qs]
@@ -1339,6 +1344,8 @@ class Live:
         out = [f"**ALLES OP NUL SINDS {time.strftime('%d-%m %H:%M', time.gmtime(since + 3600))} NL**" if since else "**OVERZICHT**",
                "(als je nu alles verkoopt; W = trades op winst, V = op verlies)"]
         for naam, uitleg, key, ts in rows:
+            if naam in self.WEG:
+                continue
             os_ = [t[key] for t in ts if isinstance(t.get(key), dict) and t[key].get("status") in ("open", "dicht")]
             vals = [self.i_value(o) for o in os_]
             out.append(f"- {naam} ({uitleg}): {sum(vals):+.2f} SOL · {len(os_)} trades · "
@@ -1408,11 +1415,11 @@ class Live:
                  for b in ("dev", "groep", "dienst", "caller", "sniper", "overig")
                  for es in [[t for t in trades if t.get("bron", "overig") == b
                              and (t.get("E") or {}).get("status") == "dicht"]] if es) or "nog geen afgesloten trades"), "",
-             "**Optie G, instap als D, geen stop-loss, verkopen zodra de bundel/groep verkoopt** (of 2x / 24 uur): " + (lambda gs: (
+             *([] if "G" in self.WEG else ["**Optie G, instap als D, geen stop-loss, verkopen zodra de bundel/groep verkoopt** (of 2x / 24 uur): " + (lambda gs: (
                  f"{len([x for x in gs if x['status'] == 'dicht'])} afgesloten, "
                  f"{sum(x.get('pnl', 0) for x in gs if x['status'] == 'dicht'):+.3f} SOL · "
                  f"{len([x for x in gs if x['status'] == 'open'])} open") if gs else "nog niets")(
-                 [t["G"] for t in trades if t.get("G")]), "",
+                 [t["G"] for t in trades if t.get("G")]), ""]),
              "**Optie E, instap bij het signaal, zonder stop-loss** (alleen 2x / 24 uur; optie B is uitgezet op verzoek van Rus): " + (lambda es: (
                  f"{len([x for x in es if x['status'] == 'dicht'])} afgesloten, "
                  f"{sum(x.get('pnl', 0) for x in es if x['status'] == 'dicht'):+.3f} SOL · "
@@ -1429,16 +1436,16 @@ class Live:
                  (k, sum((o.get("pnl", 0) if o["status"] == "dicht" else
                           (TRADE_SOL * ((o.get("x") or 0) - 1) - 2 * FEE_SOL) if o["status"] == "open" else 0)
                          for o in [t.get(k) for t in trades if t.get(k)]))
-                 for k in ("D", "E", "G"))), "",
-             (lambda os_: f"**Optie I, helft verkopen op 2x, rest loopt tot 40% onder de top** (instap als E, "
+                 for k in ("D", "E", "G") if k not in self.WEG)), "",
+             *([] if "I" in self.WEG else [(lambda os_: f"**Optie I, helft verkopen op 2x, rest loopt tot 40% onder de top** (instap als E, "
                           f"geen stop-loss, max 24 uur): als je nu alles verkoopt "
                           f"**{sum(self.i_value(o) for o in os_):+.3f} SOL** · {len(os_)} trades · "
                           f"{sum(1 for o in os_ if o.get('half'))} haalden 2x · "
                           f"beste: {max([o.get('peak', 0) for o in os_] or [0])}x")(
                  [t["I"] for t in trades if t.get("I") and t["I"].get("status") in ("open", "dicht")
-                  and t.get("t_signal", 0) >= I_SINCE]), "",
-             *self.k_lines(full),
-             *self.jnew_lines(trades),
+                  and t.get("t_signal", 0) >= I_SINCE]), ""]),
+             *([] if "K" in self.WEG else self.k_lines(full)),
+             *([] if "J" in self.WEG else self.jnew_lines(trades)),
              *(self.hunter.report_lines() if getattr(self, "hunter", None) else []),
              "**Per bron (maker), als je nu alles verkoopt** (beste bovenaan):",
              "| Maker | Soort | Signalen | Optie E SOL | E 2x gehaald | Optie G SOL | G 2x gehaald |",
@@ -1930,7 +1937,7 @@ class Live:
                              I={"status": "open", "x": 1.0, "peak": 1.0}, jup_wacht=True,
                              **({"K": {"status": "open", "x": 1.0, "peak": 1.0, "score": self.trend_score(t["maker"])},
                                  "J": {"status": "open", "x": 1.0, "peak": 1.0}}
-                                if self.trend_score(t["maker"]) >= K_MIN_TREND else {}))
+                                if "K" not in self.WEG and self.trend_score(t["maker"]) >= K_MIN_TREND else {}))
                     print(f"PAPER KOOP {t['mint'][:8]} {t['lag_s']} s na de maker (koers DexScreener)")
             for t in [t for t in self.st["trades"]
                       if t["status"] == "open" or (t.get("B") or {}).get("status") == "open"
@@ -1956,7 +1963,7 @@ class Live:
     # De trend is het filter: de groep koopt in veel coins, maar alleen een deel loopt. Verkoop als optie I.
     def open_j(self, mint, via):
         js = self.st.setdefault("jtrades", [])
-        if mint.endswith("BAGS") or any(j["mint"] == mint for j in js):
+        if "J" in self.WEG or mint.endswith("BAGS") or any(j["mint"] == mint for j in js):
             return
         js.append({"mint": mint, "via": via, "t_signal": self.clock(), "status": "wacht", "x": None, "peak": None})
         print(f"OPTIE J: {mint[:8]} in de 5m-trend met bundel van {', '.join(v[:6] for v in via[:3])}, kopen")
@@ -2413,7 +2420,8 @@ class Live:
         from .hunt import Hunter
         from .sources import HeliusSource
         from . import sources
-        sources.THROTTLE = 0.4      # jacht max ~2,5 verzoeken/s: anders weigert Helius ook de websocket (429, 20-12)
+        # ~190 verzoeken per coin: voor 100 coins per uur (Rus 26-12) zijn er ruim 5 per seconde nodig. Betaald plan: 50/s.
+        sources.THROTTLE = 0.1
         self.hunter = Hunter(HeliusSource(self.key), data_dir=self.data_dir)
         await asyncio.sleep(60)
         while True:

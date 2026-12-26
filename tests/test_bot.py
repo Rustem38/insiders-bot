@@ -11,6 +11,8 @@ from insiders_bot.models import Swap
 from insiders_bot.paper import Settings
 
 DAY = 86400
+WEG = _live.Live.WEG
+_live.Live.WEG = frozenset()           # de oude opties blijven getest; TestWeg test het weghalen
 _live.Live.lp_plicht = False       # de LP-regel heeft eigen tests (TestLP); de rest test de andere regels
 
 
@@ -1354,6 +1356,33 @@ class TestHonderdVerloop(unittest.TestCase):
         self.assertIn("DEV", v)
         self.assertFalse({"W1", "WEG"} & set(v))
         self.assertNotIn("verloop", h.st["coins"]["NEP"])
+
+
+class TestWeg(unittest.TestCase):
+    def test_opties_weg(self):
+        from insiders_bot import live
+        nu = [1_000_000.0]
+        b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: nu[0])
+        b.WEG = WEG
+        b.open_j("COIN", ["F1"])
+        self.assertFalse(b.st.get("jtrades"))
+        t = {"mint": "COIN", "maker": "M", "first": nu[0], "t_signal": nu[0], "t_in": nu[0], "status": "dicht", "how": "koop", "pnl": 0.0,
+             "x": 1.0, "entry": 1e-7, "dex_checked": True, "D": {"status": "koop"},
+             "I": {"status": "open", "x": 1.0, "peak": 1.0}, "E": {"status": "open", "x": 1.0, "peak": 1.0},
+             "K": {"status": "open", "x": 1.0, "peak": 1.0}}
+        b.st["trades"].append(t)
+        b.d_price(t, 1e-7, nu[0])
+        b.update_price(t, 2.2e-7, nu[0])
+        self.assertEqual(t["D"]["status"], "open")
+        self.assertNotIn("G", t)
+        self.assertNotIn("Q", t)
+        self.assertEqual((t["I"]["half"] > 2, t["K"]["half"] > 2), (True, True))     # I telt door voor H, open K-trade loopt af
+        r = b.report()
+        for naam in "GIJKLMQ":
+            self.assertNotIn(f"\n- {naam} (", r)
+            self.assertNotIn(f"**Optie {naam}", r)
+        for naam in "HED":
+            self.assertIn(f"\n- {naam} (", r)
 
 
 class TestLP(unittest.TestCase):
