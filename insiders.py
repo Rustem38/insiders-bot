@@ -96,6 +96,8 @@ def main():
     cp = sub.add_parser("connecties", help="met welke wallets hoort deze wallet samen, en wie neemt het over")
     cp.add_argument("wallets", nargs="+")
     sub.add_parser("top10", help="proef: de top 10 van de 24-uurs-trend en wie erachter zit")
+    lc = sub.add_parser("launchcheck", help="koersverloop in de eerste minuten van een coin")
+    lc.add_argument("mints", nargs="+")
     dn = sub.add_parser("dnareken", help="optie D naspelen met 1-minuutkoersen")
     dn.add_argument("wallets", nargs="+")
     sub.add_parser("honderd", help="onderzoek: coins die 100x deden en wie er vroeg in zat")
@@ -205,6 +207,10 @@ def main():
         from insiders_bot import connecties
         for w in a.wallets:
             connecties.run(helius(), w, "data")
+        return
+    if a.cmd == "launchcheck":
+        from insiders_bot import launchcheck
+        launchcheck.run(helius(), a.mints, "data")
         return
     if a.cmd == "dnareken":
         from insiders_bot import dnareken

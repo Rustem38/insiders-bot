@@ -1514,5 +1514,17 @@ class TestDNareken(unittest.TestCase):
         self.assertIsNone(speel([[9000, 1, 1, 1, 1]], 30))
 
 
+class TestLaunchcheck(unittest.TestCase):
+    def test_coin(self):
+        from types import SimpleNamespace as N
+        from insiders_bot.launchcheck import coin
+        class H:
+            def _rpc(self, m, p): return {"data": [{"signature": "a", "blockTime": 100, "slot": 7}, {"signature": "b", "blockTime": 103, "slot": 9}]}
+            def parse_signatures(self, s, focus=None):
+                return [N(signature="b", timestamp=103, side="buy", sol_amount=1.0, token_amount=4.0, wallet="WALLETxx")]
+        r = coin(H(), "M")
+        self.assertEqual((r["t0"], r["slot0"], r["swaps"]), (100, 7, [[3, 9, 1, "b", 1.0, .25, "WALLET"]]))
+
+
 if __name__ == "__main__":
     unittest.main()
