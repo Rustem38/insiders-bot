@@ -31,6 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import chainprice
@@ -54,6 +55,10 @@ STATUS_PORT = int(os.environ.get("STATUS_PORT", "8080"))
 LOG = deque(maxlen=80)
 LOG_LONG = deque(maxlen=2000)     # voor /data.json: Claude haalt dit via GitHub op en analyseert mee
 _RATE = threading.Lock()
+# Seconden tussen twee Helius-verzoeken: ~30/s, met de jacht (10/s) samen onder de 50/s van het betaalde plan. Stond tot
+# 26-12 op 5/s (gratis plan): met 1.000 wallets liep de rij toen op tot 500 s en kwam elke koop te laat.
+TEMPO = 0.03
+WERKERS = 32              # de standaard is 5 op deze server (1 processor); alles wat wacht op internet deelt die
 _SECRETS = []
 
 
@@ -607,7 +612,7 @@ class Live:
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
         for i in range(4):
             with _RATE:
-                time.sleep(0.2)
+                time.sleep(TEMPO)
             try:
                 r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
                 return json.load(urllib.request.urlopen(r, timeout=15)).get("result")
@@ -656,8 +661,8 @@ class Live:
                            "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1,
                                             "commitment": "confirmed"}]}).encode()
         for i in range(5):
-            with _RATE:                 # hooguit ~4 verzoeken per seconde (gratis plan: 10/s, gedeeld met GitHub)
-                time.sleep(0.2)
+            with _RATE:
+                time.sleep(TEMPO)
             try:
                 r = urllib.request.Request(self.rpc_url, data=body, headers={"Content-Type": "application/json"})
                 js = json.load(urllib.request.urlopen(r, timeout=15))
@@ -2438,6 +2443,7 @@ class Live:
 
     async def run(self):
         _SECRETS[:] = [self.key, self.gh_token]
+        asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(WERKERS))
         self.start_status_server()
         self.load_makers()
         print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
