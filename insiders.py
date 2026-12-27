@@ -235,7 +235,10 @@ def main():
         return
     if a.cmd == "botstart":
         from insiders_bot import botstart
-        botstart.run(helius(), a.wallets, "data")
+        if a.wallets == ["zoek"]:
+            botstart.zoek(helius())
+        else:
+            botstart.run(helius(), a.wallets, "data")
         return
     if a.cmd == "botgrafiek":
         from insiders_bot import botstart

@@ -120,3 +120,50 @@ def makers(h, wallets, data_dir="data"):
         with open(f"{data_dir}/botstart/{w}.makers.json", "w") as f:
             json.dump({"maker": maker, "betaler": betaler, "bot_begin": zelf}, f)
         print(f"{w[:6]}: {len(maker)} makers, {sum(bool(v) for v in betaler.values())} betalers bekend, begin van de bot {len(zelf)} regels")
+
+
+def zoek(h, eindes=("wct", "uvy"), data_dir="data", paginas=6, extra=12):
+    """Welke wallets met zo'n einde handelen in de top 10 van de trend? Leest de laatste transacties van de coins die nu in
+    de top 10 staan (5 min, 1, 6 en 24 uur), plus de laatste coins uit de top 10-lijst van de server. Uitkomst: data/botstart/zoek.json."""
+    from .connecties import history
+    from .top10 import Top10
+
+    t10, coins = Top10(h), {}
+    haal = t10.g
+    for duur in ("5m", "1h", "6h", "24h"):
+        t10.g = lambda pad, duur=duur: haal(pad.replace("duration=24h", f"duration={duur}"))
+        try:
+            for c in t10.top():
+                coins.setdefault(c[0], duur)
+        except Exception as e:
+            print(f"[top 10 van {duur} mislukt: {type(e).__name__} {str(e)[:80]}]")
+        time.sleep(3)
+    with gzip.open(f"{data_dir}/server/data.json.gz", "rt") as f:
+        oud = json.load(f)["top10"]["coins"]
+    for m in sorted(oud, key=lambda m: -oud[m]["t"])[:extra]:
+        coins.setdefault(m, "eerder")
+
+    def een(m):
+        try:
+            txs = history(h, m, paginas)
+        except Exception as e:
+            print(f"[{m[:8]}: {type(e).__name__} {str(e)[:60]}]".replace(h.key, "***"))
+            return m, None
+        wie = {}
+        for x in txs:
+            adressen = {a.get("account") for a in x.get("accountData") or []} | {x.get("feePayer")}
+            adressen |= {t.get("userAccount") for a in x.get("accountData") or [] for t in a.get("tokenBalanceChanges") or []}
+            for a in adressen:
+                if a and a.lower().endswith(tuple(eindes)):
+                    n = wie.setdefault(a, [0, 0, x.get("timestamp"), x.get("timestamp")])
+                    n[0] += 1
+                    n[1] += x.get("feePayer") == a
+                    n[2], n[3] = min(n[2], x.get("timestamp")), max(n[3], x.get("timestamp"))
+        tijden = [x["timestamp"] for x in txs if x.get("timestamp")]
+        return m, {"soort": coins[m], "tx": len(txs), "van": min(tijden, default=None), "tot": max(tijden, default=None), "wie": wie}
+    with ThreadPoolExecutor(6) as ex:
+        uit = dict(ex.map(een, coins))
+    os.makedirs(f"{data_dir}/botstart", exist_ok=True)
+    with open(f"{data_dir}/botstart/zoek.json", "w") as f:
+        json.dump(uit, f)
+    print(len(uit), "coins,", len({a for v in uit.values() if v for a in v["wie"]}), "wallets met zo'n einde")
