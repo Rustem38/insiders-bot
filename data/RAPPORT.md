@@ -1,13 +1,13 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-27 01:58 UTC · test loopt 8.7 dagen
+Bijgewerkt: 2026-12-27 07:46 UTC · test loopt 9.0 dagen
 
 | | |
 | --- | --- |
-| Afgesloten trades | 40 (winst 5, verlies 35) |
-| Open trades | 8 |
-| Winst/verlies | +16257488.934 SOL bij 0.25 SOL per trade |
-| Gem. onze x | 1612847.12x |
+| Afgesloten trades | 41 (winst 5, verlies 36) |
+| Open trades | 9 |
+| Winst/verlies | +16257488.895 SOL bij 0.25 SOL per trade |
+| Gem. onze x | 1573509.41x |
 | Gem. insider x | 0.62x |
 | Test geslaagd? | JA (doel: winst na kosten, min. 50 trades) |
 
@@ -15,6 +15,7 @@ Bijgewerkt: 2026-12-27 01:58 UTC · test loopt 8.7 dagen
 
 | Token | Insider | Reden | Onze x | Insider x | Winst SOL |
 | --- | --- | --- | --- | --- | --- |
+| [3QZw6v…](https://dexscreener.com/solana/3QZw6vgfTGGqcmLduHG52AXFeZvhb5Z4BosmuoPLpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.848x | ?x | -0.0384 |
 | [75EEjE…](https://dexscreener.com/solana/75EEjEJrwkoVWhkmPLiEssZcnw9G6parKdEaPRLYpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.862x | ?x | -0.0347 |
 | [FNxVZo…](https://dexscreener.com/solana/FNxVZo25dGerP4Tw49f4aHg9xac5qw1FER9F7EzK9cTs) | [FRT8Yu…](https://solscan.io/account/FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK) | stop-loss 0.00x | -0.004x | ?x | -0.2531 |
 | [4TgqJr…](https://dexscreener.com/solana/4TgqJr94zpU6aYU1m79isyZBZr9pynXxfPGQgHaspump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.65x | ?x | -0.0883 |
@@ -44,4 +45,3 @@ Bijgewerkt: 2026-12-27 01:58 UTC · test loopt 8.7 dagen
 | [GQScxW…](https://dexscreener.com/solana/GQScxWxrC9EobvCLADQBn869Sd47cz8wAXBzpaCEpump) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.60x | 0.567x | ?x | -0.1090 |
 | [GPRR2u…](https://dexscreener.com/solana/GPRR2u6NS5yBQHWGauoJ9HXgjrTH8dDsrBfTV5zAYvDH) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.00x | -0.008x | ?x | -0.2539 |
 | [ERmkuQ…](https://dexscreener.com/solana/ERmkuQqZCpt68WshVVyBGVomzMSWDC2vHKMoRVrfpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd | 0.73x | ?x | -0.0681 |
-| [AeJxgG…](https://dexscreener.com/solana/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | stop-loss 0.38x | 0.359x | ?x | -0.1614 |

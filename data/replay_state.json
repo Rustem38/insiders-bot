@@ -1,10 +1,10 @@
 {
  "seen": {
   "HACSEKgf5YrREBoo871XYTFL6dfGsa4hxspeYajj6FA1": "2Ctk4u9BFziLuZ45uNDqoUpLBBuQyjurjiDWHZakfPhe2NWMCTU5sWSzfNGHzUptHdL3LgatB1h7UbEZ9KPRpZeA",
-  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "5LRuSMDMNLvSy2htsWo2qYTqj4fhipehB752KdMFyMuxQ1AqdpBDdibxB93wHB3dWpp9KrLFNfWZg6274Fx2awuK",
-  "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC": "KcX9cWNKU4iABL4G96W55iyes78nsWokLrRZSCCqVxoQCNR3gvr9RGZc8TtZ8yKWJ7DPVP7drmCmPBzwuNVAhU6",
+  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "49utcWBDS1WVow6JYNYVpCCbFgodhmxAg8sGm6HzCim7gHGvforf5u4kpePuUtZmsbjwuud1nr7MA8Httdjcdzx",
+  "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC": "5y4aAaQrgCuzkCKMSAUaiuZCTgMsXqr14EJ83DBHNSgy6Dt3FnJX86TyCVVKvFMF5NWPkdWnUQwPdCfchnyo8gL6",
   "4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C": "4VFLf6roehKMhUX4Bqj1MuBWT3thNuHPLzHBpUBjWvNNMK1apibvtjJdryvoLfHU5XJ8a6yWNhK5AFQXyvYAjPYb",
-  "FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK": "4JTVwkEAPBDGyPPMPkVqetPzr7nFNsFrJuZDtqkwQmQy9n7M6zQ54ndMzjApN5r3v56xJFrgAx66mtMvBE6xSyZs",
+  "FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK": "qLruRbzb91UPbsxmCyVwgMky6Tpfmy974n2jkHv46r5Rt9ndoytAKjZsN1ehexALPJTDif9WjDAZhiKsxrr9vuZ",
   "BTeqNydtKyDaSxQNRm8ByaUDPK3cpQ1FsXMtaF1Hfaom": "2PrJLbXQZnSemjrMdm5yzeMSiJc5MUnzTjTfYxBpGCbsbHhp4ffZ4QMet48WQ6wf68Pn3qhKWsuwaqfcaB6WmrFp"
  },
  "positions": [
@@ -654,11 +654,16 @@
    "insider_ts": 1798248926,
    "signature": "sCANRS5xpfLZUvWVdjYj2JQzsi86Cud549Vg4owKv2gJDbK2HLLG2LzmP4SKHsHrFowXGbFRWMuogch1mNq19ST",
    "insider_price": 6.431106021931855e-08,
-   "status": "open",
+   "status": "dicht",
    "entry_price": 3.156002672598528e-08,
    "insider_x": null,
    "entry_ts": 1798250435,
-   "last_price": 2.8065483963711572e-08
+   "last_price": 2.8065483963711572e-08,
+   "exit_ts": 1798357564,
+   "exit_price": 2.7223519444800223e-08,
+   "reason": "maximale looptijd (geen swaps meer)",
+   "our_x": 0.848,
+   "pnl_sol": -0.0384
   },
   {
    "mint": "4VGwosqWWhKGN2znULxte6aNfcow2fphH9L7Aq3Dpump",
@@ -687,7 +692,7 @@
    "entry_price": 3.045634071466419e-08,
    "insider_x": null,
    "entry_ts": 1798284818,
-   "last_price": 2.8488245284140268e-08
+   "last_price": 2.9180046426621702e-08
   },
   {
    "mint": "9t61DsMFK6ncmqA9HhvWkEMSCHs93QEyUPkG1vQcpump",
@@ -699,7 +704,7 @@
    "entry_price": 1.054999286551133e-07,
    "insider_x": null,
    "entry_ts": 1798287253,
-   "last_price": 9.367801400059162e-08
+   "last_price": 1.308480177914686e-07
   },
   {
    "mint": "2Yx7R9M2hrdfJnbL3fHdHmChemGArxurVBeJrxh7pump",
@@ -711,7 +716,7 @@
    "entry_price": 3.6391419263791023e-08,
    "insider_x": null,
    "entry_ts": 1798288005,
-   "last_price": 3.2205855218183545e-08
+   "last_price": 3.339010457081832e-08
   },
   {
    "mint": "EJ4BMoVVqu13DocJTWAbhBavctPxse1PNDjSLsHLpump",
@@ -768,7 +773,7 @@
    "entry_price": 7.507450372774498e-07,
    "insider_x": null,
    "entry_ts": 1798336624,
-   "last_price": 7.24419230345001e-07
+   "last_price": 5.023643809928819e-07
   },
   {
    "mint": "BzSCoAA2G2XRQ1hBX3TKj36TPuABxaHq5uTXNnFYpump",
@@ -780,6 +785,29 @@
    "entry_price": 2.9901186030265834e-08,
    "insider_x": null,
    "entry_ts": 1798331611
+  },
+  {
+   "mint": "5qDY8ApYhT5mcSAoFCaBExmxqkNsUuPDwoKtfA2Tpump",
+   "wallet": "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A",
+   "insider_ts": 1798356247,
+   "signature": "49utcWBDS1WVow6JYNYVpCCbFgodhmxAg8sGm6HzCim7gHGvforf5u4kpePuUtZmsbjwuud1nr7MA8Httdjcdzx",
+   "insider_price": 6.879807583510079e-08,
+   "status": "open",
+   "entry_price": 3.026358044800898e-08,
+   "insider_x": null,
+   "entry_ts": 1798357568
+  },
+  {
+   "mint": "8hEVJ8uSNDT329jUYhU3R4SnkZRi8xuBLCtvS8jFpump",
+   "wallet": "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A",
+   "insider_ts": 1798355565,
+   "signature": "8pt55MM87w7eFxZyPT22pTRsMu6JhKDACuGB9UQAUyYVm4uEjktTrYdjfyGjo8ce2Jminr61hBgrZ6u5zq2FzLx",
+   "insider_price": 6.71568726754648e-08,
+   "status": "open",
+   "entry_price": 3.120320621487556e-08,
+   "insider_x": null,
+   "entry_ts": 1798357188,
+   "last_price": 2.900828771482313e-08
   }
  ],
  "started": 1797581336
