@@ -1403,6 +1403,25 @@ class TestLopend(unittest.TestCase):
         self.assertIsNone(b.lopend("B"))
 
 
+class TestWachter(unittest.TestCase):
+    def test_wijst_de_drukke_thread_aan(self):
+        import threading
+        import time
+        from insiders_bot import wachter
+        stop = []
+        code = compile("def druk():\n    while not stop:\n        sum(range(1000))\n", "/x/insiders_bot/nep.py", "exec")
+        g = {"stop": stop}
+        exec(code, g)
+        voor = wachter.cpu_per_thread()
+        t = threading.Thread(target=g["druk"], daemon=True)
+        t.start()
+        time.sleep(0.6)
+        r = wachter.drukste(voor, wachter.cpu_per_thread())
+        stop.append(1)
+        self.assertIn("nep.py:druk", r)
+        self.assertIn("geheugen", wachter.geheugen())
+
+
 class TestLP(unittest.TestCase):
     PUMP = "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump"
     EIGEN = "yLbhE8iNyRFVNR7rLSUgxcagkERWHRBMvtLR8qkjnvS"

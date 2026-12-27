@@ -1715,7 +1715,7 @@ class Live:
             if now - last_pull >= REPO_REFRESH:
                 last_pull = now
                 before = self._head()
-                subprocess.run(["git", "-C", self.repo_dir, "pull", "-q"], capture_output=True)
+                await asyncio.to_thread(subprocess.run, ["git", "-C", self.repo_dir, "pull", "-q"], capture_output=True)
                 try:
                     self.load_makers()
                 except Exception as e:
@@ -2460,6 +2460,8 @@ class Live:
     async def run(self):
         _SECRETS[:] = [self.key, self.gh_token]
         asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(WERKERS))
+        from . import wachter
+        self._hartslag = asyncio.create_task(wachter.hartslag())
         self.start_status_server()
         self.load_makers()
         print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
