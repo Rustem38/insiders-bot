@@ -1,8 +1,8 @@
 {
  "seen": {
   "HACSEKgf5YrREBoo871XYTFL6dfGsa4hxspeYajj6FA1": "52rNbfiBZUQHkpFUZxUq1BoMu2WrMXSkNzzgTVS4uoKgAoLcuvmNfiBMk9ePH9sCUhDRYBxt1vjqnJwvB5eTbhZS",
-  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "5e78TzstMWsrmXu3wVJTitPot2TGMsjt9L8D5kB6SF4g6dMtStdqkFztAqj6wLGruJBviHcMbmujeXdkEHc7zyss",
-  "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC": "5y4aAaQrgCuzkCKMSAUaiuZCTgMsXqr14EJ83DBHNSgy6Dt3FnJX86TyCVVKvFMF5NWPkdWnUQwPdCfchnyo8gL6",
+  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "39NPSFMBb2V42jaPYupvuLGcRkrKN89bJQvnP4ioXJZ3ioButkSrmyLvPkLZNNEwzqiZ54M9LMs1vLYgx7tpn6Vd",
+  "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC": "2NnocXTBXRLhw3aeD2735QeE9KcXhsdK2NQTwkNPaXDg3PZRpDKxumB5sr3Tz1v2Qu9kghw8R5D4UZjXj7GkBz9Q",
   "4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C": "4VFLf6roehKMhUX4Bqj1MuBWT3thNuHPLzHBpUBjWvNNMK1apibvtjJdryvoLfHU5XJ8a6yWNhK5AFQXyvYAjPYb",
   "FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK": "qLruRbzb91UPbsxmCyVwgMky6Tpfmy974n2jkHv46r5Rt9ndoytAKjZsN1ehexALPJTDif9WjDAZhiKsxrr9vuZ",
   "BTeqNydtKyDaSxQNRm8ByaUDPK3cpQ1FsXMtaF1Hfaom": "2PrJLbXQZnSemjrMdm5yzeMSiJc5MUnzTjTfYxBpGCbsbHhp4ffZ4QMet48WQ6wf68Pn3qhKWsuwaqfcaB6WmrFp"
@@ -721,7 +721,7 @@
    "entry_price": 3.6391419263791023e-08,
    "insider_x": null,
    "entry_ts": 1798288005,
-   "last_price": 3.0397078377474174e-08
+   "last_price": 2.9792021477768712e-08
   },
   {
    "mint": "EJ4BMoVVqu13DocJTWAbhBavctPxse1PNDjSLsHLpump",
@@ -823,7 +823,7 @@
    "entry_price": 3.120320621487556e-08,
    "insider_x": null,
    "entry_ts": 1798357188,
-   "last_price": 2.900828771482313e-08
+   "last_price": 5.582282230104584e-08
   },
   {
    "mint": "AZskhtatK9NmhE25VJs5HRPL75SSWn3oQWJzx3eGpump",
@@ -834,6 +834,40 @@
    "status": "open",
    "entry_price": null,
    "insider_x": null
+  },
+  {
+   "mint": "B7DKA5ZYiMfEEova3NAV89EQZC2sDQpVbZauxxwWpump",
+   "wallet": "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A",
+   "insider_ts": 1798369568,
+   "signature": "39NPSFMBb2V42jaPYupvuLGcRkrKN89bJQvnP4ioXJZ3ioButkSrmyLvPkLZNNEwzqiZ54M9LMs1vLYgx7tpn6Vd",
+   "insider_price": 9.502628443675306e-08,
+   "status": "open",
+   "entry_price": 6.927266651896852e-08,
+   "insider_x": null,
+   "entry_ts": 1798370374,
+   "last_price": 4.781832192923495e-08
+  },
+  {
+   "mint": "8W6EVfSJ2Gt8i2iGpyxopeyfjM6NADi57qGfLbuvpump",
+   "wallet": "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A",
+   "insider_ts": 1798369117,
+   "signature": "3WN714rN85UJRVEVdyvfS4gBDWEVqYbTbRbVFXKtEcRLLAewkmhRGy3FWn2NP1CgA5fhbGZQfdYzP5zJaAY3fYoP",
+   "insider_price": 6.001328198018767e-08,
+   "status": "open",
+   "entry_price": null,
+   "insider_x": null
+  },
+  {
+   "mint": "Bvsd6u1Gba1LkoakpeMhZXK1yqixPQ9nnAQkUFp9pump",
+   "wallet": "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A",
+   "insider_ts": 1798368998,
+   "signature": "4zYQGA4NsUwB1TaRWFoK2qpE3U7rRjz533ipwatf19Nw1yqsRZ2HBWTpyZGCkDK4phuUKvdGqBe77Qi9jz85qZ6D",
+   "insider_price": 6.22999061697037e-08,
+   "status": "open",
+   "entry_price": 7.982102291992206e-08,
+   "insider_x": null,
+   "entry_ts": 1798369781,
+   "last_price": 7.667951088156765e-08
   }
  ],
  "started": 1797581336
