@@ -99,6 +99,8 @@ def main():
     sub.add_parser("lpcheck", help="welke coins kwamen van een launchpad (LP niet leeg te halen)")
     wd = sub.add_parser("walletdiep", help="onderzoek: hele geschiedenis van een wallet, compact bewaard")
     wd.add_argument("wallets", nargs="+")
+    bs = sub.add_parser("botstart", help="onderzoek: hoe snel na de start van een coin begint een volumebot")
+    bs.add_argument("wallets", nargs="+")
     lc = sub.add_parser("launchcheck", help="koersverloop in de eerste minuten van een coin")
     lc.add_argument("mints", nargs="+")
     dn = sub.add_parser("dnareken", help="optie D naspelen met 1-minuutkoersen")
@@ -226,6 +228,10 @@ def main():
     if a.cmd == "walletdiep":
         from insiders_bot import walletdiep
         walletdiep.run(helius(), a.wallets, "data")
+        return
+    if a.cmd == "botstart":
+        from insiders_bot import botstart
+        botstart.run(helius(), a.wallets, "data")
         return
     if a.cmd == "launchcheck":
         from insiders_bot import launchcheck
