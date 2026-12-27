@@ -747,7 +747,7 @@ class Live:
         """Verwerk een tx die bij abonnement 'addr' hoort."""
         now = self.clock()
         ts = tx.get("blockTime") or int(now)
-        trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
+        trade = self.lopend(addr)
         if trade:
             return self._on_coin_tx(trade, tx, now)
         if addr in getattr(self, "traders", {}):
@@ -1594,8 +1594,20 @@ class Live:
                 print(f"websocket deel {deel + 1} weg, opnieuw verbinden over {wait} s:", e)
                 await asyncio.sleep(wait)
 
+    def lopend(self, mint):
+        """De lopende trade in deze coin. Via een index: dit wordt ~300 keer per seconde gevraagd, en elke keer
+        alle trades langslopen hield de processor zo bezig dat verbindingen wegvielen (27-12)."""
+        ts = self.st["trades"]
+        ix = getattr(self, "_per_mint", None)
+        if ix is None or ix["lijst"] is not ts or len(ts) < ix["n"] or (ix["n"] and ts[ix["n"] - 1] is not ix["laatste"]):
+            ix = self._per_mint = {"lijst": ts, "n": 0, "laatste": None, "bij": {}}
+        for t in ts[ix["n"]:] if len(ts) > ix["n"] else ():
+            ix["bij"].setdefault(t["mint"], []).append(t)
+            ix["n"], ix["laatste"] = ix["n"] + 1, t
+        return next((t for t in ix["bij"].get(mint, ()) if t["status"] in ("wacht", "open")), None)
+
     def role_of(self, addr):
-        trade = next((t for t in self.st["trades"] if t["mint"] == addr and t["status"] in ("wacht", "open")), None)
+        trade = self.lopend(addr)
         if trade:
             return trade["status"]
         if addr in self.makers or addr in self.p_bronnen():

@@ -1385,6 +1385,24 @@ class TestWeg(unittest.TestCase):
             self.assertIn(f"\n- {naam} (", r)
 
 
+class TestLopend(unittest.TestCase):
+    def test_index_volgt_de_lijst(self):
+        from insiders_bot import live
+        b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: 1e6)
+        ts = b.st["trades"] = [{"mint": "A", "status": "dicht"}, {"mint": "B", "status": "open"}]
+        self.assertIsNone(b.lopend("A"))
+        self.assertIs(b.lopend("B"), ts[1])
+        ts.append({"mint": "A", "status": "wacht"})            # tweede trade in dezelfde coin
+        self.assertIs(b.lopend("A"), ts[2])
+        ts[2]["status"] = "gemist"
+        self.assertIsNone(b.lopend("A"))
+        del ts[0]                                               # lijst ingekort: index opnieuw
+        ts.append({"mint": "C", "status": "open"})
+        self.assertIs(b.lopend("C"), ts[-1])
+        b.st["trades"] = [{"mint": "B", "status": "dicht"}]     # andere lijst
+        self.assertIsNone(b.lopend("B"))
+
+
 class TestLP(unittest.TestCase):
     PUMP = "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump"
     EIGEN = "yLbhE8iNyRFVNR7rLSUgxcagkERWHRBMvtLR8qkjnvS"
