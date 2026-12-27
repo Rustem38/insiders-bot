@@ -495,3 +495,7 @@
 # UIT 27-12 21:35 (1 van 8 op 2x, -0.68 SOL) 9rjETA6Y77kLRfQrdEKQ73X6VzmLAKGu2ZDk8iH2oWR3
 # UIT 27-12 21:35 (0 van 7 op 2x, -0.67 SOL) G6x5HsD7sXAaJ4hgCA1uFSttPgojikjnsSGUYXKSwMkm
 # UIT 27-12 21:35 (0 van 8 op 2x, -0.61 SOL) BddzswyZNG5H59UeZQfJ8iqUUEHmCLEWex4AdDeXHGKm
+# UIT 27-12 22:35 (0 van 7 op 2x, -0.94 SOL) BkNtyRcu6wqnXxii5dFnRrpBGSjfCWdD8xH7Beuse3C2
+# UIT 27-12 22:35 (0 van 8 op 2x, -0.75 SOL) HpKUzxQetUfbEMRRt96HfGZ5w1MjqYaQkhZaLyxDooDW
+# UIT 27-12 22:35 (0 van 7 op 2x, -0.49 SOL) 8z6D48kvQK9sansftT1kK6afrcrt6pUhuaXt4mqab26y
+# UIT 27-12 22:35 (2 van 12 op 2x, -0.29 SOL) 97jv9pjCf5D7VUZEyj6XnXBC5JF23Vsagc3bvSF6GRmL
