@@ -6,6 +6,7 @@ begin van de PumpSwap-pool op. Uitkomst: data/botstart/<wallet>.json, per coin [
 import gzip
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from .honderd import _dex
@@ -50,3 +51,29 @@ def run(helius, wallets, data_dir="data"):
         with open(f"{data_dir}/botstart/{w}.json", "w") as f:
             json.dump({"vanaf": min(x["t"] for x in txs if x["t"]), "coins": {m: [*koop[m], t0[m], pool.get(m)] for m in mints}}, f)
         print(f"{w[:6]}: {len(mints)} coins, start bekend {sum(bool(v) for v in t0.values())}, pool bekend {len(pool)}")
+
+
+def grafiek(wallets, data_dir="data", budget_s=20 * 60):
+    """1-minuutkoersen vanaf de eerste koop van de bot, voor coins die binnen de gelezen geschiedenis gemaakt zijn."""
+    from .herbereken import candles_for, find_pools
+    eind = time.time() + budget_s
+    for w in wallets:
+        with open(f"{data_dir}/botstart/{w}.json") as f:
+            d = json.load(f)
+        pad = f"{data_dir}/botstart/{w}.candles.json.gz"
+        cache = {}
+        if os.path.exists(pad):
+            with gzip.open(pad, "rt") as f:
+                cache = json.load(f)
+        coins = {m: c[0] for m, c in d["coins"].items() if c[2] and c[2] >= d["vanaf"]}
+        pools = find_pools([m for m in coins if m not in cache])
+        for m, t in coins.items():
+            if time.time() > eind:
+                break
+            try:
+                candles_for(m, int(t), cache, pools.get(m))
+            except Exception as e:
+                print(f"[{m[:8]}: {type(e).__name__}: {e}]")
+        with gzip.open(pad, "wt") as f:
+            json.dump(cache, f)
+        print(f"{w[:6]}: grafiek van {sum(bool(cache.get(m)) for m in coins)} van {len(coins)} coins")

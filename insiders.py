@@ -101,6 +101,8 @@ def main():
     wd.add_argument("wallets", nargs="+")
     bs = sub.add_parser("botstart", help="onderzoek: hoe snel na de start van een coin begint een volumebot")
     bs.add_argument("wallets", nargs="+")
+    bg = sub.add_parser("botgrafiek", help="onderzoek: koersverloop vanaf de eerste koop van een volumebot")
+    bg.add_argument("wallets", nargs="+")
     lc = sub.add_parser("launchcheck", help="koersverloop in de eerste minuten van een coin")
     lc.add_argument("mints", nargs="+")
     dn = sub.add_parser("dnareken", help="optie D naspelen met 1-minuutkoersen")
@@ -232,6 +234,10 @@ def main():
     if a.cmd == "botstart":
         from insiders_bot import botstart
         botstart.run(helius(), a.wallets, "data")
+        return
+    if a.cmd == "botgrafiek":
+        from insiders_bot import botstart
+        botstart.grafiek(a.wallets, "data")
         return
     if a.cmd == "launchcheck":
         from insiders_bot import launchcheck
