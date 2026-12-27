@@ -97,6 +97,8 @@ def main():
     cp.add_argument("wallets", nargs="+")
     sub.add_parser("top10", help="proef: de top 10 van de 24-uurs-trend en wie erachter zit")
     sub.add_parser("lpcheck", help="welke coins kwamen van een launchpad (LP niet leeg te halen)")
+    wd = sub.add_parser("walletdiep", help="onderzoek: hele geschiedenis van een wallet, compact bewaard")
+    wd.add_argument("wallets", nargs="+")
     lc = sub.add_parser("launchcheck", help="koersverloop in de eerste minuten van een coin")
     lc.add_argument("mints", nargs="+")
     dn = sub.add_parser("dnareken", help="optie D naspelen met 1-minuutkoersen")
@@ -220,6 +222,10 @@ def main():
         van = lpveilig.van_launchpad(h._rpc, ms)
         json.dump({"van": van, "rest": [m for m in ms if m not in van]}, open("data/lpcheck.json", "w"))
         print(len(ms), "coins,", len(van), "van een launchpad")
+        return
+    if a.cmd == "walletdiep":
+        from insiders_bot import walletdiep
+        walletdiep.run(helius(), a.wallets, "data")
         return
     if a.cmd == "launchcheck":
         from insiders_bot import launchcheck
