@@ -217,3 +217,36 @@ def voorpool(h, w, data_dir="data", eerste=600, laatste=300, budget_s=15 * 60, m
     with gzip.open(pad, "wt") as f:
         json.dump(uit, f)
     print(f"{w[:6]}: {len(uit)} coins, met overig {sum("overig" in v for v in uit.values())}")
+
+
+OVERGANG = "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg"     # Pump.fun: dit adres zit in elke overgang van curve naar PumpSwap-pool
+
+
+def overgeslagen(h, w, data_dir="data", paginas=40, aantal=114):
+    """Welke coins haalden de pool in dezelfde periode, maar werden door deze volumebot overgeslagen? Schrijft
+    data/botstart/<w>.overgang.json (alle overgangen: coin -> tijd) en daarna voorpool-gegevens van een gelijkmatige steekproef
+    onder de naam geen_<eerste 6 tekens>, om te vergelijken met de coins waar de bot wel in handelt."""
+    from .connecties import history
+
+    with open(f"{data_dir}/botstart/{w}.json") as f:
+        d = json.load(f)
+    tot = max(c[0] for c in d["coins"].values())
+    over = {}
+    for x in history(h, OVERGANG, paginas, since=int(d["vanaf"])):
+        t = x.get("timestamp") or 0
+        for k in x.get("tokenTransfers") or []:
+            m = k.get("mint")
+            if m and m not in GEEN_COIN and t <= tot and not x.get("transactionError"):
+                over[m] = min(t, over.get(m, 9e99))
+    with open(f"{data_dir}/botstart/{w}.overgang.json", "w") as f:
+        json.dump(over, f)
+    rest = sorted((m for m in over if m not in d["coins"] and m.endswith("pump")), key=over.get)
+    stap = max(1, len(rest) / aantal)
+    proef = [rest[int(i * stap)] for i in range(min(aantal, len(rest)))]
+    with ThreadPoolExecutor(6) as ex:
+        t0 = dict(zip(proef, ex.map(lambda m: start(h, m), proef)))
+    naam = f"geen_{w[:6]}"
+    with open(f"{data_dir}/botstart/{naam}.json", "w") as f:
+        json.dump({"vanaf": d["vanaf"], "coins": {m: [over[m], 0, t0[m], over[m]] for m in proef}}, f)
+    print(len(over), "overgangen,", sum(m in over for m in d["coins"]), "daarvan met de bot,", len(rest), "zonder")
+    voorpool(h, naam, data_dir)
