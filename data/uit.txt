@@ -325,3 +325,4 @@
 # UIT 27-12 03:35 (0 van 7 op 2x, -0.67 SOL) 7hbuQzQw6mqDNaoHvJ5aRWVS5bbW9irQkNQQae4Rrkzd
 # UIT 27-12 03:35 (1 van 8 op 2x, -0.50 SOL) GUks6T8VbLrPkHHGezth7pLknFLAPCNCZTxZW8MaaYaS
 # UIT 27-12 03:35 (0 van 7 op 2x, -0.37 SOL) 8kg1CJte8Kb5Bp2K1k4AKvyA5U4AUMnD6vQgzvCmWdc
+# UIT 27-12 04:35 (1 van 8 op 2x, -0.97 SOL) HnFPB3iAAb1dtsBfzcomHibua1Cw8Qx5b5wt5ttrHXNH
