@@ -1,1165 +1,461 @@
 {
- "5DvkepygZ2reBb36dDHFGcJgLKCq4sBJGGme5k5Zcv56": {
-  "tx": 2,
-  "swaps": 0,
+ "BDe8UQVBMNXvEqdqxdxXBwCLw3JeuuYHGF27fd8DHsoa": {
+  "tx": 84,
+  "swaps": 11,
   "maakt": 0,
-  "van": 1797861514,
-  "tot": 1797861672,
-  "laatste_swap": 0,
-  "eerste": {},
-  "detail": [],
-  "coins": 0,
-  "verkocht": 0,
-  "winst": 0,
-  "zonder_top3": 0,
-  "inleg": 0,
-  "raak": 0,
-  "x2": 0,
-  "kas": 0,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0,
-  "houdt_sec": null,
-  "per_koop": null,
-  "beste": []
- },
- "6QRdkwTSk9Kop6VdqSkSPah7a3HfqKHU5DD4BqMFCUQP": {
-  "tx": 1,
-  "swaps": 0,
-  "maakt": 0,
-  "van": 1797861503,
-  "tot": 1797861503,
-  "laatste_swap": 0,
-  "eerste": {},
-  "detail": [],
-  "coins": 0,
-  "verkocht": 0,
-  "winst": 0,
-  "zonder_top3": 0,
-  "inleg": 0,
-  "raak": 0,
-  "x2": 0,
-  "kas": 0,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0,
-  "houdt_sec": null,
-  "per_koop": null,
-  "beste": []
- },
- "BUTTmYpZbA17QzTPkp1UiKsmkXiiv7pKjeHhSiMcZJNS": {
-  "tx": 0,
-  "swaps": 0,
-  "maakt": 0,
-  "van": 0,
-  "tot": 0,
-  "laatste_swap": 0,
-  "eerste": {},
-  "detail": [],
-  "coins": 0,
-  "verkocht": 0,
-  "winst": 0,
-  "zonder_top3": 0,
-  "inleg": 0,
-  "raak": 0,
-  "x2": 0,
-  "kas": 0,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0,
-  "houdt_sec": null,
-  "per_koop": null,
-  "beste": []
- },
- "CdFuDjmgD1evY6SkQbicURHhF7idvQ9GBob5G6Gkh8qo": {
-  "tx": 0,
-  "swaps": 0,
-  "maakt": 0,
-  "van": 0,
-  "tot": 0,
-  "laatste_swap": 0,
-  "eerste": {},
-  "detail": [],
-  "coins": 0,
-  "verkocht": 0,
-  "winst": 0,
-  "zonder_top3": 0,
-  "inleg": 0,
-  "raak": 0,
-  "x2": 0,
-  "kas": 0,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0,
-  "houdt_sec": null,
-  "per_koop": null,
-  "beste": []
- },
- "JA31Cm2u6v51FuN7HMzhJ7vnCkgo38vNcU5tA6o5Z3Q2": {
-  "tx": 2,
-  "swaps": 0,
-  "maakt": 0,
-  "van": 1797861505,
-  "tot": 1797861594,
-  "laatste_swap": 0,
-  "eerste": {},
-  "detail": [],
-  "coins": 0,
-  "verkocht": 0,
-  "winst": 0,
-  "zonder_top3": 0,
-  "inleg": 0,
-  "raak": 0,
-  "x2": 0,
-  "kas": 0,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0,
-  "houdt_sec": null,
-  "per_koop": null,
-  "beste": []
- },
- "Bpk8Mnr3AX75Ke8yeZxLXxwVsAuUDCCFD79LiF5UyhuU": {
-  "tx": 5,
-  "swaps": 0,
-  "maakt": 0,
-  "van": 1797984925,
-  "tot": 1797985046,
-  "laatste_swap": 0,
-  "eerste": {},
-  "detail": [],
-  "coins": 0,
-  "verkocht": 0,
-  "winst": 0,
-  "zonder_top3": 0,
-  "inleg": 0,
-  "raak": 0,
-  "x2": 0,
-  "kas": 0,
-  "gratis": 0.0,
-  "weggestuurd": 0.0,
-  "open_inleg": 0,
-  "houdt_sec": null,
-  "per_koop": null,
-  "beste": []
- },
- "3vZ6kJt9E6B5GxvgSzzCkH9kY1HD3QDJQR1LoAiu5j32": {
-  "tx": 251,
-  "swaps": 174,
-  "maakt": 5,
-  "van": 1797508702,
-  "tot": 1798051812,
-  "laatste_swap": 1798051812,
+  "van": 1797795358,
+  "tot": 1798350631,
+  "laatste_swap": 1798348796,
   "eerste": {
-   "9komUdLNdFPLNkQnGbtdthSiFpxJkF61ua4Gcw2jPyiW": [
-    1797508702,
-    3.01
-   ],
-   "Gh6jBwLnDaxdWAMSvMUNkwZs6xzof2TUA9VAUiMSpump": [
-    1797513368,
-    1.64
-   ],
-   "6oWZW9Mi9DtWvAd4nQzmFtv2RregUDd8D3BZ7LPVpump": [
-    1797518544,
-    1.64
-   ],
-   "FJJeVW4MdMd2WEQzmHMweF4WUKb9LinYCetiGQTGpump": [
-    1797519777,
-    1.64
-   ],
-   "7orWkFQbaP83PtfT6PScs5p1ruJUD86tioXBqnUfpump": [
-    1797520117,
-    1.64
-   ],
-   "421GVzjsGH8CPajvD4HSSUTyEJbuhbsk4kexGaYkpump": [
-    1797534170,
-    1.64
-   ],
-   "3uPDYRUSSrn3svzCUVWbjPQd9yzbENNkdFm6yHzgpump": [
-    1797537501,
-    1.64
-   ],
-   "F4iLNjxLUCWBJ8WfkZXT6kqRzP9SEnbt4yKiH19tpump": [
-    1797548453,
-    1.64
-   ],
-   "3FXkSSsfCA3ziVfR4tvBfk17iCQdBhA5sx55sCcGpump": [
-    1797548602,
-    1.64
-   ],
-   "5eh6nqYjKRex8dXMEkBt9bmSMNPac4pE1RgCz1nupump": [
-    1797548771,
-    1.64
-   ],
-   "HNEddB8jNDQh9Htkixf2HyEc3Ad2nHWpAMxofHVapump": [
-    1797556687,
-    1.65
-   ],
-   "C1wqJ1C67TKYAkuUrGRs4B5t6EwqnWpiRSEL4T2Hpump": [
-    1797557402,
-    1.64
-   ],
-   "DQCJQCJhsW7NUMF3A6xh9REGFxke9CAtatoneVy4pump": [
-    1797611964,
-    1.64
-   ],
-   "AE1BtB54mFu9xkZuav1aWRkfQnxx6R5vMX3pLVvFpump": [
-    1797612536,
-    1.64
-   ],
-   "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF": [
-    1797617434,
-    3.21
-   ],
-   "29ez4oSQzFRDRJXUHiiC1upK4DgSZ3Zdy1t3QYv7pump": [
-    1797618414,
-    1.6
-   ],
-   "2VjdoqeF3LGMQA4m92rv8RcpYBJhPPFenxftQ2dWpump": [
-    1797619211,
-    1.64
-   ],
-   "8yCEbuGAivcQZNFgJCcmTkHJFQ3G4hXEZdGDnWWopump": [
-    1797623111,
-    0.05
-   ],
-   "7JdFiDFwweweT5vuhN3sJd8Eymt6hgGVdtRo2bhvpump": [
-    1797634956,
-    1.64
-   ],
-   "Edw1g4EZH79d8xAQWWkqM6JmX9UybjU9gD59WNsxpump": [
-    1797699401,
-    2.87
-   ],
-   "GMDwf37XdnRkJAgTRTX2otAE8AFqs2gzYSz7accFpump": [
-    1797700001,
-    1.64
-   ],
-   "3DwngG8FGRXPp26yeVMtJiUijsbxRsSxPaJzfzQvpump": [
-    1797703725,
-    1.64
-   ],
-   "A5pyfHex9to7c9Sw12mrkKWnNQ5y7Fz5yiBbocynpump": [
-    1797707312,
-    1.64
-   ],
-   "7w9D8Aqrwh1Cmu8fjELsuuKufpYtLZ9VyVjWjAH7pump": [
-    1797713125,
-    1.64
-   ],
-   "59GjZYm6fj84WgRpdUDMciV1zo8v6WixwcUMYRrvpump": [
-    1797713340,
-    1.64
-   ],
-   "8DQPkNJgox6vcBYKR45AY1o46PEH47gdpSy9xKoupump": [
-    1797713735,
-    1.64
-   ],
-   "GYmRrP2Xfj14B1fbdX3QjV5gEXYK4XaKKxQDcjLQpump": [
-    1797952202,
-    1.64
-   ],
-   "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump": [
-    1797953501,
-    1.64
-   ],
-   "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S": [
-    1797966422,
-    1.6
-   ],
-   "7wNDqFrLtyxWZAgztWzriQ6UXCeQ2tyccufxQxG5pump": [
-    1798041648,
-    1.64
-   ],
-   "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump": [
-    1798041866,
-    1.64
-   ],
-   "FZBLnAR6LCEZsqgffhmuDGHxLorj1ACeQPVDvh3spump": [
-    1798042721,
-    1.64
-   ],
-   "3KYtjyfBcaM8NfeRy5HftAsQ7MVP9p9Ue2in5yxapump": [
-    1798042776,
-    1.64
-   ],
-   "7JE2EAm97DVeL79bd6dWQLeuY72iCNsZY9b1JGG1pump": [
-    1798044525,
-    0.06
-   ],
-   "4Z5endehzqLL3PQt1HTDAeASdjvBZFq7eBo67ucmpump": [
-    1798044525,
-    0.06
-   ],
-   "5PYuCtCTkiX4ZHTbyUCngiWyc8gnfMDyNqA4TNgjpump": [
-    1798044528,
-    0.06
-   ],
-   "o5GitwyCrdv62daZQFxzr162UpqrhcaSSttjiY3pump": [
-    1798044555,
-    0.06
-   ],
-   "BdhZzd7NDRj4tPNAy2kA67A262cbxXcW8gYU9zTopump": [
-    1798046684,
-    1.64
-   ],
-   "4XAfLeBoGiYp8gPHLY7ng9iGBAiZZ1excypYHyntpump": [
-    1798050664,
-    1.64
-   ],
-   "E4SsowbqkfHkMnw6Tx3juq6K5RmyYC1PRu7L4RtMpump": [
-    1798051758,
-    1.64
+   "7H3TdzW5ZnFyNNcm6wf1zsWNhHUb8sxAJYypjZf5pump": [
+    1797803890,
+    4.98
    ]
   },
   "detail": [
    [
-    "GMDwf37XdnRkJAgTRTX2otAE8AFqs2gzYSz7accFpump",
-    1.3,
-    1.64,
-    3
+    "7H3TdzW5ZnFyNNcm6wf1zsWNhHUb8sxAJYypjZf5pump",
+    -0.5,
+    4.98,
+    5
    ],
    [
-    "29ez4oSQzFRDRJXUHiiC1upK4DgSZ3Zdy1t3QYv7pump",
-    0.67,
-    1.6,
-    3
-   ],
-   [
-    "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump",
-    0.65,
-    1.64,
-    4
-   ],
-   [
-    "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump",
-    0.5,
-    1.64,
-    3
-   ],
-   [
-    "Edw1g4EZH79d8xAQWWkqM6JmX9UybjU9gD59WNsxpump",
-    -0.42,
-    2.87,
-    2
-   ],
-   [
-    "A5pyfHex9to7c9Sw12mrkKWnNQ5y7Fz5yiBbocynpump",
-    0.4,
-    1.64,
-    3
-   ],
-   [
-    "3KYtjyfBcaM8NfeRy5HftAsQ7MVP9p9Ue2in5yxapump",
-    0.4,
-    1.64,
-    4
-   ],
-   [
-    "9komUdLNdFPLNkQnGbtdthSiFpxJkF61ua4Gcw2jPyiW",
-    -0.35,
-    3.01,
-    2
-   ],
-   [
-    "GYmRrP2Xfj14B1fbdX3QjV5gEXYK4XaKKxQDcjLQpump",
-    -0.35,
-    1.64,
-    2
-   ],
-   [
-    "421GVzjsGH8CPajvD4HSSUTyEJbuhbsk4kexGaYkpump",
-    -0.31,
-    1.64,
-    2
-   ],
-   [
-    "3uPDYRUSSrn3svzCUVWbjPQd9yzbENNkdFm6yHzgpump",
-    -0.31,
-    1.64,
-    2
-   ],
-   [
-    "5eh6nqYjKRex8dXMEkBt9bmSMNPac4pE1RgCz1nupump",
-    0.3,
-    1.64,
-    3
-   ],
-   [
-    "BdhZzd7NDRj4tPNAy2kA67A262cbxXcW8gYU9zTopump",
-    0.24,
-    1.64,
-    3
-   ],
-   [
-    "2VjdoqeF3LGMQA4m92rv8RcpYBJhPPFenxftQ2dWpump",
-    -0.2,
-    1.64,
-    2
-   ],
-   [
-    "AE1BtB54mFu9xkZuav1aWRkfQnxx6R5vMX3pLVvFpump",
-    0.19,
-    1.64,
-    3
-   ],
-   [
-    "FZBLnAR6LCEZsqgffhmuDGHxLorj1ACeQPVDvh3spump",
-    0.19,
-    1.64,
-    3
-   ],
-   [
-    "C1wqJ1C67TKYAkuUrGRs4B5t6EwqnWpiRSEL4T2Hpump",
-    -0.18,
-    1.64,
-    2
-   ],
-   [
-    "8DQPkNJgox6vcBYKR45AY1o46PEH47gdpSy9xKoupump",
-    -0.18,
-    1.64,
-    2
-   ],
-   [
-    "HNEddB8jNDQh9Htkixf2HyEc3Ad2nHWpAMxofHVapump",
-    -0.17,
-    1.65,
-    3
-   ],
-   [
-    "6oWZW9Mi9DtWvAd4nQzmFtv2RregUDd8D3BZ7LPVpump",
-    0.16,
-    1.64,
-    2
-   ],
-   [
-    "DQCJQCJhsW7NUMF3A6xh9REGFxke9CAtatoneVy4pump",
-    -0.11,
-    1.64,
-    3
-   ],
-   [
-    "FJJeVW4MdMd2WEQzmHMweF4WUKb9LinYCetiGQTGpump",
-    -0.1,
-    1.64,
-    2
-   ],
-   [
-    "4XAfLeBoGiYp8gPHLY7ng9iGBAiZZ1excypYHyntpump",
-    -0.09,
-    1.64,
-    3
-   ],
-   [
-    "F4iLNjxLUCWBJ8WfkZXT6kqRzP9SEnbt4yKiH19tpump",
-    -0.08,
-    1.64,
-    2
-   ],
-   [
-    "Gh6jBwLnDaxdWAMSvMUNkwZs6xzof2TUA9VAUiMSpump",
-    0.07,
-    1.64,
-    3
-   ],
-   [
-    "7orWkFQbaP83PtfT6PScs5p1ruJUD86tioXBqnUfpump",
-    0.07,
-    1.64,
-    4
-   ],
-   [
-    "3FXkSSsfCA3ziVfR4tvBfk17iCQdBhA5sx55sCcGpump",
-    -0.04,
-    1.64,
-    2
-   ],
-   [
-    "E4SsowbqkfHkMnw6Tx3juq6K5RmyYC1PRu7L4RtMpump",
-    -0.04,
-    1.64,
-    4
-   ],
-   [
-    "59GjZYm6fj84WgRpdUDMciV1zo8v6WixwcUMYRrvpump",
-    -0.03,
-    1.64,
-    4
-   ],
-   [
-    "7w9D8Aqrwh1Cmu8fjELsuuKufpYtLZ9VyVjWjAH7pump",
-    -0.01,
-    1.64,
-    3
-   ],
-   [
-    "C6Xbbw7ystXYHuJEwap35jFJqu7RhH3zA2yyXs1wpump",
+    "9BkoGk6a1mnMvfToJ7eZobPJMZ87Cn27qB7eKfrmUnJn",
     0.0,
     0.0,
     1
    ],
    [
-    "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "9S3BqAndoKjCVvmhgHTuzRC5WyB1PgZBBDNnXNwepump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R",
+    "2PVTnp21Ck73jqgUZVPWQpk2VoXQNhukteFzCoU2kz2E",
     0.0,
     0.0,
     1
    ],
    [
-    "Ctm6zC3gCq8zzQSarm8ZA3BmuerhJ1BpbsuKjLmCpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "8Cjnaj1EFyrYSsUFjqhfShziju8F8A9DqMHN8Bidpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-    0.0,
-    0.0,
-    4
-   ],
-   [
-    "E6bTCzmN57k1SAVkLVLdyCv5jCAMfoStnAoJYNiQpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+    "CatdHm8oaSXcoT8pvxuFmZoKLQbb111Ynwkf51cipump",
     0.0,
     0.0,
     1
    ],
    [
-    "HL4aDsi1LkeYEMNNjG3QZBSa7rW3Ys1fQVgdyLDQpump",
+    "8c99bcEw9BQ5iMkCna1XGX75NaZdkxxmn6m1FoLApump",
     0.0,
     0.0,
     1
    ],
    [
-    "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-    0.0,
-    0.0,
-    3
-   ],
-   [
-    "FqT5w6KSkqhhBQEjaGYxE413pF6tNbGK1tLmon7Kpump",
+    "B1rtHtVdyEnMYSmpEZ1CcTWB4re9vaUDVLmpMKaSpump",
     0.0,
     0.0,
     1
    ],
    [
-    "H37YckYfpgM3WahJM8GRjYE3s5nx15out3n5y6E38JBD",
+    "Fs9LFf4EqahBzipDACNE7dbCgTubJoJDzzsebiqjpump",
     0.0,
     0.0,
     1
-   ],
-   [
-    "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "7XNmsdJoRLKr155hkU8G7BFdcQZoYERSHxuisjr5pump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "2ALWT2uQtvJGMEfrHqAjVxRPBQ95myst5XyAoEskpump",
-    0.0,
-    0.0,
-    3
-   ],
-   [
-    "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "FjzLPNf2rt9rCzQHT1YPgXK9yv1JkvETpaJzfhjCpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "5Q2JSW4LoTiiuyrhAvi8SG9UtMgYMtobJaNGtS2apump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "BnNKXPcSeB5Pw95txmURGwRzENrCtdHiDPjFHoSGpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "HHcBtWB41Tw4idHvxFbZXPpQ4kttY4fBZ2mabc9Lpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
-    0.0,
-    3.21,
-    2
-   ],
-   [
-    "A9d5yae2HxJb6JcXdFqutLQHQJqrsLMXHQJB1V1rpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "8yCEbuGAivcQZNFgJCcmTkHJFQ3G4hXEZdGDnWWopump",
-    0.0,
-    0.05,
-    1
-   ],
-   [
-    "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "ELcPEyWZoqxYYgK1tarMB4CNb27p9cn7itiCKxiKpump",
-    0.0,
-    0.0,
-    3
-   ],
-   [
-    "8FB89vcRLuiate4PNTmoPyHwFV1AF8zvXLoVteXHpump",
-    0.0,
-    0.0,
-    2
    ]
   ],
-  "coins": 81,
-  "verkocht": 30,
-  "winst": 2.2,
-  "zonder_top3": -0.5,
-  "inleg": 47.8,
-  "raak": 13,
+  "coins": 7,
+  "verkocht": 1,
+  "winst": -0.5,
+  "zonder_top3": 0,
+  "inleg": 5.0,
+  "raak": 0,
   "x2": 0,
-  "kas": 40.7,
-  "gratis": 52.5,
-  "weggestuurd": 3.5,
-  "open_inleg": 10.5,
-  "houdt_sec": 2.0,
-  "per_koop": 1.64,
+  "kas": -0.5,
+  "gratis": 0.0,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": 35692,
+  "per_koop": 4.98,
   "beste": [
    [
-    "GMDwf37XdnRkJAgTRTX2otAE8AFqs2gzYSz7accFpump",
-    1.3
-   ],
-   [
-    "29ez4oSQzFRDRJXUHiiC1upK4DgSZ3Zdy1t3QYv7pump",
-    0.7
-   ],
-   [
-    "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump",
-    0.7
+    "7H3TdzW5ZnFyNNcm6wf1zsWNhHUb8sxAJYypjZf5pump",
+    -0.5
    ]
   ]
  },
- "9c3E6BXiBUwWwu1NWxAVYqzJEpQ43VvdN2DNcdR6TDey": {
-  "tx": 209,
-  "swaps": 154,
-  "maakt": 1,
-  "van": 1797513368,
-  "tot": 1798051797,
-  "laatste_swap": 1798051797,
+ "97fBAwZLRzcSFoxU3aTu11tnZXCGF8g6X9WDJHdpyrQm": {
+  "tx": 894,
+  "swaps": 201,
+  "maakt": 0,
+  "van": 1797752525,
+  "tot": 1798349958,
+  "laatste_swap": 1798349958,
   "eerste": {
-   "Gh6jBwLnDaxdWAMSvMUNkwZs6xzof2TUA9VAUiMSpump": [
-    1797513368,
-    1.43
+   "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": [
+    1797871670,
+    33.72
    ],
-   "6oWZW9Mi9DtWvAd4nQzmFtv2RregUDd8D3BZ7LPVpump": [
-    1797518544,
-    1.43
+   "GXD7JcqKMyy87ec1owTekM16wik4eXrPKAUZRYn8pump": [
+    1797811318,
+    21.54
    ],
-   "FJJeVW4MdMd2WEQzmHMweF4WUKb9LinYCetiGQTGpump": [
-    1797519777,
-    1.43
+   "oNE1C5qj1DC5PWgR8Q875YoYEPSZUeCLZ6RsbucXLP1": [
+    1797846068,
+    1.0
    ],
-   "7orWkFQbaP83PtfT6PScs5p1ruJUD86tioXBqnUfpump": [
-    1797520117,
-    1.43
+   "8MNzMC5nXYZfXvtcECik6D11cgg2tgJCeWuRPwqhETCH": [
+    1797846311,
+    3.32
    ],
-   "421GVzjsGH8CPajvD4HSSUTyEJbuhbsk4kexGaYkpump": [
-    1797534170,
-    1.43
-   ],
-   "3uPDYRUSSrn3svzCUVWbjPQd9yzbENNkdFm6yHzgpump": [
-    1797537501,
-    1.43
-   ],
-   "F4iLNjxLUCWBJ8WfkZXT6kqRzP9SEnbt4yKiH19tpump": [
-    1797548453,
-    1.43
-   ],
-   "3FXkSSsfCA3ziVfR4tvBfk17iCQdBhA5sx55sCcGpump": [
-    1797548602,
-    1.43
-   ],
-   "5eh6nqYjKRex8dXMEkBt9bmSMNPac4pE1RgCz1nupump": [
-    1797548771,
-    1.43
-   ],
-   "HNEddB8jNDQh9Htkixf2HyEc3Ad2nHWpAMxofHVapump": [
-    1797556687,
-    1.45
-   ],
-   "C1wqJ1C67TKYAkuUrGRs4B5t6EwqnWpiRSEL4T2Hpump": [
-    1797557402,
-    1.43
-   ],
-   "DQCJQCJhsW7NUMF3A6xh9REGFxke9CAtatoneVy4pump": [
-    1797611964,
-    1.43
-   ],
-   "AE1BtB54mFu9xkZuav1aWRkfQnxx6R5vMX3pLVvFpump": [
-    1797612536,
-    1.43
-   ],
-   "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF": [
-    1797617434,
-    2.81
-   ],
-   "29ez4oSQzFRDRJXUHiiC1upK4DgSZ3Zdy1t3QYv7pump": [
-    1797618414,
-    1.4
-   ],
-   "2VjdoqeF3LGMQA4m92rv8RcpYBJhPPFenxftQ2dWpump": [
-    1797619211,
-    1.43
-   ],
-   "7JdFiDFwweweT5vuhN3sJd8Eymt6hgGVdtRo2bhvpump": [
-    1797634956,
-    1.43
-   ],
-   "Edw1g4EZH79d8xAQWWkqM6JmX9UybjU9gD59WNsxpump": [
-    1797699401,
+   "8FgvMgA567Ea79YSvueQK8Usan5RPLWZFuRbNFEFETCH": [
+    1797846411,
     2.49
    ],
-   "GMDwf37XdnRkJAgTRTX2otAE8AFqs2gzYSz7accFpump": [
-    1797700001,
-    1.43
+   "8UHLLQcCiKMi9wcm5wz6ZyfaDREuXhKk7FLdR9VCETCH": [
+    1797846493,
+    5.81
    ],
-   "3DwngG8FGRXPp26yeVMtJiUijsbxRsSxPaJzfzQvpump": [
-    1797703725,
-    1.43
+   "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": [
+    1797865322,
+    69.9
    ],
-   "A5pyfHex9to7c9Sw12mrkKWnNQ5y7Fz5yiBbocynpump": [
-    1797707312,
-    1.43
+   "HkybU71JS65BjYd9iMXykkjzhi2xo5uAQD9pAM1EETCH": [
+    1797873229,
+    24.91
    ],
-   "7w9D8Aqrwh1Cmu8fjELsuuKufpYtLZ9VyVjWjAH7pump": [
-    1797713125,
-    1.43
+   "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU": [
+    1797870552,
+    33.05
    ],
-   "59GjZYm6fj84WgRpdUDMciV1zo8v6WixwcUMYRrvpump": [
-    1797713340,
-    1.43
+   "J2Cd3CdMmzoXtaWxkDmvXA5nWdVVQKeJwEoMhHnVpump": [
+    1797877022,
+    13.29
    ],
-   "8DQPkNJgox6vcBYKR45AY1o46PEH47gdpSy9xKoupump": [
-    1797713735,
-    1.43
+   "2MFcnTi36cFoTWmsQMrbm7rSzHRb1PSKrzVmsDbtpump": [
+    1797877041,
+    3.32
    ],
-   "GYmRrP2Xfj14B1fbdX3QjV5gEXYK4XaKKxQDcjLQpump": [
-    1797952202,
-    1.43
+   "26QehLqaR4KSGpNHHRiqXSRLjRn5gUx6f8hGEerZ412c": [
+    1797877594,
+    14.93
    ],
-   "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump": [
-    1797953501,
-    1.43
+   "2FYs4vApfj4ErsggpFDfzMv1WvxnyiLtzNEj84mS6TLh": [
+    1797879051,
+    3.29
    ],
-   "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S": [
-    1797966422,
-    1.4
+   "3FhbkkAP7BWmxniSTuNmaknQcsRS4rShhuywrqjupump": [
+    1797888335,
+    41.85
    ],
-   "7wNDqFrLtyxWZAgztWzriQ6UXCeQ2tyccufxQxG5pump": [
-    1798041648,
-    1.43
+   "UQLWvkwiSsnViuVBy7oArMtzb5RAZyrdJ79amQFrzoL": [
+    1797890028,
+    165.75
    ],
-   "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump": [
-    1798041866,
-    1.43
+   "EFdLfMdPF5kLhzTtn8kdcK5CHpwQidk6NXcK3fnWETCH": [
+    1797890652,
+    57.96
    ],
-   "FZBLnAR6LCEZsqgffhmuDGHxLorj1ACeQPVDvh3spump": [
-    1798042721,
-    1.43
+   "G9XrSAgYvsKS4wyu5gER3PaqnNmzGxFzXNJF1UF6ETCH": [
+    1797895188,
+    11.63
    ],
-   "3KYtjyfBcaM8NfeRy5HftAsQ7MVP9p9Ue2in5yxapump": [
-    1798042776,
-    1.43
+   "5cnyxAuwFdtkJzmMwukoxmBMYasAe8W8Ub8namkupump": [
+    1797899084,
+    40.54
    ],
-   "BdhZzd7NDRj4tPNAy2kA67A262cbxXcW8gYU9zTopump": [
-    1798046684,
-    1.43
+   "HjMHHEiewoRJSj7VPBJzD8RuHPq64Q4XyT4Nf26BG1ba": [
+    1797899601,
+    33.24
    ],
-   "F5pVJ18az5kCLdZz7kq7Dug3JQ2gMmLKPyQYNvoUpump": [
-    1798049134,
-    0.05
+   "9MX6LvQ3QSc7e7k1jNGg7xVzmhjoqTWTVVVndUNjpump": [
+    1797902334,
+    35.28
    ],
-   "4XAfLeBoGiYp8gPHLY7ng9iGBAiZZ1excypYHyntpump": [
-    1798050664,
-    1.43
+   "7Ww9EmK2G3mAgmhSHALK2Gj5Fk7H5bcySQCvpV9fQxEL": [
+    1797932735,
+    16.58
    ],
-   "E4SsowbqkfHkMnw6Tx3juq6K5RmyYC1PRu7L4RtMpump": [
-    1798051758,
-    1.43
+   "14C3SMdorUNEB5cUL9h8nxDnpyMTqi6yeb2eqoUopump": [
+    1797935893,
+    4.47
+   ],
+   "B9Ad1LenCaZyFzsugb3dWckB5zCe3uau5LSQD6NGpump": [
+    1797936275,
+    1.64
+   ],
+   "95MXiD6Z7yWbsjdH7oXNATe7ahUNoKGDvyiXVwSxpump": [
+    1797936762,
+    4.15
+   ],
+   "5yMZyuVhepaQWV7q8qezkEPm51yBdwjYgFddyb3Ypump": [
+    1797936972,
+    5.8
+   ],
+   "E4Lf9JNFuDi4kXwsQHvjbBpwWETWw3PAHuEwmU1Jpump": [
+    1797938225,
+    15.75
+   ],
+   "Dbmn3X1QzYGbcC9q6TvYtaLwGCW4Pn3RhJX6eDsVpump": [
+    1797948008,
+    15.76
+   ],
+   "7vPg9X3qmQ2utwmVuUVpRvvbLbsjRyLw1WtTgcWkcHVN": [
+    1797950792,
+    9.97
+   ],
+   "AYtS63F9KD6Va2m5upWjjzriyNzZfgkdZMQH7XoZpump": [
+    1797953073,
+    8.3
+   ],
+   "9CTV7tvoAum5RuJQTc36f3T7J8z7nyxcGTs7S1NQavvi": [
+    1798031158,
+    2.66
+   ],
+   "2dSSA3yXmQ2s6nWCMGVa9X2PPrbsWonLkB7MiqxFrLBv": [
+    1798043856,
+    37.37
+   ],
+   "48ym76vL9wfnSLaxYxuS8Qfqi7DF6FE8bxABVZFspump": [
+    1798054586,
+    14.95
+   ],
+   "9853ZEzH8mRSusxQ5gQLwFt9eNJN1rzwQhFKZyM5EFM3": [
+    1798056624,
+    11.63
+   ],
+   "GhupDPcWSYhkSdAqv4NVDxSSN2ypAyGZdumKYqsHpump": [
+    1798058345,
+    5.8
+   ],
+   "79aL4AUbvM11CQiiwQVChZu4ZMitw1zZ8ndVe1NNpump": [
+    1798200757,
+    21.58
    ]
   },
   "detail": [
    [
-    "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump",
-    1.83,
-    1.43,
+    "3FhbkkAP7BWmxniSTuNmaknQcsRS4rShhuywrqjupump",
+    -35.43,
+    41.85,
+    3
+   ],
+   [
+    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
+    -22.02,
+    33.72,
+    5
+   ],
+   [
+    "EFdLfMdPF5kLhzTtn8kdcK5CHpwQidk6NXcK3fnWETCH",
+    21.14,
+    57.96,
+    18
+   ],
+   [
+    "79aL4AUbvM11CQiiwQVChZu4ZMitw1zZ8ndVe1NNpump",
+    -20.68,
+    21.58,
+    3
+   ],
+   [
+    "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+    -18.05,
+    33.05,
+    3
+   ],
+   [
+    "9MX6LvQ3QSc7e7k1jNGg7xVzmhjoqTWTVVVndUNjpump",
+    -15.18,
+    35.28,
+    2
+   ],
+   [
+    "HjMHHEiewoRJSj7VPBJzD8RuHPq64Q4XyT4Nf26BG1ba",
+    -14.5,
+    33.24,
+    2
+   ],
+   [
+    "5cnyxAuwFdtkJzmMwukoxmBMYasAe8W8Ub8namkupump",
+    -14.49,
+    40.54,
     4
    ],
    [
-    "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump",
-    1.31,
-    1.43,
-    4
-   ],
-   [
-    "F4iLNjxLUCWBJ8WfkZXT6kqRzP9SEnbt4yKiH19tpump",
-    -0.42,
-    1.43,
+    "J2Cd3CdMmzoXtaWxkDmvXA5nWdVVQKeJwEoMhHnVpump",
+    -10.47,
+    13.29,
     2
    ],
    [
-    "C1wqJ1C67TKYAkuUrGRs4B5t6EwqnWpiRSEL4T2Hpump",
-    -0.42,
-    1.43,
+    "GXD7JcqKMyy87ec1owTekM16wik4eXrPKAUZRYn8pump",
+    -10.34,
+    21.54,
+    6
+   ],
+   [
+    "9853ZEzH8mRSusxQ5gQLwFt9eNJN1rzwQhFKZyM5EFM3",
+    -8.97,
+    11.63,
     2
    ],
    [
-    "8DQPkNJgox6vcBYKR45AY1o46PEH47gdpSy9xKoupump",
-    -0.42,
-    1.43,
+    "G9XrSAgYvsKS4wyu5gER3PaqnNmzGxFzXNJF1UF6ETCH",
+    -8.87,
+    11.63,
     2
    ],
    [
-    "2VjdoqeF3LGMQA4m92rv8RcpYBJhPPFenxftQ2dWpump",
-    -0.37,
-    1.43,
+    "7Ww9EmK2G3mAgmhSHALK2Gj5Fk7H5bcySQCvpV9fQxEL",
+    -8.79,
+    16.58,
+    5
+   ],
+   [
+    "26QehLqaR4KSGpNHHRiqXSRLjRn5gUx6f8hGEerZ412c",
+    -7.72,
+    14.93,
+    3
+   ],
+   [
+    "2dSSA3yXmQ2s6nWCMGVa9X2PPrbsWonLkB7MiqxFrLBv",
+    -5.51,
+    37.37,
+    8
+   ],
+   [
+    "7vPg9X3qmQ2utwmVuUVpRvvbLbsjRyLw1WtTgcWkcHVN",
+    -4.74,
+    9.97,
     2
    ],
    [
-    "7w9D8Aqrwh1Cmu8fjELsuuKufpYtLZ9VyVjWjAH7pump",
-    -0.35,
-    1.43,
+    "48ym76vL9wfnSLaxYxuS8Qfqi7DF6FE8bxABVZFspump",
+    -3.78,
+    14.95,
+    3
+   ],
+   [
+    "GhupDPcWSYhkSdAqv4NVDxSSN2ypAyGZdumKYqsHpump",
+    -3.6,
+    5.8,
+    3
+   ],
+   [
+    "E4Lf9JNFuDi4kXwsQHvjbBpwWETWw3PAHuEwmU1Jpump",
+    2.4,
+    15.75,
+    7
+   ],
+   [
+    "HkybU71JS65BjYd9iMXykkjzhi2xo5uAQD9pAM1EETCH",
+    -1.69,
+    24.91,
+    6
+   ],
+   [
+    "9CTV7tvoAum5RuJQTc36f3T7J8z7nyxcGTs7S1NQavvi",
+    -1.54,
+    2.66,
     2
    ],
    [
-    "4XAfLeBoGiYp8gPHLY7ng9iGBAiZZ1excypYHyntpump",
-    -0.35,
-    1.43,
+    "Dbmn3X1QzYGbcC9q6TvYtaLwGCW4Pn3RhJX6eDsVpump",
+    0.93,
+    15.76,
+    8
+   ],
+   [
+    "8UHLLQcCiKMi9wcm5wz6ZyfaDREuXhKk7FLdR9VCETCH",
+    0.58,
+    5.81,
+    3
+   ],
+   [
+    "B9Ad1LenCaZyFzsugb3dWckB5zCe3uau5LSQD6NGpump",
+    -0.49,
+    1.64,
     2
    ],
    [
-    "Edw1g4EZH79d8xAQWWkqM6JmX9UybjU9gD59WNsxpump",
-    -0.34,
+    "8MNzMC5nXYZfXvtcECik6D11cgg2tgJCeWuRPwqhETCH",
+    -0.48,
+    3.32,
+    2
+   ],
+   [
+    "2MFcnTi36cFoTWmsQMrbm7rSzHRb1PSKrzVmsDbtpump",
+    -0.46,
+    3.32,
+    2
+   ],
+   [
+    "8FgvMgA567Ea79YSvueQK8Usan5RPLWZFuRbNFEFETCH",
+    -0.38,
     2.49,
     2
    ],
    [
-    "29ez4oSQzFRDRJXUHiiC1upK4DgSZ3Zdy1t3QYv7pump",
-    0.3,
-    1.4,
-    3
+    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
+    -0.34,
+    69.9,
+    5
    ],
    [
-    "DQCJQCJhsW7NUMF3A6xh9REGFxke9CAtatoneVy4pump",
-    -0.25,
-    1.43,
-    3
-   ],
-   [
-    "GMDwf37XdnRkJAgTRTX2otAE8AFqs2gzYSz7accFpump",
-    -0.23,
-    1.43,
-    3
-   ],
-   [
-    "HNEddB8jNDQh9Htkixf2HyEc3Ad2nHWpAMxofHVapump",
-    -0.22,
-    1.45,
-    3
-   ],
-   [
-    "E4SsowbqkfHkMnw6Tx3juq6K5RmyYC1PRu7L4RtMpump",
-    0.22,
-    1.43,
-    4
-   ],
-   [
-    "3uPDYRUSSrn3svzCUVWbjPQd9yzbENNkdFm6yHzgpump",
-    -0.21,
-    1.43,
+    "95MXiD6Z7yWbsjdH7oXNATe7ahUNoKGDvyiXVwSxpump",
+    0.32,
+    4.15,
     2
    ],
    [
-    "421GVzjsGH8CPajvD4HSSUTyEJbuhbsk4kexGaYkpump",
-    -0.17,
-    1.43,
-    2
-   ],
-   [
-    "A5pyfHex9to7c9Sw12mrkKWnNQ5y7Fz5yiBbocynpump",
-    -0.14,
-    1.43,
+    "14C3SMdorUNEB5cUL9h8nxDnpyMTqi6yeb2eqoUopump",
+    0.2,
+    4.47,
     3
    ],
    [
-    "6oWZW9Mi9DtWvAd4nQzmFtv2RregUDd8D3BZ7LPVpump",
-    -0.11,
-    1.43,
-    2
-   ],
-   [
-    "59GjZYm6fj84WgRpdUDMciV1zo8v6WixwcUMYRrvpump",
-    0.11,
-    1.43,
-    4
-   ],
-   [
-    "3KYtjyfBcaM8NfeRy5HftAsQ7MVP9p9Ue2in5yxapump",
-    0.11,
-    1.43,
-    3
-   ],
-   [
-    "7orWkFQbaP83PtfT6PScs5p1ruJUD86tioXBqnUfpump",
-    -0.08,
-    1.43,
-    4
-   ],
-   [
-    "BdhZzd7NDRj4tPNAy2kA67A262cbxXcW8gYU9zTopump",
-    -0.08,
-    1.43,
-    2
-   ],
-   [
-    "Gh6jBwLnDaxdWAMSvMUNkwZs6xzof2TUA9VAUiMSpump",
-    -0.06,
-    1.43,
-    3
-   ],
-   [
-    "AE1BtB54mFu9xkZuav1aWRkfQnxx6R5vMX3pLVvFpump",
-    -0.06,
-    1.43,
-    3
-   ],
-   [
-    "GYmRrP2Xfj14B1fbdX3QjV5gEXYK4XaKKxQDcjLQpump",
-    0.04,
-    1.43,
-    2
-   ],
-   [
-    "3FXkSSsfCA3ziVfR4tvBfk17iCQdBhA5sx55sCcGpump",
-    0.03,
-    1.43,
-    2
-   ],
-   [
-    "5eh6nqYjKRex8dXMEkBt9bmSMNPac4pE1RgCz1nupump",
+    "AYtS63F9KD6Va2m5upWjjzriyNzZfgkdZMQH7XoZpump",
     -0.03,
-    1.43,
-    2
+    8.3,
+    3
    ],
    [
-    "FJJeVW4MdMd2WEQzmHMweF4WUKb9LinYCetiGQTGpump",
-    -0.01,
-    1.43,
-    2
+    "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+    0.0,
+    0.0,
+    8
    ],
    [
-    "FZBLnAR6LCEZsqgffhmuDGHxLorj1ACeQPVDvh3spump",
-    0.01,
-    1.43,
-    2
-   ],
-   [
-    "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+    "FFmrFamGHXFcLzPuKvrCjWPXpM3U8QYSyfRamUfePdgC",
     0.0,
     0.0,
     2
    ],
    [
-    "9S3BqAndoKjCVvmhgHTuzRC5WyB1PgZBBDNnXNwepump",
+    "F9krCM7conm2AVAFVNhr2JCqvwW5UMD5SNmgLdbipump",
     0.0,
     0.0,
     1
    ],
    [
-    "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "Ctm6zC3gCq8zzQSarm8ZA3BmuerhJ1BpbsuKjLmCpump",
+    "92VbMhiKGZWsNy3HjRXhURCS96UrgV4Md3fmqUP7pump",
     0.0,
     0.0,
     2
-   ],
-   [
-    "8Cjnaj1EFyrYSsUFjqhfShziju8F8A9DqMHN8Bidpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-    0.0,
-    0.0,
-    4
-   ],
-   [
-    "E6bTCzmN57k1SAVkLVLdyCv5jCAMfoStnAoJYNiQpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "HL4aDsi1LkeYEMNNjG3QZBSa7rW3Ys1fQVgdyLDQpump",
-    0.0,
-    0.0,
-    1
    ],
    [
     "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
     0.0,
     0.0,
-    3
+    2
    ],
    [
-    "FqT5w6KSkqhhBQEjaGYxE413pF6tNbGK1tLmon7Kpump",
+    "oNE1C5qj1DC5PWgR8Q875YoYEPSZUeCLZ6RsbucXLP1",
     0.0,
-    0.0,
-    1
+    1.0,
+    2
    ],
    [
-    "H37YckYfpgM3WahJM8GRjYE3s5nx15out3n5y6E38JBD",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+    "9BkoGk6a1mnMvfToJ7eZobPJMZ87Cn27qB7eKfrmUnJn",
     0.0,
     0.0,
     2
    ],
    [
-    "7XNmsdJoRLKr155hkU8G7BFdcQZoYERSHxuisjr5pump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "2ALWT2uQtvJGMEfrHqAjVxRPBQ95myst5XyAoEskpump",
-    0.0,
-    0.0,
-    3
-   ],
-   [
-    "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "FjzLPNf2rt9rCzQHT1YPgXK9yv1JkvETpaJzfhjCpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "5Q2JSW4LoTiiuyrhAvi8SG9UtMgYMtobJaNGtS2apump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "BnNKXPcSeB5Pw95txmURGwRzENrCtdHiDPjFHoSGpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "HHcBtWB41Tw4idHvxFbZXPpQ4kttY4fBZ2mabc9Lpump",
+    "CvT9dpozPvJqdAaRbW2GLbfvwqcx3fPpTysQwCRFNnHp",
     0.0,
     0.0,
     1
@@ -1167,604 +463,417 @@
    [
     "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
     0.0,
-    2.81,
+    0.0,
+    9
+   ],
+   [
+    "2FYs4vApfj4ErsggpFDfzMv1WvxnyiLtzNEj84mS6TLh",
+    0.0,
+    3.29,
     2
    ],
    [
-    "A9d5yae2HxJb6JcXdFqutLQHQJqrsLMXHQJB1V1rpump",
+    "CJKdjLo6UeTGg48TGAK8wSH5vyiCW1YHd3zhWtNGoCGF",
     0.0,
     0.0,
-    2
+    1
    ],
    [
-    "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+    "UQLWvkwiSsnViuVBy7oArMtzb5RAZyrdJ79amQFrzoL",
     0.0,
-    0.0,
-    2
-   ],
-   [
-    "ELcPEyWZoqxYYgK1tarMB4CNb27p9cn7itiCKxiKpump",
-    0.0,
-    0.0,
+    165.75,
     3
    ],
    [
-    "8FB89vcRLuiate4PNTmoPyHwFV1AF8zvXLoVteXHpump",
+    "GC6dS7jM55cD4sPoYJ6y5p6mWWaoKJ8nZfWm3ohykGN",
     0.0,
     0.0,
-    1
-   ],
-   [
-    "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "ASvwint9r2hHu5AjpyFbLsk6nvd2sZR2LxXFpVMspump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "7JdFiDFwweweT5vuhN3sJd8Eymt6hgGVdtRo2bhvpump",
-    0.0,
-    1.43,
     2
+   ],
+   [
+    "5yMZyuVhepaQWV7q8qezkEPm51yBdwjYgFddyb3Ypump",
+    0.0,
+    5.8,
+    2
+   ],
+   [
+    "3e2BC5KaJvhP1tiGvS8b19kJD6jk89EUVcVvUTSjanW4",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    "9fbqzLYyXwNRtX5CjUwd8WVTRfumNfoNhm3NxZDMGfQt",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "9ZdH8qY3CGUCQkSFB4WbceSvmW29GRydV9CNYLKNpump",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    "5tfzX8sjwQPW7beebUGWtsQk5pF3MuA4rvpbmpELpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "9qJPtTQzk6FYNUC7G4fWhYe4kddmumvmNaBoMhdzk49Z",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "BH9PEyoGuoEicB4HbJLUthYPERKxDq9Kk6WwnMbzpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "4KdeQXL5EKVSomh3JNNKsEZBGPCSjubG3eqNXe1VMHuS",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    "43zUUxxZXsUdV1W4hjgaX7LnQ7n2D8jDwzYx9kyNwApi",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    "DVQMnYGWBA4VXFcf8Eswv5dmNvNPo39o4LF1akLLpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "BxhRFAin3NykXQ8PmWsktSnLqBYo4TUKosg7byLspump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "5AKD6AqoaHxuePTZUfSkiHM6gpCT4tJ6UMrNwDZGpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "HZx1pgVb81ubXpa95xXfE7UQuWzjhrvH2JmwKV4FETCH",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "ARN36appEFL3o7x93bhsEL24Wdtkb6jCM7RUyBbuETCH",
+    0.0,
+    0.0,
+    1
    ]
   ],
-  "coins": 75,
-  "verkocht": 29,
-  "winst": -0.4,
-  "zonder_top3": -3.8,
-  "inleg": 40.1,
-  "raak": 9,
-  "x2": 2,
-  "kas": 25.3,
-  "gratis": 36.9,
-  "weggestuurd": 2.6,
-  "open_inleg": 8.6,
-  "houdt_sec": 9,
-  "per_koop": 1.43,
+  "coins": 71,
+  "verkocht": 32,
+  "winst": -193.0,
+  "zonder_top3": -217.5,
+  "inleg": 607.8,
+  "raak": 7,
+  "x2": 0,
+  "kas": -134.2,
+  "gratis": 244.2,
+  "weggestuurd": 3.0,
+  "open_inleg": 182.3,
+  "houdt_sec": 1039.0,
+  "per_koop": 14.94,
   "beste": [
    [
-    "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump",
-    1.8
+    "EFdLfMdPF5kLhzTtn8kdcK5CHpwQidk6NXcK3fnWETCH",
+    21.1
    ],
    [
-    "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump",
-    1.3
+    "E4Lf9JNFuDi4kXwsQHvjbBpwWETWw3PAHuEwmU1Jpump",
+    2.4
    ],
    [
-    "29ez4oSQzFRDRJXUHiiC1upK4DgSZ3Zdy1t3QYv7pump",
-    0.3
+    "Dbmn3X1QzYGbcC9q6TvYtaLwGCW4Pn3RhJX6eDsVpump",
+    0.9
    ]
   ]
  },
- "ConBdZC7FhagKFsguMpw4RF5E47w5tTBGVbgdnN8TLJE": {
-  "tx": 169,
-  "swaps": 122,
+ "HXfcfJJCUPFKx66cQNe9Gm2aXPNBrhfBMxeYGJE617fF": {
+  "tx": 7,
+  "swaps": 3,
   "maakt": 0,
-  "van": 1797513368,
-  "tot": 1798051809,
-  "laatste_swap": 1798051809,
+  "van": 1798077117,
+  "tot": 1798350618,
+  "laatste_swap": 1798348906,
+  "eerste": {},
+  "detail": [
+   [
+    "EgqxxR7zowzaLEm24oep5qqBieLVAWYX78LhgeqAJAo",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "Fs9LFf4EqahBzipDACNE7dbCgTubJoJDzzsebiqjpump",
+    0.0,
+    0.0,
+    2
+   ]
+  ],
+  "coins": 2,
+  "verkocht": 0,
+  "winst": 0,
+  "zonder_top3": 0,
+  "inleg": 0,
+  "raak": 0,
+  "x2": 0,
+  "kas": 0.1,
+  "gratis": 0.1,
+  "weggestuurd": 0.0,
+  "open_inleg": 0.0,
+  "houdt_sec": null,
+  "per_koop": null,
+  "beste": []
+ },
+ "2QrfK8gf3vBcFfuaCJbFxGk3w1JxwjamGE9aGwdQHFas": {
+  "tx": 1538,
+  "swaps": 81,
+  "maakt": 0,
+  "van": 1797756873,
+  "tot": 1798355919,
+  "laatste_swap": 1798348837,
   "eerste": {
-   "Gh6jBwLnDaxdWAMSvMUNkwZs6xzof2TUA9VAUiMSpump": [
-    1797513368,
-    1.33
+   "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump": [
+    1798088027,
+    99.65
    ],
-   "6oWZW9Mi9DtWvAd4nQzmFtv2RregUDd8D3BZ7LPVpump": [
-    1797518544,
-    1.33
+   "5frqFzJvbDdK2XMLqRZPJAS5DnF6bEUWBrK8ccxiAs5A": [
+    1798121580,
+    1.66
    ],
-   "FJJeVW4MdMd2WEQzmHMweF4WUKb9LinYCetiGQTGpump": [
-    1797519777,
-    1.33
+   "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC": [
+    1798125135,
+    121.35
    ],
-   "7orWkFQbaP83PtfT6PScs5p1ruJUD86tioXBqnUfpump": [
-    1797520117,
-    1.33
-   ],
-   "421GVzjsGH8CPajvD4HSSUTyEJbuhbsk4kexGaYkpump": [
-    1797534170,
-    1.33
-   ],
-   "3uPDYRUSSrn3svzCUVWbjPQd9yzbENNkdFm6yHzgpump": [
-    1797537501,
-    1.33
-   ],
-   "F4iLNjxLUCWBJ8WfkZXT6kqRzP9SEnbt4yKiH19tpump": [
-    1797548453,
-    1.33
-   ],
-   "3FXkSSsfCA3ziVfR4tvBfk17iCQdBhA5sx55sCcGpump": [
-    1797548602,
-    1.33
-   ],
-   "5eh6nqYjKRex8dXMEkBt9bmSMNPac4pE1RgCz1nupump": [
-    1797548771,
-    1.33
-   ],
-   "HNEddB8jNDQh9Htkixf2HyEc3Ad2nHWpAMxofHVapump": [
-    1797556687,
-    1.34
-   ],
-   "C1wqJ1C67TKYAkuUrGRs4B5t6EwqnWpiRSEL4T2Hpump": [
-    1797557402,
-    1.33
-   ],
-   "DQCJQCJhsW7NUMF3A6xh9REGFxke9CAtatoneVy4pump": [
-    1797611964,
-    1.33
-   ],
-   "AE1BtB54mFu9xkZuav1aWRkfQnxx6R5vMX3pLVvFpump": [
-    1797612536,
-    1.33
-   ],
-   "7JdFiDFwweweT5vuhN3sJd8Eymt6hgGVdtRo2bhvpump": [
-    1797634956,
-    1.33
-   ],
-   "Edw1g4EZH79d8xAQWWkqM6JmX9UybjU9gD59WNsxpump": [
-    1797699401,
-    2.68
-   ],
-   "GMDwf37XdnRkJAgTRTX2otAE8AFqs2gzYSz7accFpump": [
-    1797700001,
-    1.33
-   ],
-   "3DwngG8FGRXPp26yeVMtJiUijsbxRsSxPaJzfzQvpump": [
-    1797703725,
-    1.33
-   ],
-   "A5pyfHex9to7c9Sw12mrkKWnNQ5y7Fz5yiBbocynpump": [
-    1797707312,
-    1.33
-   ],
-   "7w9D8Aqrwh1Cmu8fjELsuuKufpYtLZ9VyVjWjAH7pump": [
-    1797713125,
-    1.33
-   ],
-   "59GjZYm6fj84WgRpdUDMciV1zo8v6WixwcUMYRrvpump": [
-    1797713340,
-    1.33
-   ],
-   "8DQPkNJgox6vcBYKR45AY1o46PEH47gdpSy9xKoupump": [
-    1797713735,
-    1.33
-   ],
-   "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF": [
-    1797885338,
-    1.3
-   ],
-   "GYmRrP2Xfj14B1fbdX3QjV5gEXYK4XaKKxQDcjLQpump": [
-    1797952202,
-    1.33
-   ],
-   "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump": [
-    1797953501,
-    1.33
-   ],
-   "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S": [
-    1797966422,
-    1.3
-   ],
-   "7wNDqFrLtyxWZAgztWzriQ6UXCeQ2tyccufxQxG5pump": [
-    1798041648,
-    1.33
-   ],
-   "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump": [
-    1798041866,
-    1.33
-   ],
-   "FZBLnAR6LCEZsqgffhmuDGHxLorj1ACeQPVDvh3spump": [
-    1798042721,
-    1.33
-   ],
-   "3KYtjyfBcaM8NfeRy5HftAsQ7MVP9p9Ue2in5yxapump": [
-    1798042776,
-    1.33
-   ],
-   "BdhZzd7NDRj4tPNAy2kA67A262cbxXcW8gYU9zTopump": [
-    1798046684,
-    1.33
-   ],
-   "4XAfLeBoGiYp8gPHLY7ng9iGBAiZZ1excypYHyntpump": [
-    1798050664,
-    1.33
-   ],
-   "E4SsowbqkfHkMnw6Tx3juq6K5RmyYC1PRu7L4RtMpump": [
-    1798051758,
-    1.33
+   "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm": [
+    1798152289,
+    631.14
    ]
   },
   "detail": [
    [
-    "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump",
-    1.94,
-    1.33,
-    4
+    "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC",
+    16.44,
+    121.35,
+    30
    ],
    [
-    "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump",
-    0.62,
-    1.33,
-    3
-   ],
-   [
-    "F4iLNjxLUCWBJ8WfkZXT6kqRzP9SEnbt4yKiH19tpump",
-    -0.51,
-    1.33,
+    "5frqFzJvbDdK2XMLqRZPJAS5DnF6bEUWBrK8ccxiAs5A",
+    3.15,
+    1.66,
     2
    ],
    [
-    "4XAfLeBoGiYp8gPHLY7ng9iGBAiZZ1excypYHyntpump",
-    -0.46,
-    1.33,
-    2
-   ],
-   [
-    "DQCJQCJhsW7NUMF3A6xh9REGFxke9CAtatoneVy4pump",
-    -0.44,
-    1.33,
-    2
-   ],
-   [
-    "GMDwf37XdnRkJAgTRTX2otAE8AFqs2gzYSz7accFpump",
-    -0.44,
-    1.33,
-    2
-   ],
-   [
-    "7w9D8Aqrwh1Cmu8fjELsuuKufpYtLZ9VyVjWjAH7pump",
-    -0.44,
-    1.33,
-    2
-   ],
-   [
-    "C1wqJ1C67TKYAkuUrGRs4B5t6EwqnWpiRSEL4T2Hpump",
-    -0.4,
-    1.33,
-    2
-   ],
-   [
-    "8DQPkNJgox6vcBYKR45AY1o46PEH47gdpSy9xKoupump",
-    -0.4,
-    1.33,
-    2
-   ],
-   [
-    "BdhZzd7NDRj4tPNAy2kA67A262cbxXcW8gYU9zTopump",
-    -0.4,
-    1.33,
-    2
-   ],
-   [
-    "5eh6nqYjKRex8dXMEkBt9bmSMNPac4pE1RgCz1nupump",
-    -0.39,
-    1.33,
-    2
-   ],
-   [
-    "Edw1g4EZH79d8xAQWWkqM6JmX9UybjU9gD59WNsxpump",
-    -0.39,
-    2.68,
-    2
-   ],
-   [
-    "AE1BtB54mFu9xkZuav1aWRkfQnxx6R5vMX3pLVvFpump",
-    -0.38,
-    1.33,
-    2
-   ],
-   [
-    "GYmRrP2Xfj14B1fbdX3QjV5gEXYK4XaKKxQDcjLQpump",
-    -0.37,
-    1.33,
-    2
-   ],
-   [
-    "HNEddB8jNDQh9Htkixf2HyEc3Ad2nHWpAMxofHVapump",
-    -0.35,
-    1.34,
-    2
-   ],
-   [
-    "3uPDYRUSSrn3svzCUVWbjPQd9yzbENNkdFm6yHzgpump",
-    -0.34,
-    1.33,
-    2
-   ],
-   [
-    "A5pyfHex9to7c9Sw12mrkKWnNQ5y7Fz5yiBbocynpump",
-    -0.34,
-    1.33,
-    2
-   ],
-   [
-    "421GVzjsGH8CPajvD4HSSUTyEJbuhbsk4kexGaYkpump",
-    -0.32,
-    1.33,
-    2
-   ],
-   [
-    "6oWZW9Mi9DtWvAd4nQzmFtv2RregUDd8D3BZ7LPVpump",
-    -0.27,
-    1.33,
-    2
-   ],
-   [
-    "Gh6jBwLnDaxdWAMSvMUNkwZs6xzof2TUA9VAUiMSpump",
-    -0.24,
-    1.33,
-    2
-   ],
-   [
-    "3KYtjyfBcaM8NfeRy5HftAsQ7MVP9p9Ue2in5yxapump",
-    -0.23,
-    1.33,
-    2
-   ],
-   [
-    "FJJeVW4MdMd2WEQzmHMweF4WUKb9LinYCetiGQTGpump",
-    -0.19,
-    1.33,
-    2
-   ],
-   [
-    "FZBLnAR6LCEZsqgffhmuDGHxLorj1ACeQPVDvh3spump",
-    -0.18,
-    1.33,
-    2
-   ],
-   [
-    "59GjZYm6fj84WgRpdUDMciV1zo8v6WixwcUMYRrvpump",
-    -0.17,
-    1.33,
-    3
-   ],
-   [
-    "7orWkFQbaP83PtfT6PScs5p1ruJUD86tioXBqnUfpump",
-    -0.14,
-    1.33,
-    3
-   ],
-   [
-    "E4SsowbqkfHkMnw6Tx3juq6K5RmyYC1PRu7L4RtMpump",
-    0.08,
-    1.33,
-    4
-   ],
-   [
-    "3FXkSSsfCA3ziVfR4tvBfk17iCQdBhA5sx55sCcGpump",
-    0.03,
-    1.33,
-    2
-   ],
-   [
-    "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "9S3BqAndoKjCVvmhgHTuzRC5WyB1PgZBBDNnXNwepump",
+    "3GyG5fGUZg1XtsnfTqoLrnGxDyKzwFrT212FcQjvy2mJ",
     0.0,
     0.0,
     1
    ],
    [
-    "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "Ctm6zC3gCq8zzQSarm8ZA3BmuerhJ1BpbsuKjLmCpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "8Cjnaj1EFyrYSsUFjqhfShziju8F8A9DqMHN8Bidpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-    0.0,
-    0.0,
-    4
-   ],
-   [
-    "E6bTCzmN57k1SAVkLVLdyCv5jCAMfoStnAoJYNiQpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "HL4aDsi1LkeYEMNNjG3QZBSa7rW3Ys1fQVgdyLDQpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-    0.0,
-    0.0,
-    3
-   ],
-   [
-    "FqT5w6KSkqhhBQEjaGYxE413pF6tNbGK1tLmon7Kpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "H37YckYfpgM3WahJM8GRjYE3s5nx15out3n5y6E38JBD",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+    "69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump",
     0.0,
     0.0,
     2
    ],
    [
-    "7XNmsdJoRLKr155hkU8G7BFdcQZoYERSHxuisjr5pump",
+    "9BkoGk6a1mnMvfToJ7eZobPJMZ87Cn27qB7eKfrmUnJn",
     0.0,
     0.0,
     1
    ],
    [
-    "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+    "FPjSKJpwdDBfek1Xes7iE8YaAGQm4dptx8aJGrTvBAGS",
     0.0,
     0.0,
     1
-   ],
-   [
-    "2ALWT2uQtvJGMEfrHqAjVxRPBQ95myst5XyAoEskpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "FjzLPNf2rt9rCzQHT1YPgXK9yv1JkvETpaJzfhjCpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "5Q2JSW4LoTiiuyrhAvi8SG9UtMgYMtobJaNGtS2apump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "ELcPEyWZoqxYYgK1tarMB4CNb27p9cn7itiCKxiKpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "8FB89vcRLuiate4PNTmoPyHwFV1AF8zvXLoVteXHpump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "ASvwint9r2hHu5AjpyFbLsk6nvd2sZR2LxXFpVMspump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "7JdFiDFwweweT5vuhN3sJd8Eymt6hgGVdtRo2bhvpump",
-    0.0,
-    1.33,
-    2
-   ],
-   [
-    "4MKRagMFwQpGisw7FkQFzTzYVxWbHyHjqUyjsKsVpump",
-    0.0,
-    0.0,
-    2
-   ],
-   [
-    "3DwngG8FGRXPp26yeVMtJiUijsbxRsSxPaJzfzQvpump",
-    0.0,
-    1.33,
-    2
-   ],
-   [
-    "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "HDPWD66qmNHm9FjoW7FweFo6nGFaSZP8YZKRGPqepump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "Ba1ocyxnk9rX41W6yQ37MMaPauK8y4pjZ1nvkJ98pump",
-    0.0,
-    0.0,
-    1
-   ],
-   [
-    "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
-    0.0,
-    1.3,
-    1
-   ],
-   [
-    "8uapnxU44gfT3fPHWprhSMWXQVmvzaYzgpPw2xvjpump",
-    0.0,
-    0.0,
-    2
    ],
    [
     "GC6dS7jM55cD4sPoYJ6y5p6mWWaoKJ8nZfWm3ohykGN",
     0.0,
     0.0,
     1
+   ],
+   [
+    "43zUUxxZXsUdV1W4hjgaX7LnQ7n2D8jDwzYx9kyNwApi",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "AqiLGoAsmrXbaL5dS6NQWWyCua1c8nAYP4N1hj4p3Kch",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "5kmGBAVsDjcr2hYUCjDB5wGhNNKSmf7UxMPx3kDapump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "4T2rzv2ERqF8npeehP8dRt7wiM8vg7Qt8j2bjeDfpump",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+    0.0,
+    99.65,
+    2
+   ],
+   [
+    "7qW3eTjKcBPdFd1ppmUrKoSGZrQAVxekYmg7fShnpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm",
+    0.0,
+    631.14,
+    19
+   ],
+   [
+    "7sgu7H7zP2xt1AXqRzjcWMrZYvip3ML1fH7vhixDpump",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "DRb8V9MRvsvkNHJn52ToE1NDUnhCihbfCh3mYeCSsVKL",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "6ujnW3uNrSUn1WoRZ6DtZ1nywrCSjYikcWZBApgXpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "48kpa8Ry7fV6ghhCdoBcxKrmv4TGPpc2MQQCaca7pump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "6e2N14Anof9q5i4C8RCpDfAGBvhEC8wr5KEurRwNpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "8CtKBCnS2QBUfryzpeXhP3psSrwxoFHTFVTzgyy3pump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "7Ypx1xn3T7Zcfh2rtbUxv7H7HdFHS7VZC92rH4aepump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "3LUksh1f3oP7cFjYgYvgZSJYXatc7b21mkLgZzNnpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "76xvn2ndqiD51FUwxDzkDuwciQk6oj5fXce2rc8mpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "i9XU6uvNJTxsb47YrANSg7FU4BysGjxociy5xLbrick",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "3NRDvXRJaNgFBseps4RodX71SrUrvxeUks1PnPPgpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "AdKX2Tf1N4ozDTqsWPD5wwJYihmn2o7UpfS9LysXpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "B1rtHtVdyEnMYSmpEZ1CcTWB4re9vaUDVLmpMKaSpump",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    "Fs9LFf4EqahBzipDACNE7dbCgTubJoJDzzsebiqjpump",
+    0.0,
+    0.0,
+    1
    ]
   ],
-  "coins": 68,
-  "verkocht": 27,
-  "winst": -5.1,
-  "zonder_top3": -7.8,
-  "inleg": 34.4,
-  "raak": 4,
+  "coins": 29,
+  "verkocht": 2,
+  "winst": 19.6,
+  "zonder_top3": 0,
+  "inleg": 121.8,
+  "raak": 2,
   "x2": 1,
-  "kas": 15.4,
-  "gratis": 30.1,
-  "weggestuurd": 3.0,
-  "open_inleg": 6.6,
-  "houdt_sec": 15,
-  "per_koop": 1.33,
+  "kas": -541.8,
+  "gratis": 170.6,
+  "weggestuurd": 0.0,
+  "open_inleg": 732.0,
+  "houdt_sec": 1459.0,
+  "per_koop": 61.5,
   "beste": [
    [
-    "G61MG8bFsLCrpwhreKqJgMSFgZDCbUXAgoBBuhmzpump",
-    1.9
+    "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC",
+    16.4
    ],
    [
-    "CFXrYo6sXQ5fNXoMoANoqx5huEM6ibRM9RE8rDzppump",
-    0.6
-   ],
-   [
-    "E4SsowbqkfHkMnw6Tx3juq6K5RmyYC1PRu7L4RtMpump",
-    0.1
+    "5frqFzJvbDdK2XMLqRZPJAS5DnF6bEUWBrK8ccxiAs5A",
+    3.1
    ]
   ]
  }
