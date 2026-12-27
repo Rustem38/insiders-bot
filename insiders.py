@@ -244,7 +244,7 @@ def main():
         from insiders_bot import botstart
         if a.wallets[0] == "voorpool":
             for w in a.wallets[1:]:
-                botstart.voorpool(helius(), w)
+                botstart.voorpool(helius(), w, max_coins=40)
             return
         botstart.grafiek(a.wallets, "data")
         return
