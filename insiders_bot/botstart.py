@@ -77,3 +77,46 @@ def grafiek(wallets, data_dir="data", budget_s=20 * 60):
         with gzip.open(pad, "wt") as f:
             json.dump(cache, f)
         print(f"{w[:6]}: grafiek van {sum(bool(cache.get(m)) for m in coins)} van {len(coins)} coins")
+
+
+def makers(h, wallets, data_dir="data"):
+    """Wie maakte de coins waar de bot in handelt, wie betaalde die makers (twee stappen terug), en wie betaalde de bot zelf?"""
+    from .sources import _get
+
+    def eerste(a, n=1):
+        r = h._rpc("getTransactionsForAddress", [a, {"transactionDetails": "signatures", "sortOrder": "asc", "limit": n,
+                                                     "filters": {"status": "succeeded"}}]) or {}
+        return [x["signature"] for x in r.get("data", [])]
+
+    def lees(sigs):
+        return _get(f"{h.BASE}/transactions?api-key={h.key}", body={"transactions": sigs}) or []
+
+    def veilig(f, a):
+        try:
+            return f(a)
+        except Exception as e:
+            print(f"[{a[:8]}: {type(e).__name__} {str(e)[:60]}]".replace(h.key, "***"))
+            return None
+
+    for w in wallets:
+        with open(f"{data_dir}/botstart/{w}.json") as f:
+            mints = list(json.load(f)["coins"])
+        with ThreadPoolExecutor(6) as ex:
+            sig = {s[0]: m for m, s in zip(mints, ex.map(lambda m: veilig(eerste, m), mints)) if s}
+            ss = list(sig)
+            maker = {}
+            for got in ex.map(lambda c: veilig(lees, c) or [], [ss[i:i + 100] for i in range(0, len(ss), 100)]):
+                for x in got:
+                    if x.get("signature") in sig and x.get("feePayer"):
+                        maker[sig[x["signature"]]] = x["feePayer"]
+            betaler, vraag = {}, sorted(set(maker.values()))
+            for _ in range(2):
+                vraag = [a for a in vraag if a and a not in betaler]
+                betaler.update(zip(vraag, ex.map(lambda a: veilig(h.funder, a), vraag)))
+                vraag = sorted({betaler[a] for a in vraag if betaler[a]})
+        begin = lees(eerste(w, 20))
+        zelf = [[x.get("timestamp"), x.get("type"), x.get("feePayer"), n.get("fromUserAccount"), n.get("toUserAccount"), n["amount"] / 1e9]
+                for x in begin for n in x.get("nativeTransfers") or [] if w in (n.get("fromUserAccount"), n.get("toUserAccount"))]
+        with open(f"{data_dir}/botstart/{w}.makers.json", "w") as f:
+            json.dump({"maker": maker, "betaler": betaler, "bot_begin": zelf}, f)
+        print(f"{w[:6]}: {len(maker)} makers, {sum(bool(v) for v in betaler.values())} betalers bekend, begin van de bot {len(zelf)} regels")
