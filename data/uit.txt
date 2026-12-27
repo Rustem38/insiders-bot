@@ -427,3 +427,8 @@
 # UIT 27-12 12:35 (1 van 10 op 2x, -0.87 SOL) J6YEG5cmN3jbDy2BhMmvE59h9Ar8t84A9uYa5R5icKix
 # UIT 27-12 12:35 (0 van 7 op 2x, -0.59 SOL) H2VUrX1z1T3Be3gkwaJTuHCumr5F7SQt4o6NmLdHWmp7
 # UIT 27-12 13:25 VOORGOED (Rus: pool kan leeg; maker haalde 14 van 14 pools zelf leeg) FhfpLSj9CP8odCVHKMsp5L7Zz8waeUzf1AJEME9KGe2e
+# UIT 27-12 13:35 (7 van 34 op 2x, -1.17 SOL) CSEncqtqbmNRjve42sNnbs5cCSmrjUNsAEwc17XY2RCs
+# UIT 27-12 13:35 (2 van 18 op 2x, -1.09 SOL) GeUnv1jmtviRbR7Gu1JnXSGkUMUgFVBHuEVQVpTaUX1W
+# UIT 27-12 13:35 (0 van 9 op 2x, -0.96 SOL) hUd9Qq3aD3zUnX8FGLryoso3vFNjfXC4yoWhpbJrsio
+# UIT 27-12 13:35 (0 van 7 op 2x, -0.78 SOL) 8xMYN7pgEqSD4fU61cbMQnuWRR7tDdQGoFp59TxermGt
+# UIT 27-12 13:35 (1 van 8 op 2x, -0.51 SOL) 7QQBQ62gasarCwg3Ueu7pjBoUL5bU8ue7QNbsNyJah8w
