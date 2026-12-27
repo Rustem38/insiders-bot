@@ -245,6 +245,10 @@ def main():
         if a.wallets[0] == "overgeslagen":
             botstart.overgeslagen(helius(), a.wallets[1])
             return
+        if a.wallets[0] == "app":
+            for w in a.wallets[2:]:
+                botstart.viaapp(helius(), w, a.wallets[1])
+            return
         if a.wallets[0] == "voorpool":
             for w in a.wallets[1:]:
                 botstart.voorpool(helius(), w, max_coins=40)

@@ -250,3 +250,39 @@ def overgeslagen(h, w, data_dir="data", paginas=40, aantal=114):
         json.dump({"vanaf": d["vanaf"], "coins": {m: [over[m], 0, t0[m], over[m]] for m in proef}}, f)
     print(len(over), "overgangen,", sum(m in over for m in d["coins"]), "daarvan met de bot,", len(rest), "zonder")
     voorpool(h, naam, data_dir)
+
+
+def viaapp(h, w, app, data_dir="data", eerste=300, laatste=300, budget_s=12 * 60):
+    """Welke wallets handelen vóór de pool via een app die de kosten betaalt (zoals FHpcNS…wCT)? Kijkt in de coins uit het
+    voorpool-bestand van <w>. Uitkomst: data/botstart/<w>.app.json: {coin: [[sec, b/s, SOL, koers, wallet]]}, alleen trades
+    waarbij <app> de kosten betaalde."""
+    from .sources import _get, parse_batch
+    with gzip.open(f"{data_dir}/botstart/{w}.voorpool.json.gz", "rt") as f:
+        coins = json.load(f)
+    eind = time.time() + budget_s
+
+    def een(m):
+        t0, pool, rij = coins[m]["t0"], coins[m]["pool"], []
+        if time.time() > eind:
+            return m, None
+
+        def sigs(volgorde, n):
+            r = h._rpc("getTransactionsForAddress", [m, {"transactionDetails": "signatures", "sortOrder": volgorde, "limit": n, "filters": {
+                "status": "succeeded", "blockTime": {"lte": int(pool)}}}]) or {}
+            return [x["signature"] for x in r.get("data", [])]
+        try:
+            alle = list(dict.fromkeys(sigs("asc", eerste) + sigs("desc", laatste)))
+            for i in range(0, len(alle), 100):
+                txs = _get(f"{h.BASE}/transactions?api-key={h.key}", body={"transactions": alle[i:i + 100]}) or []
+                van_app = {x.get("signature") for x in txs if x.get("feePayer") == app}
+                rij += [[s.timestamp - t0, s.side[0], round(s.sol_amount, 4), s.sol_amount / s.token_amount, s.wallet]
+                        for s in parse_batch(txs, focus=m) if s.signature in van_app and s.token_amount > 0]
+        except Exception as e:
+            print(f"[{m[:8]}: {type(e).__name__} {str(e)[:80]}]".replace(h.key, "***"))
+            return m, None
+        return m, sorted(rij)
+    with ThreadPoolExecutor(8) as ex:
+        uit = {m: r for m, r in ex.map(een, coins) if r is not None}
+    with open(f"{data_dir}/botstart/{w}.app.json", "w") as f:
+        json.dump(uit, f)
+    print(f"{w[:10]}: {len(uit)} coins, {sum(bool(r) for r in uit.values())} met trades via de app")
