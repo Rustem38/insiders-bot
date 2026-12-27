@@ -48,7 +48,7 @@ def drukste(voor, na, n=3):
     return " | ".join(f"{d:.1f}s {plek(frames.get(namen[i].ident)) if i in namen else '?'}" for d, i in top if d >= 0.1)
 
 
-def _kijk():
+def _kijk(schrijf):
     laatst, voor, t0 = 0.0, cpu_per_thread(), time.monotonic()
     while True:
         time.sleep(1)
@@ -56,15 +56,16 @@ def _kijk():
         stil = nu - _slag["t"]
         if stil > TRAAG and nu - laatst > RUST:
             laatst = nu
-            print(f"TRAAG: hoofdlus {stil:.1f} s stil; in {nu - t0:.0f} s processor: {drukste(voor, cpu_per_thread())}; "
-                  f"belasting {os.getloadavg()[0]:.1f}, {geheugen()}")
+            schrijf(f"TRAAG: hoofdlus {stil:.1f} s stil; in {nu - t0:.0f} s processor: {drukste(voor, cpu_per_thread())}; "
+                    f"belasting {os.getloadavg()[0]:.1f}, {geheugen()}")
         if nu - t0 >= 5:
             voor, t0 = cpu_per_thread(), nu
 
 
-async def hartslag():
+async def hartslag(schrijf=print):
+    """schrijf: de print van live.py, zodat de regels ook in /data.json komen."""
     _slag["t"] = time.monotonic()
-    threading.Thread(target=_kijk, daemon=True).start()
+    threading.Thread(target=_kijk, args=(schrijf,), daemon=True).start()
     while True:
         _slag["t"] = time.monotonic()
         await asyncio.sleep(0.5)

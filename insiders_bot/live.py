@@ -1623,7 +1623,16 @@ class Live:
             self.st["skipped"] = self.st.get("skipped", 0) + 1
             self.tel_los(addr)
             return
-        tx = await asyncio.to_thread(self.get_tx, sig)
+        t0 = time.monotonic()
+        self._bezig = getattr(self, "_bezig", 0) + 1
+        try:
+            tx = await asyncio.to_thread(self.get_tx, sig)
+        finally:
+            self._bezig -= 1
+        duur = time.monotonic() - t0
+        if duur > 4 and t0 - getattr(self, "_traag_t", -999) > 120:
+            self._traag_t = t0
+            print(f"TRAAG: transactie ophalen duurde {duur:.1f} s, nog {self._bezig} in de rij")
         if tx:
             self.on_tx(addr, tx)
             for j in self.__dict__.pop("_quick", []):
@@ -2461,7 +2470,7 @@ class Live:
         _SECRETS[:] = [self.key, self.gh_token]
         asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(WERKERS))
         from . import wachter
-        self._hartslag = asyncio.create_task(wachter.hartslag())
+        self._hartslag = asyncio.create_task(wachter.hartslag(print))
         self.start_status_server()
         self.load_makers()
         print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
