@@ -1,6 +1,6 @@
 # Gevonden insider wallets
 
-Bijgewerkt: 2026-12-27 01:57 UTC · 150 winnaars bekeken
+Bijgewerkt: 2026-12-27 13:35 UTC · 150 winnaars bekeken
 
 Regel: elke trade minimaal 2x (100% winst): zelf verkocht op 2x+ OF de coin haalde na zijn instap 2x+ (piek).
 Eén trade eronder = afgewezen. 'bezig' = nog niet alle pieken bekend, volgende run verder.
@@ -8,106 +8,106 @@ Vroeg = ingestapt onder $30.000 marktwaarde; onder $10.000 geeft extra punten (a
 
 | Wallet | Goedgekeurd | Bundel | Vroeg bij | Top-houder bij | Gem. instap $ | Trades 2x+ | Verlies | Open | Gem. x |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [HACSEK…6FA1](https://solscan.io/account/HACSEKgf5YrREBoo871XYTFL6dfGsa4hxspeYajj6FA1) | JA | 2 | 2 | 0 | 2,634 | 3 | 0 | 0 | 6.0x |
-| [CZH58u…MJ8A](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | JA | 1 | 1 | 1 | 4,074 | 20 | 0 | 2 | 4.8x |
-| [4LXAFV…nx5C](https://solscan.io/account/4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C) | JA | 1 | 1 | 0 | 3,794 | 2 | 0 | 0 | 2.8x |
+| [CZH58u…MJ8A](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | JA | 1 | 1 | 1 | 4,128 | 20 | 0 | 2 | 4.8x |
+| [4LXAFV…nx5C](https://solscan.io/account/4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C) | JA | 1 | 1 | 0 | 3,844 | 2 | 0 | 0 | 2.8x |
 | [FRT8Yu…gzwK](https://solscan.io/account/FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK) | JA | 0 | 0 | 1 | ? | 5 | 0 | 4 | 2.5x |
 | [DAEdBm…CvHC](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | JA | 0 | 0 | 3 | ? | 2 | 0 | 0 | 2.3x |
 | [BTeqNy…faom](https://solscan.io/account/BTeqNydtKyDaSxQNRm8ByaUDPK3cpQ1FsXMtaF1Hfaom) | JA | 0 | 0 | 1 | ? | 2 | 0 | 1 | 3.2x |
-| [H9kuqG…sjDg](https://solscan.io/account/H9kuqGKNYgPFYCA17uUTkaqXGum7MK8y1GwbS7cxsjDg) | nee | 21 | 15 | 0 | 3,631 | 3 | 26 | 0 | 2.7x |
-| [6e7iMm…Xuw1](https://solscan.io/account/6e7iMmfjDXAxDmpAcZ5VpqLmh5UZuMF7NY5GNVWrXuw1) | nee | 9 | 4 | 0 | 4,246 | 4 | 40 | 0 | 2.7x |
-| [Genius…R3T3](https://solscan.io/account/GeniusR2TGzzYPNaM3N3cg4QosE3QjUMxmwCmw27R3T3) | nee | 5 | 6 | 0 | 4,255 | 2 | 18 | 0 | 2.5x |
-| [usdcqW…Umhh](https://solscan.io/account/usdcqW5W4Jm6eedDjYJxjgJ3uh5w8jFT8ogZP9aUmhh) | nee | 5 | 5 | 0 | 4,351 | 0 | 1 | 0 | 0.0x |
-| [CR7atY…JHYE](https://solscan.io/account/CR7atYruEefK39VysMCSZi5pNfFcMh9WNRpsJwzbJHYE) | nee | 4 | 3 | 0 | 5,124 | 5 | 45 | 0 | 4.2x |
-| [5ZG2GA…Ua6D](https://solscan.io/account/5ZG2GAM5Ybzx6RnpTdjyEwc2c8mubrttjCujwxMwUa6D) | nee | 4 | 4 | 0 | 4,186 | 1 | 22 | 1 | 17.9x |
-| [Fu6QJ5…pdxw](https://solscan.io/account/Fu6QJ5HzdifkUNUJNCcWu1ZhictYcZ5o92nWxf6dpdxw) | nee | 4 | 4 | 0 | 6,273 | 1 | 24 | 0 | 2.8x |
-| [HaiRCD…U81j](https://solscan.io/account/HaiRCDQzRYPF6RdrthVZbkaT3oVHzgdT8sfEqVTLU81j) | nee | 4 | 9 | 0 | 4,118 | 0 | 0 | 0 | 0.0x |
-| [HpmPWQ…usd5](https://solscan.io/account/HpmPWQLTGjjAraja35Hx8VzsSGt9JdpGX2NqHW68usd5) | nee | 4 | 4 | 1 | 6,260 | 0 | 19 | 0 | 0.0x |
-| [6Kj5Ch…RVRp](https://solscan.io/account/6Kj5ChEZnyNjgATjjSvp8AveJRa9Nerjir2c4Nh2RVRp) | nee | 4 | 4 | 0 | 3,955 | 0 | 0 | 0 | 0.0x |
-| [7HXLZB…XtoB](https://solscan.io/account/7HXLZBRkMMJQEVUpNYmghAFwDeFAnZGeCzfBuGeYXtoB) | nee | 4 | 3 | 0 | 2,279 | 0 | 18 | 0 | 0.0x |
-| [BCiB8H…ibKA](https://solscan.io/account/BCiB8HLTbPXDFwKMyfUMxKXMdVbAGMu5ZKr9Bj3TibKA) | nee | 4 | 3 | 0 | 2,745 | 0 | 28 | 0 | 0.0x |
-| [89ucNf…DfMN](https://solscan.io/account/89ucNf68tJ1dP81qW9CNTW8Rro8GBcWHmg7duutsDfMN) | nee | 4 | 3 | 0 | 4,033 | 0 | 5 | 0 | 0.0x |
-| [AMDEmV…rMXg](https://solscan.io/account/AMDEmVocLtN5ji2gBY7BrmSHEyM5vt6TGszBbg4crMXg) | nee | 4 | 3 | 0 | 3,323 | 0 | 0 | 0 | 0.0x |
-| [Eh4Vq9…NL6Z](https://solscan.io/account/Eh4Vq9N1eK9E2fDZ4dup1WzfRChevckN2BscVmLVNL6Z) | nee | 3 | 3 | 0 | 4,978 | 4 | 35 | 0 | 3.9x |
-| [EhmiA6…SaZr](https://solscan.io/account/EhmiA6pD65mwaRUbEwf9m4wWFNssurD5xoPTCqZzSaZr) | nee | 3 | 4 | 0 | 4,351 | 2 | 30 | 0 | 2.9x |
-| [2UYEBF…yNpU](https://solscan.io/account/2UYEBF1wXNDhcsjgRBvG8sp7aWRLbzF3MXU8hdn2yNpU) | nee | 3 | 3 | 0 | 3,877 | 2 | 20 | 0 | 2.6x |
-| [Efpip1…V1nk](https://solscan.io/account/Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk) | nee | 3 | 5 | 0 | 4,467 | 1 | 4 | 0 | 2.9x |
-| [Hq5fha…qC9Y](https://solscan.io/account/Hq5fhafKc563YpdcQyXEJfXgLAHgzXiJTgvUwDHiqC9Y) | nee | 3 | 4 | 0 | 4,150 | 1 | 39 | 2 | 2.0x |
-| [GxhMzq…bt7c](https://solscan.io/account/GxhMzqiA6T3Hauh4uQWYBEaxHsKhXGpa9pcj4UZcbt7c) | nee | 3 | 4 | 0 | 5,391 | 1 | 8 | 0 | 2.1x |
-| [BvYHRW…nNKa](https://solscan.io/account/BvYHRWHFccMkf9BCgmHEqrmZzrH8hfYZEbSVNTMtnNKa) | nee | 3 | 3 | 0 | 4,048 | 1 | 32 | 0 | 2.4x |
-| [9dVSVw…Ckis](https://solscan.io/account/9dVSVwrUJfnFqRZ8ChaGExowQbxWBSRgQbtgEQecCkis) | nee | 3 | 3 | 0 | 4,811 | 1 | 18 | 0 | 3.4x |
-| [FsBGax…hzn6](https://solscan.io/account/FsBGaxR5CpHCgTq8RdzPYz7DF3oZLJWSkRZNnsBDhzn6) | nee | 3 | 9 | 1 | 5,784 | 0 | 28 | 0 | 0.0x |
-| [HMvpJ1…oYrx](https://solscan.io/account/HMvpJ1K8z3SCiC25H17K2Dvi6w8zphrUVi2V3m7JoYrx) | nee | 3 | 4 | 0 | 4,572 | 0 | 37 | 0 | 0.0x |
-| [8mUU68…3jJC](https://solscan.io/account/8mUU68r3qauJnNwqAw6u7XgjPLNzV4QSSiBRqefK3jJC) | nee | 3 | 3 | 0 | 6,268 | 0 | 0 | 0 | 0.0x |
-| [s8JpJY…jJJF](https://solscan.io/account/s8JpJYAYgocSpKG2fyGEMrxvx9oKVvW3XyUKPukjJJF) | nee | 3 | 3 | 0 | 4,331 | 0 | 31 | 0 | 0.0x |
-| [DFZLdj…cnSV](https://solscan.io/account/DFZLdjAszpkKs4VRdAfQqkD1kUvftE7SphLfRUk9cnSV) | nee | 3 | 3 | 0 | 3,587 | 0 | 14 | 0 | 0.0x |
-| [3JinPs…kP1H](https://solscan.io/account/3JinPsnC1ao2kA4WaXejodSpFXm1BcaZw6rRSwj9kP1H) | nee | 3 | 1 | 1 | 2,979 | 0 | 0 | 0 | 0.0x |
-| [A32yyn…BdUB](https://solscan.io/account/A32yynL5WXYNnovTWwgbbbKnwEnwYyGKcthiN9pBdUB) | nee | 2 | 1 | 0 | 2,785 | 11 | 15 | 2 | 1588.1x |
-| [DcJ2Vf…ioo2](https://solscan.io/account/DcJ2VfWi2idEodPgMmf1kt4pC8aUC5fJivtLkXFFioo2) | nee | 2 | 1 | 0 | 1,972 | 7 | 7 | 2 | 1920.1x |
-| [6CtBXh…WQBq](https://solscan.io/account/6CtBXhwkkZ6uJej2BYJ1HGsbx3KDgVXegrEMNzKBWQBq) | nee | 2 | 3 | 0 | 4,274 | 4 | 14 | 0 | 3.9x |
-| [Gn6NbX…df8G](https://solscan.io/account/Gn6NbX4dTyXrVLjSkd2Virq4iNfxtqz2JBG8iDNWdf8G) | nee | 2 | 2 | 0 | 2,097 | 4 | 10 | 0 | 3.0x |
-| [5GLTtQ…FV9m](https://solscan.io/account/5GLTtQG8NZpEgrG5u294yGKzs4D3sJaSubQebh8BFV9m) | nee | 2 | 2 | 0 | 5,735 | 3 | 43 | 0 | 2.4x |
-| [EopFLG…9QN5](https://solscan.io/account/EopFLGDopG8JExVnMhcn5hDcx8E4UpXoZ5SXTRum9QN5) | nee | 2 | 2 | 0 | 4,688 | 3 | 30 | 3 | 6.9x |
-| [AoGefn…cMFe](https://solscan.io/account/AoGefnxF5CbZvbd2cvxv4Ex1E5j86dqEjehazRuMcMFe) | nee | 2 | 2 | 0 | 1,909 | 1 | 8 | 0 | 5.4x |
-| [7dY9PY…UBZW](https://solscan.io/account/7dY9PY6gZFimYnsyByMH3rv7eNLB3dXZsihyk21yUBZW) | nee | 2 | 2 | 0 | 4,800 | 1 | 26 | 0 | 3.1x |
-| [CWUqhP…f49p](https://solscan.io/account/CWUqhP2gq49fxJqW99zjQptZStvTWDV1XwrtmSKTf49p) | nee | 2 | 2 | 0 | 2,841 | 1 | 45 | 0 | 2.2x |
-| [BLLawa…ZB4f](https://solscan.io/account/BLLawaHMkdUAT5HfVZMQxzEZtgDncGvw8Nkgt55dZB4f) | nee | 2 | 2 | 0 | 3,735 | 1 | 0 | 0 | 3.9x |
-| [6p7vb4…cHJu](https://solscan.io/account/6p7vb4gzyafptBJeS7wRNoCZQkGApZrDYYfAaVXpcHJu) | nee | 2 | 2 | 0 | 14,885 | 1 | 1 | 0 | 5.4x |
-| [DocbY8…QqFK](https://solscan.io/account/DocbY8PL11Y53eaNFjDqdXRoEpJHoNSjShTK3XXBQqFK) | nee | 2 | 2 | 0 | 3,186 | 1 | 48 | 0 | 2.2x |
-| [BThY85…EtSJ](https://solscan.io/account/BThY85WeRSHgwuuj2SPFN4MAzBdc3Mcs5VDwQPe2EtSJ) | nee | 2 | 2 | 0 | 9,415 | 1 | 16 | 0 | 3.5x |
-| [4ZBCgc…fh1F](https://solscan.io/account/4ZBCgcD3JjujDtMdeeEynb2VGm7Ma9qqJYkLASjBfh1F) | nee | 2 | 6 | 0 | 5,303 | 0 | 28 | 0 | 0.0x |
-| [Ca9uop…rFS5](https://solscan.io/account/Ca9uop1Qmobv8wizP5aM9ampmpGciEpikQ3NpBPcrFS5) | nee | 2 | 3 | 0 | 6,489 | 0 | 4 | 0 | 0.0x |
-| [DPwSwd…vxGn](https://solscan.io/account/DPwSwdkQ4LxLLHcUtVZUBbVf21NJqu5wHaxvRxBWvxGn) | nee | 2 | 2 | 0 | 3,607 | 0 | 0 | 0 | 0.0x |
-| [dKMjeG…2CTK](https://solscan.io/account/dKMjeGJ4Mk9S3hxdfTThvZ7exks2xMwWqSM5NvN2CTK) | nee | 2 | 2 | 0 | 3,026 | 0 | 0 | 0 | 0.0x |
-| [QqQ8Dk…LgUJ](https://solscan.io/account/QqQ8Dkknvr5mau29eYRXunR1DcfvtHuzxgoBMpKLgUJ) | nee | 2 | 2 | 0 | 3,683 | 0 | 1 | 0 | 0.0x |
-| [C4ff3L…21ox](https://solscan.io/account/C4ff3LWPWy5WfeWmD1DAK1JzERwic6ZquHjY185X21ox) | nee | 2 | 2 | 0 | 6,017 | 0 | 0 | 0 | 0.0x |
-| [EP5vZS…bVsz](https://solscan.io/account/EP5vZSxiDMn2iJ3yoWHjzW12avYeK8kQaTNkb9EDbVsz) | nee | 2 | 2 | 0 | 2,594 | 0 | 11 | 0 | 0.0x |
-| [8KtABm…C4Pz](https://solscan.io/account/8KtABmxVE9a9oWqt2sSzEPqvstVjGFQcSbiBEgPmC4Pz) | nee | 2 | 2 | 0 | 3,802 | 0 | 2 | 0 | 0.0x |
+| [H9kuqG…sjDg](https://solscan.io/account/H9kuqGKNYgPFYCA17uUTkaqXGum7MK8y1GwbS7cxsjDg) | nee | 21 | 15 | 0 | 3,679 | 0 | 0 | 0 | 0.0x |
+| [6e7iMm…Xuw1](https://solscan.io/account/6e7iMmfjDXAxDmpAcZ5VpqLmh5UZuMF7NY5GNVWrXuw1) | nee | 9 | 4 | 0 | 4,302 | 0 | 48 | 0 | 0.0x |
+| [Genius…R3T3](https://solscan.io/account/GeniusR2TGzzYPNaM3N3cg4QosE3QjUMxmwCmw27R3T3) | nee | 5 | 6 | 0 | 4,311 | 0 | 0 | 0 | 0.0x |
+| [usdcqW…Umhh](https://solscan.io/account/usdcqW5W4Jm6eedDjYJxjgJ3uh5w8jFT8ogZP9aUmhh) | nee | 5 | 5 | 0 | 4,409 | 0 | 1 | 0 | 0.0x |
+| [CR7atY…JHYE](https://solscan.io/account/CR7atYruEefK39VysMCSZi5pNfFcMh9WNRpsJwzbJHYE) | nee | 4 | 3 | 0 | 5,192 | 5 | 45 | 0 | 4.2x |
+| [5ZG2GA…Ua6D](https://solscan.io/account/5ZG2GAM5Ybzx6RnpTdjyEwc2c8mubrttjCujwxMwUa6D) | nee | 4 | 4 | 0 | 4,241 | 1 | 22 | 1 | 17.9x |
+| [Fu6QJ5…pdxw](https://solscan.io/account/Fu6QJ5HzdifkUNUJNCcWu1ZhictYcZ5o92nWxf6dpdxw) | nee | 4 | 4 | 0 | 6,356 | 1 | 24 | 0 | 2.8x |
+| [HaiRCD…U81j](https://solscan.io/account/HaiRCDQzRYPF6RdrthVZbkaT3oVHzgdT8sfEqVTLU81j) | nee | 4 | 9 | 0 | 4,172 | 0 | 0 | 0 | 0.0x |
+| [6Kj5Ch…RVRp](https://solscan.io/account/6Kj5ChEZnyNjgATjjSvp8AveJRa9Nerjir2c4Nh2RVRp) | nee | 4 | 4 | 0 | 4,007 | 0 | 0 | 0 | 0.0x |
+| [HpmPWQ…usd5](https://solscan.io/account/HpmPWQLTGjjAraja35Hx8VzsSGt9JdpGX2NqHW68usd5) | nee | 4 | 4 | 0 | 6,343 | 0 | 19 | 0 | 0.0x |
+| [7HXLZB…XtoB](https://solscan.io/account/7HXLZBRkMMJQEVUpNYmghAFwDeFAnZGeCzfBuGeYXtoB) | nee | 4 | 3 | 0 | 2,309 | 0 | 18 | 0 | 0.0x |
+| [BCiB8H…ibKA](https://solscan.io/account/BCiB8HLTbPXDFwKMyfUMxKXMdVbAGMu5ZKr9Bj3TibKA) | nee | 4 | 3 | 0 | 2,781 | 0 | 28 | 0 | 0.0x |
+| [89ucNf…DfMN](https://solscan.io/account/89ucNf68tJ1dP81qW9CNTW8Rro8GBcWHmg7duutsDfMN) | nee | 4 | 3 | 0 | 4,087 | 0 | 5 | 0 | 0.0x |
+| [AMDEmV…rMXg](https://solscan.io/account/AMDEmVocLtN5ji2gBY7BrmSHEyM5vt6TGszBbg4crMXg) | nee | 4 | 3 | 0 | 3,367 | 0 | 0 | 0 | 0.0x |
+| [FsBGax…hzn6](https://solscan.io/account/FsBGaxR5CpHCgTq8RdzPYz7DF3oZLJWSkRZNnsBDhzn6) | nee | 3 | 9 | 1 | 5,861 | 2 | 14 | 11 | 2.7x |
+| [EhmiA6…SaZr](https://solscan.io/account/EhmiA6pD65mwaRUbEwf9m4wWFNssurD5xoPTCqZzSaZr) | nee | 3 | 4 | 0 | 4,408 | 2 | 30 | 0 | 2.9x |
+| [2UYEBF…yNpU](https://solscan.io/account/2UYEBF1wXNDhcsjgRBvG8sp7aWRLbzF3MXU8hdn2yNpU) | nee | 3 | 3 | 0 | 3,928 | 2 | 20 | 0 | 2.6x |
+| [Efpip1…V1nk](https://solscan.io/account/Efpip1emmkhvWYst6FZUThEMUHkLfgJsiPFKm8CKV1nk) | nee | 3 | 5 | 0 | 4,526 | 1 | 4 | 0 | 2.9x |
+| [HMvpJ1…oYrx](https://solscan.io/account/HMvpJ1K8z3SCiC25H17K2Dvi6w8zphrUVi2V3m7JoYrx) | nee | 3 | 4 | 0 | 4,633 | 1 | 33 | 0 | 2.3x |
+| [Hq5fha…qC9Y](https://solscan.io/account/Hq5fhafKc563YpdcQyXEJfXgLAHgzXiJTgvUwDHiqC9Y) | nee | 3 | 4 | 0 | 4,205 | 1 | 39 | 2 | 2.0x |
+| [GxhMzq…bt7c](https://solscan.io/account/GxhMzqiA6T3Hauh4uQWYBEaxHsKhXGpa9pcj4UZcbt7c) | nee | 3 | 4 | 0 | 5,462 | 1 | 8 | 0 | 2.1x |
+| [BvYHRW…nNKa](https://solscan.io/account/BvYHRWHFccMkf9BCgmHEqrmZzrH8hfYZEbSVNTMtnNKa) | nee | 3 | 3 | 0 | 4,101 | 1 | 32 | 0 | 2.4x |
+| [9dVSVw…Ckis](https://solscan.io/account/9dVSVwrUJfnFqRZ8ChaGExowQbxWBSRgQbtgEQecCkis) | nee | 3 | 3 | 0 | 4,874 | 1 | 18 | 0 | 3.4x |
+| [Eh4Vq9…NL6Z](https://solscan.io/account/Eh4Vq9N1eK9E2fDZ4dup1WzfRChevckN2BscVmLVNL6Z) | nee | 3 | 3 | 0 | 5,044 | 0 | 0 | 0 | 0.0x |
+| [8mUU68…3jJC](https://solscan.io/account/8mUU68r3qauJnNwqAw6u7XgjPLNzV4QSSiBRqefK3jJC) | nee | 3 | 3 | 0 | 6,351 | 0 | 0 | 0 | 0.0x |
+| [s8JpJY…jJJF](https://solscan.io/account/s8JpJYAYgocSpKG2fyGEMrxvx9oKVvW3XyUKPukjJJF) | nee | 3 | 3 | 0 | 4,388 | 0 | 31 | 0 | 0.0x |
+| [DFZLdj…cnSV](https://solscan.io/account/DFZLdjAszpkKs4VRdAfQqkD1kUvftE7SphLfRUk9cnSV) | nee | 3 | 3 | 0 | 3,634 | 0 | 14 | 0 | 0.0x |
+| [3JinPs…kP1H](https://solscan.io/account/3JinPsnC1ao2kA4WaXejodSpFXm1BcaZw6rRSwj9kP1H) | nee | 3 | 1 | 1 | 3,019 | 0 | 0 | 0 | 0.0x |
+| [A32yyn…BdUB](https://solscan.io/account/A32yynL5WXYNnovTWwgbbbKnwEnwYyGKcthiN9pBdUB) | nee | 2 | 1 | 0 | 2,822 | 11 | 15 | 2 | 1588.1x |
+| [DcJ2Vf…ioo2](https://solscan.io/account/DcJ2VfWi2idEodPgMmf1kt4pC8aUC5fJivtLkXFFioo2) | nee | 2 | 1 | 0 | 1,998 | 7 | 7 | 2 | 1920.1x |
+| [6CtBXh…WQBq](https://solscan.io/account/6CtBXhwkkZ6uJej2BYJ1HGsbx3KDgVXegrEMNzKBWQBq) | nee | 2 | 3 | 0 | 4,330 | 4 | 14 | 0 | 3.9x |
+| [Gn6NbX…df8G](https://solscan.io/account/Gn6NbX4dTyXrVLjSkd2Virq4iNfxtqz2JBG8iDNWdf8G) | nee | 2 | 2 | 0 | 2,125 | 4 | 10 | 0 | 3.0x |
+| [5GLTtQ…FV9m](https://solscan.io/account/5GLTtQG8NZpEgrG5u294yGKzs4D3sJaSubQebh8BFV9m) | nee | 2 | 2 | 0 | 5,811 | 3 | 43 | 0 | 2.4x |
+| [EopFLG…9QN5](https://solscan.io/account/EopFLGDopG8JExVnMhcn5hDcx8E4UpXoZ5SXTRum9QN5) | nee | 2 | 2 | 0 | 4,750 | 3 | 30 | 3 | 6.9x |
+| [AoGefn…cMFe](https://solscan.io/account/AoGefnxF5CbZvbd2cvxv4Ex1E5j86dqEjehazRuMcMFe) | nee | 2 | 2 | 0 | 1,935 | 1 | 8 | 0 | 5.4x |
+| [CWUqhP…f49p](https://solscan.io/account/CWUqhP2gq49fxJqW99zjQptZStvTWDV1XwrtmSKTf49p) | nee | 2 | 2 | 0 | 2,878 | 1 | 45 | 0 | 2.2x |
+| [6p7vb4…cHJu](https://solscan.io/account/6p7vb4gzyafptBJeS7wRNoCZQkGApZrDYYfAaVXpcHJu) | nee | 2 | 2 | 0 | 15,082 | 1 | 1 | 0 | 5.4x |
+| [DocbY8…QqFK](https://solscan.io/account/DocbY8PL11Y53eaNFjDqdXRoEpJHoNSjShTK3XXBQqFK) | nee | 2 | 2 | 0 | 3,228 | 1 | 48 | 0 | 2.2x |
+| [BThY85…EtSJ](https://solscan.io/account/BThY85WeRSHgwuuj2SPFN4MAzBdc3Mcs5VDwQPe2EtSJ) | nee | 2 | 2 | 0 | 9,540 | 1 | 16 | 0 | 3.5x |
+| [4ZBCgc…fh1F](https://solscan.io/account/4ZBCgcD3JjujDtMdeeEynb2VGm7Ma9qqJYkLASjBfh1F) | nee | 2 | 6 | 0 | 5,373 | 0 | 19 | 0 | 0.0x |
+| [Ca9uop…rFS5](https://solscan.io/account/Ca9uop1Qmobv8wizP5aM9ampmpGciEpikQ3NpBPcrFS5) | nee | 2 | 3 | 0 | 6,575 | 0 | 4 | 0 | 0.0x |
+| [DPwSwd…vxGn](https://solscan.io/account/DPwSwdkQ4LxLLHcUtVZUBbVf21NJqu5wHaxvRxBWvxGn) | nee | 2 | 2 | 0 | 3,654 | 0 | 0 | 0 | 0.0x |
+| [dKMjeG…2CTK](https://solscan.io/account/dKMjeGJ4Mk9S3hxdfTThvZ7exks2xMwWqSM5NvN2CTK) | nee | 2 | 2 | 0 | 3,066 | 0 | 0 | 0 | 0.0x |
+| [7dY9PY…UBZW](https://solscan.io/account/7dY9PY6gZFimYnsyByMH3rv7eNLB3dXZsihyk21yUBZW) | nee | 2 | 2 | 0 | 4,863 | 0 | 32 | 0 | 0.0x |
+| [QqQ8Dk…LgUJ](https://solscan.io/account/QqQ8Dkknvr5mau29eYRXunR1DcfvtHuzxgoBMpKLgUJ) | nee | 2 | 2 | 0 | 3,731 | 0 | 1 | 0 | 0.0x |
+| [C4ff3L…21ox](https://solscan.io/account/C4ff3LWPWy5WfeWmD1DAK1JzERwic6ZquHjY185X21ox) | nee | 2 | 2 | 0 | 6,097 | 0 | 0 | 0 | 0.0x |
+| [BLLawa…ZB4f](https://solscan.io/account/BLLawaHMkdUAT5HfVZMQxzEZtgDncGvw8Nkgt55dZB4f) | nee | 2 | 2 | 0 | 3,785 | 0 | 1 | 0 | 0.0x |
+| [EP5vZS…bVsz](https://solscan.io/account/EP5vZSxiDMn2iJ3yoWHjzW12avYeK8kQaTNkb9EDbVsz) | nee | 2 | 2 | 0 | 2,629 | 0 | 11 | 0 | 0.0x |
+| [HACSEK…6FA1](https://solscan.io/account/HACSEKgf5YrREBoo871XYTFL6dfGsa4hxspeYajj6FA1) | nee | 2 | 2 | 0 | 2,669 | 0 | 0 | 0 | 0.0x |
+| [8KtABm…C4Pz](https://solscan.io/account/8KtABmxVE9a9oWqt2sSzEPqvstVjGFQcSbiBEgPmC4Pz) | nee | 2 | 2 | 0 | 3,852 | 0 | 2 | 0 | 0.0x |
 | [6o4Y7J…hsju](https://solscan.io/account/6o4Y7JRdBEx4e9mQyhU74mqV9gMKA1oykzyqf8Shsju) | nee | 2 | 0 | 0 | ? | 0 | 19 | 13 | 0.0x |
-| [5W49N8…7vsU](https://solscan.io/account/5W49N8bp4CyjTBVAFdHNo4FmXqGtafxpvFhsfYgR7vsU) | nee | 1 | 1 | 0 | 19,731 | 23 | 12 | 0 | 4.2x |
-| [E3HnS2…w7mk](https://solscan.io/account/E3HnS2XbiASZ8vnmfqVxSzjiW1QgoG5UBMaZ8DMcw7mk) | nee | 1 | 1 | 0 | 9,074 | 21 | 3 | 0 | 1380.6x |
-| [8ajUrR…CWdC](https://solscan.io/account/8ajUrRBNMCG1LJKaiPVBpDvZnwQPPTHPcry1Eu6RCWdC) | nee | 1 | 1 | 0 | 14,175 | 15 | 7 | 0 | 913.2x |
-| [5AnuHb…TDM5](https://solscan.io/account/5AnuHbbujWg7XWUW3AJfbquoosRiSstVmKi7mJQCTDM5) | nee | 1 | 1 | 0 | 10,560 | 13 | 8 | 0 | 1154.0x |
-| [J5ku2M…Rgm1](https://solscan.io/account/J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1) | nee | 1 | 1 | 0 | 1,888 | 7 | 8 | 0 | 4.1x |
-| [3dYVng…qaFr](https://solscan.io/account/3dYVngTGdk4KWnV1CEwTMvQHByUUJb97FP7VSM68qaFr) | nee | 1 | 1 | 0 | 4,979 | 5 | 27 | 0 | 2.9x |
-| [5BqSWF…UiQ2](https://solscan.io/account/5BqSWFedxfMhmxETLqtmBmbaWJ94gD24dvsT4UVUiQ2) | nee | 1 | 1 | 0 | 2,169 | 4 | 19 | 12 | 333.8x |
-| [7KMsgp…2HaD](https://solscan.io/account/7KMsgpL6ayP2n7cFwkC4xyPSPV5anmQ4fsAdB5Fk2HaD) | nee | 1 | 1 | 0 | 19,746 | 4 | 23 | 0 | 2.8x |
-| [5gfgk4…QVxm](https://solscan.io/account/5gfgk452wjLC8tu1zoSsZpM9nVsVzvSA56d2S87fQVxm) | nee | 1 | 1 | 0 | 17,849 | 4 | 11 | 0 | 6.2x |
-| [Giza5b…MkBN](https://solscan.io/account/Giza5bQKwBp4SSaWQ3JqbYECpxys5VGskzzXEvWsMkBN) | nee | 1 | 5 | 3 | 8,383 | 3 | 20 | 2 | 4.0x |
-| [3ps4bt…iNJd](https://solscan.io/account/3ps4btjwkmZSXib168LwZoNb7AgxxdBRaL25h6pYiNJd) | nee | 1 | 1 | 0 | 3,599 | 3 | 15 | 0 | 16.8x |
-| [FiwwHe…mX13](https://solscan.io/account/FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13) | nee | 1 | 1 | 0 | 2,111 | 3 | 1 | 1 | 3.4x |
-| [CczBgm…F4R7](https://solscan.io/account/CczBgm8R6TBmriNrxuViSh63XgjxTYx5Tr33LSjF4R7) | nee | 1 | 1 | 0 | 2,296 | 3 | 30 | 0 | 105.2x |
-| [9aXdFg…j54p](https://solscan.io/account/9aXdFgVPm6bQ7AQxVAF7MoGwYgVcFWWcXn2iwxYj54p) | nee | 1 | 1 | 0 | 2,045 | 3 | 28 | 0 | 104.4x |
-| [8JS3bk…wAe2](https://solscan.io/account/8JS3bkVtpQ2b1eTBtsadyQ7TkE7yxfdb8CpDa9zqwAe2) | nee | 1 | 1 | 0 | 15,489 | 3 | 8 | 0 | 3.3x |
-| [FCgDhF…2KVN](https://solscan.io/account/FCgDhFHrwS5M6LQrKt1TJ21YpF1t8Dx4KxNytbMT2KVN) | nee | 1 | 1 | 0 | 16,020 | 3 | 9 | 0 | 3.2x |
-| [58SCor…ffYV](https://solscan.io/account/58SCor5CYPhgRVtbWXwQJGFJnrmCacn3YdCb2SMKffYV) | nee | 1 | 2 | 0 | 7,952 | 2 | 20 | 1 | 2.3x |
-| [AjvsrV…Tgh4](https://solscan.io/account/AjvsrVrHbayEFEwWePTJ5GBw9ygMukX6p6KPBiwZTgh4) | nee | 1 | 1 | 0 | 4,939 | 2 | 1 | 0 | 2.7x |
-| [HLb7Yy…Yy1U](https://solscan.io/account/HLb7YyXD9t2y92kkcoXLGz2PG4ioVC4HnxcFnBscYy1U) | nee | 1 | 1 | 0 | 8,070 | 2 | 19 | 0 | 4.3x |
-| [HGMS9y…U5Vr](https://solscan.io/account/HGMS9y75yT6WUrFxKzLbccbxPhbqvkWsyXE2q1pbU5Vr) | nee | 1 | 1 | 0 | 2,191 | 2 | 4 | 0 | 47.7x |
-| [5CiQXn…Sw8M](https://solscan.io/account/5CiQXnhtYTfNKFCxWBdRuJKoCrZZYmW5LaxicdsZSw8M) | nee | 1 | 1 | 0 | 7,801 | 2 | 21 | 0 | 3.9x |
-| [666J4N…FMF8](https://solscan.io/account/666J4NF73hGLHckphqcWeKv97vgq6hgL2D7EuXdXFMF8) | nee | 1 | 1 | 0 | 7,529 | 2 | 21 | 0 | 3.9x |
-| [HQA9ud…QRUH](https://solscan.io/account/HQA9udbKMgzTvxgrdYYKgyADZ68Aw8xLrej8wxmZQRUH) | nee | 1 | 1 | 0 | 2,338 | 2 | 47 | 0 | 2.8x |
-| [54Z9Zu…cd2Q](https://solscan.io/account/54Z9ZuiRxFBe8orbVeodAGcQA1Ga3WNi2PALS1excd2Q) | nee | 1 | 1 | 0 | 5,777 | 2 | 6 | 0 | 6.2x |
-| [24mfbv…nRt8](https://solscan.io/account/24mfbvTRSjLaF5c2nfJrtsLpHLk6Am6jryfdH1XcnRt8) | nee | 1 | 1 | 0 | 3,251 | 2 | 37 | 0 | 7.2x |
-| [AxbqEJ…Aszs](https://solscan.io/account/AxbqEJ9mnQtr1oMprtMJF2Nkb21pLnzaaGwvyvqnAszs) | nee | 1 | 1 | 0 | 3,806 | 2 | 16 | 0 | 3.8x |
-| [DTvi6A…hBgb](https://solscan.io/account/DTvi6ARgZw5ubRxfZgLs3PQKqXchB5UtU8DZibEThBgb) | nee | 1 | 1 | 0 | 3,591 | 2 | 1 | 0 | 2.6x |
-| [Srpay5…x3R3](https://solscan.io/account/Srpay5MrKtvQwX2Eyuw7NrheSKEUe2WP1vGTRDPx3R3) | nee | 1 | 1 | 0 | 11,746 | 2 | 2 | 0 | 5.6x |
-| [BgV1sV…BSGg](https://solscan.io/account/BgV1sVWd1KKCFsozLX5pjEWRn7zmQwEPyMPqa9M1BSGg) | nee | 1 | 1 | 0 | 17,011 | 2 | 8 | 0 | 9.6x |
-| [DTvs3r…EWaX](https://solscan.io/account/DTvs3rdDTNCGHd7A5vXGmPrLrXkoqzdszyfm5GqYEWaX) | nee | 1 | 1 | 0 | 12,705 | 2 | 15 | 0 | 7.6x |
-| [HC8P4X…7bji](https://solscan.io/account/HC8P4XyjjXB9TxgM4dQCaPLxiogjPo2zDs1CafWj7bji) | nee | 1 | 1 | 0 | 11,305 | 2 | 9 | 0 | 2.2x |
-| [3iawEZ…obDN](https://solscan.io/account/3iawEZGfWF3H7q6HLxHjSfeZHjCvPr8U9xjXpMgtobDN) | nee | 1 | 4 | 0 | 5,377 | 1 | 37 | 0 | 3.0x |
-| [5nE7M4…H5ng](https://solscan.io/account/5nE7M4xRWHHbFTCLZoNDLwFHc7Lg4uET2Xku9zhBH5ng) | nee | 1 | 2 | 0 | 5,030 | 1 | 36 | 0 | 2.0x |
-| [7hbuQz…rkzd](https://solscan.io/account/7hbuQzQw6mqDNaoHvJ5aRWVS5bbW9irQkNQQae4Rrkzd) | nee | 1 | 2 | 0 | 4,529 | 1 | 2 | 1 | 2.0x |
-| [2tLTrq…3eov](https://solscan.io/account/2tLTrqJYBFGaH4Vz7gXrWsMidSuyehyKdXG17P1V3eov) | nee | 1 | 2 | 0 | 3,586 | 1 | 7 | 0 | 7.6x |
-| [23qD2Q…62n5](https://solscan.io/account/23qD2QnsXZf5CpfvzmUkytZ1h5wm8LdxbJnLMvJi62n5) | nee | 1 | 1 | 0 | 4,561 | 1 | 22 | 0 | 4.9x |
-| [2xpKp8…2xMb](https://solscan.io/account/2xpKp8uhEuHdZU7iwMGzD1z4csMh4sMdsSQ3x1xk2xMb) | nee | 1 | 1 | 0 | 4,028 | 1 | 39 | 0 | 2.1x |
-| [3Zh3sh…jFYw](https://solscan.io/account/3Zh3shm47sokzo23foQmEbR9rwyG82LteovhsLhcjFYw) | nee | 1 | 1 | 0 | 3,142 | 1 | 10 | 0 | 2.1x |
-| [Gjyirg…VUdh](https://solscan.io/account/GjyirgSofjWwAxGuEzPdFDdFLwuhBN6mytiN7h7XVUdh) | nee | 1 | 1 | 0 | 4,916 | 1 | 0 | 0 | 19.7x |
-| [BeE1Jo…8Fci](https://solscan.io/account/BeE1JonmPdZXiuVrBFNAo1vsGdGSYt3dQf8CpuEZ8Fci) | nee | 1 | 1 | 0 | 2,355 | 1 | 46 | 2 | 2.0x |
-| [DSVp5B…H6UW](https://solscan.io/account/DSVp5BKDRi1hTRoFotsrXrxx8gxdoBFMTMceAVrvH6UW) | nee | 1 | 1 | 0 | 1,903 | 1 | 0 | 0 | 5.5x |
-| [EBkuFq…WKYt](https://solscan.io/account/EBkuFqEnNZMB94EjHEC1PHzk2XrHsUvz8TBUC2EAWKYt) | nee | 1 | 1 | 0 | 3,367 | 1 | 12 | 0 | 2.1x |
-| [geegZF…NTma](https://solscan.io/account/geegZFKhFoxoVQMmJ2p2AxLJ96wT1UV1zsMJm7yNTma) | nee | 1 | 1 | 0 | 6,564 | 1 | 2 | 0 | 8.2x |
-| [2eMFVu…jdPv](https://solscan.io/account/2eMFVubbQD5bQu3rrVGuur2zfKfqJ9CeiziFDTXAjdPv) | nee | 1 | 1 | 0 | 2,971 | 1 | 6 | 0 | 58.3x |
+| [5W49N8…7vsU](https://solscan.io/account/5W49N8bp4CyjTBVAFdHNo4FmXqGtafxpvFhsfYgR7vsU) | nee | 1 | 1 | 0 | 19,992 | 23 | 12 | 0 | 4.2x |
+| [E3HnS2…w7mk](https://solscan.io/account/E3HnS2XbiASZ8vnmfqVxSzjiW1QgoG5UBMaZ8DMcw7mk) | nee | 1 | 1 | 0 | 9,194 | 21 | 3 | 0 | 1380.6x |
+| [8ajUrR…CWdC](https://solscan.io/account/8ajUrRBNMCG1LJKaiPVBpDvZnwQPPTHPcry1Eu6RCWdC) | nee | 1 | 1 | 0 | 14,363 | 15 | 7 | 0 | 913.2x |
+| [5AnuHb…TDM5](https://solscan.io/account/5AnuHbbujWg7XWUW3AJfbquoosRiSstVmKi7mJQCTDM5) | nee | 1 | 1 | 0 | 10,700 | 13 | 8 | 0 | 1154.0x |
+| [J5ku2M…Rgm1](https://solscan.io/account/J5ku2MzkxP3NjZN4H9KK2WMZ1dYJDjsLYWi7KE9cRgm1) | nee | 1 | 1 | 0 | 1,912 | 7 | 8 | 0 | 4.1x |
+| [3dYVng…qaFr](https://solscan.io/account/3dYVngTGdk4KWnV1CEwTMvQHByUUJb97FP7VSM68qaFr) | nee | 1 | 1 | 0 | 5,045 | 5 | 27 | 0 | 2.9x |
+| [5BqSWF…UiQ2](https://solscan.io/account/5BqSWFedxfMhmxETLqtmBmbaWJ94gD24dvsT4UVUiQ2) | nee | 1 | 1 | 0 | 2,197 | 4 | 19 | 12 | 333.8x |
+| [7KMsgp…2HaD](https://solscan.io/account/7KMsgpL6ayP2n7cFwkC4xyPSPV5anmQ4fsAdB5Fk2HaD) | nee | 1 | 1 | 0 | 20,007 | 4 | 23 | 0 | 2.8x |
+| [5gfgk4…QVxm](https://solscan.io/account/5gfgk452wjLC8tu1zoSsZpM9nVsVzvSA56d2S87fQVxm) | nee | 1 | 1 | 0 | 18,085 | 4 | 11 | 0 | 6.2x |
+| [Giza5b…MkBN](https://solscan.io/account/Giza5bQKwBp4SSaWQ3JqbYECpxys5VGskzzXEvWsMkBN) | nee | 1 | 5 | 2 | 8,494 | 3 | 20 | 2 | 4.0x |
+| [3ps4bt…iNJd](https://solscan.io/account/3ps4btjwkmZSXib168LwZoNb7AgxxdBRaL25h6pYiNJd) | nee | 1 | 1 | 0 | 3,647 | 3 | 15 | 0 | 16.8x |
+| [FiwwHe…mX13](https://solscan.io/account/FiwwHe2obYsFoxprUXRWdAgHxMfKwK7ca9YB3g8bmX13) | nee | 1 | 1 | 0 | 2,139 | 3 | 1 | 1 | 3.4x |
+| [CczBgm…F4R7](https://solscan.io/account/CczBgm8R6TBmriNrxuViSh63XgjxTYx5Tr33LSjF4R7) | nee | 1 | 1 | 0 | 2,327 | 3 | 30 | 0 | 105.2x |
+| [9aXdFg…j54p](https://solscan.io/account/9aXdFgVPm6bQ7AQxVAF7MoGwYgVcFWWcXn2iwxYj54p) | nee | 1 | 1 | 0 | 2,072 | 3 | 28 | 0 | 104.4x |
+| [8JS3bk…wAe2](https://solscan.io/account/8JS3bkVtpQ2b1eTBtsadyQ7TkE7yxfdb8CpDa9zqwAe2) | nee | 1 | 1 | 0 | 15,694 | 3 | 8 | 0 | 3.3x |
+| [FCgDhF…2KVN](https://solscan.io/account/FCgDhFHrwS5M6LQrKt1TJ21YpF1t8Dx4KxNytbMT2KVN) | nee | 1 | 1 | 0 | 16,232 | 3 | 9 | 0 | 3.2x |
+| [AjvsrV…Tgh4](https://solscan.io/account/AjvsrVrHbayEFEwWePTJ5GBw9ygMukX6p6KPBiwZTgh4) | nee | 1 | 1 | 0 | 5,004 | 2 | 1 | 0 | 2.7x |
+| [HLb7Yy…Yy1U](https://solscan.io/account/HLb7YyXD9t2y92kkcoXLGz2PG4ioVC4HnxcFnBscYy1U) | nee | 1 | 1 | 0 | 8,177 | 2 | 19 | 0 | 4.3x |
+| [HGMS9y…U5Vr](https://solscan.io/account/HGMS9y75yT6WUrFxKzLbccbxPhbqvkWsyXE2q1pbU5Vr) | nee | 1 | 1 | 0 | 2,220 | 2 | 4 | 0 | 47.7x |
+| [5CiQXn…Sw8M](https://solscan.io/account/5CiQXnhtYTfNKFCxWBdRuJKoCrZZYmW5LaxicdsZSw8M) | nee | 1 | 1 | 0 | 7,904 | 2 | 21 | 0 | 3.9x |
+| [666J4N…FMF8](https://solscan.io/account/666J4NF73hGLHckphqcWeKv97vgq6hgL2D7EuXdXFMF8) | nee | 1 | 1 | 0 | 7,629 | 2 | 21 | 0 | 3.9x |
+| [HQA9ud…QRUH](https://solscan.io/account/HQA9udbKMgzTvxgrdYYKgyADZ68Aw8xLrej8wxmZQRUH) | nee | 1 | 1 | 0 | 2,369 | 2 | 47 | 0 | 2.8x |
+| [54Z9Zu…cd2Q](https://solscan.io/account/54Z9ZuiRxFBe8orbVeodAGcQA1Ga3WNi2PALS1excd2Q) | nee | 1 | 1 | 0 | 5,853 | 2 | 6 | 0 | 6.2x |
+| [24mfbv…nRt8](https://solscan.io/account/24mfbvTRSjLaF5c2nfJrtsLpHLk6Am6jryfdH1XcnRt8) | nee | 1 | 1 | 0 | 3,294 | 2 | 37 | 0 | 7.2x |
+| [AxbqEJ…Aszs](https://solscan.io/account/AxbqEJ9mnQtr1oMprtMJF2Nkb21pLnzaaGwvyvqnAszs) | nee | 1 | 1 | 0 | 3,857 | 2 | 16 | 0 | 3.8x |
+| [DTvi6A…hBgb](https://solscan.io/account/DTvi6ARgZw5ubRxfZgLs3PQKqXchB5UtU8DZibEThBgb) | nee | 1 | 1 | 0 | 3,639 | 2 | 1 | 0 | 2.6x |
+| [Srpay5…x3R3](https://solscan.io/account/Srpay5MrKtvQwX2Eyuw7NrheSKEUe2WP1vGTRDPx3R3) | nee | 1 | 1 | 0 | 11,902 | 2 | 2 | 0 | 5.6x |
+| [BgV1sV…BSGg](https://solscan.io/account/BgV1sVWd1KKCFsozLX5pjEWRn7zmQwEPyMPqa9M1BSGg) | nee | 1 | 1 | 0 | 17,236 | 2 | 8 | 0 | 9.6x |
+| [DTvs3r…EWaX](https://solscan.io/account/DTvs3rdDTNCGHd7A5vXGmPrLrXkoqzdszyfm5GqYEWaX) | nee | 1 | 1 | 0 | 12,873 | 2 | 15 | 0 | 7.6x |
+| [HC8P4X…7bji](https://solscan.io/account/HC8P4XyjjXB9TxgM4dQCaPLxiogjPo2zDs1CafWj7bji) | nee | 1 | 1 | 0 | 11,454 | 2 | 9 | 0 | 2.2x |
+| [3iawEZ…obDN](https://solscan.io/account/3iawEZGfWF3H7q6HLxHjSfeZHjCvPr8U9xjXpMgtobDN) | nee | 1 | 4 | 0 | 5,448 | 1 | 37 | 0 | 3.0x |
+| [5nE7M4…H5ng](https://solscan.io/account/5nE7M4xRWHHbFTCLZoNDLwFHc7Lg4uET2Xku9zhBH5ng) | nee | 1 | 2 | 0 | 5,097 | 1 | 36 | 0 | 2.0x |
+| [7hbuQz…rkzd](https://solscan.io/account/7hbuQzQw6mqDNaoHvJ5aRWVS5bbW9irQkNQQae4Rrkzd) | nee | 1 | 2 | 0 | 4,589 | 1 | 2 | 1 | 2.0x |
+| [58SCor…ffYV](https://solscan.io/account/58SCor5CYPhgRVtbWXwQJGFJnrmCacn3YdCb2SMKffYV) | nee | 1 | 2 | 0 | 8,058 | 1 | 27 | 0 | 2.1x |
+| [2tLTrq…3eov](https://solscan.io/account/2tLTrqJYBFGaH4Vz7gXrWsMidSuyehyKdXG17P1V3eov) | nee | 1 | 2 | 0 | 3,634 | 1 | 7 | 0 | 7.6x |
+| [23qD2Q…62n5](https://solscan.io/account/23qD2QnsXZf5CpfvzmUkytZ1h5wm8LdxbJnLMvJi62n5) | nee | 1 | 1 | 0 | 4,621 | 1 | 22 | 0 | 4.9x |
+| [2xpKp8…2xMb](https://solscan.io/account/2xpKp8uhEuHdZU7iwMGzD1z4csMh4sMdsSQ3x1xk2xMb) | nee | 1 | 1 | 0 | 4,081 | 1 | 39 | 0 | 2.1x |
+| [3Zh3sh…jFYw](https://solscan.io/account/3Zh3shm47sokzo23foQmEbR9rwyG82LteovhsLhcjFYw) | nee | 1 | 1 | 0 | 3,184 | 1 | 10 | 0 | 2.1x |
+| [Gjyirg…VUdh](https://solscan.io/account/GjyirgSofjWwAxGuEzPdFDdFLwuhBN6mytiN7h7XVUdh) | nee | 1 | 1 | 0 | 4,981 | 1 | 0 | 0 | 19.7x |
+| [BeE1Jo…8Fci](https://solscan.io/account/BeE1JonmPdZXiuVrBFNAo1vsGdGSYt3dQf8CpuEZ8Fci) | nee | 1 | 1 | 0 | 2,387 | 1 | 46 | 2 | 2.0x |
+| [DSVp5B…H6UW](https://solscan.io/account/DSVp5BKDRi1hTRoFotsrXrxx8gxdoBFMTMceAVrvH6UW) | nee | 1 | 1 | 0 | 1,928 | 1 | 0 | 0 | 5.5x |
+| [EBkuFq…WKYt](https://solscan.io/account/EBkuFqEnNZMB94EjHEC1PHzk2XrHsUvz8TBUC2EAWKYt) | nee | 1 | 1 | 0 | 3,412 | 1 | 12 | 0 | 2.1x |
+| [geegZF…NTma](https://solscan.io/account/geegZFKhFoxoVQMmJ2p2AxLJ96wT1UV1zsMJm7yNTma) | nee | 1 | 1 | 0 | 6,651 | 1 | 2 | 0 | 8.2x |
+| [A5EL1i…ohrX](https://solscan.io/account/A5EL1iWHF2K4Mgoc199R3wN8A6k9sbtVSJ6BjrK4ohrX) | nee | 1 | 1 | 0 | 3,270 | 1 | 48 | 0 | 2.4x |
 
 ## Groepen: wallets die samen kopen
 
@@ -122,35 +122,28 @@ Bots = wallets met meer dan 5.000 transacties (verborgen insider-wallets zijn me
 | --- | --- | --- | --- | --- |
 | 1 | [13bEQb…](https://solscan.io/account/13bEQbWhZsrTmiY9Gg6jbasoyXNq1LxCoysraVcrKK6), [2UYEBF…](https://solscan.io/account/2UYEBF1wXNDhcsjgRBvG8sp7aWRLbzF3MXU8hdn2yNpU), [2WBQhQ…](https://solscan.io/account/2WBQhQkgqGNVRVghpX1VBBYnUMMTRhjhjMG3LnC26giH), [2fqTBP…](https://solscan.io/account/2fqTBPyXstDZ37dQGivcDRZRSuCRjc2NzbbcnQGnkdpW), [2voqzz…](https://solscan.io/account/2voqzzT7tuzxpccMmaXsF4ceiNvuEBJJJVvPGLkrjNLk), [2weN6f…](https://solscan.io/account/2weN6fay4EDVSHrLUsB2aATaSfz5XDvWdBANjr8vKo7s), [37JqjJ…](https://solscan.io/account/37JqjJApjKCpVWBWe2eQ1YPTUDMJSE3DJa2Kk5CLaodE), [3iawEZ…](https://solscan.io/account/3iawEZGfWF3H7q6HLxHjSfeZHjCvPr8U9xjXpMgtobDN), [3qvuM3…](https://solscan.io/account/3qvuM3U5UZPVagL1spxmgVgUvzT3h49gyJZyagxRtqKr), [3vKC1m…](https://solscan.io/account/3vKC1m1CgNL3AU27NTYZ93zfpPeFV9JSAV9k9oMuD4HW), [45qFxi…](https://solscan.io/account/45qFxiYuCWQNPqh6btmbnrbAvgbDhpfFiD5rPwA6dBxC), [49kpmK…](https://solscan.io/account/49kpmKRrpParpadLNei9d3M18LxMQujSRoyZ1v4jcWTk) … (159) | 49 stijgers | JA: [iGdFcQ…](https://solscan.io/account/iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu) financierde 5 | 62 van 159 gecheckt |
 | 2 | [8CvFWU…](https://solscan.io/account/8CvFWU1Hfmy7HkS7eWG2x8EMtQxAzCr7KcukKwspGFwB), [JAunzN…](https://solscan.io/account/JAunzNqs3bVBcWDjDxfq9rgLzJMCadNXoaCgfzLGMtYs) (2) | 2 stijgers | JA: [AxiomR…](https://solscan.io/account/AxiomRXZAq1Jgjj9pHmNqVP7Lhu67wLXZJZbaK87TTSk) financierde 2 | 0 van 2 gecheckt |
-| 3 | [57YFGs…](https://solscan.io/account/57YFGs6GXT3X4Unb62uGBFmZs4ZzKjFShvSNh73j5z7q), [CvTPH1…](https://solscan.io/account/CvTPH1CxTU2AnfKnPtpQwTQ8KhfuKWUYKAHCAXkAuy7n) (2) | 3 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 4 | [13PjBf…](https://solscan.io/account/13PjBfXugzZMxLpW94TcC4BkB2nrTzNuw9CELDn24YCK), [4NvKbh…](https://solscan.io/account/4NvKbhbwQKkNW56dBToqpR1fdwXz4tkdu4W8ZTaAkVcn), [5q92pJ…](https://solscan.io/account/5q92pJ3D7ytZbwKHogQ5WHNTNbKbCuzAJozwGszaQXZd), [5taeWu…](https://solscan.io/account/5taeWumTtKjWE6VYrFgbNUFH4uux9Q2mNFVBSk7nLpFA), [6w1eNx…](https://solscan.io/account/6w1eNxQRW5GBx9hEK1oPEs5zcBMwjFd4yZeSiupFaYCR), [7DjgpD…](https://solscan.io/account/7DjgpDXYaGN6GnyNSuLqv6u79YChuVuH9H5UAzcniYWd), [7H6NJm…](https://solscan.io/account/7H6NJmtDhp6u7xnMQ36Vba3p3Gwx4TnG6Xf9aK5GHQvB), [82EiEG…](https://solscan.io/account/82EiEGY9tLYe2yensDJUQsTdet8nFJU3Gjz5ZdAGp8PS), [82JCs4…](https://solscan.io/account/82JCs4EXRVpsL3eKFQjgGSutS8PJcxM6vaKvN4BbQx2D), [8XjSdG…](https://solscan.io/account/8XjSdGn7WBUwvbvyqvH5vmapfooJoyLm7aKrHbTA4WjN), [8ZRRQz…](https://solscan.io/account/8ZRRQzFQ6mYqTdr88B5nRtNUxYEstoKzDpUvsheVCKGK), [9LuCAW…](https://solscan.io/account/9LuCAW56K1EmpwYeAihe5VhKQfzv3JXkx8uVrEVuMyt8) … (22) | 2 stijgers | nee / onbekend | 0 van 22 gecheckt |
-| 5 | [4MUizX…](https://solscan.io/account/4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe), [7Y9kia…](https://solscan.io/account/7Y9kiaDJ5WNdWhXf5bGkBJxAFHyJN6tgLLyJ8qmVc86e), [Fmqwx3…](https://solscan.io/account/Fmqwx3UkRePq6NLjFG4sqKhbZeAmBKH7zqWREmnzcLWo), [Fvg7ne…](https://solscan.io/account/Fvg7nexyiy9PtXrEfdrfHX55gzUxnXZC8UbhgtT9sB6e), [GdGVQS…](https://solscan.io/account/GdGVQS3jJAZMrw6iEmgWnRYQBhiRy36iZ65f7iYAfeUZ) (5) | 2 stijgers | nee / onbekend | 0 van 5 gecheckt |
-| 6 | [2Kz6NK…](https://solscan.io/account/2Kz6NK2WDjUKbwZAPiSUCor68PVzXYk64sWLbYP9mkPv), [9eXykT…](https://solscan.io/account/9eXykTh6AU8eC4Siq4KvuxEc445t4yrGhoixMXNFCTy1), [EWTTM9…](https://solscan.io/account/EWTTM9tcXcLbGRQyq2rSk7KmeL1AH8SQDVdHfVuNEsnE) (3) | 2 stijgers | nee / onbekend | 0 van 3 gecheckt |
-| 7 | [BDx1J3…](https://solscan.io/account/BDx1J3CQJRZQnYNxd1evum7UXFdqRKHAVPhbkifTNfy2), [EdG33v…](https://solscan.io/account/EdG33vqf82KmfwnMEocgsYdb8GH3usZddmHDD2eAQhvH), [HxU4YV…](https://solscan.io/account/HxU4YVHjGSqFpzqV7kEFHk6gU5XHYswg1A3Kzq8K45gr) (3) | 2 stijgers | nee / onbekend | 0 van 3 gecheckt |
-| 8 | [5jbEC7…](https://solscan.io/account/5jbEC7fnRqvXUrhA4FHCtX7o7nWpATyweHdypBCPcNN3), [C9Fqpc…](https://solscan.io/account/C9FqpcbPbZez7ZtkbfupqCSAFWFfWVM3F5UUPU5BAuLe) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 9 | [2yrpza…](https://solscan.io/account/2yrpzaknJ1zLf8Z47wZs9yusbC48CRF78ntyX9JoW8A4), [c3rtH2…](https://solscan.io/account/c3rtH2RggMZA3s6mAaTXCBgybeJsQhfHtQFMVL9sTGj) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 10 | [Ckur1j…](https://solscan.io/account/Ckur1jK1NToM4UDz5A4XeWQZNvp88ynjUeFZpTPzDGsM), [EvDTDv…](https://solscan.io/account/EvDTDvN9SUzgfR1LzsAevrXKLcDW2rQ3GPS7TDY18dzr) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 11 | [AQoant…](https://solscan.io/account/AQoantaTjcd3e2ym2h5fVs7UDjdJFFQ3maRTS5EJkQcH), [E4VjSD…](https://solscan.io/account/E4VjSD6PTNQeXsKajvLPkpcH38ACccUy2NHFNqASUN3T) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 12 | [7LK3kL…](https://solscan.io/account/7LK3kLYQSA7ozHLM1tWzk5nBRpkZMw6A5stZ2VWRBVEq), [CwVEK2…](https://solscan.io/account/CwVEK2fJ9reK1d2g8FwnZQFKL37msPGC2wygAYVtQgno) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 13 | [6i2oPZ…](https://solscan.io/account/6i2oPZ2S4JJ3JizXTXuU4tnfC2Uq56Y68xsmAxeLH1sK), [DY4uma…](https://solscan.io/account/DY4umaRyYKfdgsCmtJAWiJFmJXpksw9W5h7d4eQ1kbre) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 14 | [Ca9uop…](https://solscan.io/account/Ca9uop1Qmobv8wizP5aM9ampmpGciEpikQ3NpBPcrFS5), [QqQ8Dk…](https://solscan.io/account/QqQ8Dkknvr5mau29eYRXunR1DcfvtHuzxgoBMpKLgUJ) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 15 | [3Y7thj…](https://solscan.io/account/3Y7thjY4SqChKcg6cSE5vsUhSkBF8FUKywi9uDhP7faK), [DnPy15…](https://solscan.io/account/DnPy15SMu9a8QkPPQmk8CcYkNqvZiRUrsj8WZbMKPetd) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 16 | [GpLDhw…](https://solscan.io/account/GpLDhwRoDiS1SSjsDw7w6E44xUnF1etRdyyVnhzcW5zt), [HpzTGq…](https://solscan.io/account/HpzTGq9CBzFK9CwBWNjAXkASQJzmKJYhbPosUa1WzMvo) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 17 | [BpVycN…](https://solscan.io/account/BpVycNSFMhc2cJrgtnfx3c5z2obWD4daVHk7rUZSLc3L), [F2reDp…](https://solscan.io/account/F2reDpjQHrxdS6KnCwqTTzF4fzWDwJhFU4m9cEnTrPpR) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 18 | [8jmagx…](https://solscan.io/account/8jmagxJ1YCczd8PNzsQ8VYHv4QVtmViKYDS46mH5aA2L), [FK8yeC…](https://solscan.io/account/FK8yeCeA9ZuDkRfuwUpSxpwbr3ikmBfXBFZqCUyGqikx) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
-| 19 | [4vo5mm…](https://solscan.io/account/4vo5mmEpyg69fy5fsaeihHBQTU7W1BFvh2w77rzBWxQm), [5nE7M4…](https://solscan.io/account/5nE7M4xRWHHbFTCLZoNDLwFHc7Lg4uET2Xku9zhBH5ng) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 3 | [4phS6S…](https://solscan.io/account/4phS6SFS6Ho8etbWUwPoYsgaUMTjY5RTSfeGvt6zypJ5), [7oVSt4…](https://solscan.io/account/7oVSt4xeR2s31wWs4PVo92uSLmWYDtjNzKLvELxhFwUi), [AmuAa1…](https://solscan.io/account/AmuAa1DmzUdrRf7L95iC1CW1oojPhWzsUkxSN4JeYXPT), [DJze9r…](https://solscan.io/account/DJze9rksBmd1VsLXCZeE7uU92rGVuGd2e9q8WmDeC5Rv) (4) | 3 stijgers | nee / onbekend | 0 van 4 gecheckt |
+| 4 | [57YFGs…](https://solscan.io/account/57YFGs6GXT3X4Unb62uGBFmZs4ZzKjFShvSNh73j5z7q), [CvTPH1…](https://solscan.io/account/CvTPH1CxTU2AnfKnPtpQwTQ8KhfuKWUYKAHCAXkAuy7n) (2) | 3 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 5 | [13PjBf…](https://solscan.io/account/13PjBfXugzZMxLpW94TcC4BkB2nrTzNuw9CELDn24YCK), [4NvKbh…](https://solscan.io/account/4NvKbhbwQKkNW56dBToqpR1fdwXz4tkdu4W8ZTaAkVcn), [5q92pJ…](https://solscan.io/account/5q92pJ3D7ytZbwKHogQ5WHNTNbKbCuzAJozwGszaQXZd), [5taeWu…](https://solscan.io/account/5taeWumTtKjWE6VYrFgbNUFH4uux9Q2mNFVBSk7nLpFA), [6w1eNx…](https://solscan.io/account/6w1eNxQRW5GBx9hEK1oPEs5zcBMwjFd4yZeSiupFaYCR), [7DjgpD…](https://solscan.io/account/7DjgpDXYaGN6GnyNSuLqv6u79YChuVuH9H5UAzcniYWd), [7H6NJm…](https://solscan.io/account/7H6NJmtDhp6u7xnMQ36Vba3p3Gwx4TnG6Xf9aK5GHQvB), [82EiEG…](https://solscan.io/account/82EiEGY9tLYe2yensDJUQsTdet8nFJU3Gjz5ZdAGp8PS), [82JCs4…](https://solscan.io/account/82JCs4EXRVpsL3eKFQjgGSutS8PJcxM6vaKvN4BbQx2D), [8XjSdG…](https://solscan.io/account/8XjSdGn7WBUwvbvyqvH5vmapfooJoyLm7aKrHbTA4WjN), [8ZRRQz…](https://solscan.io/account/8ZRRQzFQ6mYqTdr88B5nRtNUxYEstoKzDpUvsheVCKGK), [9LuCAW…](https://solscan.io/account/9LuCAW56K1EmpwYeAihe5VhKQfzv3JXkx8uVrEVuMyt8) … (22) | 2 stijgers | nee / onbekend | 0 van 22 gecheckt |
+| 6 | [4MUizX…](https://solscan.io/account/4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe), [7Y9kia…](https://solscan.io/account/7Y9kiaDJ5WNdWhXf5bGkBJxAFHyJN6tgLLyJ8qmVc86e), [Fmqwx3…](https://solscan.io/account/Fmqwx3UkRePq6NLjFG4sqKhbZeAmBKH7zqWREmnzcLWo), [Fvg7ne…](https://solscan.io/account/Fvg7nexyiy9PtXrEfdrfHX55gzUxnXZC8UbhgtT9sB6e), [GdGVQS…](https://solscan.io/account/GdGVQS3jJAZMrw6iEmgWnRYQBhiRy36iZ65f7iYAfeUZ) (5) | 2 stijgers | nee / onbekend | 0 van 5 gecheckt |
+| 7 | [2Kz6NK…](https://solscan.io/account/2Kz6NK2WDjUKbwZAPiSUCor68PVzXYk64sWLbYP9mkPv), [9eXykT…](https://solscan.io/account/9eXykTh6AU8eC4Siq4KvuxEc445t4yrGhoixMXNFCTy1), [EWTTM9…](https://solscan.io/account/EWTTM9tcXcLbGRQyq2rSk7KmeL1AH8SQDVdHfVuNEsnE) (3) | 2 stijgers | nee / onbekend | 0 van 3 gecheckt |
+| 8 | [BDx1J3…](https://solscan.io/account/BDx1J3CQJRZQnYNxd1evum7UXFdqRKHAVPhbkifTNfy2), [EdG33v…](https://solscan.io/account/EdG33vqf82KmfwnMEocgsYdb8GH3usZddmHDD2eAQhvH), [HxU4YV…](https://solscan.io/account/HxU4YVHjGSqFpzqV7kEFHk6gU5XHYswg1A3Kzq8K45gr) (3) | 2 stijgers | nee / onbekend | 0 van 3 gecheckt |
+| 9 | [5jbEC7…](https://solscan.io/account/5jbEC7fnRqvXUrhA4FHCtX7o7nWpATyweHdypBCPcNN3), [C9Fqpc…](https://solscan.io/account/C9FqpcbPbZez7ZtkbfupqCSAFWFfWVM3F5UUPU5BAuLe) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 10 | [2yrpza…](https://solscan.io/account/2yrpzaknJ1zLf8Z47wZs9yusbC48CRF78ntyX9JoW8A4), [c3rtH2…](https://solscan.io/account/c3rtH2RggMZA3s6mAaTXCBgybeJsQhfHtQFMVL9sTGj) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 11 | [Ckur1j…](https://solscan.io/account/Ckur1jK1NToM4UDz5A4XeWQZNvp88ynjUeFZpTPzDGsM), [EvDTDv…](https://solscan.io/account/EvDTDvN9SUzgfR1LzsAevrXKLcDW2rQ3GPS7TDY18dzr) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 12 | [AQoant…](https://solscan.io/account/AQoantaTjcd3e2ym2h5fVs7UDjdJFFQ3maRTS5EJkQcH), [E4VjSD…](https://solscan.io/account/E4VjSD6PTNQeXsKajvLPkpcH38ACccUy2NHFNqASUN3T) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 13 | [7LK3kL…](https://solscan.io/account/7LK3kLYQSA7ozHLM1tWzk5nBRpkZMw6A5stZ2VWRBVEq), [CwVEK2…](https://solscan.io/account/CwVEK2fJ9reK1d2g8FwnZQFKL37msPGC2wygAYVtQgno) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 14 | [6i2oPZ…](https://solscan.io/account/6i2oPZ2S4JJ3JizXTXuU4tnfC2Uq56Y68xsmAxeLH1sK), [DY4uma…](https://solscan.io/account/DY4umaRyYKfdgsCmtJAWiJFmJXpksw9W5h7d4eQ1kbre) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 15 | [Ca9uop…](https://solscan.io/account/Ca9uop1Qmobv8wizP5aM9ampmpGciEpikQ3NpBPcrFS5), [QqQ8Dk…](https://solscan.io/account/QqQ8Dkknvr5mau29eYRXunR1DcfvtHuzxgoBMpKLgUJ) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 16 | [3Y7thj…](https://solscan.io/account/3Y7thjY4SqChKcg6cSE5vsUhSkBF8FUKywi9uDhP7faK), [DnPy15…](https://solscan.io/account/DnPy15SMu9a8QkPPQmk8CcYkNqvZiRUrsj8WZbMKPetd) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 17 | [GpLDhw…](https://solscan.io/account/GpLDhwRoDiS1SSjsDw7w6E44xUnF1etRdyyVnhzcW5zt), [HpzTGq…](https://solscan.io/account/HpzTGq9CBzFK9CwBWNjAXkASQJzmKJYhbPosUa1WzMvo) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 18 | [BpVycN…](https://solscan.io/account/BpVycNSFMhc2cJrgtnfx3c5z2obWD4daVHk7rUZSLc3L), [F2reDp…](https://solscan.io/account/F2reDpjQHrxdS6KnCwqTTzF4fzWDwJhFU4m9cEnTrPpR) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 19 | [8jmagx…](https://solscan.io/account/8jmagxJ1YCczd8PNzsQ8VYHv4QVtmViKYDS46mH5aA2L), [FK8yeC…](https://solscan.io/account/FK8yeCeA9ZuDkRfuwUpSxpwbr3ikmBfXBFZqCUyGqikx) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
+| 20 | [4vo5mm…](https://solscan.io/account/4vo5mmEpyg69fy5fsaeihHBQTU7W1BFvh2w77rzBWxQm), [5nE7M4…](https://solscan.io/account/5nE7M4xRWHHbFTCLZoNDLwFHc7Lg4uET2Xku9zhBH5ng) (2) | 2 stijgers | nee / onbekend | 0 van 2 gecheckt |
 
 ## Trades per gecontroleerde wallet
 
 SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) nog in bezit.
-
-### HACSEK…6FA1 (goedgekeurd)
-
-| Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
-| --- | --- | --- | --- | --- | --- |
-| [9iYtNs…](https://dexscreener.com/solana/9iYtNsvJHfQewKX6yTZnf2iKrLTFHMoyz4U5Bhxkpump) | 9.179 | 10.576 | 1.15x | 10.93x | ja |
-| [BYGhuZ…](https://dexscreener.com/solana/BYGhuZeGioeM7TvXfA66Dy75S3No11BVhPeTKUq9pump) | 8.503 | 9.16 | 1.08x | 4.51x | ja |
-| [6yQ9No…](https://dexscreener.com/solana/6yQ9NoYuyGC8DcyGv2kJYHct48Aiw62DAKed5GaTpump) | 9.003 | 10.732 | 1.19x | 2.65x | ja |
 
 ### CZH58u…MJ8A (goedgekeurd)
 
@@ -219,86 +212,43 @@ SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) 
 
 | Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
 | --- | --- | --- | --- | --- | --- |
-| [6NbFR5…](https://dexscreener.com/solana/6NbFR57EzsoX1nfRoG2dcmYJ6cMSsfUhonjcZBWXpump) | 0.003 | 0.0 | 0.0x | 3.98x | ja |
-| [5wX5ti…](https://dexscreener.com/solana/5wX5ti6N5cCJagKhJC8NXTjfo38qgrp6czXiaynzpump) | 0.267 | 0.566 | 2.12x | - | ja |
-| [9Ws4mU…](https://dexscreener.com/solana/9Ws4mUsoxjGMMxFD77LxHBetEZViJEikp1fiRFhVpump) | 0.349 | 0.73 | 2.09x | - | ja |
-| [6jSNnP…](https://dexscreener.com/solana/6jSNnPX5Hb7BaMmi2bNqa3pTPwz3FhYzoiutUkmbpump) | 0.577 | 0.737 | 1.28x | - | ja |
-| [KNoTuH…](https://dexscreener.com/solana/KNoTuHz4QEgsuQnTVBuD8NsviNaoLUYbMwuqkRRDfLN) | 0.377 | 0.475 | 1.26x | - | ja |
-| [25cKTW…](https://dexscreener.com/solana/25cKTWGM9bpT5RCg81AvBwfA4rFZcxoES7gVNrZnpump) | 0.399 | 0.22 | 0.55x | 1.11x | ja |
-| [DBDcc5…](https://dexscreener.com/solana/DBDcc5US6Yd87xGmZGQkikejQ5zNdxUgq5Rtp3fupump) | 0.71 | 0.776 | 1.09x | - | ja |
-| [KUMoLx…](https://dexscreener.com/solana/KUMoLxvjBfcKbP3pbstTYTHg3sMumgt3Xgnx4WP4zj2) | 0.237 | 0.238 | 1.0x | - | ja |
-| [J39t54…](https://dexscreener.com/solana/J39t54mJyaM685gh61yEcrauKgRkYnQyud5LhAEHpump) | 1.009 | 0.987 | 0.98x | - | ja |
-| [6P58nK…](https://dexscreener.com/solana/6P58nKJBrpT1pDogJsoLkDJYThZG6o6f3LwT9uXzpump) | 0.576 | 0.561 | 0.98x | - | ja |
-| [HcF29i…](https://dexscreener.com/solana/HcF29imNJqwSbUauvPBgd8h1Xe7gpx9zSfXR9MvPpump) | 0.249 | 0.241 | 0.97x | - | ja |
-| [BULwkZ…](https://dexscreener.com/solana/BULwkZi9AEwhxApMCJy99V3rP7ygPyJTG24KPGGb5DmJ) | 0.508 | 0.487 | 0.96x | - | ja |
-| [HW18sA…](https://dexscreener.com/solana/HW18sAHffc8jTFbXon5HtwcwiEb2eCuAiVvA3V7ypump) | 0.364 | 0.349 | 0.96x | - | ja |
-| [eW9VK2…](https://dexscreener.com/solana/eW9VK2RJyBwfg6EcSQFFe7USajAXQwDWSzwZvPcpump) | 0.292 | 0.276 | 0.95x | - | ja |
-| [ECeqoh…](https://dexscreener.com/solana/ECeqohL5AWjqQY6Je2eLPGuhQwMQEHUSNgv6tiHYpump) | 0.298 | 0.277 | 0.93x | - | ja |
-| [SxYH3x…](https://dexscreener.com/solana/SxYH3xRfwZZZ6aJJxBJhrCz3ikBWcRWZ34tG3ynpump) | 0.212 | 0.194 | 0.92x | - | ja |
-| [Am2Jb8…](https://dexscreener.com/solana/Am2Jb8nVXpQd5rBbBxFa4oNjmNr8tYdAfgR6z73FRMp5) | 0.462 | 0.413 | 0.89x | - | ja |
-| [5ggjYp…](https://dexscreener.com/solana/5ggjYpbeHXfhenrVbgjCoiuz2t3mqQu4WS11oKxVpump) | 0.717 | 0.578 | 0.81x | - | ja |
-| [2NBQJF…](https://dexscreener.com/solana/2NBQJF2Nr63yowNf3osMdtXxnDgutL99pvpSMZDMpump) | 0.358 | 0.286 | 0.8x | - | ja |
-| [4k1Rm4…](https://dexscreener.com/solana/4k1Rm46WtTwwNVF7DJzbfnoqwHgrYfLnfWWT1vmQpump) | 0.685 | 0.55 | 0.8x | - | ja |
-| [5fgUEh…](https://dexscreener.com/solana/5fgUEhMvDVWhbrpTBrCixEUq83J7whfdfVgNWTGbpump) | 0.304 | 0.244 | 0.8x | - | ja |
-| [3Ls7Hn…](https://dexscreener.com/solana/3Ls7HnRHh59GVDFqbMczPVEn8Rn7JzbctNMSKhiKpump) | 0.648 | 0.502 | 0.77x | - | ja |
-| [Echuxn…](https://dexscreener.com/solana/EchuxnNLLwXfoZYoVMoCsoZriA8XBzA3Ry3wmP6bpump) | 0.689 | 0.504 | 0.73x | - | ja |
-| [8ds78h…](https://dexscreener.com/solana/8ds78htyTagQb1zuH4E2717VPD2MWQdMrMV79AdQBANK) | 0.393 | 0.282 | 0.72x | - | ja |
-| [7R7BSB…](https://dexscreener.com/solana/7R7BSBVQjMgAWUmhoKj9VYzreuEB1QFuMRczo6546bDM) | 0.394 | 0.277 | 0.7x | - | ja |
+| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
 ### 6e7iMm…Xuw1 (afgewezen)
 
 | Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
 | --- | --- | --- | --- | --- | --- |
-| [6NbFR5…](https://dexscreener.com/solana/6NbFR57EzsoX1nfRoG2dcmYJ6cMSsfUhonjcZBWXpump) | 0.533 | 0.817 | 1.53x | 3.98x | ja |
-| [4Pjf4g…](https://dexscreener.com/solana/4Pjf4gWTtpGV2MvFXv3P9X412Sm5jYXB4viwQCPMpump) | 0.158 | 0.381 | 2.42x | - | ja |
-| [DoGeMa…](https://dexscreener.com/solana/DoGeMaSGhwNXEEz1DZzY9V7dm5EQs5dfyb1iPzRjxdGn) | 0.151 | 0.356 | 2.37x | - | ja |
-| [7ZuRwr…](https://dexscreener.com/solana/7ZuRwrXavs9zMKFf78CnPjpkAww8Ku68ksTioaoYpump) | 0.145 | 0.29 | 2.01x | - | ja |
-| [3Ls7Hn…](https://dexscreener.com/solana/3Ls7HnRHh59GVDFqbMczPVEn8Rn7JzbctNMSKhiKpump) | 0.162 | 0.12 | 0.74x | 1.75x | ja |
-| [5KMmHA…](https://dexscreener.com/solana/5KMmHArffDFqi83VuBenXyDU2RTj3uNJLWZMHV7cpump) | 0.512 | 0.895 | 1.75x | - | ja |
-| [4Ri1jw…](https://dexscreener.com/solana/4Ri1jwZSQjjLhjtRiGXUZXaeTCCWfE3USab7YKeNpump) | 0.193 | 0.331 | 1.72x | - | ja |
-| [6jSNnP…](https://dexscreener.com/solana/6jSNnPX5Hb7BaMmi2bNqa3pTPwz3FhYzoiutUkmbpump) | 0.144 | 0.206 | 1.43x | - | ja |
-| [FHAMiB…](https://dexscreener.com/solana/FHAMiBYGNzrrZRiLiuhBaXMMnMvyDY6sfU66WH61pump) | 0.17 | 0.235 | 1.38x | - | ja |
-| [6yV4d4…](https://dexscreener.com/solana/6yV4d4ptWtu6ch9gxTcSiNvNfzDZFpn9raR3snV6pump) | 0.177 | 0.216 | 1.22x | - | ja |
-| [CtHnLS…](https://dexscreener.com/solana/CtHnLSoJfNKj336gB6G6dpcScjVdJZH2ddChtHFpump) | 0.515 | 0.549 | 1.07x | - | ja |
-| [4khWWR…](https://dexscreener.com/solana/4khWWRBy83jyZTefzDYo1fytD5JrN55fZcS9k1T7pump) | 0.182 | 0.188 | 1.03x | - | ja |
-| [3PQBX9…](https://dexscreener.com/solana/3PQBX9WRdBruQ4v69nfmBR8Vj25uVucnDXGY5YJ7pump) | 0.172 | 0.176 | 1.02x | - | ja |
-| [EFSRqo…](https://dexscreener.com/solana/EFSRqo8rRqCiHe7RiJ6q4WxrznD6TGuDETwbH9Kppump) | 0.252 | 0.254 | 1.01x | - | ja |
-| [7itvW6…](https://dexscreener.com/solana/7itvW6xvBRWfiUooRDe5Ztg2gCtJmUJG2K2D3ZNEpump) | 0.131 | 0.131 | 1.0x | - | ja |
-| [4HKaNw…](https://dexscreener.com/solana/4HKaNwVZKRHJ6X9712VayUztUfUuv2uGAJ3zJguypump) | 0.124 | 0.122 | 0.99x | - | ja |
-| [8NXLcv…](https://dexscreener.com/solana/8NXLcv4WXthDsVjrTacXB7Mwr1y2MM4fVbk9uouQGGKk) | 0.255 | 0.251 | 0.99x | - | ja |
-| [BULwkZ…](https://dexscreener.com/solana/BULwkZi9AEwhxApMCJy99V3rP7ygPyJTG24KPGGb5DmJ) | 0.127 | 0.124 | 0.98x | - | ja |
-| [DV6SVw…](https://dexscreener.com/solana/DV6SVwFZNn5gwEC6878GFhDesz4nthGRUNzzCYd2WSP3) | 0.179 | 0.175 | 0.98x | - | ja |
-| [J8gFBj…](https://dexscreener.com/solana/J8gFBjjrToKEPK2DQFWGQpvszVCsoy65GbuskRaMpump) | 0.164 | 0.158 | 0.96x | - | ja |
-| [FuTD2M…](https://dexscreener.com/solana/FuTD2MbE9esxjz8UvvScNbFHeBwxUJ3sARUZPRLUho9M) | 0.264 | 0.252 | 0.96x | - | ja |
-| [CB2FaE…](https://dexscreener.com/solana/CB2FaETpKyJLNC6eWcEcfTWXa2duZgjpA2DfbHFdpump) | 0.287 | 0.272 | 0.95x | - | ja |
-| [J39t54…](https://dexscreener.com/solana/J39t54mJyaM685gh61yEcrauKgRkYnQyud5LhAEHpump) | 0.252 | 0.233 | 0.92x | - | ja |
-| [4M3kCW…](https://dexscreener.com/solana/4M3kCWf7RhRsTYP6dCtAQ1RZoVrgPzhZCPMZLXaMPhRX) | 0.264 | 0.242 | 0.92x | - | ja |
-| [GaB6y9…](https://dexscreener.com/solana/GaB6y9VFRZ9jBWcgTapyxmeSehRN8HKUrjVA4jUhpump) | 0.171 | 0.154 | 0.9x | - | ja |
+| [LFz5qL…](https://dexscreener.com/solana/LFz5qL2ov6TBHxceckSGipUD675EGe5ERv9d89Spump) | 0.017 | 0.022 | 1.28x | - | ja |
+| [Fm3gnU…](https://dexscreener.com/solana/Fm3gnUR1ysabD1TWaetgvT2tW8B3Vv9mQnPY8f8Ypump) | 0.017 | 0.022 | 1.25x | - | ja |
+| [5RqDeJ…](https://dexscreener.com/solana/5RqDeJ6FYLk8nE2xAq8PDEbGgSdiVcyQrEy5CCpYsnow) | 0.017 | 0.02 | 1.16x | - | ja |
+| [35sc2X…](https://dexscreener.com/solana/35sc2XQDrsTb7kAXWFF4hZWAPFc8uoxtVXunsfMApump) | 0.017 | 0.016 | 0.93x | 1.14x | ja |
+| [Aj4zqc…](https://dexscreener.com/solana/Aj4zqcmDKyyqynaVx1UR98wwjm8JeeM2GxTyRkDFpump) | 0.017 | 0.019 | 1.12x | - | ja |
+| [Cqqv2n…](https://dexscreener.com/solana/Cqqv2n71dBmw4BQuGcBXfvj897f7w7qJFPmTWQ6qpump) | 0.017 | 0.019 | 1.1x | - | ja |
+| [9W4YAA…](https://dexscreener.com/solana/9W4YAAnhrc7X6zcxVsQp4Ku3Q666jBFXsQhE8PdRpump) | 0.017 | 0.019 | 1.09x | - | ja |
+| [9Gr6fE…](https://dexscreener.com/solana/9Gr6fEZt2fNiUPuRLtyAQwdH25mHdauiFR3HaQfhFUD) | 0.017 | 0.018 | 1.06x | - | ja |
+| [5dB9uD…](https://dexscreener.com/solana/5dB9uDwaT6y2Mt7vSsNTAkxV1MXQg7hP8ZCMshDDpump) | 0.017 | 0.018 | 1.05x | - | ja |
+| [EAMMxS…](https://dexscreener.com/solana/EAMMxSkzvY7yAkPxUwiNFUZzLvnHxaiZAKGMgs7rkXnb) | 0.017 | 0.018 | 1.05x | - | ja |
+| [useBLz…](https://dexscreener.com/solana/useBLzEetsnEvT7Su9hBYU6nUWcAriM6XL1npm4Q3W8) | 0.017 | 0.017 | 1.01x | - | ja |
+| [2krFa5…](https://dexscreener.com/solana/2krFa5c4ReECLVi7dGc5Sahms9BNDtxarxAxoqxKpump) | 0.017 | 0.017 | 1.0x | - | ja |
+| [4xiMxv…](https://dexscreener.com/solana/4xiMxvjg8z56v1iZd7upZkHxytva3gs8SBtkQqrPpump) | 0.017 | 0.017 | 1.0x | - | ja |
+| [5YJkR6…](https://dexscreener.com/solana/5YJkR6yGX2c3yQZWXYJz9UqiFnFAbrHyNnQ7Y3ixpump) | 0.017 | 0.017 | 0.98x | - | ja |
+| [6DBYnG…](https://dexscreener.com/solana/6DBYnGU42uAZjpxhJbDnvUr5ijx7J4q1EFj6gk71pump) | 0.017 | 0.017 | 0.98x | - | ja |
+| [CtDLzk…](https://dexscreener.com/solana/CtDLzk1quBnUUWWQMMWPkgmgVbydjUBDx4SCfNpepump) | 0.017 | 0.017 | 0.97x | - | ja |
+| [8b4VRU…](https://dexscreener.com/solana/8b4VRUGv8re66FwuDg1PStsYCb9941jpZ3bK9VBE8Erf) | 0.017 | 0.017 | 0.97x | - | ja |
+| [2BRz9W…](https://dexscreener.com/solana/2BRz9WU4dvG165XVetEngoofgVgBuDmpi1WBgsoApump) | 0.017 | 0.017 | 0.96x | - | ja |
+| [8x8jV4…](https://dexscreener.com/solana/8x8jV4HRbvbsq3RoRkwjHubzxXGNFWKP59txFjwGpump) | 0.017 | 0.017 | 0.96x | - | ja |
+| [FGu4zC…](https://dexscreener.com/solana/FGu4zC9fCncHWGJM1dq4C3WDacRsKeWy6JrRQxqEpump) | 0.017 | 0.016 | 0.94x | - | ja |
+| [3uh2e5…](https://dexscreener.com/solana/3uh2e5u1oNxRSQESJhkLeKiysPepWk9yreiWZNKhncJx) | 0.017 | 0.016 | 0.93x | - | ja |
+| [7AUdsP…](https://dexscreener.com/solana/7AUdsPDttbKJGYP9AEkzjaAXEygYtASWkqfGHpS86wZo) | 0.017 | 0.016 | 0.93x | - | ja |
+| [6R8sPU…](https://dexscreener.com/solana/6R8sPUmBCgqn1ckFZ9bosWN19s8F9TS8zuKTFsKppump) | 0.017 | 0.016 | 0.93x | - | ja |
+| [FymFSK…](https://dexscreener.com/solana/FymFSKTyWXyjVsaTnh8XwCEV7Wi8RRvNp4GGBCTrpump) | 0.017 | 0.016 | 0.93x | - | ja |
+| [ADSEG5…](https://dexscreener.com/solana/ADSEG5kpGe6nBNX3rCGmvw7apVifeS4ERKq9BTeHpump) | 0.017 | 0.016 | 0.93x | - | ja |
 
 ### Genius…R3T3 (afgewezen)
 
 | Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
 | --- | --- | --- | --- | --- | --- |
-| [Bko3KK…](https://dexscreener.com/solana/Bko3KKq7UqMt31axr69zaG5PBpk984tHnDFzfrKQpump) | 0.739 | 2.059 | 2.79x | - | ja |
-| [6kDXeX…](https://dexscreener.com/solana/6kDXeXetVYjSxbSZxh8NGmLQDJcY4G8MXFb1wZZppump) | 0.522 | 1.19 | 2.28x | - | ja |
-| [14BuzD…](https://dexscreener.com/solana/14BuzDted6DyeFPC62pFXhF63fTahhxxHnQbF635pump) | 1.412 | 2.58 | 1.83x | - | ja |
-| [76m1xz…](https://dexscreener.com/solana/76m1xzM2osoTsSLHV9gJz9NRHtwneG56iguEJerqpump) | 0.698 | 1.264 | 1.81x | - | ja |
-| [Gopq9T…](https://dexscreener.com/solana/Gopq9TfxGinJ3FyLZAQ99CcKWL3WbLSj4DUQ8f8Apump) | 0.515 | 0.917 | 1.78x | - | ja |
-| [VijJB4…](https://dexscreener.com/solana/VijJB4ohWbq3pLNhjMNq4fyCoyU5f6RUq78K8tApump) | 1.339 | 0.538 | 0.4x | 1.58x | ja |
-| [9x3Tp6…](https://dexscreener.com/solana/9x3Tp6iHm9R7qkcjqb6t1QcVfNJPM1KxYYVLaK3hpump) | 1.238 | 1.959 | 1.58x | - | ja |
-| [9MXk2L…](https://dexscreener.com/solana/9MXk2LJ9H3FCtcFYpAmZThkvybumbM62mDauSSRQpump) | 0.559 | 0.746 | 1.33x | - | ja |
-| [3dC7pS…](https://dexscreener.com/solana/3dC7pSecuoxdpzhqG4pyMipuWdb4GEvCM2NjaK8jpump) | 0.533 | 0.519 | 0.97x | - | ja |
-| [BUr6QR…](https://dexscreener.com/solana/BUr6QRz2dw7poLzUxF83Pea5n3TnLSp1C8WmTkuUcrow) | 0.502 | 0.476 | 0.95x | - | ja |
-| [9pE3gx…](https://dexscreener.com/solana/9pE3gxXLQFBNGsUgQHg655kteRewRDzUkSh8ZzNkpump) | 0.657 | 0.62 | 0.94x | - | ja |
-| [4Vy6xG…](https://dexscreener.com/solana/4Vy6xGkMgbZJfDBEke5DAMfXpFvvkjBhm5FtNAgJpump) | 0.645 | 0.598 | 0.93x | - | ja |
-| [HSw247…](https://dexscreener.com/solana/HSw247azHNgB71scqER4DiWrtpNz8j9HzjqHaJqapump) | 0.509 | 0.473 | 0.93x | - | ja |
-| [zjD29C…](https://dexscreener.com/solana/zjD29CiRM5b2Lvn96yEgqN8QzgiWEnUUSUwNronpump) | 0.707 | 0.647 | 0.92x | - | ja |
-| [7fmUHC…](https://dexscreener.com/solana/7fmUHCFexQsh33uB9BBrXxdmrS4SnJJF8XKMepbNpump) | 0.689 | 0.576 | 0.84x | - | ja |
-| [nXkF2q…](https://dexscreener.com/solana/nXkF2q4Ehh57fkUs2MPcVBZ4YBYc9AjfvHhgAUWrKK8) | 0.301 | 0.225 | 0.75x | - | ja |
-| [3fcfyq…](https://dexscreener.com/solana/3fcfyqGhwRjxYmeJdd6dtBzievhHiUYp7hmGY4vUpump) | 0.646 | 0.473 | 0.73x | - | ja |
-| [3Gj18i…](https://dexscreener.com/solana/3Gj18iEWLhspYDuCigo2Nf6qW3e9UvwEfHSzs7D9VgHq) | 0.74 | 0.528 | 0.71x | - | ja |
-| [3ZC9dh…](https://dexscreener.com/solana/3ZC9dhvbQA1CAdWGBs1HfZWbwojshYWrWjdGkNoCYDuN) | 0.545 | 0.383 | 0.7x | - | ja |
-| [DGfZCL…](https://dexscreener.com/solana/DGfZCLjW4JipQoed2atBU1D5CqTmq8XZqSrwoMTmpump) | 1.443 | 0.596 | 0.41x | - | ja |
+| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
 ### usdcqW…Umhh (afgewezen)
 
@@ -401,6 +351,12 @@ SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) 
 | --- | --- | --- | --- | --- | --- |
 | geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
+### 6Kj5Ch…RVRp (afgewezen)
+
+| Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
+| --- | --- | --- | --- | --- | --- |
+| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
+
 ### HpmPWQ…usd5 (afgewezen)
 
 | Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
@@ -424,12 +380,6 @@ SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) 
 | [BvKAD1…](https://dexscreener.com/solana/BvKAD18XLzZmUfAUqEtYqoCAJ1ftgixAWyb97z6Rpump) | 0.779 | 0.617 | 0.79x | - | ja |
 | [8z6J93…](https://dexscreener.com/solana/8z6J93swbLdw8n4SKF32NBRxhmoJ6YpVT6vSvf7cpump) | 1.016 | 0.562 | 0.55x | - | ja |
 | [45gYK5…](https://dexscreener.com/solana/45gYK5HScrgnHm1g1e1XA8JgYiWSgk5CDGcNiDQPpump) | 1.036 | 0.403 | 0.39x | - | ja |
-
-### 6Kj5Ch…RVRp (afgewezen)
-
-| Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
-| --- | --- | --- | --- | --- | --- |
-| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
 ### 7HXLZB…XtoB (afgewezen)
 
@@ -500,35 +450,35 @@ SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) 
 | --- | --- | --- | --- | --- | --- |
 | geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
-### Eh4Vq9…NL6Z (afgewezen)
+### FsBGax…hzn6 (afgewezen)
 
 | Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
 | --- | --- | --- | --- | --- | --- |
-| [4Vy6xG…](https://dexscreener.com/solana/4Vy6xGkMgbZJfDBEke5DAMfXpFvvkjBhm5FtNAgJpump) | 0.611 | 5.315 | 8.71x | - | ja |
-| [4AAZxB…](https://dexscreener.com/solana/4AAZxBDv1cs5Eo6srhu73ZhW4kiYU5B98KLeagm4pump) | 0.611 | 1.498 | 2.45x | - | ja |
-| [3bFMXG…](https://dexscreener.com/solana/3bFMXGVjBpH71LmNWJHJs8vp6b1EbR8GthZMBU5kpump) | 0.611 | 0.0 | 0.0x | 2.35x | nee |
-| [6kDXeX…](https://dexscreener.com/solana/6kDXeXetVYjSxbSZxh8NGmLQDJcY4G8MXFb1wZZppump) | 0.611 | 1.223 | 2.0x | - | ja |
-| [55rmLu…](https://dexscreener.com/solana/55rmLu7hLWm7kopZQ2c9vavPRK2V9aY1AivmwHbmpump) | 0.611 | 1.024 | 1.68x | - | ja |
-| [FYC3vs…](https://dexscreener.com/solana/FYC3vswtuqByiKKza5sQVYZfTNm2ZfoYjsfZ6smCddTi) | 0.611 | 0.921 | 1.51x | - | ja |
-| [76m1xz…](https://dexscreener.com/solana/76m1xzM2osoTsSLHV9gJz9NRHtwneG56iguEJerqpump) | 0.611 | 0.91 | 1.49x | - | ja |
-| [7MCeh2…](https://dexscreener.com/solana/7MCeh21JUiStheLGrRUdsU7Z2BHbmRB1rPqRDemXKos4) | 0.611 | 0.884 | 1.45x | - | ja |
-| [EQVxn3…](https://dexscreener.com/solana/EQVxn3mqYURwD8r3PrLUAVXQin9YBswyK7RWggCMpump) | 0.611 | 0.725 | 1.19x | - | ja |
-| [BnR3z6…](https://dexscreener.com/solana/BnR3z6EQAQ5qYxtURnSb4R2qvBKcEFozdvA2PyGnRcob) | 0.611 | 0.713 | 1.17x | - | ja |
-| [EEFN18…](https://dexscreener.com/solana/EEFN18DAUxQUqDD5fdzPqi9AGa6sQXhwVFHJw61Zpump) | 0.611 | 0.476 | 0.78x | 1.1x | ja |
-| [1uSD1V…](https://dexscreener.com/solana/1uSD1V4VnHhgc8y4tKqdw7s4BZ78Rr8XnT4mytmpump) | 0.611 | 0.586 | 0.96x | - | ja |
-| [CGeRrq…](https://dexscreener.com/solana/CGeRrqTtj79FbxvZyoZLio11532HLEMHmG8qAj5tPQeR) | 0.611 | 0.581 | 0.95x | - | ja |
-| [B1wDix…](https://dexscreener.com/solana/B1wDixfz9C6ekb7xTxSU8CedUg2z8J9CsyMyUa8yrjet) | 0.611 | 0.572 | 0.94x | - | ja |
-| [8ErTep…](https://dexscreener.com/solana/8ErTep42ias7aNZ4tfucFVGwcX655JyJEPyWF1EXpump) | 0.611 | 0.571 | 0.93x | - | ja |
-| [BUr6QR…](https://dexscreener.com/solana/BUr6QRz2dw7poLzUxF83Pea5n3TnLSp1C8WmTkuUcrow) | 0.611 | 0.561 | 0.92x | - | ja |
-| [ELG4Q7…](https://dexscreener.com/solana/ELG4Q7ED2AFdSqxZmTX2yVJNcuziGiUUVb5jk9vspump) | 0.611 | 0.545 | 0.89x | - | ja |
-| [CkdKkz…](https://dexscreener.com/solana/CkdKkzTv5cRSTpb8nA2wQZWJf7JS8WCdbMjo4ciQpump) | 0.611 | 0.542 | 0.89x | - | ja |
-| [AMYoS4…](https://dexscreener.com/solana/AMYoS4r3VMzKC3AZzdWdAqbjRK3SEMziB54PB9PZpump) | 0.611 | 0.536 | 0.88x | - | ja |
-| [8NxJmL…](https://dexscreener.com/solana/8NxJmLHoTYFQ3jZYawnwdJhyXjL66gPWfrxCqiYvpump) | 0.611 | 0.531 | 0.87x | - | ja |
-| [3fcfyq…](https://dexscreener.com/solana/3fcfyqGhwRjxYmeJdd6dtBzievhHiUYp7hmGY4vUpump) | 0.611 | 0.527 | 0.86x | - | ja |
-| [8k7wBh…](https://dexscreener.com/solana/8k7wBhduN83FsqYH1Kd16txsbGJLgxuzWiytRrKHRUqQ) | 0.611 | 0.522 | 0.85x | - | ja |
-| [AX9s6Y…](https://dexscreener.com/solana/AX9s6YpBDiVsGLT2nvwxbQvAiErw36Yx8zEbmdd5pump) | 0.611 | 0.513 | 0.84x | - | ja |
-| [Wg8p9i…](https://dexscreener.com/solana/Wg8p9ia6HHseRXqNugcj9nxssy5ymiwPsYcerwVpump) | 0.611 | 0.503 | 0.82x | - | ja |
-| [9qWvMp…](https://dexscreener.com/solana/9qWvMpiumbD75yk6zPWQ4Df1qMHEaMtKDzK9XSHCpump) | 0.611 | 0.493 | 0.81x | - | ja |
+| [JE95cY…](https://dexscreener.com/solana/JE95cYypF2VBqmM9ufgSQvFLTpWjMK5k2vFkb55Vpump) | 1.08 | 3.554 | 3.29x | - | ja |
+| [F7rrYj…](https://dexscreener.com/solana/F7rrYjDkKvPi8E4GuxvBexYgKfNW8QL22DnYnyrLcQyo) | 3.882 | 4.217 | 1.09x | 2.16x | ja |
+| [8TABQR…](https://dexscreener.com/solana/8TABQR9tR1ZLaKuyC8sB51dKq6jftsjFj8Gatmepump) | 0.554 | 0.505 | 0.91x | 1.44x | ja |
+| [HxdD2c…](https://dexscreener.com/solana/HxdD2c7ZGGFfvtv6Nbgj6wEx31b7PM11E9GN5TJvpump) | 4.146 | 4.781 | 1.15x | - | ja |
+| [5dB9uD…](https://dexscreener.com/solana/5dB9uDwaT6y2Mt7vSsNTAkxV1MXQg7hP8ZCMshDDpump) | 3.992 | 4.195 | 1.05x | - | ja |
+| [ABshiM…](https://dexscreener.com/solana/ABshiMADLmikwjgJxCYzxYNpKWVgtvChrMRtcduLpump) | 1.485 | 1.527 | 1.03x | - | ja |
+| [Ert8NN…](https://dexscreener.com/solana/Ert8NNXDBstdcfYniENaxg2uecET8917n5rwXVXBpump) | 7.93 | 8.099 | 1.02x | - | ja |
+| [GMuDwL…](https://dexscreener.com/solana/GMuDwLbGeP77bEqDzL4hzD6KZSAJnUukDkT7UEjGpump) | 0.522 | 0.531 | 1.02x | - | ja |
+| [21x7wP…](https://dexscreener.com/solana/21x7wPuk2ZexzuC4uBqfhRcJXpvYHPjcwFUA5hzvpump) | 1.905 | 1.904 | 1.0x | - | ja |
+| [6EX9wg…](https://dexscreener.com/solana/6EX9wg5PB4FXBs8CgXsUdD1SFzE3yiy1H46M9MTmpump) | 0.591 | 0.594 | 1.0x | - | ja |
+| [2LrqW5…](https://dexscreener.com/solana/2LrqW587LsZbogdMU9ncwz4K1R8jxnFinaUWhkyCpump) | 0.92 | 0.921 | 1.0x | - | ja |
+| [KLuEmx…](https://dexscreener.com/solana/KLuEmxubUFs1eK4UPRCJwDEL7bbp35RLtEB6jhMpump) | 2.358 | 2.357 | 1.0x | - | ja |
+| [7BqF12…](https://dexscreener.com/solana/7BqF12cadXyq8X5JqUVGpagnhXkyxDPEWGfRbEmwpump) | 0.507 | 0.505 | 0.99x | - | ja |
+| [2waZYj…](https://dexscreener.com/solana/2waZYjQJ6SeVq8J3u6Ha4rGeRteXaee9dYcWpLDspump) | 1.438 | 1.392 | 0.97x | - | ja |
+| [AzSQAA…](https://dexscreener.com/solana/AzSQAAtiL8byAV6d2ZyauC9iQV3KQzAFzJ44x3Lvpump) | 1.907 | 1.671 | 0.88x | - | nee |
+| [59EDQP…](https://dexscreener.com/solana/59EDQPRZk7CUV4jwpS8QiGBxjstkjhwDZh8hQoMCpump) | 0.887 | 0.735 | 0.83x | - | ja |
+| [8GPTJn…](https://dexscreener.com/solana/8GPTJnuJB5CVuuUhcJ1e5W1ifSf8zaYt8y9tkFD4a4yX) | 0.784 | 0.629 | 0.8x | - | ja |
+| [4eANLP…](https://dexscreener.com/solana/4eANLP81aZmUVN3e82wPz62Z4CTTbiEvmQsB73FKpump) | 1.669 | 0.904 | 0.54x | - | nee |
+| [HgmUMC…](https://dexscreener.com/solana/HgmUMCGmYhVfLd87HBWMCyGMaKy7M3ZW8b9HjqyJpump) | 0.704 | 0.0 | 0.0x | - | nee |
+| [7JK2Ua…](https://dexscreener.com/solana/7JK2UaJaDpYhhNX1Z6nxikovMEnMxqJbxREUFHMopump) | 0.733 | 0.0 | 0.0x | - | nee |
+| [7FdPWA…](https://dexscreener.com/solana/7FdPWAuD7gAdgi9vJoz5DYuRAhSLWZ4anHg1jZrkpump) | 0.941 | 0.0 | 0.0x | - | nee |
+| [2ziz6x…](https://dexscreener.com/solana/2ziz6xGmBYgd24EEim1qNk36iQSNkmbGQUqpVxXhpump) | 0.735 | 0.0 | 0.0x | - | nee |
+| [KE2Yu2…](https://dexscreener.com/solana/KE2Yu2gjNPRh5637F1KicXZZD8wm49a38CYtKErVSNN) | 0.524 | 0.0 | 0.0x | - | nee |
+| [4SanQG…](https://dexscreener.com/solana/4SanQG7Pm462dWANFxhTcoDzQ3YmjQC3TTiZwfRJpump) | 0.631 | 0.0 | 0.0x | - | nee |
+| [2krFa5…](https://dexscreener.com/solana/2krFa5c4ReECLVi7dGc5Sahms9BNDtxarxAxoqxKpump) | 0.633 | 0.0 | 0.0x | - | nee |
 
 ### EhmiA6…SaZr (afgewezen)
 
@@ -596,6 +546,36 @@ SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) 
 | [HbgjAn…](https://dexscreener.com/solana/HbgjAnggiXLRDFFv6PV4nDYuAvEaCz4HU4fpUbFipump) | 0.503 | 0.542 | 1.08x | 1.39x | ja |
 | [9bijbT…](https://dexscreener.com/solana/9bijbTK5qR2yjasygCimctq87aSVbkRWQGu7ELXbpump) | 0.303 | 0.303 | 1.0x | - | ja |
 | [3qAzxj…](https://dexscreener.com/solana/3qAzxjvU5HQxbQv7KA8YvVBcYPP5wE3vuGsTaMqppump) | 0.503 | 0.472 | 0.94x | - | ja |
+
+### HMvpJ1…oYrx (afgewezen)
+
+| Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
+| --- | --- | --- | --- | --- | --- |
+| [Aj4zqc…](https://dexscreener.com/solana/Aj4zqcmDKyyqynaVx1UR98wwjm8JeeM2GxTyRkDFpump) | 0.94 | 2.187 | 2.33x | - | ja |
+| [HxdD2c…](https://dexscreener.com/solana/HxdD2c7ZGGFfvtv6Nbgj6wEx31b7PM11E9GN5TJvpump) | 0.948 | 0.974 | 1.03x | 1.87x | ja |
+| [GmBHSH…](https://dexscreener.com/solana/GmBHSHG5rGpkxDECrYXCgQ5iz84dG8uUVQTaU5AJpump) | 0.377 | 0.514 | 1.36x | - | ja |
+| [28DQ58…](https://dexscreener.com/solana/28DQ58GKozaTujTfBbWQzuVMGRHTYfHm1t7riFFKpump) | 0.94 | 1.125 | 1.2x | - | ja |
+| [5rDPzM…](https://dexscreener.com/solana/5rDPzMNnLMsgggHFMvyT9Df2Gw7U1pPZf1FPusj1pump) | 0.38 | 0.443 | 1.17x | - | ja |
+| [8DGgBq…](https://dexscreener.com/solana/8DGgBq1SVKxLiC2NRACSyYVkEpXoKgkusuKHGCtdpump) | 0.94 | 1.096 | 1.17x | - | ja |
+| [GqjHLN…](https://dexscreener.com/solana/GqjHLNhZ8FRKtkudHRJkf17JQkeVxWZVbNes2To6pump) | 2.27 | 2.618 | 1.15x | - | ja |
+| [9pWYeT…](https://dexscreener.com/solana/9pWYeTqDNUpwTEecf2gPD646q8ZVmbiE1qyk4HfRpump) | 0.949 | 1.052 | 1.11x | - | ja |
+| [13UfPZ…](https://dexscreener.com/solana/13UfPZGZ3PVJBM5nkVv3wCuitpqXJEHMcak1vEk6L3WN) | 0.952 | 1.038 | 1.09x | - | ja |
+| [9fxxrK…](https://dexscreener.com/solana/9fxxrKE3JuG9WodcCbXu3QcxZH5YreuSXZjPvfH1etch) | 0.95 | 1.029 | 1.08x | - | ja |
+| [HMfMSm…](https://dexscreener.com/solana/HMfMSmumtuYVb9jwq6n9mmFTonastX2ARYHwpRM7pump) | 2.268 | 2.418 | 1.07x | - | ja |
+| [ByMiZG…](https://dexscreener.com/solana/ByMiZG8m834dpZ52Bx7fDe7frR3YyFTJYLtB6kwZpump) | 0.94 | 0.99 | 1.05x | - | ja |
+| [s6KaDH…](https://dexscreener.com/solana/s6KaDH4vdF3r4XJ55itzQzRreYp8psuoYXiTKNLpump) | 0.378 | 0.392 | 1.04x | - | ja |
+| [BTfRBR…](https://dexscreener.com/solana/BTfRBRpGeiXChuT1peTK4qmb13C3Wwzn8oTDLTbzpump) | 0.944 | 0.974 | 1.03x | - | ja |
+| [CYvvxi…](https://dexscreener.com/solana/CYvvxiBBFicRF5SEghA8gohj683i2rYnGVH1NB8npump) | 1.892 | 1.951 | 1.03x | - | ja |
+| [BAa2b8…](https://dexscreener.com/solana/BAa2b8K1qKb5ub1w6kEAqZ1mmmLCqfZw7WuW5wxWYz5k) | 0.952 | 0.961 | 1.01x | - | ja |
+| [3ZhTNQ…](https://dexscreener.com/solana/3ZhTNQXGg81rGrp5ta5uc19kxkwKzoMHJ3dABwdhpump) | 0.379 | 0.381 | 1.0x | - | ja |
+| [DSK98h…](https://dexscreener.com/solana/DSK98himxHMAYeCtUztaVRvT726K5ESqmnTCc3jApump) | 0.945 | 0.946 | 1.0x | - | ja |
+| [AMkDeJ…](https://dexscreener.com/solana/AMkDeJidpfpPMMTnmWTPvm6dAqMow7f3xMFeGj5cpump) | 1.321 | 1.314 | 0.99x | - | ja |
+| [E6ppvW…](https://dexscreener.com/solana/E6ppvWo7Vxoj8eqMVCaCfzkvrRR3iq5LnkVQwCykdtup) | 0.38 | 0.376 | 0.99x | - | ja |
+| [Gu9b9k…](https://dexscreener.com/solana/Gu9b9k3zsQUo4AAoZv5N7qbudsJ7rteRz2M1NT5ZcfNs) | 0.378 | 0.373 | 0.99x | - | ja |
+| [E34Rhz…](https://dexscreener.com/solana/E34Rhz7AonM1Eph2rnP9SiHmVpJjYrgezZMySLUbpump) | 0.95 | 0.943 | 0.99x | - | ja |
+| [5pgQFv…](https://dexscreener.com/solana/5pgQFv6vgNV1qRkxXErtnXjL1yM7XfdJRRnGsycRpump) | 0.952 | 0.937 | 0.98x | - | ja |
+| [6gTFgh…](https://dexscreener.com/solana/6gTFghdwZ8Sur8f7i24pQCXSr7HGXtiudAkdUJdYpump) | 0.94 | 0.92 | 0.98x | - | ja |
+| [Dk7j6p…](https://dexscreener.com/solana/Dk7j6pnVhhTsAzsbPLstJFTxQMQZMZvTSGPASAVrpump) | 0.381 | 0.374 | 0.98x | - | ja |
 
 ### Hq5fha…qC9Y (afgewezen)
 
@@ -695,63 +675,15 @@ SOL in = betaald, SOL uit = ontvangen bij verkoop. 'nee' bij verkocht = (deels) 
 | [AwcTog…](https://dexscreener.com/solana/AwcTogtfbR6aGeCDBQVWQhZa7cZfEazp9P3xa28Jfdt3) | 3.404 | 1.648 | 0.48x | - | ja |
 | [5J2Uez…](https://dexscreener.com/solana/5J2UezjPENLwLt5hZ2gK8xHMuNPnQH6zmbgA8qTrpump) | 0.604 | 0.202 | 0.33x | - | ja |
 
-### FsBGax…hzn6 (afgewezen)
+### Eh4Vq9…NL6Z (afgewezen)
 
 | Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
 | --- | --- | --- | --- | --- | --- |
-| [KNoTuH…](https://dexscreener.com/solana/KNoTuHz4QEgsuQnTVBuD8NsviNaoLUYbMwuqkRRDfLN) | 1.288 | 1.849 | 1.44x | - | ja |
-| [Bmgay3…](https://dexscreener.com/solana/Bmgay3vE53dRFsr3PUwdSwTYSYMq3Aa3dmERCDAjpump) | 2.213 | 2.998 | 1.35x | - | ja |
-| [ELG4Q7…](https://dexscreener.com/solana/ELG4Q7ED2AFdSqxZmTX2yVJNcuziGiUUVb5jk9vspump) | 3.246 | 4.125 | 1.27x | - | ja |
-| [9gbY9L…](https://dexscreener.com/solana/9gbY9Lt7Cbr59sV24MUnoCsxRankKr3naaYnmZ4rpump) | 2.778 | 3.43 | 1.23x | - | ja |
-| [AS5wZU…](https://dexscreener.com/solana/AS5wZUBXCgVjCtvyX7iXbtFgw8jmgfGsY2FiXG4Epump) | 0.799 | 0.9 | 1.13x | - | ja |
-| [35CfVP…](https://dexscreener.com/solana/35CfVPvjGSrYv4WRApTRFjSRznvpZwFCMNLuowGfpump) | 1.057 | 1.181 | 1.12x | - | ja |
-| [4gZLG8…](https://dexscreener.com/solana/4gZLG8u9pFfmkCJwbhvG5F3qexiep4EsTwqJcftEpump) | 3.208 | 3.459 | 1.08x | - | ja |
-| [GnYbRR…](https://dexscreener.com/solana/GnYbRRd5oNt8XYanRDiTgAes7QyNC25DGG5NVMjnpump) | 0.6 | 0.618 | 1.03x | 1.05x | ja |
-| [FYQG45…](https://dexscreener.com/solana/FYQG45frAAzm7E8GF1ZaQmYRZ58pH1neERSEL4Mvpump) | 0.874 | 0.919 | 1.05x | - | ja |
-| [5zKGGR…](https://dexscreener.com/solana/5zKGGRQuHrCx3RfnFKzUy7WKRGBWfJE2M4uEqmtovU3e) | 1.302 | 1.344 | 1.03x | - | ja |
-| [7baukz…](https://dexscreener.com/solana/7baukzr3vKVAuw1dXGAkALt6diouCEbEMaVbif1epump) | 1.124 | 1.15 | 1.02x | - | ja |
-| [3sWkf4…](https://dexscreener.com/solana/3sWkf4e789D5wCXzDnpBas8cKQPaxzpK9uxReGFRpump) | 0.642 | 0.641 | 1.0x | - | ja |
-| [3W2Dag…](https://dexscreener.com/solana/3W2DagDUmETnsujNTtw1nXRCFkJEoSznZspMXt5Cpump) | 0.926 | 0.899 | 0.97x | - | ja |
-| [751DuC…](https://dexscreener.com/solana/751DuCAzjanjm47qZnKweydhCQU7mdF2VUt3L666pump) | 2.095 | 2.018 | 0.96x | - | ja |
-| [E3mgef…](https://dexscreener.com/solana/E3mgefrKADTxwkyFZeeBqH5gX5mpVFeUvBHYFVfA1mgj) | 0.503 | 0.479 | 0.95x | - | ja |
-| [U42bvJ…](https://dexscreener.com/solana/U42bvJ12AszEGd4CLZAi8XfbxpexBCXbasXMeN5pump) | 0.528 | 0.504 | 0.95x | - | ja |
-| [DUQKFi…](https://dexscreener.com/solana/DUQKFi7PSbGRDs1zD5HFKeFYrji1U7RpnVALg2HVpump) | 0.571 | 0.538 | 0.94x | - | ja |
-| [5Wc4aE…](https://dexscreener.com/solana/5Wc4aEuPJVWC8L6yDQz4s1hD4VrxsJM4ox4DvHcEpump) | 0.977 | 0.92 | 0.94x | - | ja |
-| [FbJiCv…](https://dexscreener.com/solana/FbJiCvvBqwZAW5eNQveY7tLo9b1SBaZ2VePbx5xvpump) | 0.513 | 0.461 | 0.9x | - | ja |
-| [AGUtUc…](https://dexscreener.com/solana/AGUtUcsB31B7kiGrrzckMCaa96KJY2cnWK9gRk39pump) | 0.507 | 0.448 | 0.88x | - | ja |
-| [7MCeh2…](https://dexscreener.com/solana/7MCeh21JUiStheLGrRUdsU7Z2BHbmRB1rPqRDemXKos4) | 0.892 | 0.768 | 0.86x | - | ja |
-| [9AC7qq…](https://dexscreener.com/solana/9AC7qqx2AW4fjggoSZjN7Cn7riWB2PDQBg3wLadRemXf) | 0.741 | 0.641 | 0.86x | - | ja |
-| [FjdZz5…](https://dexscreener.com/solana/FjdZz5SR5z6hsSw3nXi6EQgBf4y8Y28hvBYi8Bi7YrqL) | 1.426 | 1.211 | 0.85x | - | ja |
-| [7S6Edg…](https://dexscreener.com/solana/7S6EdgwjHPAk36k8cs91cMpraFC1kndCZDmkKMBxpump) | 3.857 | 3.222 | 0.84x | - | ja |
-| [FjebjL…](https://dexscreener.com/solana/FjebjLJMDdJzar8y7YihytP1U1duM7qSYBLGHhMdpump) | 1.055 | 0.885 | 0.84x | - | ja |
+| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
-### HMvpJ1…oYrx (afgewezen)
+### 8mUU68…3jJC (afgewezen)
 
 | Token | SOL in | SOL uit | Eigen x | Piek na instap | Verkocht |
 | --- | --- | --- | --- | --- | --- |
-| [CWqRJj…](https://dexscreener.com/solana/CWqRJjPgrH9LjdHpEj2EHxHGfzPTsdGuijtT5FWBpump) | 1.324 | 1.695 | 1.28x | - | ja |
-| [Ha5Fjm…](https://dexscreener.com/solana/Ha5Fjm35dkEzVeJBWCEnrzgR5pntBf8wxzpuynvspump) | 0.378 | 0.449 | 1.19x | - | ja |
-| [3uCgrh…](https://dexscreener.com/solana/3uCgrhGVi2cr3SbvV9C7TAcvpA9cRhoejiodVkSUpump) | 0.377 | 0.441 | 1.17x | - | ja |
-| [4gZLG8…](https://dexscreener.com/solana/4gZLG8u9pFfmkCJwbhvG5F3qexiep4EsTwqJcftEpump) | 0.377 | 0.438 | 1.16x | - | ja |
-| [9scHmZ…](https://dexscreener.com/solana/9scHmZxjwoVrrJZXiUCG8wpdYRTWTJmcdXftye2apump) | 0.378 | 0.348 | 0.92x | 1.12x | ja |
-| [Bmgay3…](https://dexscreener.com/solana/Bmgay3vE53dRFsr3PUwdSwTYSYMq3Aa3dmERCDAjpump) | 0.941 | 1.05 | 1.12x | - | ja |
-| [7g9tAx…](https://dexscreener.com/solana/7g9tAxzWQB7jpgNwRiiVXuBCoYbg4zprWFvagmbwpump) | 0.942 | 1.037 | 1.1x | - | ja |
-| [J39t54…](https://dexscreener.com/solana/J39t54mJyaM685gh61yEcrauKgRkYnQyud5LhAEHpump) | 0.377 | 0.41 | 1.09x | - | ja |
-| [Ad4Gia…](https://dexscreener.com/solana/Ad4GiamvTAVAzPhSfbx2wPmMZozvyNQPpipigx44pump) | 3.388 | 3.68 | 1.09x | - | ja |
-| [3Ni2F5…](https://dexscreener.com/solana/3Ni2F5Mxem2BgnFLrRBKcWdgTvr53pD2b6zgku7Fpump) | 0.757 | 0.81 | 1.07x | - | ja |
-| [A5SFJC…](https://dexscreener.com/solana/A5SFJCwZVM7wfRmkzFkjPCBwjS5ZUkjghY178bbCpump) | 0.946 | 0.998 | 1.06x | - | ja |
-| [DXybRP…](https://dexscreener.com/solana/DXybRPQXYC7rj8UCp1ZSie61FofjmzgZwkEACKpDEy9M) | 0.378 | 0.401 | 1.06x | - | ja |
-| [J2rSWw…](https://dexscreener.com/solana/J2rSWwtS7N7UtkEFQouWzwM4m5qmAuWXyv2pPt3Wpump) | 0.378 | 0.392 | 1.04x | - | ja |
-| [BYGhuZ…](https://dexscreener.com/solana/BYGhuZeGioeM7TvXfA66Dy75S3No11BVhPeTKUq9pump) | 0.377 | 0.392 | 1.04x | - | ja |
-| [B5tUwi…](https://dexscreener.com/solana/B5tUwism2JZwbXLeQ4JGHZhjfBS59xuw3ST7Gajxpump) | 0.378 | 0.395 | 1.04x | - | ja |
-| [ELG4Q7…](https://dexscreener.com/solana/ELG4Q7ED2AFdSqxZmTX2yVJNcuziGiUUVb5jk9vspump) | 0.377 | 0.388 | 1.03x | - | ja |
-| [Gya7DD…](https://dexscreener.com/solana/Gya7DDt7jUkXGqSchJUCQvev8MptNrAphZ8h8QjLpump) | 0.378 | 0.39 | 1.03x | - | ja |
-| [8PhfLg…](https://dexscreener.com/solana/8PhfLgt2F7RBiLuNVw9DZkwrTrXe4R1CrffUBcYypump) | 0.942 | 0.958 | 1.02x | - | ja |
-| [5kMez1…](https://dexscreener.com/solana/5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump) | 0.942 | 0.964 | 1.02x | - | ja |
-| [DgCy9F…](https://dexscreener.com/solana/DgCy9FJ5RXgSUnfsJECNxPsgNtoeshGX2SiwD4Eckagc) | 0.378 | 0.381 | 1.01x | - | ja |
-| [7hK8h5…](https://dexscreener.com/solana/7hK8h5Mj2bfqFUGLPr5ATKD2Ahr7cJ7Z1jgfvjzXpump) | 0.941 | 0.952 | 1.01x | - | ja |
-| [2DJn6L…](https://dexscreener.com/solana/2DJn6Lscr36RU5q33P5ftczDKDrUUB4kqxNjSCGBpump) | 0.941 | 0.944 | 1.0x | - | ja |
-| [J6bSXh…](https://dexscreener.com/solana/J6bSXhe8AMPqYfVZoR4r3h9jVanJ7nXFWZ68ucPQpump) | 0.755 | 0.758 | 1.0x | - | ja |
-| [7baukz…](https://dexscreener.com/solana/7baukzr3vKVAuw1dXGAkALt6diouCEbEMaVbif1epump) | 0.941 | 0.935 | 0.99x | - | ja |
-| [Echuxn…](https://dexscreener.com/solana/EchuxnNLLwXfoZYoVMoCsoZriA8XBzA3Ry3wmP6bpump) | 0.378 | 0.376 | 0.99x | - | ja |
+| geen eigen koop/verkoop gevonden in de laatste 100 swaps | | | | |
 
