@@ -2482,6 +2482,20 @@
   },
   {
    "funders": [
+    "HyzXbqp2azs99WLL7i1DpRW6Zxstcc5W9AZ4jJXtx9r2"
+   ],
+   "coins": [
+    "H8t7BN1W6kx9fdUQGQqHmQajBWsJsVmL6y1vWSqzpump",
+    "VQFTeBoTNUMEjWy5Nahep5WHjMY6XFGUNZXuDgFpump"
+   ],
+   "wallets": 2,
+   "sol_in": 13.08,
+   "sol_uit": 1.1,
+   "x2": 1,
+   "buys": 2
+  },
+  {
+   "funders": [
     "7SCEn6NFs7vDzJeVcUbD5LkpaSkzA5iVtB3GvocSsLtX",
     "DMPEP1wsN5QjW6QMPBmVBfcqFeUJpD9vNvcWpAZEVzxP"
    ],
