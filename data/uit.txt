@@ -402,3 +402,11 @@
 # UIT 27-12 08:03 VOORGOED (Rus: pool kan leeg; 0 veilige, 1 onveilige coins) 4k6p67CH9fcH96xKoQxNhfa6aR7UpNELbmnsKX86qShw
 # UIT 27-12 08:03 VOORGOED (Rus: pool kan leeg; 0 veilige, 1 onveilige coins) DNMXNDh87yG7vnqW1qQeK5MKrAbhWUziXs5f43Zu9KJc
 # UIT 27-12 08:03 VOORGOED (Rus: pool kan leeg; 0 veilige, 1 onveilige coins) AXZLZdEUSuneAd8TGpEfXD8SvXRDLGqTBTCPwqzRn795
+# UIT 27-12 08:48 (0 van 9 op 2x, -1.51 SOL) 7pf37efC9hQMRB86o5QXFoWeBgQFWqp67Hez6ST1NEnA
+# UIT 27-12 08:48 (3 van 13 op 2x, -1.23 SOL) CVxUKFrWDYkE3gsZP9gyVmLD6XkXykk2ukKhAfNrJev8
+# UIT 27-12 08:48 (0 van 8 op 2x, -1.06 SOL) 4VLsnypMRJ5NRbCpUAsG7mkMYB2JbJENJBUWGAAtnaHj
+# UIT 27-12 08:48 (0 van 9 op 2x, -0.77 SOL) DpBvzouTTmgsLfvzMoBcCdLygoeD2fkrWdcA2VxFEY15
+# UIT 27-12 08:48 (1 van 11 op 2x, -0.66 SOL) Ho3hb59HGug6mtpsiC3EEaTXmhLCKAYXnat1VGmniZv1
+# UIT 27-12 08:48 (1 van 8 op 2x, -0.58 SOL) BTLG71P7eH7hxT4MMv1DUaSkH6G2aYp7hRKqocjeYrSy
+# UIT 27-12 08:48 (0 van 7 op 2x, -0.56 SOL) EgpQNfuxvSvn9zgvAimckorGa7xjS2Ev792hrFg56gfs
+# UIT 27-12 08:48 (1 van 10 op 2x, -0.17 SOL) HYkyzabqDL6ZKzmDvRrFkTbKBSgW7EYPdAcNznX6347L
