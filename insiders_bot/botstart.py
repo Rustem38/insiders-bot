@@ -167,3 +167,39 @@ def zoek(h, eindes=("wct", "uvy"), data_dir="data", paginas=6, extra=12):
     with open(f"{data_dir}/botstart/zoek.json", "w") as f:
         json.dump(uit, f)
     print(len(uit), "coins,", len({a for v in uit.values() if v for a in v["wie"]}), "wallets met zo'n einde")
+
+
+def voorpool(h, w, data_dir="data", eerste=600, laatste=300, budget_s=15 * 60):
+    """Wie handelt er vóór de PumpSwap-pool in de coins van deze volumebot? Per coin de eerste en de laatste transacties van
+    vóór de pool. Uitkomst: data/botstart/<w>.voorpool.json.gz: {coin: {t0, pool, n, swaps: [[sec, b/s, SOL, koers, wallet]]}}."""
+    with open(f"{data_dir}/botstart/{w}.json") as f:
+        d = json.load(f)
+    pad, uit, eind = f"{data_dir}/botstart/{w}.voorpool.json.gz", {}, time.time() + budget_s
+    if os.path.exists(pad):
+        with gzip.open(pad, "rt") as f:
+            uit = json.load(f)
+    todo = {m: c for m, c in d["coins"].items() if c[2] and c[3] and c[3] > c[2] and c[2] >= d["vanaf"] - 86400 and m not in uit}
+
+    def een(m):
+        _, _, t0, pool = todo[m]
+        if time.time() > eind:
+            return m, None
+
+        def sigs(volgorde, n):
+            r = h._rpc("getTransactionsForAddress", [m, {"transactionDetails": "signatures", "sortOrder": volgorde, "limit": n, "filters": {
+                "status": "succeeded", "blockTime": {"lte": int(pool)}}}]) or {}
+            return [x["signature"] for x in r.get("data", [])]
+        try:
+            alle = list(dict.fromkeys(sigs("asc", eerste) + sigs("desc", laatste)))
+            sw = h.parse_signatures(alle, focus=m)
+        except Exception as e:
+            print(f"[{m[:8]}: {type(e).__name__} {str(e)[:80]}]".replace(h.key, "***"))
+            return m, None
+        rij = [[s.timestamp - t0, s.side[0], round(s.sol_amount, 4), s.sol_amount / s.token_amount, s.wallet]
+               for s in sw if s.token_amount > 0 and s.sol_amount > 0]
+        return m, {"t0": t0, "pool": pool, "n": len(alle), "swaps": sorted(rij)}
+    with ThreadPoolExecutor(8) as ex:
+        uit.update({m: v for m, v in ex.map(een, todo) if v})
+    with gzip.open(pad, "wt") as f:
+        json.dump(uit, f)
+    print(f"{w[:6]}: {len(uit)} coins, nog te doen {len([m for m in todo if m not in uit])}")

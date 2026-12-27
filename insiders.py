@@ -242,6 +242,10 @@ def main():
         return
     if a.cmd == "botgrafiek":
         from insiders_bot import botstart
+        if a.wallets[0] == "voorpool":
+            for w in a.wallets[1:]:
+                botstart.voorpool(helius(), w)
+            return
         botstart.grafiek(a.wallets, "data")
         return
     if a.cmd == "botmakers":
