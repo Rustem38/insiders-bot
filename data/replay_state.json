@@ -1,7 +1,7 @@
 {
  "seen": {
   "HACSEKgf5YrREBoo871XYTFL6dfGsa4hxspeYajj6FA1": "BMNhbEX4sFPd9xmSbGrhgNrKXsvwE7FFSuN6NCckGDfzf4BuPdc2WAh3E4cMmk4C4VoVjsnqWyo3hap9yW6NQTh",
-  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "2uwEP1gkQKNrs8JyXkoGYZ8HdT9DjvCeEcVzjtJYwzRzAX8ssnYhLMx6Z8egPgRa3fX53ZhCwyqp2nW4Pn4MiHzU",
+  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "rMAVHyjiSmUqTSzr8QUm9Y5qcejxpsX6kTSrQqwA3FNLHAPk8cV44qUXHGnHXwnLw997vSiWkGJaTXrnJEnESDQ",
   "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC": "aboog6QKA2Jcuynw7GPBJzz9a2LywHkcU9AxYo6XC2Fzmfb4puAJEiZbKBqrKR4vKQCwfSUcdNsgdHKaprV7wDh",
   "4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C": "4VFLf6roehKMhUX4Bqj1MuBWT3thNuHPLzHBpUBjWvNNMK1apibvtjJdryvoLfHU5XJ8a6yWNhK5AFQXyvYAjPYb",
   "FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK": "qLruRbzb91UPbsxmCyVwgMky6Tpfmy974n2jkHv46r5Rt9ndoytAKjZsN1ehexALPJTDif9WjDAZhiKsxrr9vuZ",
@@ -855,7 +855,7 @@
    "entry_price": 6.927266651896852e-08,
    "insider_x": null,
    "entry_ts": 1798370374,
-   "last_price": 1.0968124538148267e-07
+   "last_price": 1.0600848934692527e-07
   },
   {
    "mint": "8W6EVfSJ2Gt8i2iGpyxopeyfjM6NADi57qGfLbuvpump",
@@ -916,8 +916,10 @@
    "signature": "2uwEP1gkQKNrs8JyXkoGYZ8HdT9DjvCeEcVzjtJYwzRzAX8ssnYhLMx6Z8egPgRa3fX53ZhCwyqp2nW4Pn4MiHzU",
    "insider_price": 6.823854508026502e-08,
    "status": "open",
-   "entry_price": null,
-   "insider_x": null
+   "entry_price": 3.335641923126204e-08,
+   "insider_x": null,
+   "entry_ts": 1798380526,
+   "last_price": 3.171997265090876e-08
   }
  ],
  "started": 1797581336
