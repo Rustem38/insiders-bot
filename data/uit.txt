@@ -450,3 +450,11 @@
 # UIT 27-12 16:35 (0 van 7 op 2x, -0.67 SOL) AyvrphSeFtDykPSv2EXTAKrpm6RzWCM642VaSFHxKbnB
 # UIT 27-12 16:35 (0 van 9 op 2x, -0.54 SOL) 76bapt8AQSf1Q2AzYXMQUDoavaLgfcrsf2zEWCxMzkuq
 # UIT 27-12 16:35 (0 van 7 op 2x, -0.16 SOL) AqMoKz922NEWTfqHankMJBYK6iKqe6CqLasVf85hfRsW
+# UIT 27-12 17:35 (0 van 12 op 2x, -1.36 SOL) 6JqZNWDTffBBZuKFf1Rxyoej2GqYyEVCjuycVktA46Ng
+# UIT 27-12 17:35 (3 van 21 op 2x, -1.34 SOL) 6BxpWLQorrdRhQCobXqX5q3sZjyu4nLKqjuQPdC3Y29K
+# UIT 27-12 17:35 (0 van 7 op 2x, -1.10 SOL) BYpAX5yi2anzHjucU2VUYYJ4vpkJ3zNQSAaw1ZmJ5ZoW
+# UIT 27-12 17:35 (1 van 8 op 2x, -0.93 SOL) BYgwqFRp2NuB4fPPWtgwZxhNjvW9WgZGcTxAM719KYWa
+# UIT 27-12 17:35 (1 van 8 op 2x, -0.88 SOL) GXzhtVrVgdui3bxne55Fwv1URmUn8us8am24cZrwqyo1
+# UIT 27-12 17:35 (0 van 9 op 2x, -0.66 SOL) 6fYywG48D2mm8SHXCLgbte9B9pkwJJA8g5LYrpqhs6Sa
+# UIT 27-12 17:35 (1 van 8 op 2x, -0.61 SOL) CdcVvn23Bzxj14ibBe7xRcK3g8QbrcXKYYQpqkTrW1KG
+# UIT 27-12 17:35 (0 van 8 op 2x, -0.55 SOL) HGPMTK29diAMQhx3bPBHmrxfENvwPgNbTSjWc1Vh8MgY
