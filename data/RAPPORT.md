@@ -1,6 +1,6 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-27 14:42 UTC · test loopt 9.3 dagen
+Bijgewerkt: 2026-12-27 14:45 UTC · test loopt 9.3 dagen
 
 | | |
 | --- | --- |
