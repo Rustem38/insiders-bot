@@ -143,6 +143,15 @@ class Top10:
         c = self.st["coins"].get(j["mint"])
         return (j.get("peak") or 0) >= GOED_X or bool(c and c["t"] > j["t_signal"])
 
+    @staticmethod
+    def per_bron(trades):
+        """{bron: zijn trades}. Voor wie alle bronnen langsgaat: 250 keer alle trades doorzoeken kostte op de server
+        ~4 seconden waarin de bot niets anders kon (27-12)."""
+        r = {}
+        for j in trades:
+            r.setdefault(j["maker"], []).append(j)
+        return r
+
     def laatste(self, bron, trades):
         ts = [j for j in trades if j["maker"] == bron and j["status"] in ("wacht", "open", "dicht")]
         return sorted(ts, key=lambda j: j["t_signal"])[-PROEF:]
@@ -156,8 +165,9 @@ class Top10:
 
     def opruimen(self, trades, waarde=None):
         """Bronnen met minder dan 2 treffers in hun laatste 8 trades: eraf en onthouden. Open trades die nog kunnen stijgen wachten we af."""
-        weg = []
+        weg, per = [], self.per_bron(trades)
         for a in list(self.st["bron"]):
+            trades = per.get(a, [])
             if self.mag_kopen(a, trades, waarde) or any(j["status"] != "dicht" and (j.get("x") is None or j["x"] > 0.1)
                                                 for j in self.laatste(a, trades)):
                 continue

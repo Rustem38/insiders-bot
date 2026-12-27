@@ -2146,7 +2146,8 @@ class Live:
         if not t:
             return set()
         ps = self.st.get("ptrades", [])
-        koopt = {a for a in list(t.st["bron"]) if t.mag_kopen(a, ps, self.i_value)}
+        per = t.per_bron(ps)
+        koopt = {a for a in list(t.st["bron"]) if t.mag_kopen(a, per.get(a, []), self.i_value)}
         f = self.st["pfollow"] = {w: v for w, v in self.st.get("pfollow", {}).items()
                                   if now - v["since"] <= FOLLOW_FOR and v["maker"] in koopt}
         return koopt | set(f)
