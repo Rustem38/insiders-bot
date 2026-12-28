@@ -246,6 +246,11 @@ def main():
             from insiders_bot import volumebots
             volumebots.zoek(helius())
             return
+        if a.wallets[0] == "curvebot":
+            from insiders_bot import curvebot
+            for w in a.wallets[1:]:
+                curvebot.run(helius(), *[f(x) for f, x in zip((str, float), w.split(":"))])
+            return
         if a.wallets[0] == "lp":
             import json
             from insiders_bot import lpveilig
