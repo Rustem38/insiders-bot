@@ -53,3 +53,39 @@ def run(h, w, uren=6.0, greep=9000, data_dir="data"):
     with gzip.open(f"{data_dir}/curvebot/{w}.json.gz", "wt") as f:
         json.dump({"van": sig[0][0] if sig else None, "tot": sig[-1][0] if sig else None, "aantal": len(sig), "greep": len(proef), "mis": mis, "coins": coins}, f)
     print(f"{w[:6]}: {len(sig)} transacties, greep {len(proef)}, {mis} mislukt, {len(coins)} coins")
+
+
+def poolscore(h, paginas=3, data_dir="data"):
+    """Welk deel van de coins waarin een wallet op de curve begon, haalde daarna de pool? Voor alle wallets uit
+    curvebot/kandidaten.json. Uitkomst: curvebot/score.json: {wallet: [[eerste keer, coin, haalde pool, kopen, verkopen, SOL gekocht, SOL verkocht]]}"""
+    from .connecties import history
+    from .walletdiep import compact
+    with open(f"{data_dir}/curvebot/kandidaten.json") as f:
+        ws = json.load(f)
+
+    def een(w):
+        try:
+            txs = [compact(t, w) for t in history(h, w, paginas)]
+        except Exception as e:
+            print(w[:6], type(e).__name__)
+            return w, {}
+        uit = {}
+        for x in sorted((x for x in txs if x["t"] and not x["fout"]), key=lambda x: x["t"]):
+            for m, v in x["tok"].items():
+                if m.startswith("So111") or m.startswith("EPjF"):
+                    continue
+                c = uit.setdefault(m, [x["t"], m, None, 0, 0, 0.0, 0.0, x["bron"]])
+                c[3 if v > 0 else 4] += 1
+                c[5 if v > 0 else 6] += abs(x["sol"])
+        return w, uit
+    with ThreadPoolExecutor(12) as ex:
+        W = dict(ex.map(een, ws))
+    ms, klaar = sorted({m for c in W.values() for m in c}), {}
+    for i in range(0, len(ms), 100):
+        r = h._rpc("getMultipleAccounts", [[pda([b"bonding-curve", b58decode(m)], PUMP) for m in ms[i:i + 100]],
+                                           {"encoding": "base64", "dataSlice": {"offset": 0, "length": 49}}])["value"]
+        for m, v in zip(ms[i:i + 100], r):
+            klaar[m] = base64.b64decode(v["data"][0])[48] if v else None        # None = geen coin van Pump.fun
+    with open(f"{data_dir}/curvebot/score.json", "w") as f:
+        json.dump({w: [[*c[:2], klaar[m], *c[3:5], round(c[5], 3), round(c[6], 3), c[7]] for m, c in q.items()] for w, q in W.items()}, f)
+    print(len(W), "wallets,", len(ms), "coins")
