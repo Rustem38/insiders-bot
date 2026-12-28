@@ -1,12 +1,12 @@
 {
  "seen": {
   "HACSEKgf5YrREBoo871XYTFL6dfGsa4hxspeYajj6FA1": "BMNhbEX4sFPd9xmSbGrhgNrKXsvwE7FFSuN6NCckGDfzf4BuPdc2WAh3E4cMmk4C4VoVjsnqWyo3hap9yW6NQTh",
-  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "4eQvAosGAQQv7PLt4p45udMpf2qGnHYTJLZDdzgNTaZm8UVgVRbnwHveQrcpvr4HuytZMWQYGzGkFq6e46ihDM7X",
-  "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC": "4YmrssiTmVTLrqWF9ZgDHPA9YU93wPpTVRvbPhDjuFXubMUSxtJm8dbpVwAn9r7rSodapBLwo7LUvDxavKBLiaRW",
+  "CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A": "5DC4AV5PrAJMAi14Ubs2PpvGoSSKSsjZyAe7Xmrh3ptCFYsJLZXfrPG63kPA2HMmmSY7MHTVKDFBXgjjk9bAD7E8",
+  "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC": "F1EK17ERZtfYEUQRaBUiQjzqSjpvKKwFKd14z5orfqNruhYkK7wHNa9tBvZfLwVNgYAKs4624o5VUYrfKQ7MTXy",
   "4LXAFVZUUTdcqLCmgHq2NZmgLB2arRxp9wuYVa6rnx5C": "4VFLf6roehKMhUX4Bqj1MuBWT3thNuHPLzHBpUBjWvNNMK1apibvtjJdryvoLfHU5XJ8a6yWNhK5AFQXyvYAjPYb",
   "FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK": "4kbaSgg4Dz4UyDucX3exzE71o1acCQM3Ebjmzmsx7DAXt8yauFxknWHnskBKRfqfFqVbtnuVUiRYyvRXrrnmHaFT",
   "BTeqNydtKyDaSxQNRm8ByaUDPK3cpQ1FsXMtaF1Hfaom": "2PrJLbXQZnSemjrMdm5yzeMSiJc5MUnzTjTfYxBpGCbsbHhp4ffZ4QMet48WQ6wf68Pn3qhKWsuwaqfcaB6WmrFp",
-  "EcJWNtETrzdbj8s2dXpaE4Tu4r7fxALD6TNw9H8S6ksz": "5X8zL8sgfAcFGwLpdV4J8KoxnyDopEQ39V9LDHAA4HdZZxgpf41SsizAC1yHk7ktX7gWmwGjaTqp3m5KbtifSDpE",
+  "EcJWNtETrzdbj8s2dXpaE4Tu4r7fxALD6TNw9H8S6ksz": "4VtyvFFBAzepZHzFBGa4RffpoFxsMihyTa44RrkRv6myoBhvbv2jwRpYgL2iRfUpATePoWJbDJNXXaqv2Bw88JLL",
   "2PSLAd5e6vGDN2iBkzW7wvTWWiMwEf5NpXTh7rdWD2JJ": "s73NPeBsJUGxGgwJ7Q1Vhx6FE343oGYLEbP8ibHvPXEfnxXpWbdNSBXmsH9eCPHi112mSJtECstgiJDj6cBVJGd"
  },
  "positions": [
@@ -863,7 +863,8 @@
    "status": "open",
    "entry_price": 2.9463186747237977e-08,
    "insider_x": null,
-   "entry_ts": 1798447350
+   "entry_ts": 1798447350,
+   "last_price": 2.7952804732275484e-08
   },
   {
    "mint": "B7DKA5ZYiMfEEova3NAV89EQZC2sDQpVbZauxxwWpump",
@@ -891,7 +892,8 @@
    "status": "open",
    "entry_price": 2.952351228946445e-08,
    "insider_x": null,
-   "entry_ts": 1798372727
+   "entry_ts": 1798372727,
+   "last_price": 2.809177850104389e-08
   },
   {
    "mint": "Bvsd6u1Gba1LkoakpeMhZXK1yqixPQ9nnAQkUFp9pump",
@@ -1065,7 +1067,7 @@
    "entry_price": 7.599730807285704e-08,
    "insider_x": null,
    "entry_ts": 1798446070,
-   "last_price": 7.053895304638556e-08
+   "last_price": 1.0207106392809913e-07
   },
   {
    "mint": "EGa1YBVkZGDseu1kCrAfS7pSHpDegHWcMnssYvajpump",
