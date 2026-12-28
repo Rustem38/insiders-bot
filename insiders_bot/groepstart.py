@@ -148,7 +148,7 @@ class Groepstart(Vroegebots):
         try:
             beste = None
             time.sleep(5)              # de sprong zagen we al voor de bevestiging
-            for x in self.rpc("getSignaturesForAddress", [curve_address(m), {"limit": 200}]) or []:
+            for x in self.rpc("getSignaturesForAddress", [curve_address(m), {"limit": 200, "commitment": "confirmed"}]) or []:
                 if x.get("err"):
                     continue
                 tx = self.haal_tx(x["signature"])
