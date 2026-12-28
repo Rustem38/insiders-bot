@@ -2488,7 +2488,7 @@ class Live:
         self._hartslag = asyncio.create_task(wachter.hartslag(print))
         self.start_status_server()
         self.load_makers()
-        print(f"Live-bot gestart: {len(self.makers)} makers, limiet {MAX_RPC_PER_HOUR} credits/uur")
+        print(f"Live-bot gestart: {len(self.makers)} makers, limiet {self.cap()} credits/uur")
         asyncio.create_task(self._housekeeping())
         asyncio.create_task(self._lp_lus())
         asyncio.create_task(self._prices())

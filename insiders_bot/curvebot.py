@@ -88,7 +88,8 @@ def poolscore(h, bestand="kandidaten", uitkomst="score", paginas=3, data_dir="da
         r = h._rpc("getMultipleAccounts", [[pda([b"bonding-curve", b58decode(m)], PUMP) for m in ms[i:i + 100]],
                                            {"encoding": "base64", "dataSlice": {"offset": 0, "length": 49}}])["value"]
         for m, v in zip(ms[i:i + 100], r):
-            klaar[m] = base64.b64decode(v["data"][0])[48] if v else None        # None = geen coin van Pump.fun
+            d = base64.b64decode(v["data"][0]) if v else b""
+            klaar[m] = d[48] if len(d) > 48 else None        # None = geen (leesbare) curve van Pump.fun
     with open(f"{data_dir}/curvebot/{uitkomst}.json", "w") as f:
         json.dump({w: [[*c[:2], klaar[m], *c[3:5], round(c[5], 3), round(c[6], 3), *c[7:]] for m, c in q.items()] for w, q in W.items()}, f)
     print(len(W), "wallets,", len(ms), "coins")
