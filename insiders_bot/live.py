@@ -1671,14 +1671,14 @@ class Live:
                    **{o: {kk: (t.get(o) or {}).get(kk) for kk in ("status", "x", "peak", "low", "pnl", "half", "t_half", "reden",
                                                           "entry", "t_in", "t_trigger", "t_uit")}
                       for o in ("D", "E", "G", "I", "K", "J", "Q") if t.get(o)}}
-                  for t in self.st["trades"][-12000:]]
+                  for t in self.st["trades"][-40000:]]
         out = {"t": int(self.clock()), "connected": bool(self.ws), "makers": len(self.makers),
                "kind": self.kind, "muted": self.st.get("muted", {}), "report": self.report(),
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
-               "ntrades": self.st.get("ntrades", [])[-12000:], "otrades": self.st.get("otrades", [])[-12000:],
-               "rtrades": self.st.get("rtrades", [])[-12000:], "strades": self.st.get("strades", [])[-12000:], "ttrades": self.st.get("ttrades", [])[-12000:],
-               "utrades": self.st.get("utrades", [])[-12000:], "ukijkt": self.optie_u.reden, "vtrades": self.st.get("vtrades", [])[-12000:], "wtrades": self.st.get("wtrades", [])[-12000:], "xtrades": self.st.get("xtrades", [])[-12000:], "xstarts": self.st.get("xstarts", {}), "wgezien": self.st.get("wgezien", {}), "wvers": self.st.get("wvers", {}), "vkijkt": self.st.get("vkijkt", {}), "rwatch": self.st.get("rwatch", {}),
-               "ptrades": self.st.get("ptrades", [])[-12000:], "top10": self.top10.st if getattr(self, "top10", None) else {},
+               "ntrades": self.st.get("ntrades", [])[-40000:], "otrades": self.st.get("otrades", [])[-40000:],
+               "rtrades": self.st.get("rtrades", [])[-40000:], "strades": self.st.get("strades", [])[-40000:], "ttrades": self.st.get("ttrades", [])[-40000:],
+               "utrades": self.st.get("utrades", [])[-40000:], "ukijkt": self.optie_u.reden, "vtrades": self.st.get("vtrades", [])[-40000:], "wtrades": self.st.get("wtrades", [])[-40000:], "xtrades": self.st.get("xtrades", [])[-40000:], "xstarts": self.st.get("xstarts", {}), "wgezien": self.st.get("wgezien", {}), "wvers": self.st.get("wvers", {}), "vkijkt": self.st.get("vkijkt", {}), "rwatch": self.st.get("rwatch", {}),
+               "ptrades": self.st.get("ptrades", [])[-40000:], "top10": self.top10.st if getattr(self, "top10", None) else {},
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)
         for sec in _SECRETS:
