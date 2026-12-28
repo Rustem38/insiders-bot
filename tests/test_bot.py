@@ -1576,6 +1576,113 @@ class TestOptieT(unittest.TestCase):
         self.assertIn("+0.00 SOL · 0 trades", self.t.regels()[0])
 
 
+class TestOptieV(unittest.TestCase):
+    def setUp(self):
+        from insiders_bot import live, vroegebots
+        self.v, self.nu = vroegebots, [1_800_000_000.0]
+        self.b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: self.nu[0])
+        self.b.lp_plicht = False
+        self.oud, live.SOL_USD_EST["v"] = live.SOL_USD_EST["v"], 60.0
+        self.addCleanup(live.SOL_USD_EST.__setitem__, "v", self.oud)
+        self.o = self.b.optie_v
+
+    def pool(self, keer=1.0, start=40.0):
+        """Curve waarvan de koers `keer` maal die bij `start` virtuele SOL is."""
+        s = start * keer ** .5
+        return {"n_sol": s, "n_coin": 32.19e9 / s, "echt": s - 30}
+
+    def koop(self, n=7, **kw):
+        j = None
+        for i in range(n):
+            j = self.o.koop(f"BOT{i}", "COIN", self.pool(**kw), self.nu[0], self.nu[0]) or j
+        if j:
+            j["gecheckt"] = True
+            self.tik(1.1, j)
+        return j
+
+    def tik(self, sec, j, **kw):
+        self.nu[0] += sec
+        if kw:
+            self.o.nieuw(j, self.pool(**kw), self.nu[0])
+        self.o.stap(j, self.nu[0])
+
+    def test_zeven_verschillende_bots(self):
+        self.assertIsNone(self.koop(6))
+        self.assertIsNone(self.o.koop("BOT0", "COIN", self.pool(), self.nu[0], self.nu[0]))     # dezelfde bot telt één keer
+        j = self.koop(7)
+        self.assertEqual(j["status"], "open")
+        self.assertIsNone(self.o.koop("BOT9", "COIN", self.pool(), self.nu[0], self.nu[0]))     # elke coin één keer
+        self.assertEqual(len(self.o.trades), 1)
+
+    def test_te_duur_en_al_in_de_pool(self):
+        j = self.koop(start=130.0)
+        self.assertIn("te duur", j["reden"])
+        self.b.st["vtrades"], self.b.st["vkijkt"] = [], {}
+        for i in range(7):
+            k = self.o.koop(f"BOT{i}", "COIN", {**self.pool(), "klaar": True}, self.nu[0], self.nu[0])
+        self.o.stap(k, self.nu[0])
+        self.assertEqual(k["reden"], "al in de pool")
+
+    def test_alles_op_2x(self):
+        j = self.koop()
+        self.tik(5, j, keer=1.9)
+        self.assertNotIn("order", j)
+        self.tik(5, j, keer=2.2)
+        self.assertEqual(j["status"], "open")
+        self.tik(1.1, j)
+        self.assertEqual(j["reden"], "alles op 2x verkocht")
+        self.assertGreater(j["pnl"], 0.2)
+        self.assertIn("1 haalden 2x", self.o.regels()[0])
+
+    def test_stilstaande_coin_is_geen_winst(self):
+        j = self.koop()
+        self.tik(5, j, keer=1.7)
+        self.assertGreater(self.o.waarde(j), 0.1)
+        self.tik(301, j)
+        self.assertLessEqual(self.o.waarde(j), 0)
+        self.tik(24 * 3600, j)
+        self.assertEqual((j["reden"], j["x"]), ("24 uur voorbij", 1.0))
+        self.assertLess(j["pnl"], 0)
+
+    def test_curve_betaalt_niet_meer_dan_erin_zit(self):
+        j = self.koop()
+        self.nu[0] += 5
+        self.o.nieuw(j, {**self.pool(keer=9), "echt": 0.0}, self.nu[0])
+        self.o.stap(j, self.nu[0])
+        self.assertEqual(j["x"], 1.0)
+
+    def test_logs_en_curve(self):
+        import base64
+        g = lambda n: int(n).to_bytes(8, "little")
+        m, w = self.v.b58encode(b"\x07" * 32), self.v.b58encode(b"\x09" * 32)
+        d = self.v.TRADE + b"\x07" * 32 + g(3e8) + g(9e12) + b"\x01" + b"\x09" * 32 + g(1_800_000_000) + g(40e9) + g(8e14) + g(10e9) + g(5e14)
+        s, = self.v.curve_trades(["Program log: Instruction: Buy", "Program data: " + base64.b64encode(d).decode(), "Program data: xx"])
+        self.assertEqual((s["mint"], s["wallet"], s["koop"], s["t"]), (m, w, True, 1_800_000_000))
+        self.assertEqual(s["pool"], {"n_coin": 8e8, "n_sol": 40.0, "echt": 10.0})
+        self.assertEqual(self.v.lees_curve(bytes(8) + g(8e14) + g(40e9) + g(5e14) + g(10e9) + g(1e15) + b"\0"),
+                         {"n_coin": 8e8, "n_sol": 40.0, "echt": 10.0, "klaar": False})
+
+    def test_overstap_naar_de_pool(self):
+        import base64
+        j = self.koop()
+        mint = "Hu7o93UsaRNPFR6VYwBTZKbthdd9Yw3GgcWwZbCtpump"
+        j["mint"] = mint
+        curve = {"owner": self.v.PUMP, "data": [base64.b64encode(bytes(48) + b"\x01").decode(), "base64"]}
+        kluis = lambda n: {"data": {"parsed": {"info": {"tokenAmount": {"uiAmount": n}}}}}
+        pool = {"owner": self.v.PUMPSWAP, "data": [base64.b64encode(bytes(139) + b"\x05" * 32 + b"\x06" * 32 + bytes(50)).decode(), "base64"]}
+
+        def rpc(method, params, cost=1):
+            if method == "getAccountInfo":
+                self.assertEqual(params[0], self.v.pumpswap_pool(mint))
+                return {"value": pool}
+            return {"value": [curve] if len(params[0]) == 1 else [kluis(2e8), kluis(85.0)]}
+        self.o.rpc = rpc
+        self.o.ververs()
+        self.assertEqual((j["pool"]["n_coin"], j["pool"]["n_sol"]), (2e8, 85.0))
+        self.tik(1, j)
+        self.assertIn("order", j)
+
+
 class TestOptieU(unittest.TestCase):
     def setUp(self):
         from insiders_bot import coinstrategie, live

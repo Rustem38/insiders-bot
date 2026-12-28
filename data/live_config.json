@@ -49,5 +49,21 @@
  },
  "optie_t": {
   "wallets": []
+ },
+ "optie_v": {
+  "wallets": [
+   "8SvzHjy5FK9875uNEK5hbU1iszoDLSna6akxKt4LLb99",
+   "E6JasdE89MC5Jg1e6XthZ8Bb2zRMt4LU6Vr1hr8w8NYm",
+   "DPwSwdkQ4LxLLHcUtVZUBbVf21NJqu5wHaxvRxBWvxGn",
+   "EmAvjuW9Va1q3Ez75rW1smhaBsnh6nQfo3S8dxKDrPBy",
+   "BiwtJx89jM3j2QB9La6L6vsoUttmSRD1K9fueCR947E9",
+   "Fch2ZcMsRxhs2rkye599odVjbDTd1mpj9FsLLUsPc9nj",
+   "LamboxsEKMi6F8xqZjnNN4csiwJCFn71cvo3bxBWVMk",
+   "LM1o5j6agyQvQ6BCgpHE8z9WsYC5bFcVw1mupWLjKVH",
+   "AbuGAb9M4AgXBchk42pJ3NSGgQKbiW6Lgc48BtMMKqkN",
+   "AAAAAiUxPMfuCUqDJQfWFEwvpX3C7DjqgYttNQNgMK5X",
+   "Fz1ZncCrMApCr1K6QVtELoy8PejrRko7U7XAk5QNVZvT",
+   "89ucNf68tJ1dP81qW9CNTW8Rro8GBcWHmg7duutsDfMN"
+  ]
  }
 }
