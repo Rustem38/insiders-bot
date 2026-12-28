@@ -1726,7 +1726,21 @@ class TestOptieW(unittest.TestCase):
         self.o.nieuw(goed, {"n_coin": goed["pool"]["n_coin"] / 1.5, "n_sol": 85 * 1.5}, self.nu[0])
         self.o.stap(goed, self.nu[0])
         self.o.stap(goed, self.nu[0] + 1.1)
-        self.assertEqual(goed["reden"], "alles op 2x verkocht")
+        self.assertEqual(goed["status"], "open")                 # de helft is weg, de rest loopt door
+        self.assertAlmostEqual(goed["helft"], self.o.inzet * goed["peak"] / 2, places=3)
+        n = goed["pool"]["n_coin"] * 1.5
+        def koers(k):                                            # k keer de koers van de instap
+            self.nu[0] += 5
+            self.o.nieuw(goed, {"n_coin": n / k ** .5, "n_sol": 85 * k ** .5}, self.nu[0])
+            self.o.stap(goed, self.nu[0])
+            self.o.stap(goed, self.nu[0] + 1.1)
+        koers(4)
+        koers(3)
+        self.assertEqual(goed["status"], "open")                 # 25% onder de top
+        koers(2.7)
+        self.assertEqual(goed["reden"], "helft op 2x, rest 30% onder de top")
+        self.assertAlmostEqual(goed["pnl"], goed["helft"] + self.o.inzet / 2 * goed["x"] - self.o.inzet - 3 * self.o.fee, places=3)
+        self.assertGreater(goed["pnl"], self.o.inzet)
         self.assertIn("BOT ", self.o.regels()[1])
         self.assertIn("(1/1)", self.o.regels()[1])
         json.dump({"BOT": ["GOED"]}, open(f"{self.b.data_dir}/volumebots_oud.json", "w"))

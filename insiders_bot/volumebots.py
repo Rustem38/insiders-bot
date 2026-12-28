@@ -4,8 +4,8 @@ zoek() leest de laatste transacties van de coins die nu in de trend staan en sch
 MIN_RONDES keer kocht én verkocht naar data/volumebots_zoek.json.gz: {coin: {tx, van, tot, wie: {wallet: [koop, verkoop,
 SOL gekocht, SOL verkocht, eerste, laatste]}}}. Alleen lezen.
 
-Volumestart = optie W: kopen zodra een van deze bots aan een nieuwe coin begint, nooit boven $100K MC, alles op 2x, anders na
-24 uur. De lijst staat in data/volumebots.json: {wallet: [coins waar hij al in handelde]}. Elke bot heeft zijn eigen trades,
+Volumestart = optie W: kopen zodra een van deze bots aan een nieuwe coin begint, nooit boven $100K MC. De helft verkopen op
+2x, de rest zodra hij 30% onder zijn top zakt (Rus 28-12 08:18), anders na 24 uur. De lijst staat in data/volumebots.json: {wallet: [coins waar hij al in handelde]}. Elke bot heeft zijn eigen trades,
 ook als ze aan dezelfde coin beginnen, zodat te zien is welke bot de meeste winst geeft.
 """
 import asyncio
@@ -17,9 +17,10 @@ from concurrent.futures import ThreadPoolExecutor
 from .chainprice import PUMP
 from .lpveilig import PUMPSWAP
 from .startkoop import pool_van
-from .vroegebots import Vroegebots
+from .vroegebots import DOEL, HOUD, STIL, VERTRAGING, Vroegebots
 
 MIN_RONDES = 2
+ONDER_TOP = 0.7        # Rus 28-12: na de helft op 2x de rest verkopen op 30% onder de top
 WENNEN = 600           # een net gevolgde bot is al bezig in coins die we nog niet kennen: eerst alleen kijken
 
 
@@ -151,6 +152,26 @@ class Volumestart(Vroegebots):
         self.b.log(f"OPTIE W: volumebot {bot[:6]} begint in {mint[:8]}, kopen")
         return self.trades[-1]
 
+    def verkoop(self, j, x, nu):
+        if j.get("order"):
+            if nu < j["order"] + VERTRAGING:
+                return
+            j.pop("order")
+            if "helft" in j:
+                self.dicht(j, "helft op 2x, rest 30% onder de top", nu)
+            else:
+                j["helft"], j["tokens"] = round(x * self.inzet / 2, 4), j["tokens"] / 2
+                self.b.log(f"OPTIE W VERKOOP helft {j['mint'][:8]} op {x:.2f}x")
+        elif "helft" in j and x <= ONDER_TOP * j["peak"] or "helft" not in j and x >= DOEL and nu - j["t_handel"] <= STIL:
+            j["order"] = nu
+        elif nu - j["t_in"] >= HOUD:
+            self.dicht(j, "helft op 2x, rest na 24 uur" if "helft" in j else "24 uur voorbij", nu)
+
+    def waarde(self, j):
+        if j["status"] != "open" or "helft" not in j:
+            return super().waarde(j)
+        return j["helft"] + self.inzet / 2 * self.telt(j, self.b.clock()) - self.inzet - 3 * self.fee
+
     def geen_start(self):
         """Koop in een coin waar de bot al eerder in handelde (nagekeken in zijn geschiedenis): telt niet mee."""
         try:
@@ -168,12 +189,12 @@ class Volumestart(Vroegebots):
             return []
         self.geen_start()
         q = [(j, self.waarde(j)) for j in self.trades if j["status"] in ("open", "dicht")]
-        raak = lambda r: sum(1 for j, _ in r if "op 2x" in (j.get("reden") or ""))
+        raak = lambda r: sum(1 for j, _ in r if "helft" in j or "op 2x" in (j.get("reden") or ""))
         per = {}
         for j, v in q:
             per.setdefault(j["maker"], []).append((j, v))
         top = sorted(per.items(), key=lambda p: -sum(v for _, v in p[1]))
-        return [f"- W (kopen zodra een volumebot aan een coin begint, max $100K MC, alles op 2x): {sum(v for _, v in q):+.2f} SOL · {len(q)} trades · "
+        return [f"- W (kopen zodra een volumebot aan een coin begint, max $100K MC, helft op 2x, rest 30% onder de top): {sum(v for _, v in q):+.2f} SOL · {len(q)} trades · "
                 f"{raak(q)} haalden 2x · {n} bots gevolgd",
                 *([f"  - W per bot: " + ", ".join(f"{b[:6]} {sum(v for _, v in r):+.2f} ({raak(r)}/{len(r)})" for b, r in top[:25])] if top else [])]
 

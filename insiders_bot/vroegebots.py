@@ -127,11 +127,14 @@ class Vroegebots(Startkoop):
             return                       # tijdens de overstap naar de pool kan niemand handelen
         geld = opbrengst(p, j["tokens"])
         if p.get("echt") is not None:    # de curve betaalt nooit meer uit dan erin zit; onze eigen inzet is niet echt gestort
-            geld = min(geld, p["echt"] + self.inzet)
-        x = geld / self.inzet
+            geld = min(geld, p["echt"] + max(0.0, self.inzet - j.get("helft", 0)))
+        x = geld / (self.inzet / 2 if "helft" in j else self.inzet)
         j["x"], j["px_t"] = round(x, 3), round(nu)
         if nu - j["t_handel"] <= STIL:
             j["peak"] = max(j["peak"], round(x, 3))
+        self.verkoop(j, x, nu)
+
+    def verkoop(self, j, x, nu):
         if j.get("order"):
             if nu >= j["order"] + VERTRAGING:
                 j.pop("order")
