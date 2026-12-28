@@ -59,7 +59,7 @@ def vol(h, adres, van=None, tot=None, volgorde="asc", paginas=1):
     if van or tot:
         f["blockTime"] = {**({"gte": int(van)} if van else {}), **({"lt": int(tot)} if tot else {})}
     for _ in range(paginas):
-        o = {"transactionDetails": "full", "encoding": "json", "maxSupportedTransactionVersion": 0, "sortOrder": volgorde, "limit": 100, "filters": f}
+        o = {"transactionDetails": "full", "encoding": "json", "maxSupportedTransactionVersion": 1, "sortOrder": volgorde, "limit": 100, "filters": f}
         r = h._rpc("getTransactionsForAddress", [adres, {**o, **({"paginationToken": verder} if verder else {})}])
         if r is None:
             raise RuntimeError("geen antwoord")
