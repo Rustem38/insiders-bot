@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import sys
@@ -1687,6 +1688,83 @@ class TestOptieV(unittest.TestCase):
         self.assertEqual((j["pool"]["n_coin"], j["pool"]["n_sol"]), (2e8, 85.0))
         self.tik(1, j)
         self.assertIn("order", j)
+
+
+class TestOptieX(unittest.TestCase):
+    def setUp(self):
+        from insiders_bot import live
+        self.nu = [1_800_000_000.0]
+        self.b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: self.nu[0])
+        self.addCleanup(live.SOL_USD_EST.__setitem__, "v", live.SOL_USD_EST["v"])
+        live.SOL_USD_EST["v"] = 60.0
+        self.o = self.b.optie_x
+
+    def start(self, mint, sol=19.99):
+        r = self.o.start({"mint": mint, "wallet": "MAKER", "sol": sol, "t": self.nu[0], "pool": self.pool(30 + sol)}, self.nu[0])
+        for j in r or []:
+            j["gecheckt"] = True
+        return r
+
+    def pool(self, sol):
+        return {"n_sol": sol, "n_coin": 30 * 1.073e9 / sol, "echt": sol - 30}
+
+    def tik(self, sec, sol=None):
+        self.nu[0] += sec
+        for j in self.o.actief():
+            if sol:
+                self.o.nieuw(j, self.pool(sol), self.nu[0])
+        for j in list(self.o.actief()):
+            self.o.stap(j, self.nu[0])
+
+    def test_alleen_vaste_bedragen(self):
+        self.assertIsNone(self.start("Apump"))                # 19,99 hoort juist niet op pump te eindigen
+        self.assertIsNone(self.start("B", 5))
+        self.assertIsNone(self.start("C", 19.753))
+        self.assertEqual(len(self.start("D")), 2)
+        self.assertEqual(len(self.start("Epump", 19.358)), 2)
+        self.assertIsNone(self.start("D"))                    # maar een keer
+        self.assertEqual({k["mint"] for k in self.o.kijkers}, {"Apump", "C"})
+        self.tik(3601)
+        self.assertEqual(self.o.kijkers, [])
+
+    def test_sprong_en_verkoop(self):
+        wacht, direct = self.start("D")
+        self.tik(2)
+        self.assertEqual((direct["status"], wacht["status"]), ("open", "wacht"))
+        self.tik(45)
+        self.assertEqual(wacht["status"], "open")
+        self.assertLess(wacht["mc"], 6000)
+        self.tik(5, 104)
+        self.assertEqual(self.o.starts["D"]["sprong"][0], 52)
+        self.assertTrue(self.o.starts["D"]["zoek"])
+        self.tik(2)
+        self.assertGreater(direct["helft"], self.o.inzet)     # helft verkocht op ruim 4x
+        self.o.gevonden("D", "GROOT1", 54)
+        self.assertIn("GROOT1 1x", self.o.regels()[-1])
+        self.tik(5, 50)
+        self.tik(2)
+        self.assertEqual(direct["status"], "dicht")
+
+    def test_wachten_als_maker_weg_is(self):
+        wacht, direct = self.start("D")
+        self.tik(2)
+        self.tik(10, 30.5)
+        self.assertEqual(wacht["reden"], "maker verkocht al")
+        self.assertEqual(direct["status"], "open")
+        wacht, _ = self.start("E")
+        self.tik(5, 104)
+        self.assertEqual(wacht["reden"], "sprong was er al")
+        self.assertIn("X meteen kopen", self.o.regels()[1])
+
+    def test_startkoop_uit_logs(self):
+        from insiders_bot import grotestart
+        from insiders_bot.vroegebots import TRADE
+        g = lambda n: int(n).to_bytes(8, "little")
+        d = TRADE + bytes([7]) * 32 + g(19.99e9) + g(1) + b"\1" + bytes([9]) * 32 + g(1_800_000_000) + g(50e9) + g(6e14) + g(20e9) + g(5e14)
+        regel = lambda b: "Program data: " + base64.b64encode(b).decode()
+        self.assertIsNone(grotestart.startkoop([regel(d)]))
+        s = grotestart.startkoop([regel(grotestart.GEMAAKT + b"x"), regel(d)])
+        self.assertAlmostEqual(s["sol"], 19.99)
 
 
 class TestOptieW(unittest.TestCase):

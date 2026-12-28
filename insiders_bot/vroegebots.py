@@ -61,6 +61,7 @@ def pumpswap_pool(mint):
 
 class Vroegebots(Startkoop):
     LETTER = "V"
+    COMMIT = "confirmed"
     MAX_MC = 30_000        # Rus 25-12: boven $30K zijn we te laat
 
     @property
@@ -117,7 +118,7 @@ class Vroegebots(Startkoop):
                 if mc > self.MAX_MC:
                     j["status"], j["reden"] = "gemist", f"te duur (${mc:,.0f})"
                     return
-                if not self.b.lp_mag(j):
+                if not self.lp_ok(j):
                     return
                 n = tokens_voor(p, self.inzet)
                 j.update(status="open", tokens=n, entry=self.inzet / n, t_in=nu, lag_s=round(nu - j["first"], 1), x=1.0, peak=1.0,
@@ -134,6 +135,9 @@ class Vroegebots(Startkoop):
         if nu - j["t_handel"] <= STIL:
             j["peak"] = max(j["peak"], round(x, 3))
         self.verkoop(j, x, nu)
+
+    def lp_ok(self, j):
+        return self.b.lp_mag(j)
 
     def verkoop(self, j, x, nu):
         if j.get("order"):
@@ -249,7 +253,7 @@ class Vroegebots(Startkoop):
                         for soort, a in want - volgt:
                             nr += 1
                             vraagt[nr] = (soort, a)
-                            m, p = ("logsSubscribe", [{"mentions": [a]}, {"commitment": "confirmed"}]) if soort == "wallet" else \
+                            m, p = ("logsSubscribe", [{"mentions": [a]}, {"commitment": self.COMMIT}]) if soort == "wallet" else \
                                 ("accountSubscribe", [a, {"encoding": "base64" if soort == "curve" else "jsonParsed", "commitment": "processed"}])
                             await ws.send(json.dumps({"jsonrpc": "2.0", "id": nr, "method": m, "params": p}))
                         for sid in [i for i, x in subs.items() if x not in want]:
