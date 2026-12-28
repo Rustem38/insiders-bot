@@ -277,3 +277,7 @@ AqFvRXSZykzPKudXbBLgT1QRZ6B9YUzzoLAVTNkP4oaL  # auto-groep 54: betaalde bundels 
 EsynuVtJPpuU8xxmKnRF5mcJCyN19wh3CfNngEw4C2rM  # auto-groep 64: betaalde bundels in 3 coins
 HYkyzabqDL6ZKzmDvRrFkTbKBSgW7EYPdAcNznX6347L  # auto-groep 86: betaalde bundels in 2 coins
 HyzXbqp2azs99WLL7i1DpRW6Zxstcc5W9AZ4jJXtx9r2  # auto-groep 99: betaalde bundels in 2 coins
+4gKjjye5GDXR15s1VgB3ZMKVBf97H4DUfAZcst4KSRdW  # auto-groep 59: betaalde bundels in 4 coins
+AsTFardcJxVMuVAaVRgP5KKnBADCZxorXpFonhjK3WLm  # auto-groep 59: betaalde bundels in 4 coins
+3DTenC7mUBW7mB2RAhY8Pz8GcoMMFhwVVareJE3xrCS6  # auto-groep 80: betaalde bundels in 2 coins
+G2bA8jt7VSyeZonQAPQao5LSy3CfePT8zjiX7RZVjpKS  # auto-groep 80: betaalde bundels in 2 coins
