@@ -1710,6 +1710,8 @@ class TestOptieW(unittest.TestCase):
         self.assertIsNone(self.handel("NIEUW", bot="BOT2"))
         self.nu[0] += 700
         self.assertIsNotNone(self.handel("NIEUW2", bot="BOT2"))      # elke bot zijn eigen trades
+        json.dump({"BOT": ["OUD", "OUD2"], "BOT2": []}, open(f"{self.b.data_dir}/volumebots.json", "w"))
+        self.assertIsNone(self.handel("OUD2"))            # lijst later aangevuld
 
     def test_grens_100k_en_per_bot(self):
         self.handel("X")
@@ -1727,6 +1729,9 @@ class TestOptieW(unittest.TestCase):
         self.assertEqual(goed["reden"], "alles op 2x verkocht")
         self.assertIn("BOT ", self.o.regels()[1])
         self.assertIn("(1/1)", self.o.regels()[1])
+        json.dump({"BOT": ["GOED"]}, open(f"{self.b.data_dir}/volumebots_oud.json", "w"))
+        self.assertIn("0 trades", self.o.regels()[0])
+        self.assertEqual(goed["status"], "ongeldig")
 
     def test_heen_en_weer(self):
         import types

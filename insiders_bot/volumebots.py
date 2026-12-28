@@ -105,15 +105,29 @@ class Volumestart(Vroegebots):
             del g["coins"][m]
         if not nieuw or not koop or nu - g["vanaf"] < WENNEN or pool is None:
             return None
+        if mint in self.bots().get(bot, []):          # lijst later aangevuld met oudere coins van deze bot
+            return None
         self.trades.append({"mint": mint, "maker": bot, "opt": "W", "how": "volumebot begon", "maker_px": None, "first": eerst, "t_signal": nu,
                             "status": "wacht", "x": None, "peak": None, "pool": pool})
         self.b.log(f"OPTIE W: volumebot {bot[:6]} begint in {mint[:8]}, kopen")
         return self.trades[-1]
 
+    def geen_start(self):
+        """Koop in een coin waar de bot al eerder in handelde (nagekeken in zijn geschiedenis): telt niet mee."""
+        try:
+            with open(f"{self.b.data_dir}/volumebots_oud.json") as f:
+                oud = json.load(f)
+        except Exception:
+            return
+        for j in self.trades:
+            if j["status"] in ("open", "dicht") and j["mint"] in oud.get(j["maker"], []):
+                j["status"], j["reden"] = "ongeldig", "geen start: de bot zat er al eerder in"
+
     def regels(self):
         n = len(self.bots())
         if not n and not self.trades:
             return []
+        self.geen_start()
         q = [(j, self.waarde(j)) for j in self.trades if j["status"] in ("open", "dicht")]
         raak = lambda r: sum(1 for j, _ in r if "op 2x" in (j.get("reden") or ""))
         per = {}
