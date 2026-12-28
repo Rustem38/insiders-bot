@@ -1721,6 +1721,7 @@ class TestOptieX(unittest.TestCase):
         self.assertIsNone(self.start("B", 5))
         self.assertIsNone(self.start("C", 19.753))
         self.assertEqual(len(self.start("D")), 2)
+        self.assertEqual(self.start("F", 20.0)[0]["bedrag"], 20.0)   # sinds 28-12 16:33 ook precies 20
         self.assertEqual(len(self.start("Epump", 19.358)), 2)
         self.assertIsNone(self.start("D"))                    # maar een keer
         self.assertEqual({k["mint"] for k in self.o.kijkers}, {"Apump", "C"})

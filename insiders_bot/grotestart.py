@@ -16,7 +16,7 @@ from .vroegebots import TRADE, curve_trades
 MUNTBAAS = "TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM"      # tekent bij elke nieuwe coin van Pump.fun, en verder nooit
 GEMAAKT = bytes.fromhex("1b72a94ddeeb6376")                  # CreateEvent
 SPRONG = 40.0          # zoveel SOL in één koop = de grote koper
-BEDRAGEN = {19.99: False, 19.88: False, 19.358: True, 20.938: True, 18.42: True}      # startkopen (zonder kosten) waar de sprong op volgde, 28-12
+BEDRAGEN = {19.99: False, 20.0: False, 19.88: False, 19.358: True, 20.938: True, 18.42: True}      # startkopen (zonder kosten) waar de sprong op volgde, 28-12
 
 
 def bedragen(logs):
