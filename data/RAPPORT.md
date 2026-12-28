@@ -1,13 +1,13 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-28 06:43 UTC · test loopt 9.9 dagen
+Bijgewerkt: 2026-12-28 07:17 UTC · test loopt 10.0 dagen
 
 | | |
 | --- | --- |
-| Afgesloten trades | 53 (winst 8, verlies 45) |
+| Afgesloten trades | 54 (winst 9, verlies 45) |
 | Open trades | 8 |
-| Winst/verlies | +16257489.743 SOL bij 0.25 SOL per trade |
-| Gem. onze x | 1217243.42x |
+| Winst/verlies | +16257491.040 SOL bij 0.25 SOL per trade |
+| Gem. onze x | 1194701.99x |
 | Gem. insider x | 0.62x |
 | Test geslaagd? | JA (doel: winst na kosten, min. 50 trades) |
 
@@ -15,6 +15,7 @@ Bijgewerkt: 2026-12-28 06:43 UTC · test loopt 9.9 dagen
 
 | Token | Insider | Reden | Onze x | Insider x | Winst SOL |
 | --- | --- | --- | --- | --- | --- |
+| [7gEDWV…](https://dexscreener.com/solana/7gEDWVEaXFi9AtSeG7hZyUgESYG1DJXXtqJAFf4tpump) | [EcJWNt…](https://solscan.io/account/EcJWNtETrzdbj8s2dXpaE4Tu4r7fxALD6TNw9H8S6ksz) | take profit 6.4x | 6.146x | ?x | +1.2967 |
 | [81VmNd…](https://dexscreener.com/solana/81VmNdarw4KrxM9wWvyH9BmNqbb167mcvQFkxZXSpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | stop-loss 0.57x | 0.538x | ?x | -0.1165 |
 | [7P12fg…](https://dexscreener.com/solana/7P12fgaAvRmVHodRKggtqL4nziJBYWGwrYizbWAmpump) | [EcJWNt…](https://solscan.io/account/EcJWNtETrzdbj8s2dXpaE4Tu4r7fxALD6TNw9H8S6ksz) | stop-loss 0.03x | 0.021x | ?x | -0.2466 |
 | [35TkQQ…](https://dexscreener.com/solana/35TkQQ5ZxkVUyoMxMNvxLhv62Zr5ontw4FydHKvopump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | stop-loss 0.59x | 0.558x | ?x | -0.1113 |
@@ -44,4 +45,3 @@ Bijgewerkt: 2026-12-28 06:43 UTC · test loopt 9.9 dagen
 | [CMSiVy…](https://dexscreener.com/solana/CMSiVyVUtwz8UB8WVp3EcPhTsbnyCsAn683K9Qyrpump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.767x | ?x | -0.0587 |
 | [29A2P8…](https://dexscreener.com/solana/29A2P8CkpwMhZ975cWRHde1dbSe6cz5yWpvUqqA4pump) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | maximale looptijd (geen swaps meer) | 0.903x | ?x | -0.0244 |
 | [DdcZrt…](https://dexscreener.com/solana/DdcZrtzYyZtjLqEmpEegbF5rGz6moTanGMRiV5PXMASS) | [CZH58u…](https://solscan.io/account/CZH58u4YinuqCBdGoRpSrAcxJPcFy444zHhatUtCMJ8A) | stop-loss 0.46x | 0.436x | ?x | -0.1420 |
-| [SPCXxc…](https://dexscreener.com/solana/SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb) | [DAEdBm…](https://solscan.io/account/DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC) | take profit 43099269.9x | 41474495.783x | ?x | +10451572.6853 |
