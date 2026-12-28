@@ -248,8 +248,8 @@ def main():
             return
         if a.wallets[0] == "curvebot":
             from insiders_bot import curvebot
-            if a.wallets[1:] == ["score"]:
-                curvebot.poolscore(helius())
+            if a.wallets[1] == "score":
+                curvebot.poolscore(helius(), *a.wallets[2:4])
                 return
             for w in a.wallets[1:]:
                 curvebot.run(helius(), *[f(x) for f, x in zip((str, float), w.split(":"))])
