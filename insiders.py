@@ -246,6 +246,10 @@ def main():
             from insiders_bot import volumebots
             volumebots.zoek(helius())
             return
+        if a.wallets[0] == "grotestart":
+            from insiders_bot import grotestart
+            grotestart.terug(helius(), *map(float, a.wallets[1:3]))
+            return
         if a.wallets[0] == "curvebot":
             from insiders_bot import curvebot
             if a.wallets[1] == "zoek":
