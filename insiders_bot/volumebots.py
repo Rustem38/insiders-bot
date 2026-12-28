@@ -17,10 +17,9 @@ from concurrent.futures import ThreadPoolExecutor
 from .chainprice import PUMP
 from .lpveilig import PUMPSWAP
 from .startkoop import pool_van
-from .vroegebots import DOEL, HOUD, STIL, VERTRAGING, Vroegebots
+from .vroegebots import Vroegebots
 
 MIN_RONDES = 2
-ONDER_TOP = 0.7        # Rus 28-12: na de helft op 2x de rest verkopen op 30% onder de top
 WENNEN = 600           # een net gevolgde bot is al bezig in coins die we nog niet kennen: eerst alleen kijken
 
 
@@ -151,26 +150,6 @@ class Volumestart(Vroegebots):
                             "status": "wacht", "x": None, "peak": None, "pool": pool})
         self.b.log(f"OPTIE W: volumebot {bot[:6]} begint in {mint[:8]}, kopen")
         return self.trades[-1]
-
-    def verkoop(self, j, x, nu):
-        if j.get("order"):
-            if nu < j["order"] + VERTRAGING:
-                return
-            j.pop("order")
-            if "helft" in j:
-                self.dicht(j, "helft op 2x, rest 30% onder de top", nu)
-            else:
-                j["helft"], j["tokens"] = round(x * self.inzet / 2, 4), j["tokens"] / 2
-                self.b.log(f"OPTIE W VERKOOP helft {j['mint'][:8]} op {x:.2f}x")
-        elif "helft" in j and x <= ONDER_TOP * j["peak"] or "helft" not in j and x >= DOEL and nu - j["t_handel"] <= STIL:
-            j["order"] = nu
-        elif nu - j["t_in"] >= HOUD:
-            self.dicht(j, "helft op 2x, rest na 24 uur" if "helft" in j else "24 uur voorbij", nu)
-
-    def waarde(self, j):
-        if j["status"] != "open" or "helft" not in j:
-            return super().waarde(j)
-        return j["helft"] + self.inzet / 2 * self.telt(j, self.b.clock()) - self.inzet - 3 * self.fee
 
     def geen_start(self):
         """Koop in een coin waar de bot al eerder in handelde (nagekeken in zijn geschiedenis): telt niet mee."""

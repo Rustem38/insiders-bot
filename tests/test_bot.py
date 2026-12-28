@@ -1623,15 +1623,21 @@ class TestOptieV(unittest.TestCase):
         self.o.stap(k, self.nu[0])
         self.assertEqual(k["reden"], "al in de pool")
 
-    def test_alles_op_2x(self):
+    def test_helft_op_2x_rest_30_onder_de_top(self):
         j = self.koop()
         self.tik(5, j, keer=1.9)
         self.assertNotIn("order", j)
         self.tik(5, j, keer=2.2)
-        self.assertEqual(j["status"], "open")
+        self.assertNotIn("helft", j)
         self.tik(1.1, j)
-        self.assertEqual(j["reden"], "alles op 2x verkocht")
-        self.assertGreater(j["pnl"], 0.2)
+        self.assertGreater(j["helft"], self.o.inzet)
+        self.tik(5, j, keer=4)
+        self.tik(5, j, keer=3)                                   # 25% onder de top
+        self.assertNotIn("order", j)
+        self.tik(5, j, keer=2.7)
+        self.tik(1.1, j)
+        self.assertEqual(j["reden"], "helft op 2x, rest 30% onder de top")
+        self.assertGreater(j["pnl"], self.o.inzet)
         self.assertIn("1 haalden 2x", self.o.regels()[0])
 
     def test_stilstaande_coin_is_geen_winst(self):

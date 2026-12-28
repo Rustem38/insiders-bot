@@ -1,7 +1,7 @@
 """Optie V (Rus 28-12): kopen zodra NODIG van de 12 vroege bots in dezelfde Pump.fun-coin zitten, nog vóór de pool.
 
 Gemeten op 27-12, deel dat de pool haalde: 13% bij 7+ bots, 8% bij 5+, 2,8% bij minstens 1.
-Alles op 2x verkopen, anders na 24 uur; nooit instappen boven MAX_MC.
+De helft op 2x verkopen, de rest zodra hij 30% onder zijn top zakt (Rus 28-12 08:26), anders na 24 uur; nooit instappen boven MAX_MC.
 
 De bots volgen we via hun logs: Pump.fun zet bij elke koop de coin en de voorraden in de melding, dus daar is geen
 extra verzoek voor nodig. De koers komt rechtstreeks uit de curve (en na de overstap uit de kluizen van de PumpSwap-pool),
@@ -19,6 +19,7 @@ from .startkoop import Startkoop, opbrengst, tokens_voor
 NODIG = 5              # Rus 28-12 05:50 "zo vroeg mogelijk"; was 7, maar 3 van de 12 bots handelen niet meer
 VERTRAGING = 1.0
 DOEL = 2.0
+ONDER_TOP = 0.7        # Rus 28-12: na de helft op 2x de rest verkopen op 30% onder de top
 HOUD = 24 * 3600
 STIL = 300             # zoveel seconden geen trade in de coin = de handel staat stil
 TE_LAAT = 60
@@ -136,13 +137,18 @@ class Vroegebots(Startkoop):
 
     def verkoop(self, j, x, nu):
         if j.get("order"):
-            if nu >= j["order"] + VERTRAGING:
-                j.pop("order")
-                self.dicht(j, "alles op 2x verkocht", nu)
-        elif x >= DOEL and nu - j["t_handel"] <= STIL:
+            if nu < j["order"] + VERTRAGING:
+                return
+            j.pop("order")
+            if "helft" in j:
+                self.dicht(j, "helft op 2x, rest 30% onder de top", nu)
+            else:
+                j["helft"], j["tokens"] = round(x * self.inzet / 2, 4), j["tokens"] / 2
+                self.b.log(f"OPTIE {self.LETTER} VERKOOP helft {j['mint'][:8]} op {x:.2f}x")
+        elif "helft" in j and x <= ONDER_TOP * j["peak"] or "helft" not in j and x >= DOEL and nu - j["t_handel"] <= STIL:
             j["order"] = nu
         elif nu - j["t_in"] >= HOUD:
-            self.dicht(j, "24 uur voorbij", nu)
+            self.dicht(j, "helft op 2x, rest na 24 uur" if "helft" in j else "24 uur voorbij", nu)
 
     def dicht(self, j, why, nu):
         j["x"] = self.telt(j, nu)
@@ -156,6 +162,8 @@ class Vroegebots(Startkoop):
     def waarde(self, j):
         if j["status"] == "dicht":
             return j.get("pnl", 0)
+        if j["status"] == "open" and "helft" in j:
+            return j["helft"] + self.inzet / 2 * self.telt(j, self.b.clock()) - self.inzet - 3 * self.fee
         return self.inzet * (self.telt(j, self.b.clock()) - 1) - 2 * self.fee if j["status"] == "open" else 0.0
 
     def regels(self):
@@ -164,8 +172,8 @@ class Vroegebots(Startkoop):
             return []
         q = [j for j in self.trades if j["status"] in ("open", "dicht")]
         v = [self.waarde(j) for j in q]
-        return [f"- V (kopen als {NODIG} van de {len(w)} vroege bots in een coin zitten, vóór de pool, alles op 2x): {sum(v):+.2f} SOL · "
-                f"{len(q)} trades · {sum(1 for j in q if 'op 2x' in (j.get('reden') or ''))} haalden 2x · "
+        return [f"- V (kopen als {NODIG} van de {len(w)} vroege bots in een coin zitten, vóór de pool, helft op 2x, rest 30% onder de top): {sum(v):+.2f} SOL · "
+                f"{len(q)} trades · {sum(1 for j in q if 'helft' in j or 'op 2x' in (j.get('reden') or ''))} haalden 2x · "
                 f"W {sum(1 for a in v if a > 0.01)} / V {sum(1 for a in v if a < -0.01)} · {len(self.kijkt)} coins bekeken"]
 
     # -- netwerk
