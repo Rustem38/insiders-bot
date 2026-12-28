@@ -1766,6 +1766,29 @@ class TestOptieW(unittest.TestCase):
         self.assertEqual([j["maker"] for j in self.o.echte()], ["BOT2"])       # de eerste bot telt
         self.assertEqual(per_bot.count("(0/1)"), 2)                            # maar per bot zien we allebei
 
+    def test_uurbot_alles_op_4x(self):
+        baas, = self.v.ALLES_OP
+        self.handel("X", bot=baas)
+        self.nu[0] += 700
+        j = self.handel("COIN", bot=baas)
+        j["gecheckt"] = True
+        self.o.stap(j, self.nu[0] + 1.1)
+        n = j["pool"]["n_coin"]
+        def koers(k):
+            self.nu[0] += 5
+            self.o.nieuw(j, {"n_coin": n / k ** .5, "n_sol": 85 * k ** .5}, self.nu[0])
+            self.o.stap(j, self.nu[0])
+            self.o.stap(j, self.nu[0] + 1.1)
+        koers(3)
+        koers(1.5)
+        self.assertEqual(j["status"], "open")                    # geen helft op 2x, geen 30% onder de top
+        self.assertNotIn("helft", j)
+        self.assertIn("(1/1)", self.o.regels()[1])
+        koers(4.3)
+        self.assertEqual(j["reden"], "alles op 4x verkocht")
+        self.assertAlmostEqual(j["pnl"], self.o.inzet * (j["x"] - 1) - 2 * self.o.fee, places=3)
+        self.assertGreater(j["pnl"], 0.7)
+
     def test_elk_uur_een_verse_wallet(self):
         json.dump({"BAAS": {"sol": 0.55, "nu": ["W1", self.nu[0]]}}, open(f"{self.b.data_dir}/volumebots_betalers.json", "w"))
         self.assertEqual(self.o.wallets(), {"BOT", "BOT2", "BAAS", "W1"})
