@@ -1,11 +1,11 @@
 # Testrapport insiders bot (geen echt geld)
 
-Bijgewerkt: 2026-12-28 08:21 UTC · test loopt 10.0 dagen
+Bijgewerkt: 2026-12-28 08:47 UTC · test loopt 10.0 dagen
 
 | | |
 | --- | --- |
 | Afgesloten trades | 56 (winst 10, verlies 46) |
-| Open trades | 8 |
+| Open trades | 9 |
 | Winst/verlies | +16257496.265 SOL bij 0.25 SOL per trade |
 | Gem. onze x | 1152034.47x |
 | Gem. insider x | 0.62x |
