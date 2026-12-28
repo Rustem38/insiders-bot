@@ -246,6 +246,20 @@ def main():
             from insiders_bot import volumebots
             volumebots.zoek(helius())
             return
+        if a.wallets[0] == "lp":
+            import json
+            from insiders_bot import lpveilig
+            h, uit = helius(), {}
+            van = lpveilig.van_launchpad(h._rpc, a.wallets[1:])
+            for m in a.wallets[1:]:
+                try:
+                    p = None if m in van else lpveilig.hoofdpool(m)
+                    uit[m] = van.get(m) or ("geburnd" if p and lpveilig.geburnd(h._rpc, p) else "")
+                except Exception as e:
+                    uit[m] = type(e).__name__
+            json.dump(uit, open("data/volumebots_lp.json", "w"))
+            print(uit)
+            return
         if a.wallets[0] == "overgeslagen":
             botstart.overgeslagen(helius(), a.wallets[1])
             return

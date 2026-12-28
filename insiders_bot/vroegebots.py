@@ -59,6 +59,9 @@ def pumpswap_pool(mint):
 
 
 class Vroegebots(Startkoop):
+    LETTER = "V"
+    MAX_MC = 30_000        # Rus 25-12: boven $30K zijn we te laat
+
     @property
     def trades(self):
         return self.b.st.setdefault("vtrades", [])
@@ -91,7 +94,7 @@ class Vroegebots(Startkoop):
         self.trades.append({"mint": mint, "maker": wallet, "opt": "V", "how": f"{len(c['w'])} vroege bots kochten", "maker_px": None,
                             "first": eerst, "t_signal": nu, "status": "wacht", "x": None, "peak": None, "pool": pool,
                             "duur": round(nu - c["t"])})
-        self.b.log(f"OPTIE V: {len(c['w'])} vroege bots in {mint[:8]}, {round(nu - c['t'])} s na de eerste, kopen")
+        self.b.log(f"OPTIE {self.LETTER}: {len(c['w'])} vroege bots in {mint[:8]}, {round(nu - c['t'])} s na de eerste, kopen")
         return self.trades[-1]
 
     def nieuw(self, j, p, nu):
@@ -102,7 +105,6 @@ class Vroegebots(Startkoop):
         o.update(p)
 
     def stap(self, j, nu):
-        from .live import BRON_MAX_MC
         p = j["pool"]
         if j["status"] == "wacht":
             if p.get("klaar"):
@@ -111,7 +113,7 @@ class Vroegebots(Startkoop):
                 j["status"], j["reden"] = "gemist", "te laat"
             elif nu >= j["t_signal"] + VERTRAGING and j.get("gecheckt") and p.get("n_coin"):
                 mc = self.mc(p)
-                if mc > BRON_MAX_MC:
+                if mc > self.MAX_MC:
                     j["status"], j["reden"] = "gemist", f"te duur (${mc:,.0f})"
                     return
                 if not self.b.lp_mag(j):
@@ -119,7 +121,7 @@ class Vroegebots(Startkoop):
                 n = tokens_voor(p, self.inzet)
                 j.update(status="open", tokens=n, entry=self.inzet / n, t_in=nu, lag_s=round(nu - j["first"], 1), x=1.0, peak=1.0,
                          mc=round(mc), t_handel=round(nu))
-                self.b.log(f"OPTIE V PAPER KOOP {j['mint'][:8]} op ${mc:,.0f} MC, {j['lag_s']} s na de laatste bot")
+                self.b.log(f"OPTIE {self.LETTER} PAPER KOOP {j['mint'][:8]} op ${mc:,.0f} MC, {j['lag_s']} s na de bot")
             return
         if j["status"] != "open" or not p.get("n_coin") or (p.get("klaar") and not p.get("sol")):
             return                       # tijdens de overstap naar de pool kan niemand handelen
@@ -143,7 +145,7 @@ class Vroegebots(Startkoop):
         j["x"] = self.telt(j, nu)
         j["pnl"] = round(self.waarde(j), 4)
         j["status"], j["reden"], j["t_uit"] = "dicht", why, round(nu)
-        self.b.log(f"OPTIE V VERKOOP {j['mint'][:8]} {j['x']}x: {why} ({j['pnl']:+} SOL)")
+        self.b.log(f"OPTIE {self.LETTER} VERKOOP {j['mint'][:8]} {j['x']}x: {why} ({j['pnl']:+} SOL)")
 
     def telt(self, j, nu):
         return min(j["x"], 1.0) if nu - j.get("t_handel", 0) > STIL else j["x"]
@@ -179,11 +181,14 @@ class Vroegebots(Startkoop):
                     continue
                 j = self.koop(wallet, s["mint"], s["pool"], s["t"], self.b.clock())
                 if j:
-                    await asyncio.sleep(VERTRAGING)
-                    await asyncio.to_thread(self.ververs, [j])          # stand van nu, na onze vertraging
-                    j["gecheckt"] = True
+                    await self.instap(j)
         except Exception as e:
-            self.b.log(f"FOUT in optie V (gaat door): {type(e).__name__}: {e}")
+            self.b.log(f"FOUT in optie {self.LETTER} (gaat door): {type(e).__name__}: {e}")
+
+    async def instap(self, j):
+        await asyncio.sleep(VERTRAGING)
+        await asyncio.to_thread(self.ververs, [j])          # stand van nu, na onze vertraging
+        j["gecheckt"] = True
 
     def ververs(self, js=None):
         """Curves en kluizen opnieuw lezen. Is een curve klaar, dan meteen de pool erbij zoeken."""
@@ -201,7 +206,7 @@ class Vroegebots(Startkoop):
             if a and a.get("owner") == PUMPSWAP:
                 d = base64.b64decode(a["data"][0])
                 j["pool"] = {"coin": b58encode(d[139:171]), "sol": b58encode(d[171:203]), "klaar": True}
-                self.b.log(f"optie V: {j['mint'][:8]} haalde de pool")
+                self.b.log(f"optie {self.LETTER}: {j['mint'][:8]} haalde de pool")
         in_pool = [j for j in js if j["pool"].get("sol")]
         for i in range(0, len(in_pool), 50):
             deel = in_pool[i:i + 50]
@@ -274,5 +279,5 @@ class Vroegebots(Startkoop):
                         for j in self.actief():
                             self.stap(j, self.b.clock())
             except Exception as e:
-                self.b.log(f"optie V: verbinding weg, opnieuw over 3 s: {type(e).__name__}: {e}")
+                self.b.log(f"optie {self.LETTER}: verbinding weg, opnieuw over 3 s: {type(e).__name__}: {e}")
                 await asyncio.sleep(3)

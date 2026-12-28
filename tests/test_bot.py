@@ -1683,6 +1683,58 @@ class TestOptieV(unittest.TestCase):
         self.assertIn("order", j)
 
 
+class TestOptieW(unittest.TestCase):
+    def setUp(self):
+        from insiders_bot import live, volumebots
+        self.v, self.nu = volumebots, [1_800_000_000.0]
+        self.b = live.Live("k", data_dir=tempfile.mkdtemp(), clock=lambda: self.nu[0])
+        self.b.lp_plicht = False
+        json.dump({"BOT": ["OUD"], "BOT2": []}, open(f"{self.b.data_dir}/volumebots.json", "w"))
+        self.addCleanup(live.SOL_USD_EST.__setitem__, "v", live.SOL_USD_EST["v"])
+        live.SOL_USD_EST["v"] = 60.0
+        self.o = self.b.optie_w
+
+    def handel(self, mint, bot="BOT", koop=True, mc=50_000):
+        n = (85 * 60e9 / mc)
+        return self.o.handel(bot, mint, koop, {"coin": "KC", "sol": "KS", "n_coin": n, "n_sol": 85.0}, self.nu[0], self.nu[0])
+
+    def test_alleen_het_begin(self):
+        self.assertIsNone(self.handel("BEZIG"))           # net gevolgd: eerst kijken waar hij al in zit
+        self.nu[0] += 700
+        self.assertIsNone(self.handel("BEZIG"))
+        self.assertIsNone(self.handel("OUD"))
+        self.assertIsNone(self.handel("VERKOOP", koop=False))
+        self.assertIsNone(self.handel("VERKOOP"))
+        self.assertIsNotNone(self.handel("NIEUW"))
+        self.assertIsNone(self.handel("NIEUW"))
+        self.assertIsNone(self.handel("NIEUW", bot="BOT2"))
+        self.nu[0] += 700
+        self.assertIsNotNone(self.handel("NIEUW2", bot="BOT2"))      # elke bot zijn eigen trades
+
+    def test_grens_100k_en_per_bot(self):
+        self.handel("X")
+        self.nu[0] += 700
+        duur, goed = self.handel("DUUR", mc=101_000), self.handel("GOED", mc=95_000)
+        for j in (duur, goed):
+            j["gecheckt"] = True
+            self.o.stap(j, self.nu[0] + 1.1)
+        self.assertIn("te duur", duur["reden"])
+        self.assertEqual(goed["status"], "open")
+        self.nu[0] += 60
+        self.o.nieuw(goed, {"n_coin": goed["pool"]["n_coin"] / 1.5, "n_sol": 85 * 1.5}, self.nu[0])
+        self.o.stap(goed, self.nu[0])
+        self.o.stap(goed, self.nu[0] + 1.1)
+        self.assertEqual(goed["reden"], "alles op 2x verkocht")
+        self.assertIn("BOT ", self.o.regels()[1])
+        self.assertIn("(1/1)", self.o.regels()[1])
+
+    def test_heen_en_weer(self):
+        import types
+        s = lambda w, side, t: types.SimpleNamespace(wallet=w, side=side, sol_amount=0.1, timestamp=t)
+        r = self.v.rondes([s("A", "buy", 1), s("A", "sell", 2), s("A", "buy", 3), s("A", "sell", 4), s("B", "buy", 1), s("B", "buy", 2), s("B", "sell", 3)])
+        self.assertEqual(r, {"A": [2, 2, 0.2, 0.2, 1, 4]})
+
+
 class TestOptieU(unittest.TestCase):
     def setUp(self):
         from insiders_bot import coinstrategie, live
