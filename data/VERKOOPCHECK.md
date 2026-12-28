@@ -1,6 +1,6 @@
 # Verkoopcheck
 
-Gemaakt 28-12 07:36 UTC, laatste 1500 transacties per coin.
+Gemaakt 28-12 08:37 UTC, laatste 1500 transacties per coin.
 
 ## 8aSkDRtPEKiF22nszQ4UvCwPtjBKxmfTpCEMTuvfqKeY
 
@@ -131,7 +131,7 @@ Gemaakt 28-12 07:36 UTC, laatste 1500 transacties per coin.
 ## 5qZMBQ7ukV5sdmubuqrxXYkFQkQe4o47fwfmhWDspump
 
 ## AEgcobhS459j8bywevVetVZeBpuhBAarvLoMKUvspump
-- paar: pumpswap/OPENAI 9JSU2joT mc $None liq $None 24u {'buys': 807, 'sells': 646} 1u {'buys': 9, 'sells': 9}
+- paar: pumpswap/OPENAI 9JSU2joT mc $None liq $None 24u {'buys': 809, 'sells': 650} 1u {'buys': 2, 'sells': 4}
 
 ## 412eiW7gsnpTzW8ydKS77y7WbY1coRGvfYrLdqdJ3G3Y
 - paar: pumpfun/SOL 61ZGXb2b mc $4574.14 liq $None 24u {'buys': 32, 'sells': 21} 1u {'buys': 0, 'sells': 0}
@@ -140,13 +140,13 @@ Gemaakt 28-12 07:36 UTC, laatste 1500 transacties per coin.
 - paar: pumpfun/SOL 5mGjv8Lh mc $2397.03 liq $None 24u {'buys': 11, 'sells': 8} 1u {'buys': 0, 'sells': 0}
 
 ## hf34pZHnV4entu9bdp4pFEmeKpivEUeSUhASgWopump
-- paar: pumpswap/SOL 91b1Q46q mc $184759 liq $32091.52 24u {'buys': 35, 'sells': 24} 1u {'buys': 0, 'sells': 0}
+- paar: pumpswap/SOL 91b1Q46q mc $179599 liq $31398.66 24u {'buys': 35, 'sells': 25} 1u {'buys': 0, 'sells': 1}
 
 ## 8EWsqYPc69SzTwb1aPwJMmWT8HLMXE2GYwRQR4L9pump
 - paar: pumpfun/SOL XwJBfvum mc $1906.93 liq $None 24u {'buys': 6, 'sells': 4} 1u {'buys': 0, 'sells': 0}
 
 ## LvHwKM8um2YHShE2Mc56m2fnGSSUrDHc32bekampump
-- paar: pumpswap/SOL 5saxG22E mc $160893152 liq $813294.51 24u {'buys': 18421, 'sells': 1412} 1u {'buys': 768, 'sells': 60}
+- paar: pumpswap/SOL 5saxG22E mc $161122486 liq $813327.08 24u {'buys': 18411, 'sells': 1412} 1u {'buys': 755, 'sells': 59}
 
 ## As8YzG9owgDWtwNgL3FX75hNdpSrSXDjGHHiLxmmpump
 - paar: pumpfun/SOL 5eEvkNdw mc $2694.26 liq $None 24u {'buys': 36, 'sells': 29} 1u {'buys': 0, 'sells': 0}
@@ -158,31 +158,40 @@ Gemaakt 28-12 07:36 UTC, laatste 1500 transacties per coin.
 - paar: pumpfun/SOL CqPMKqCP mc $112306.42 liq $None 24u {'buys': 219, 'sells': 185} 1u {'buys': 0, 'sells': 0}
 
 ## GDUYtraDTx8MNbrZeEh21dDhkMjQQFih79EYvvPQpump
-- paar: pumpswap/SOL ADZXoHZw mc $51536 liq $13556.13 24u {'buys': 13222, 'sells': 9007} 1u {'buys': 1961, 'sells': 1799}
+- paar: pumpswap/SOL ADZXoHZw mc $56432 liq $14226.7 24u {'buys': 15220, 'sells': 10857} 1u {'buys': 1978, 'sells': 1839}
 
 ## E7U9qrF7JkwPrPADwX3WuwhNRkaPycCRbvtpuG3Cpump
-- paar: pumpswap/SOL CrUPRonm mc $31452 liq $10356.02 24u {'buys': 5503, 'sells': 2053} 1u {'buys': 2955, 'sells': 816}
+- paar: pumpswap/SOL CrUPRonm mc $34244 liq $10845.87 24u {'buys': 7323, 'sells': 3784} 1u {'buys': 1783, 'sells': 1705}
 
-## 4CnWwRXGMKP2oEe8umnjAS5SUGY3m5v8ryc2Qwgbpump
-- paar: pumpswap/SOL 3zmncEPU mc $1241 liq $1256.36 24u {'buys': 1546, 'sells': 459} 1u {'buys': 1434, 'sells': 420}
+## BMWAymzWJt3vLiXSzMtB1K9zr97LeVNXyLz9mdRGpump
+- paar: pumpfun/SOL HdHzXQPC mc $1798.21 liq $None 24u {'buys': 108, 'sells': 127} 1u {'buys': 2, 'sells': 0}
 
-## 53F9aQpVPjtf8QTSCcB2UrVukT69EKkFGspLMJ9upump
-- paar: pumpfun/SOL 9Y4MCTyp mc $1944.67 liq $None 24u {'buys': 53, 'sells': 50} 1u {'buys': 53, 'sells': 50}
+## 8jz8X2bKARzJzx7vaqw38EFognCzvf82VFtLuBNtpump
+- paar: pumpfun/SOL 7LJjhsia mc $1631.69 liq $None 24u {'buys': 26, 'sells': 37} 1u {'buys': 1, 'sells': 7}
 
-## E8iGQ6kw93kP3UBCRiD7EkqQ5p2MTR7E5JKJJvjhpump
-- paar: pumpfun/SOL 9uRs2MG2 mc $4947.65 liq $None 24u {'buys': 478, 'sells': 454} 1u {'buys': 478, 'sells': 454}
+## bprcsHmcGvkJ9VUd6dDQF3yqmm3ntcLbDU33kr1pump
+- paar: pumpswap/SOL 8dmxkLEB mc $74561 liq $17326.31 24u {'buys': 3596, 'sells': 3235} 1u {'buys': 3596, 'sells': 3235}
+
+## Bp7VPpj7No9UKjXFBCh3TvjCkDTPvgi7Ba2ZWUTdpump
+- paar: pumpswap/SOL GSKaEoPQ mc $30113 liq $10103.28 24u {'buys': 2845, 'sells': 1233} 1u {'buys': 2845, 'sells': 1233}
+
+## 6hgDrnAtYRCEF4kj3QMFRdVWTbdETDxo98MFM4nspump
+- paar: pumpswap/SOL DitHumcw mc $139257 liq $22962.68 24u {'buys': 130, 'sells': 207} 1u {'buys': 130, 'sells': 207}
+
+## CjP4hMPEF5spZyNRtyZh2Zz3mFnsR5yomuA1Yv1Rpump
+- paar: pumpfun/SOL H8tc57py mc $1935.63 liq $None 24u {'buys': 81, 'sells': 76} 1u {'buys': 81, 'sells': 76}
+
+## 6K6hUwBpPt2tQSVm1oGTiN6CX2jN9hCDTttUmxnBpump
+- paar: pumpswap/SOL DbMETGvF mc $93698 liq $19696.93 24u {'buys': 2976, 'sells': 2432} 1u {'buys': 2976, 'sells': 2432}
+
+## HsTmG98TWMojxZYZEo7LnxknuUdUKc3fdEo5rhya3jd7
+- paar: pumpswap/SOL Futb4fjg mc $1128 liq $1146.24 24u {'buys': 2684, 'sells': 2983} 1u {'buys': 2684, 'sells': 2983}
+
+## 2n1XGWq3LPoz7XPLctcku1NZHsTuN4YfngYeHftu3QkC
+- paar: pumpfun/SOL CYBhSru6 mc $3820.55 liq $None 24u {'buys': 119, 'sells': 94} 1u {'buys': 119, 'sells': 94}
 
 ## 4B2jJc8oWjbcBnw1oygRa16TDK15pjztBtt6FZiapump
-- paar: pumpswap/SOL B7kquvW6 mc $62054 liq $15025.95 24u {'buys': 5429, 'sells': 4902} 1u {'buys': 5429, 'sells': 4902}
-
-## A2LXTyRDX8moyT8MmDondp7gpSLSFpUw9bUNSCE8QF9r
-- paar: pumpswap/SOL 6ZW8MPfF mc $43274 liq $13215.09 24u {'buys': 7274, 'sells': 6433} 1u {'buys': 1281, 'sells': 1206}
-
-## tRSp66BYKG6haCvBt6wi4y8d5z7YbMUCffEpcsxpump
-- paar: pumpfun/SOL B6KtdHK3 mc $20016.04 liq $None 24u {'buys': 1084, 'sells': 787} 1u {'buys': 1084, 'sells': 787}
-
-## Gz2GAi6dPxRTqCz6AEHJkTS2Ddohp4s4JAKtEgPwpump
-- paar: pumpswap/SOL GVRV7BLR mc $1621267 liq $85947.71 24u {'buys': 44304, 'sells': 26431} 1u {'buys': 3690, 'sells': 2731}
+- paar: pumpswap/SOL B7kquvW6 mc $160313 liq $24867.37 24u {'buys': 15967, 'sells': 14127} 1u {'buys': 10347, 'sells': 9060}
 
 ## C3rHnrQZMGed8NADhyDnBaXYF3fxRGPfgrLSQ525pump
 - paar: pumpfun/SOL HgjxfGGU mc $2624.85 liq $None 24u {'buys': 12, 'sells': 6} 1u {'buys': 0, 'sells': 0}
@@ -288,6 +297,9 @@ Gemaakt 28-12 07:36 UTC, laatste 1500 transacties per coin.
 
 ## AS26aTpCAatc23rNojYrj55iEqnqnkzhXcNndHCJpump
 - paar: pumpfun/SOL 8Me6HmxC mc $1460.41 liq $None 24u {'buys': 13, 'sells': 11} 1u {'buys': 0, 'sells': 0}
+
+## FsYxEjwm1FFKntt1YCe9Z1sDNL36bJoLudeSoNqYpump
+- paar: pumpswap/SOL E3GE7uad mc $29037 liq $11770.34 24u {'buys': 1153, 'sells': 770} 1u {'buys': 86, 'sells': 62}
 
 ## GGxZkPVAXSHhoSwWU1nGQMqAEEp7YdizeA3PjyW6pump
 - paar: pumpfun/SOL 8uGhEjNw mc $3021.85 liq $None 24u {'buys': 12, 'sells': 9} 1u {'buys': 0, 'sells': 0}
