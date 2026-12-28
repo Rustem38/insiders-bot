@@ -92,3 +92,45 @@ def poolscore(h, bestand="kandidaten", uitkomst="score", paginas=3, data_dir="da
     with open(f"{data_dir}/curvebot/{uitkomst}.json", "w") as f:
         json.dump({w: [[*c[:2], klaar[m], *c[3:5], round(c[5], 3), round(c[6], 3), *c[7:]] for m, c in q.items()] for w, q in W.items()}, f)
     print(len(W), "wallets,", len(ms), "coins")
+
+
+def kandidaten(coins, al=()):
+    """Wallets die vóór de pool heen en weer handelen: 2+ rondes in minstens 2 coins, of 3+ rondes in één coin."""
+    W = {}
+    for v in coins.values():
+        per = {}
+        for _, soort, _, _, w in v["swaps"]:
+            per.setdefault(w, []).append(soort)
+        for w, q in per.items():
+            W.setdefault(w, []).append((min(q.count("b"), q.count("s")), 1 + sum(a != b for a, b in zip(q, q[1:]))))
+    return [w for w, q in W.items() if w not in al and (sum(a >= 2 and r >= 4 for a, r in q) >= 2 or any(a >= 3 and r >= 5 for a, r in q))]
+
+
+def zoek(h, naam, aantal=100, data_dir="data"):
+    """Nieuwste coins die de pool haalden -> hun trades van vóór de pool -> kandidaten -> welk deel van hun coins de pool haalt."""
+    from .botstart import GEEN_COIN, OVERGANG, start, voorpool
+    from .connecties import history
+    over = {}
+    for x in history(h, OVERGANG, 12):
+        for k in x.get("tokenTransfers") or []:
+            m = k.get("mint")
+            if m and m not in GEEN_COIN and x.get("timestamp") and not x.get("transactionError"):
+                over[m] = min(x["timestamp"], over.get(m, 9e99))
+    ms = sorted(over, key=over.get)
+    ms = ms[::max(1, len(ms) // aantal)][:aantal]
+    with ThreadPoolExecutor(8) as ex:
+        t0 = dict(zip(ms, ex.map(lambda m: start(h, m), ms)))
+    with open(f"{data_dir}/botstart/{naam}.json", "w") as f:
+        json.dump({"vanaf": 0, "coins": {m: [over[m], 0, t0[m], over[m]] for m in ms}}, f)
+    voorpool(h, naam, data_dir)
+    with gzip.open(f"{data_dir}/botstart/{naam}.voorpool.json.gz", "rt") as f:
+        coins = json.load(f)
+    al = set()
+    for g in ("kandidaten", "uurwallets"):
+        with open(f"{data_dir}/curvebot/{g}.json") as f:
+            al |= set(json.load(f))
+    ks = kandidaten(coins, al)
+    with open(f"{data_dir}/curvebot/{naam}_kand.json", "w") as f:
+        json.dump(ks, f)
+    print(len(over), "overgangen,", len(coins), "coins gelezen,", len(ks), "kandidaten")
+    poolscore(h, f"{naam}_kand", f"{naam}_score", data_dir=data_dir)

@@ -248,6 +248,9 @@ def main():
             return
         if a.wallets[0] == "curvebot":
             from insiders_bot import curvebot
+            if a.wallets[1] == "zoek":
+                curvebot.zoek(helius(), a.wallets[2])
+                return
             if a.wallets[1] == "score":
                 curvebot.poolscore(helius(), *a.wallets[2:4])
                 return
