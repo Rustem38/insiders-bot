@@ -242,6 +242,10 @@ def main():
         return
     if a.cmd == "botgrafiek":
         from insiders_bot import botstart
+        if a.wallets[0] == "volumebots":
+            from insiders_bot import volumebots
+            volumebots.zoek(helius())
+            return
         if a.wallets[0] == "overgeslagen":
             botstart.overgeslagen(helius(), a.wallets[1])
             return
