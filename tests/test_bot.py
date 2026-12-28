@@ -1753,6 +1753,19 @@ class TestOptieW(unittest.TestCase):
         self.assertIn("0 trades", self.o.regels()[0])
         self.assertEqual(goed["status"], "ongeldig")
 
+    def test_elke_coin_een_keer_in_het_totaal(self):
+        self.handel("X"), self.handel("X", bot="BOT2")
+        self.nu[0] += 700
+        for bot in ("BOT2", "BOT"):
+            j = self.handel("SAMEN", bot=bot)
+            j["gecheckt"] = True
+            self.o.stap(j, self.nu[0] + 1.1)
+            self.nu[0] += 5
+        totaal, per_bot = self.o.regels()
+        self.assertIn(" 1 trades", totaal)
+        self.assertEqual([j["maker"] for j in self.o.echte()], ["BOT2"])       # de eerste bot telt
+        self.assertEqual(per_bot.count("(0/1)"), 2)                            # maar per bot zien we allebei
+
     def test_elk_uur_een_verse_wallet(self):
         json.dump({"BAAS": {"sol": 0.55, "nu": ["W1", self.nu[0]]}}, open(f"{self.b.data_dir}/volumebots_betalers.json", "w"))
         self.assertEqual(self.o.wallets(), {"BOT", "BOT2", "BAAS", "W1"})

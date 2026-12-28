@@ -5,8 +5,9 @@ MIN_RONDES keer kocht én verkocht naar data/volumebots_zoek.json.gz: {coin: {tx
 SOL gekocht, SOL verkocht, eerste, laatste]}}}. Alleen lezen.
 
 Volumestart = optie W: kopen zodra een van deze bots aan een nieuwe coin begint, nooit boven $100K MC. De helft verkopen op
-2x, de rest zodra hij 30% onder zijn top zakt (Rus 28-12 08:18), anders na 24 uur. De lijst staat in data/volumebots.json: {wallet: [coins waar hij al in handelde]}. Elke bot heeft zijn eigen trades,
-ook als ze aan dezelfde coin beginnen, zodat te zien is welke bot de meeste winst geeft.
+2x, de rest zodra hij 30% onder zijn top zakt (Rus 28-12 08:18), anders na 24 uur. De lijst staat in data/volumebots.json: {wallet: [coins waar hij al in handelde]}. Elke coin
+kopen we maar één keer, bij de eerste bot die eraan begint (Rus 28-12 09:33). De andere bots krijgen op de achtergrond hun
+eigen trade in die coin, die alleen meetelt in de vergelijking per bot.
 """
 import asyncio
 import gzip
@@ -168,20 +169,28 @@ class Volumestart(Vroegebots):
             if j["status"] in ("open", "dicht") and j["mint"] in oud.get(j["maker"], []):
                 j["status"], j["reden"] = "ongeldig", "geen start: de bot zat er al eerder in"
 
+    def echte(self):
+        """Per coin alleen de trade van de bot die er het eerst aan begon; de rest loopt mee op de achtergrond."""
+        per = {}
+        for j in sorted((j for j in self.trades if j["status"] in ("open", "dicht")), key=lambda j: j["t_in"]):
+            per.setdefault(j["mint"], j)
+        return list(per.values())
+
     def regels(self):
         n = len(self.bots()) + len(self.betalers())
         if not n and not self.trades:
             return []
         self.geen_start()
-        q = [(j, self.waarde(j)) for j in self.trades if j["status"] in ("open", "dicht")]
+        alles = [(j, self.waarde(j)) for j in self.trades if j["status"] in ("open", "dicht")]
+        q = [(j, self.waarde(j)) for j in self.echte()]
         raak = lambda r: sum(1 for j, _ in r if "helft" in j or "op 2x" in (j.get("reden") or ""))
         per = {}
-        for j, v in q:
+        for j, v in alles:
             per.setdefault(j["maker"], []).append((j, v))
         top = sorted(per.items(), key=lambda p: -sum(v for _, v in p[1]))
-        return [f"- W (kopen zodra een volumebot aan een coin begint, max $100K MC, helft op 2x, rest 30% onder de top): {sum(v for _, v in q):+.2f} SOL · {len(q)} trades · "
+        return [f"- W (kopen zodra een volumebot aan een coin begint, max $100K MC, helft op 2x, rest 30% onder de top, elke coin 1 keer): {sum(v for _, v in q):+.2f} SOL · {len(q)} trades · "
                 f"{raak(q)} haalden 2x · {n} bots gevolgd",
-                *([f"  - W per bot: " + ", ".join(f"{b[:6]} {sum(v for _, v in r):+.2f} ({raak(r)}/{len(r)})" for b, r in top[:25])] if top else [])]
+                *([f"  - W per bot (ook op de achtergrond): " + ", ".join(f"{b[:6]} {sum(v for _, v in r):+.2f} ({raak(r)}/{len(r)})" for b, r in top[:25])] if top else [])]
 
     # -- netwerk
     async def sein(self, wallet, sig, logs=None):
