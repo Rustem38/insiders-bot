@@ -1764,6 +1764,9 @@ class TestOptieW(unittest.TestCase):
         self.assertIn("W1", self.o.wallets())
         self.nu[0] += 9000
         self.assertEqual(self.o.wallets(), {"BOT", "BOT2", "BAAS", "W2"})                 # de nieuwste blijft, ook na uren
+        json.dump({"BAAS": {"sol": 0.55, "nu": ["W3", self.nu[0]]}}, open(f"{self.b.data_dir}/volumebots_betalers.json", "w"))
+        self.assertIn("W3", self.o.wallets())                                             # wissel gemist: lijst bijgewerkt
+        self.assertIsNotNone(self.o.handel("BAAS", "NIEUW", True, {}, self.nu[0], self.nu[0]))
 
     def test_heen_en_weer(self):
         import types

@@ -1676,7 +1676,7 @@ class Live:
                "sol_usd": SOL_USD_EST["v"], "log": list(LOG_LONG), "trades": trades, "jtrades": self.st.get("jtrades", []),
                "ntrades": self.st.get("ntrades", [])[-12000:], "otrades": self.st.get("otrades", [])[-12000:],
                "rtrades": self.st.get("rtrades", [])[-12000:], "strades": self.st.get("strades", [])[-12000:], "ttrades": self.st.get("ttrades", [])[-12000:],
-               "utrades": self.st.get("utrades", [])[-12000:], "ukijkt": self.optie_u.reden, "vtrades": self.st.get("vtrades", [])[-12000:], "wtrades": self.st.get("wtrades", [])[-12000:], "wgezien": self.st.get("wgezien", {}), "vkijkt": self.st.get("vkijkt", {}), "rwatch": self.st.get("rwatch", {}),
+               "utrades": self.st.get("utrades", [])[-12000:], "ukijkt": self.optie_u.reden, "vtrades": self.st.get("vtrades", [])[-12000:], "wtrades": self.st.get("wtrades", [])[-12000:], "wgezien": self.st.get("wgezien", {}), "wvers": self.st.get("wvers", {}), "vkijkt": self.st.get("vkijkt", {}), "rwatch": self.st.get("rwatch", {}),
                "ptrades": self.st.get("ptrades", [])[-12000:], "top10": self.top10.st if getattr(self, "top10", None) else {},
                "hunt": {k: hs.get(k) for k in ("seen", "hits", "funders", "dests", "added", "geld_added", "bundles")}}
         txt = json.dumps(out)

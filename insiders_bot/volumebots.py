@@ -103,11 +103,14 @@ class Volumestart(Vroegebots):
         """{verse wallet: [betaler, moment]}"""
         u = self.b.st.setdefault("wvers", {})
         for b, v in self.betalers().items():
-            if not any(x[0] == b for x in u.values()):
-                u[v["nu"][0]] = [b, v["nu"][1]]
+            w, t = v["nu"]
+            if w not in u and all(x[1] < t for x in u.values() if x[0] == b):      # ook als we een wissel misten
+                u[w] = [b, t]
         return u
 
     def wallets(self):
+        for b in {**self.bots(), **self.betalers()}:           # vanaf nu volgen we hem, ook als hij nog niets doet
+            self.begin(b, self.b.clock())
         nieuwste = {}
         for w, (b, t) in self.vers.items():
             if t > nieuwste.get(b, (0,))[0]:
@@ -132,12 +135,15 @@ class Volumestart(Vroegebots):
                 return k
         return None
 
+    def begin(self, bot, nu):
+        if bot not in self.gezien:
+            self.gezien[bot] = {"vanaf": round(nu), "coins": {m: round(nu) for m in self.bots().get(bot, [])}}
+        return self.gezien[bot]
+
     # -- regels (zonder netwerk, getest)
     def handel(self, bot, mint, koop, pool, eerst, nu):
         """Een bot handelde. Geeft de trade terug als dit het begin van die bot in deze coin is."""
-        g = self.gezien.get(bot)
-        if g is None:
-            g = self.gezien[bot] = {"vanaf": round(nu), "coins": {m: round(nu) for m in self.bots().get(bot, [])}}
+        g = self.begin(bot, nu)
         nieuw = mint not in g["coins"]
         g["coins"][mint] = round(nu)
         for m in sorted(g["coins"], key=g["coins"].get)[:-2000]:
