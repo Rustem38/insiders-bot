@@ -90,8 +90,47 @@ class Volumestart(Vroegebots):
         except Exception:
             return {}
 
+    def betalers(self):
+        """{wallet: {"sol": bedrag, "nu": [wallet, moment]}}: geeft steeds een verse wallet dat bedrag, en die handelt dan een uur."""
+        try:
+            with open(f"{self.b.data_dir}/volumebots_betalers.json") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+
+    @property
+    def vers(self):
+        """{verse wallet: [betaler, moment]}"""
+        u = self.b.st.setdefault("wvers", {})
+        for b, v in self.betalers().items():
+            if not any(x[0] == b for x in u.values()):
+                u[v["nu"][0]] = [b, v["nu"][1]]
+        return u
+
     def wallets(self):
-        return set(self.bots())
+        nieuwste = {}
+        for w, (b, t) in self.vers.items():
+            if t > nieuwste.get(b, (0,))[0]:
+                nieuwste[b] = (t, w)
+        nu = self.b.clock()          # de vorige nog 10 minuten, die kan nog bezig zijn
+        return set(self.bots()) | set(self.betalers()) | {w for _, w in nieuwste.values()} | \
+            {w for w, (b, t) in self.vers.items() if nu - t < 4200}
+
+    def betaald(self, betaler, tx, nu):
+        """Stuurde deze betaler zijn vaste bedrag naar een wallet? Dan is dat vanaf nu de wallet van deze bot."""
+        ks = [k["pubkey"] if isinstance(k, dict) else k for k in tx["transaction"]["message"]["accountKeys"]]
+        m, bedrag = tx.get("meta") or {}, self.betalers()[betaler]["sol"]
+        d = {k: (b - a) / 1e9 for k, a, b in zip(ks, m.get("preBalances") or [], m.get("postBalances") or [])}
+        if d.get(betaler, 0) > -bedrag * .98:
+            return None
+        for k, v in d.items():
+            if abs(v - bedrag) < .02 and k not in self.vers:
+                self.vers[k] = [betaler, round(nu)]
+                for w in sorted(self.vers, key=lambda w: self.vers[w][1])[:-200]:
+                    del self.vers[w]
+                self.b.log(f"optie W: volumebot {betaler[:6]} gaat verder met {k[:6]}")
+                return k
+        return None
 
     # -- regels (zonder netwerk, getest)
     def handel(self, bot, mint, koop, pool, eerst, nu):
@@ -124,7 +163,7 @@ class Volumestart(Vroegebots):
                 j["status"], j["reden"] = "ongeldig", "geen start: de bot zat er al eerder in"
 
     def regels(self):
-        n = len(self.bots())
+        n = len(self.bots()) + len(self.betalers())
         if not n and not self.trades:
             return []
         self.geen_start()
@@ -143,13 +182,16 @@ class Volumestart(Vroegebots):
         from .live import SKIP_MINTS, swap_of
         try:
             tx = await asyncio.to_thread(self.haal_tx, sig)
+            if tx and wallet in self.betalers():
+                self.betaald(wallet, tx, self.b.clock())
+                return
             s = swap_of(tx, wallet=wallet) if tx else None
             if not s or s["mint"] in SKIP_MINTS:
                 return
             via = {k["pubkey"] if isinstance(k, dict) else k for k in tx["transaction"]["message"]["accountKeys"]}
             # alleen Pump.fun en PumpSwap: daar kennen we de opbrengst precies, en elders weigert de LP-regel vrijwel alles
             pool = pool_van(tx, s["mint"]) if PUMPSWAP in via else {} if PUMP in via else None
-            j = self.handel(wallet, s["mint"], s["side"] == "buy", pool, tx.get("blockTime") or self.b.clock(), self.b.clock())
+            j = self.handel(self.vers.get(wallet, [wallet])[0], s["mint"], s["side"] == "buy", pool, tx.get("blockTime") or self.b.clock(), self.b.clock())
             if j:
                 await self.instap(j)
         except Exception as e:

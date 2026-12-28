@@ -1733,6 +1733,18 @@ class TestOptieW(unittest.TestCase):
         self.assertIn("0 trades", self.o.regels()[0])
         self.assertEqual(goed["status"], "ongeldig")
 
+    def test_elk_uur_een_verse_wallet(self):
+        json.dump({"BAAS": {"sol": 0.55, "nu": ["W1", self.nu[0]]}}, open(f"{self.b.data_dir}/volumebots_betalers.json", "w"))
+        self.assertEqual(self.o.wallets(), {"BOT", "BOT2", "BAAS", "W1"})
+        tx = lambda a, v: {"transaction": {"message": {"accountKeys": ["BAAS", a]}}, "meta": {"preBalances": [10**9, 0], "postBalances": [10**9 - v - 5000, v]}}
+        self.nu[0] += 3600
+        self.assertIsNone(self.o.betaald("BAAS", tx("NEP", 10_000), self.nu[0]))         # nep-overboeking met een lijkend adres
+        self.assertEqual(self.o.betaald("BAAS", tx("W2", 550_000_000), self.nu[0]), "W2")
+        self.assertEqual(self.o.vers["W2"][0], "BAAS")
+        self.assertIn("W1", self.o.wallets())
+        self.nu[0] += 9000
+        self.assertEqual(self.o.wallets(), {"BOT", "BOT2", "BAAS", "W2"})                 # de nieuwste blijft, ook na uren
+
     def test_heen_en_weer(self):
         import types
         s = lambda w, side, t: types.SimpleNamespace(wallet=w, side=side, sol_amount=0.1, timestamp=t)
