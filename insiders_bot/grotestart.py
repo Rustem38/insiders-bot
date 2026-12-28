@@ -16,6 +16,7 @@ from .vroegebots import TRADE, curve_trades
 MUNTBAAS = "TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM"      # tekent bij elke nieuwe coin van Pump.fun, en verder nooit
 GEMAAKT = bytes.fromhex("1b72a94ddeeb6376")                  # CreateEvent
 SPRONG = 40.0          # zoveel SOL in één koop = de grote koper
+BEDRAGEN = (19.99, 19.88, 19.358, 20.938, 18.42)             # startkopen (zonder kosten) waar de sprong op volgde, 28-12
 
 
 def bedragen(logs):
@@ -36,6 +37,11 @@ def trades(logs):
     return [{**t, "sol": s} for t, s in zip(curve_trades(logs), bedragen(logs))]
 
 
+def past(sol):
+    """Is dit een van de vaste bedragen van de groep?"""
+    return next((b for b in BEDRAGEN if abs(sol - b) < 0.006), None)
+
+
 def is_start(logs):
     for r in logs or []:
         if r.startswith("Program data: "):
@@ -52,8 +58,8 @@ def startkoop(logs):
     return next((t for t in trades(logs) if t["koop"]), None) if is_start(logs) else None
 
 
-def vol(h, adres, van=None, tot=None, volgorde="asc", paginas=1):
-    """Hele transacties van een adres, 100 per keer."""
+def vol(h, adres, van=None, tot=None, volgorde="asc", paginas=1, tot_t=None):
+    """Hele transacties van een adres, 100 per keer (hooguit tot moment tot_t)."""
     uit, verder = [], None
     f = {"status": "succeeded"}
     if van or tot:
@@ -65,7 +71,7 @@ def vol(h, adres, van=None, tot=None, volgorde="asc", paginas=1):
             raise RuntimeError("geen antwoord")
         uit += r.get("data") or []
         verder = r.get("paginationToken")
-        if not verder:
+        if not verder or tot_t and uit and (uit[-1].get("blockTime") or 0) > tot_t:
             break
     return uit
 
@@ -82,7 +88,7 @@ def betaler(h, maker):
     return None
 
 
-def terug(h, uren=24.0, vanaf_sol=12.0, max_coins=250, data_dir="data"):
+def terug(h, uren=24.0, vanaf_sol=12.0, bekend=0, max_coins=250, data_dir="data"):
     tot = time.time() - 1200
     van = tot - uren * 3600
     stuk = 900
@@ -94,7 +100,7 @@ def terug(h, uren=24.0, vanaf_sol=12.0, max_coins=250, data_dir="data"):
                 logs = tx["meta"].get("logMessages")
                 n += is_start(logs)
                 s = startkoop(logs)
-                if s and s["sol"] >= vanaf_sol:
+                if s and s["sol"] >= vanaf_sol and (not bekend or past(s["sol"])):
                     uit[s["mint"]] = {"t": tx.get("blockTime"), "maker": s["wallet"], "sol": round(s["sol"], 3)}
         except Exception as e:
             print(f"[stuk {int(t)}: {type(e).__name__} {str(e)[:80]}]".replace(h.key, "***"))
@@ -110,7 +116,7 @@ def terug(h, uren=24.0, vanaf_sol=12.0, max_coins=250, data_dir="data"):
         c = coins[m]
         try:
             rij = []
-            for tx in vol(h, m, paginas=6):
+            for tx in vol(h, m, paginas=30 if bekend else 6, tot_t=c["t"] + 3600):
                 for s in trades(tx["meta"].get("logMessages")):
                     if s["mint"] == m:
                         rij.append([tx["blockTime"] - c["t"], int(s["koop"]), round(s["sol"], 3), s["wallet"], round(s["pool"]["n_sol"], 2), round(s["pool"]["n_coin"])])
@@ -118,7 +124,7 @@ def terug(h, uren=24.0, vanaf_sol=12.0, max_coins=250, data_dir="data"):
             c["betaler"] = betaler(h, c["maker"])
         except Exception as e:
             print(f"[{m[:8]}: {type(e).__name__} {str(e)[:80]}]".replace(h.key, "***"))
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         list(ex.map(een, kies))
     with gzip.open(f"{data_dir}/grotestart.json.gz", "wt") as f:
         json.dump({"van": van, "tot": tot, "gemaakt": gemaakt, "coins": coins}, f)
