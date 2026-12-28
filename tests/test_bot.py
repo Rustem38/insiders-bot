@@ -1746,6 +1746,21 @@ class TestOptieX(unittest.TestCase):
         self.tik(2)
         self.assertEqual(direct["status"], "dicht")
 
+    def test_leert_nieuw_bedrag(self):
+        self.assertIsNone(self.start("G", 16.0))
+        self.assertIsNone(self.start("H", 16.0))
+        self.tik(5, 104)
+        self.assertEqual(self.start("I", 16.0)[0]["bedrag"], 16.0)
+        self.assertIsNone(self.start("Jpump", 16.0))
+
+    def test_herstart_tijdens_wachten(self):
+        wacht, _ = self.start("D")
+        del wacht["gecheckt"]
+        self.tik(47)
+        self.assertEqual(wacht["status"], "wacht")
+        self.tik(5)
+        self.assertEqual(wacht["status"], "open")
+
     def test_wachten_als_maker_weg_is(self):
         wacht, direct = self.start("D")
         self.tik(2)

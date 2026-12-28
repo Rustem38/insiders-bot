@@ -13,16 +13,19 @@ vaste bedragen is, en houden twee manieren naast elkaar bij:
 Verkoop als bij V en W: de helft op 2x, de rest 30% onder de top, anders na 24 uur.
 
 Om meer wallets van de groep te vinden kijken we een uur mee in elke coin met een grote startkoop, ook bij andere bedragen.
-Komt daar een sprong, dan zoeken we op wie dat was en bewaren we maker, bedrag en koper.
+Komt daar een sprong, dan zoeken we op wie dat was en bewaren we maker, bedrag en koper. De groep wisselt om de paar uur van
+bedrag (28-12: 19,99, 20,0, 16,0 ...), dus vanaf de eerste sprong op een nieuw bedrag kopen we daar ook in.
 """
 import asyncio
+import time
 
-from .grotestart import BEDRAGEN, MUNTBAAS, past, startkoop, trades
+from .grotestart import MUNTBAAS, past, startkoop, trades
 from .chainprice import curve_address
 from .vroegebots import Vroegebots
 
 KIJK_VANAF = 12.0      # startkoop vanaf zoveel SOL: meekijken
 KIJK_DUUR = 3600
+GROTE_KOOP = 40.0      # vanaf zoveel SOL telt een sprong mee om een nieuw bedrag te leren
 WACHT = 45
 DUMP = 8.0             # zoveel SOL eruit in één keer: alleen de maker heeft zoveel
 SPRONG = 35.0          # zoveel SOL erbij in één keer = de grote koper
@@ -51,6 +54,11 @@ class Groepstart(Vroegebots):
     def actief(self):
         return super().actief() + self.kijkers
 
+    def bedrag(self, sol, mint):
+        """Het vaste bedrag van de groep dat hierbij hoort: uit de lijst, of eerder zelf gezien met een sprong erna."""
+        return past(sol, mint) or next((s["sol"] for m, s in self.starts.items() if s.get("sprong", (0, 0))[1] >= GROTE_KOOP
+                                        and abs(s["sol"] - sol) < 0.006 and m.endswith("pump") == mint.endswith("pump")), None)
+
     # -- regels (zonder netwerk, getest)
     def start(self, s, nu):
         """Een maker startte een coin met koop s. Geeft de trades terug als het een vast bedrag van de groep is."""
@@ -60,7 +68,7 @@ class Groepstart(Vroegebots):
         self.starts[m] = {"t": s["t"], "maker": s["wallet"], "sol": round(s["sol"], 3)}
         for k in list(self.starts)[:-3000]:
             del self.starts[k]
-        bedrag = past(s["sol"], m)
+        bedrag = self.bedrag(s["sol"], m)
         if not bedrag:
             self.kijkers.append({"mint": m, "status": "kijkt", "first": s["t"], "pool": dict(s["pool"])})
             return None
@@ -91,6 +99,8 @@ class Groepstart(Vroegebots):
             if weg:
                 j["status"], j["reden"] = "gemist", weg
                 return
+            if nu >= j["t_signal"] + 5:       # herstart tijdens het wachten: de curve wordt live gevolgd, dus de stand klopt
+                j["gecheckt"] = True
         super().stap(j, nu)
 
     def lp_ok(self, j):
@@ -110,7 +120,7 @@ class Groepstart(Vroegebots):
         uit = [f"- X (groep van GFmtet, helft op 2x, rest 30% onder de top): {len(self.starts)} grote starts gezien, {len(spr)} met een sprong"]
         for hoe, naam in (("direct", "meteen kopen"), ("wacht", f"kopen na {WACHT} s als de maker er nog in zit")):
             q = [j for j in self.trades if j["hoe"] == hoe and j["status"] in ("open", "dicht")]
-            per = {b: [j for j in q if j["bedrag"] == b] for b in BEDRAGEN}
+            per = {b: [j for j in q if j["bedrag"] == b] for b in sorted({j["bedrag"] for j in q})}
             uit.append(f"  - X {naam}: {sum(self.waarde(j) for j in q):+.2f} SOL · {len(q)} trades · {raak(q)} haalden 2x" + "".join(
                 f" · {b} SOL {sum(self.waarde(j) for j in r):+.2f} ({raak(r)}/{len(r)})" for b, r in per.items() if r))
         if kopers:
@@ -137,7 +147,8 @@ class Groepstart(Vroegebots):
         """Wie deed de sprong? De grootste koop in de laatste transacties op de curve."""
         try:
             beste = None
-            for x in self.rpc("getSignaturesForAddress", [curve_address(m), {"limit": 100}]) or []:
+            time.sleep(5)              # de sprong zagen we al voor de bevestiging
+            for x in self.rpc("getSignaturesForAddress", [curve_address(m), {"limit": 200}]) or []:
                 if x.get("err"):
                     continue
                 tx = self.haal_tx(x["signature"])
@@ -146,5 +157,6 @@ class Groepstart(Vroegebots):
                         beste = t
                 if beste:
                     return self.gevonden(m, beste["wallet"], beste["sol"])
+            self.b.log(f"optie X: grote koper van {m[:8]} niet gevonden")
         except Exception as e:
             self.b.log(f"optie X: grote koper van {m[:8]} niet gevonden: {type(e).__name__}")
