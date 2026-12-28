@@ -6,6 +6,7 @@ Uitkomst: data/curvebot/<wallet>.json.gz: {van, tot, aantal, greep, coins: {coin
 curve]], "w": {wallet: aantal}, "curve": stand nu}}}
 """
 import base64
+import glob
 import gzip
 import json
 import os
@@ -117,8 +118,14 @@ def zoek(h, naam, aantal=100, data_dir="data"):
             m = k.get("mint")
             if m and m not in GEEN_COIN and x.get("timestamp") and not x.get("transactionError"):
                 over[m] = min(x["timestamp"], over.get(m, 9e99))
-    ms = sorted(over, key=over.get)
-    ms = ms[::max(1, len(ms) // aantal)][:aantal]
+    gehad, al = set(), set()  # coins en wallets uit eerdere rondes niet nog eens
+    for p in glob.glob(f"{data_dir}/botstart/ronde*.json"):
+        with open(p) as f:
+            gehad |= set(json.load(f)["coins"])
+    for p in glob.glob(f"{data_dir}/curvebot/ronde*_kand.json"):
+        with open(p) as f:
+            al |= set(json.load(f))
+    ms = sorted((m for m in over if m not in gehad), key=over.get)[-aantal:]
     with ThreadPoolExecutor(8) as ex:
         t0 = dict(zip(ms, ex.map(lambda m: start(h, m), ms)))
     with open(f"{data_dir}/botstart/{naam}.json", "w") as f:
@@ -126,7 +133,6 @@ def zoek(h, naam, aantal=100, data_dir="data"):
     voorpool(h, naam, data_dir)
     with gzip.open(f"{data_dir}/botstart/{naam}.voorpool.json.gz", "rt") as f:
         coins = json.load(f)
-    al = set()
     for g in ("kandidaten", "uurwallets"):
         with open(f"{data_dir}/curvebot/{g}.json") as f:
             al |= set(json.load(f))
