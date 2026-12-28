@@ -1,6 +1,6 @@
 """Optie V (Rus 28-12): kopen zodra NODIG van de 12 vroege bots in dezelfde Pump.fun-coin zitten, nog vóór de pool.
 
-Gemeten op 27-12: van de coins met 7+ van deze bots haalde 13% de pool, tegen 2,8% met minstens 1 bot.
+Gemeten op 27-12, deel dat de pool haalde: 13% bij 7+ bots, 8% bij 5+, 2,8% bij minstens 1.
 Alles op 2x verkopen, anders na 24 uur; nooit instappen boven MAX_MC.
 
 De bots volgen we via hun logs: Pump.fun zet bij elke koop de coin en de voorraden in de melding, dus daar is geen
@@ -16,7 +16,7 @@ from .chainprice import PUMP, WSOL, b58decode, b58encode, curve_address, pda
 from .lpveilig import PUMPSWAP
 from .startkoop import Startkoop, opbrengst, tokens_voor
 
-NODIG = 7
+NODIG = 5              # Rus 28-12 05:50 "zo vroeg mogelijk"; was 7, maar 3 van de 12 bots handelen niet meer
 VERTRAGING = 1.0
 DOEL = 2.0
 HOUD = 24 * 3600

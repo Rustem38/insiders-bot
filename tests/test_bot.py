@@ -1591,7 +1591,7 @@ class TestOptieV(unittest.TestCase):
         s = start * keer ** .5
         return {"n_sol": s, "n_coin": 32.19e9 / s, "echt": s - 30}
 
-    def koop(self, n=7, **kw):
+    def koop(self, n=5, **kw):
         j = None
         for i in range(n):
             j = self.o.koop(f"BOT{i}", "COIN", self.pool(**kw), self.nu[0], self.nu[0]) or j
@@ -1606,10 +1606,10 @@ class TestOptieV(unittest.TestCase):
             self.o.nieuw(j, self.pool(**kw), self.nu[0])
         self.o.stap(j, self.nu[0])
 
-    def test_zeven_verschillende_bots(self):
-        self.assertIsNone(self.koop(6))
+    def test_vijf_verschillende_bots(self):
+        self.assertIsNone(self.koop(4))
         self.assertIsNone(self.o.koop("BOT0", "COIN", self.pool(), self.nu[0], self.nu[0]))     # dezelfde bot telt één keer
-        j = self.koop(7)
+        j = self.koop(5)
         self.assertEqual(j["status"], "open")
         self.assertIsNone(self.o.koop("BOT9", "COIN", self.pool(), self.nu[0], self.nu[0]))     # elke coin één keer
         self.assertEqual(len(self.o.trades), 1)
@@ -1618,7 +1618,7 @@ class TestOptieV(unittest.TestCase):
         j = self.koop(start=130.0)
         self.assertIn("te duur", j["reden"])
         self.b.st["vtrades"], self.b.st["vkijkt"] = [], {}
-        for i in range(7):
+        for i in range(5):
             k = self.o.koop(f"BOT{i}", "COIN", {**self.pool(), "klaar": True}, self.nu[0], self.nu[0])
         self.o.stap(k, self.nu[0])
         self.assertEqual(k["reden"], "al in de pool")
