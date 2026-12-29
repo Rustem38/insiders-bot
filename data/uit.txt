@@ -669,3 +669,4 @@
 # UIT 29-12 02:35 (0 van 8 op 2x, -0.86 SOL) GS8W1qohUC7CAcX1WCmqdSXdtmeNPWirDxBoKLycfPRk
 # UIT 29-12 02:35 (0 van 9 op 2x, -0.48 SOL) 2QNLHjcVmCrtxc2fzHB5nj86nwvfpufhtX4zN4fQnFSw
 # UIT 29-12 02:35 (2 van 12 op 2x, -0.48 SOL) nnnLxEzVBJNaC7ZFCDeQTjFv4gCVGq1sS9Q6u6oPSUA
+# UIT 29-12 03:35 (1 van 8 op 2x, -0.58 SOL) GbrNTzQXGmiwqbxV8zPdm1rL5gta8zy3TawdiGqKNgm3
