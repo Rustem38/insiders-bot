@@ -1,6 +1,6 @@
 # Bundel-groepen
 
-Bijgewerkt: 2026-12-28 19:40 UTC · 783 stijgers in kaart · **104 groepen** gevonden.
+Bijgewerkt: 2026-12-29 07:52 UTC · 788 stijgers in kaart · **104 groepen** gevonden.
 
 Een groep = financiers die in minstens 2 verschillende coins de bundel-wallets betaalden (direct of via een tussen-wallet). De live-bot volgt deze financiers.
 
@@ -10,9 +10,9 @@ Winst = wat hun bundel-wallets in de eerste swaps van die coin al terugverkochte
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 163 | 154 | 556.1 | 181.3 | 4 van 235 | [2ojv9B…HG8S](https://solscan.io/account/2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S) (159), [G2YxRa…wd3t](https://solscan.io/account/G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t) (15), [GEMZVS…urDj](https://solscan.io/account/GEMZVSWdanyF8bredDrYbm9X4pC3xv1nTocNLBG5urDj) (5), [DeJy7j…LJQd](https://solscan.io/account/DeJy7jXczTm4aM7tsC3k2fXVXRvKU4FisXwwisoSLJQd) (5) +1 |
 | 2 | 104 | 80 | 197.1 | 96.3 | 5 van 129 | [4tiLvw…g7sg](https://solscan.io/account/4tiLvw9zBsrcxS1WJZN9EEbqJ3p8RVokdTCzrVRGg7sg) (104) |
-| 3 | 66 | 2 | 44.6 | 8.6 | 0 van 66 | [8h5eiz…Sbsx](https://solscan.io/account/8h5eizMgJ14dpEht6YfcMwYhZwiD2q88BFM4FNPdSbsx) (66) |
+| 3 | 67 | 2 | 45.4 | 9.3 | 0 van 67 | [8h5eiz…Sbsx](https://solscan.io/account/8h5eizMgJ14dpEht6YfcMwYhZwiD2q88BFM4FNPdSbsx) (67) |
 | 4 | 65 | 68 | 355.7 | 160.4 | 3 van 86 | [GTVrFJ…fhje](https://solscan.io/account/GTVrFJCuFtKZVq6WYZFuCwWti1oKZUt8CtGuJJSsfhje) (65) |
-| 5 | 62 | 40 | 124118.3 | 25.9 | 1 van 68 | [3fsEw3…ugQt](https://solscan.io/account/3fsEw3NcHfU1oDnZKnWcztMZWta3mnTkjZRGmHmxugQt) (62) |
+| 5 | 63 | 41 | 139204.4 | 25.9 | 1 van 69 | [3fsEw3…ugQt](https://solscan.io/account/3fsEw3NcHfU1oDnZKnWcztMZWta3mnTkjZRGmHmxugQt) (63) |
 | 6 | 44 | 27 | 934.7 | 1351.3 | 2 van 48 | [GBFSP3…Haf9](https://solscan.io/account/GBFSP3s4pU3dDKS2gCzvH8UpE4UJs3XGRuxmuWthHaf9) (44) |
 | 7 | 41 | 11 | 13.3 | 11.2 | 1 van 61 | [8d9aV5…EAGj](https://solscan.io/account/8d9aV5LRyFV17xm3EBhaWbXv6vYMF8AerZCPPCN3EAGj) (41) |
 | 8 | 37 | 38 | 775.7 | 5147.0 | 9 van 45 | [4DDFSV…HXxz](https://solscan.io/account/4DDFSVjX2hSBuvnBStyUYJuQwvqZLTuDeWL2bcKuHXxz) (37) |
