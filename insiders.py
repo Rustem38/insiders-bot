@@ -278,6 +278,20 @@ def main():
         if a.wallets[0] == "overgeslagen":
             botstart.overgeslagen(helius(), a.wallets[1])
             return
+        if a.wallets[0] == "tegoed":      # wat zegt Helius zelf? (1 verzoek, sleutel nooit in de uitvoer)
+            import json as j
+            import urllib.error
+            import urllib.request
+            h = helius()
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(
+                    f"https://mainnet.helius-rpc.com/?api-key={h.key}", headers={"Content-Type": "application/json"},
+                    data=j.dumps({"jsonrpc": "2.0", "id": 1, "method": "getSlot"}).encode()), timeout=20)
+                code, tekst = r.status, r.read()
+            except urllib.error.HTTPError as e:
+                code, tekst = e.code, e.read()
+            print("HELIUS", code, tekst.decode(errors="replace").replace(h.key, "***")[:400])
+            return
         if a.wallets[0] == "app":
             for w in a.wallets[2:]:
                 botstart.viaapp(helius(), w, a.wallets[1])
